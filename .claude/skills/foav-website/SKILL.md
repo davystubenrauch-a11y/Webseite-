@@ -27,7 +27,7 @@ Vor jeder Übergabe an den Menschen: Skill `foav-selbstpruefung` vollständig du
 |---|---|
 | Basis 399 € | 3 Seiten (Start, Leistungen, Kontakt), Texte vom Kunden, Kontaktformular, Anruf-/WhatsApp-Knopf, Google-Karte, Öffnungszeiten, Impressum aus Fragebogen, fertig in 5 Tagen |
 | Business 799 € | bis 6 Seiten, Texte von FOAV mit lokalen Suchbegriffen, Terminbuchung/Reservierung/Anfrageformular, Google-Bewertungen eingebunden, Galerie, 7 Tage |
-| Premium 1.499 € | bis 10 Seiten, DE/EN, Scroll- und 3D-Animationen, individuelle Module, 5 NFC-Platten inklusive, 30 Tage kleine Änderungen, 7 Tage |
+| Premium 1.499 € | bis 10 Seiten, DE/EN, Scroll- und 3D-Animationen, individuelle Module, 30 Tage kleine Änderungen, 7 Tage |
 
 Nicht enthalten: Domain (Kunde bucht selbst, ~1 €/Monat), Datenschutzerklärung und AGB (liefert der Kunde; nur Impressum erstellen wir).
 

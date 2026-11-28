@@ -22,7 +22,7 @@ export const products: Product[] = [
   { id: "render-film", name: "Rundgang-Film", short: "Bis zu 3 leere Räume virtuell eingerichtet, Rundgang als Film (15 bis 20 Sekunden) plus Bilder, gekennzeichnet „virtuell eingerichtet“, fertig in 72 Stunden", price: 19900, physical: false, max: 2 },
   { id: "web-basis", name: "Website Basis", short: "3 Seiten mit Ihren Texten, Kontaktformular, Anruf- und WhatsApp-Knopf, Hosting inklusive, Entwurf in 5 Tagen nach Zahlung und Ihren Angaben", price: 39900, physical: false, max: 1 },
   { id: "web-business", name: "Website Business", short: "Bis 6 Seiten, alle Texte von uns, Terminbuchung oder Anfrageformular, Google-Bewertungen live, Hosting inklusive, Entwurf in 7 Tagen", price: 79900, physical: false, max: 1 },
-  { id: "web-premium", name: "Website Premium", short: "Bis 10 Seiten auf Deutsch und Englisch, Scroll- und 3D-Animationen, inkl. 5 NFC-Platten für Google-Bewertungen, Hosting inklusive, Entwurf in 7 Tagen", price: 149900, physical: false, max: 1 },
+  { id: "web-premium", name: "Website Premium", short: "Bis 10 Seiten auf Deutsch und Englisch, Scroll- und 3D-Animationen, Hosting inklusive, Entwurf in 7 Tagen", price: 149900, physical: false, max: 1 },
 ];
 
 /** Services start right after payment; consumers must agree to that before ordering (§ 356 Abs. 4 BGB). */

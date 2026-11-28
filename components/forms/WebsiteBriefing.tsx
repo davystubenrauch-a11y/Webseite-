@@ -15,7 +15,6 @@ const sections: Section[] = [
         id: "paket", label: "Paket", type: "one",
         options: ["Basis|3 Seiten, 399 €", "Business|bis 6 Seiten, Texte von uns, 799 €", "Premium|bis 10 Seiten, Deutsch und Englisch, 1.499 €", "Noch unsicher|Wir beraten Sie"], req: true,
       },
-      { id: "extra", label: "Nur Premium: Ihre 5 inklusive NFC-Platten", type: "one", options: ["5 Weiß im Google-Design", "Lieber mit meinem Logo (Weiß oder Schwarz), Aufpreis bitte vorher nennen"], hint: "Die Platten verknüpfen wir mit Ihrem Google-Profil und schicken sie Ihnen per Post (3 bis 7 Werktage)." },
       { id: "seiten", label: "Welche Seiten brauchen Sie?", type: "many", options: ["Startseite", "Leistungen", "Über uns", "Team", "Preise", "Speisekarte", "Galerie / Referenzen", "Termine / Buchung", "Jobs", "Blog / Neuigkeiten", "FAQ", "Kontakt"], hint: "Impressum und Datenschutz sind immer dabei und zählen nicht als Seite." },
       { id: "funktionen", label: "Welche Funktionen?", type: "many", options: ["Kontaktformular", "WhatsApp-Knopf", "Online-Terminbuchung", "Google-Karte mit Anfahrt", "Google-Bewertungen anzeigen", "Speisekarte als PDF", "Newsletter", "Zweisprachig", "Online-Shop"] },
       { id: "tools", label: "Nutzen Sie schon Programme oder Portale?", type: "textarea", placeholder: "z. B. Terminbuchung über Doctolib, Treatwell, Calendly; Lieferando; Booking.com; Shopify" },
@@ -126,8 +125,6 @@ export default function WebsiteBriefing() {
   // Everything we need to build the site without asking back; checked before the package goes to the cart.
   const missing = () => {
     const out = sections.flatMap((s) => s.questions).filter((q) => q.req && !(Array.isArray(v[q.id]) ? (v[q.id] as string[]).length : String(v[q.id] ?? "").trim())).map((q) => ({ id: `q-${q.id}`, label: q.label }));
-    const p = String(v.paket ?? "");
-    if (p.startsWith("Premium") && !v.extra) out.push({ id: "q-extra", label: "Premium-Extra wählen" });
     if (photos.enabled && String(v.logo ?? "").startsWith("Ja") && !photos.done.some((x) => x.group === "Logo")) out.push({ id: "up-logo", label: "Logo hochladen" });
     if (photos.enabled && String(v.fotos ?? "").startsWith("Ja") && !photos.done.some((x) => x.group === "Fotos")) out.push({ id: "up-fotos", label: "Fotos hochladen" });
     return out;

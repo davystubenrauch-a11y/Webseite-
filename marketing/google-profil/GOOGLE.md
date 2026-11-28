@@ -46,7 +46,7 @@ Bis 6 Seiten, Texte von uns mit lokalen Suchbegriffen, Terminbuchung, Reservieru
 
 **Website Premium** · 1.499 €
 ```
-Bis 10 Seiten auf Deutsch und Englisch, Scroll- und 3D-Animationen, individuelle Module, 5 NFC-Platten inklusive und 30 Tage kleine Änderungen. Hosting inklusive, kein Abo. Fertig in 7 Tagen.
+Bis 10 Seiten auf Deutsch und Englisch, Scroll- und 3D-Animationen, individuelle Module und 30 Tage kleine Änderungen. Hosting inklusive, kein Abo. Fertig in 7 Tagen.
 ```
 
 **KI-Werbevideo Starter** · 199 €
