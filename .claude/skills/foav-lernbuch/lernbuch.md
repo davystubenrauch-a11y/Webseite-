@@ -4,6 +4,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Einträge
 
+### 2026-12-01 · Barcode Werbeagentur (Agentur-Relaunch, Konzept A „Der Scan“)
+- Alte Agentur-Seiten messen lohnt sich als Verkaufsargument: barcode-werbeagentur.de lud 65 MB (8 Autoplay-Videos), LCP 17 s, Google Analytics ohne Einwilligung, Impressum ohne E-Mail. Neu: 418 KB, Lighthouse Handy 95/100/100. Kundendomain vorher in der Umgebung freigeben (`update_environment`), sonst Proxy 403 → kein Lighthouse, keine Bilder.
+- Videos aus WordPress-Themes prüfen: Instagram-Storys lagen als 1080×1080 mit SAR 9:16 vor (anamorph) → im Browser verzerrt/hoch. Mit `ffprobe … sample_aspect_ratio` prüfen und `scale=540:960,setsar=1` neu kodieren. Bilder mit weißem Rand (Plakat-Scans) per Spaltenmittelwert zuschneiden.
+- Scroll-Effekt ohne Kleben: Strichcode als weiße SVG-Streifen über dem Bild, nur `transform: scaleY(1 - p)` + Laser per `translateY` → Computer folgt dem Scrollen (rAF, geglättet), Handy läuft einmal beim Sichtbarwerden ab. Fehler: `<figure>` hat Standard-Rand 40 px (`figure{margin:0}`), Raster-Spalten `minmax(0,78%)` fallen in Wischleisten auf 0 → feste `%`.
+
 ### 2026-11-25 · Search Console nach Hosting-Wechsel
 - Prüfen: Canonical/Sitemap/robots zeigen auf dieselbe Adresse, auf die die Seite wirklich weiterleitet (bei foav.de war es apex vs. www). Google-Bestätigung per DNS-TXT beim Nameserver-Wechsel mit umziehen. Bei Kunden-Websites von Anfang an eine Adresse festlegen.
 - Parallel arbeitende Sitzungen: vor jedem Push `git fetch` + mergen; Website-Änderungen auf beide Zweige (sharp-cerf = Cloudflare-Build, hopeful-goodall = Standard).
