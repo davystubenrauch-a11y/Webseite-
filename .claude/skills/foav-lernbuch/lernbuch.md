@@ -4,6 +4,13 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Einträge
 
+### 2026-12-01 · Barcode, Runde 2: „gefällt nicht, zu schlicht“
+- Gründer fand die helle, schwarz-weiße Swiss-Fassung „basic, eintönig, zu wenig Wow“ und wollte „wie Premium-Agenturen“. Was half: dunkel und filmisch (Nacht #050505 + ein helles Kapitel in Knochenweiß gegen Eintönigkeit), **Showreel aus den echten Kundenfilmen** (ffmpeg, 8 Schnitte à 2 s, Computer 16:9 + Handy 9:16, je ~1,5 MB), **Showreel in den Buchstaben** eines riesigen Schriftzugs (Glyphen per fontTools als SVG-Pfad → `mask-image`), Kino-Tafeln mit Strichcode-Verschluss, Kundenband, Cursor „Ansehen“, Bild folgt der Maus bei Leistungen. Maßstab: Rejouice/Locomotive (riesiger Schriftzug, winzige Navigation, dann großes Bewegtbild). Skill `motionsites-web-builder` liefert Vorlagen und Bewertungsraster.
+- Fehler: Flex-Spalte + `margin:auto` am Wrapper → Breite 0, wenn das Kind keine Eigenbreite hat (Schriftzug unsichtbar) → `width:100%`. Preload eines Mask-Bilds braucht `crossorigin`. Hochformat-Filme in Querformat-Tafeln nicht beschneiden (`object-fit: contain` auf dunklem Grund). Erste Sekunden von Kundenfilmen sind oft schwarz/unscharf → eigene Schleifen ab dem stärksten Moment schneiden.
+- Inhalte prüfen, bevor man sie beschreibt: Der Caritas-Film war ein Recruiting-Film („Komm in unser Team!“), nicht ein Hilfsangebot. Immer Kontaktbogen aller Filme ansehen.
+- Cloudflare Pages per API aus GitHub anlegen geht (`POST /accounts/{id}/pages/projects` mit `source.type=github`, `destination_dir`), braucht aber ausdrückliche Erlaubnis des Gründers; danach baut jeder Push automatisch.
+
+
 ### 2026-12-01 · Barcode Werbeagentur (Agentur-Relaunch, Konzept A „Der Scan“)
 - Alte Agentur-Seiten messen lohnt sich als Verkaufsargument: barcode-werbeagentur.de lud 65 MB (8 Autoplay-Videos), LCP 17 s, Google Analytics ohne Einwilligung, Impressum ohne E-Mail. Neu: 418 KB, Lighthouse Handy 95/100/100. Kundendomain vorher in der Umgebung freigeben (`update_environment`), sonst Proxy 403 → kein Lighthouse, keine Bilder.
 - Videos aus WordPress-Themes prüfen: Instagram-Storys lagen als 1080×1080 mit SAR 9:16 vor (anamorph) → im Browser verzerrt/hoch. Mit `ffprobe … sample_aspect_ratio` prüfen und `scale=540:960,setsar=1` neu kodieren. Bilder mit weißem Rand (Plakat-Scans) per Spaltenmittelwert zuschneiden.
