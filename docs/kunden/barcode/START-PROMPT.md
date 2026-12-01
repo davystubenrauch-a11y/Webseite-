@@ -1,6 +1,6 @@
 # Startprompt: Neue Website für Barcode Werbeagentur
 
-In eine **neue Claude-Code-Sitzung mit zwei Repos** einfügen: `Webseite-` (FOAV-Handbuch/Skills) und das private Kunden-Repo `barcode-website`.
+In eine **neue Claude-Code-Sitzung mit zwei Repos** einfügen: `Webseite-` (FOAV-Handbuch/Skills) und das private Kunden-Repo `barcode-webseite`.
 
 ---
 
@@ -24,4 +24,4 @@ Du arbeitest für FOAV (foav.de). Kunde: **Barcode Werbeagentur GmbH**, München
 - Ziel der Seite: mehr Anfragen, Bewerbungen, Image?
 - Hosting: bisheriger Anbieter? Domain bleibt beim Kunden.
 
-Arbeite im Kunden-Repo `barcode-website`, committe regelmäßig, und trage am Ende die Erkenntnisse ins Lernbuch ein. Antworten an mich: Deutsch, kurz, einfach.
+Arbeite im Kunden-Repo `barcode-webseite`, committe regelmäßig, und trage am Ende die Erkenntnisse ins Lernbuch ein. Antworten an mich: Deutsch, kurz, einfach.
