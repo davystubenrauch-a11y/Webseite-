@@ -189,3 +189,10 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - **Bildfolgen (Tag → Nacht) müssen deckungsgleich sein:** KI-Varianten immer mit dem besten Bild als Referenz erzeugen und danach per OpenCV (SIFT + Homographie, bei leeren Wänden ECC auf Kantenbild) ausrichten. Halbierte Vorher/Nachher-Bilder und automatisches Hin-und-her-Blenden fand der Gründer schlecht; ein Regler mit deckungsgleichem Paar funktioniert.
 - **Film statt Wischen** war dem Gründer zu langsam („dauert zu lange“): lieber vom Nutzer gesteuert (Scroll), dafür kurz (≈ 2,5 Bildschirmhöhen).
 - **Gründer will sich auf Renderings spezialisieren:** Renderings auf der Startseite gleichwertig zeigen (große Karte im Angebot, Neubau-Abschnitt, Regler), Renderings-Seite beginnt direkt mit dem Bild, wenig Text oben.
+
+## Barcode: „schon wieder FAQ-Optik“ (2.12.)
+- Kritik: Leistungen als Textzeilen mit Haarlinie (Name · Satz · Pfeil) wirken wie eine FAQ-Liste, auch wenn sie zur Stilrichtlinie passen. **Regel: Leistungen nie als reine Textliste; immer mit echtem Bild aus einer Kundenarbeit** (hier: aufklappende Plakatwand, am Handy Wischreihe mit 78 % Kartenbreite).
+- Bilder mit viel eingebrannter Schrift (Mailing, Social-Video mit Untertiteln) stören als Plakatgrund → ruhigen Videoframe mit ffmpeg ziehen (`-ss 5 … crop=iw:ih*0.74:0:0`) und Bildunterschrift auf dunklem Verlauf.
+- Jede Arbeit nur einmal auf der Startseite (Tunnel, Bühnen, Leistungs-Plakate teilen sich die 10 Arbeiten); doppelte Wände streichen.
+- Lange Kundennamen in `nowrap`-Riesentiteln: Schriftgröße per Faktor `--k = min(1, 8.5/Zeichen)` oder Kurzname mit vollem Namen für Screenreader.
+- Audit-Hinweis: „Wort über Bildschirmrand“ in einer Wischreihe ist gewollt; trotzdem `scrollWidth == innerWidth` prüfen.
