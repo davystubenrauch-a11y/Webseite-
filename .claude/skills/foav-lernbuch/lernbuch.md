@@ -4,6 +4,12 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Einträge
 
+### 2026-12-02 · Barcode: Feinschliff „perfektionieren“
+- Gründer: „doppelte Fotoblöcke“ → Regel: **jede Arbeit pro Seite nur einmal** (Startseite: Tunnel, Farbbühnen, Wand, Leistungen je andere Arbeiten; Leistungskarten ohne Foto als Typo-Karten). Prüfen per Skript: alle Bildpfade je Seite zählen.
+- Glas-Navigation + Pillen-Knöpfe = motionsites/Startup-Baukasten-Look. Für eine Werbeagentur (Plakat, Strichcode) passt redaktionell-kantig besser: Textlinks mit Unterstrich, Knöpfe 6 px, Rahmen 10 px.
+- Kundenlogo nur als 328-px-PNG → als Vektor nachgebaut: Strichcode-Balken spaltengenau aus dem Alpha-Kanal (Teildeckung = Strichbreite), Buchstaben aus passender Variable-Font-Breite (Archivo 62). Deckungsgleich, scharf in jeder Größe.
+- Große Markennamen nie umbrechen: `white-space:nowrap` + Schriftgröße in `cqi` der Textspalte (z. B. `min(124px,15cqi)`). Titel über Plakaten mit eigener Schrift → ruhigere Motive (Filmstandbild, Bildausschnitt ohne Text) oder stärkerer Verlauf.
+
 ### 2026-12-02 · Barcode: Werbe-Tunnel flüssig machen
 - Gründer wollte einen „Card Tunnel“ wie auf motionsites (alle Werbungen als Kacheln an Tunnelwänden, beim Scrollen kommt eine Arbeit nach vorn). Erste Fassung mit 77 CSS-3D-Ebenen ruckelte (Messung: 20 Bilder statt 150 beim Durchscrollen). Lösung: **ein WebGL-Canvas**, alle Kacheln in einem Textur-Atlas (6×4 Kacheln 480×360, 240 KB), eine Zeichnung pro Bild, Tiefen-Abdunklung und runde Ecken im Shader. CSS-3D bleibt als Rückfall.
 - **Lighthouse ohne Grafikkarte**: Dauerschleife in WebGL lief dort auf der CPU → TBT 3–5 s, Leistung 68. Renderer per `WEBGL_debug_renderer_info` prüfen (SwiftShader/llvmpipe) und dann nur bei Bewegung zeichnen → wieder 95.
