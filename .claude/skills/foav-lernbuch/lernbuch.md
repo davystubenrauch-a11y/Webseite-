@@ -4,6 +4,10 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Einträge
 
+### 2026-12-02 · Barcode: eine Stilrichtlinie statt Baukasten
+- Gründer: „nur ein Konzept, nicht tausend Baukästen, nicht ein Block eckig und der andere rund; keine doppelten Zeitstrahlen; nichts, wo man denkt: das lese ich nicht“. Lösung: schriftliche Stilrichtlinie (`docs/stilrichtlinie.md` im Kunden-Repo) mit 6 erlaubten Bausteinen (Plakat, Kopf, Zeile, Spalten, Ablauf, Strichcode-Schluss), **ein Radius** per Regex über das ganze CSS (`border-radius` → `var(--r)`), keine grauen Karten, Rot nur als Signal, fette Display-Absätze → kurzer Inter-Text, Nummern nur beim echten Ablauf.
+- Merke für jede Kundenseite: **vor dem Bauen** eine Richtlinie mit Bausteinliste festlegen und neue Abschnitte nur daraus bauen. Bestandsaufnahme mit ganzseitigen Screenshots als Bogen (`sheet.py`) zeigt Stilbrüche sofort.
+
 ### 2026-12-02 · Barcode: Abschnitt 2 muss verkaufen
 - Gründer: „1. Abschnitt ist Show zum Verstehen, der 2. muss geben, was jetzt wichtig ist und Besucher zu Kunden macht“; Kundenliste dort = Arbeiten doppelt gezeigt; heller (beiger) Schlusskasten „passt nicht“. Umgesetzt: Abschnitt 2 = wer (Werbeagentur München, inhabergeführt) + Haltung + sofort „Projekt anfragen“ und Telefon, darunter die drei Gründe als großer Absatz, der beim Scrollen Wort für Wort aufleuchtet (Klasse an/aus, kein transform). Schluss auf Schwarz mit echtem Code-128-Strichcode der Telefonnummer (antippen = anrufen), mit zxing-cpp aus Screenshots geprüft.
 - Merke: Kreative Idee (Strichcode) dort einsetzen, wo sie eine Aufgabe hat (Anruf), nicht dort, wo verkauft werden muss.
