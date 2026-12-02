@@ -4,6 +4,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Einträge
 
+### 2026-12-02 · Barcode: „sieht nach KI-Baukasten aus“
+- Gründer zu zentrierter Überschrift + 4 große Zahlen mit kleinem Text + Kundenliste und zu 5 gleichen Karten mit 01–05: „typisches KI-Baukasten-Ding“. Ersetzt durch Motive aus dem Namen/Text des Kunden: Kundennamen als **Barcode** (senkrechte Balken, roter Scanner-Strahl einmal beim Erscheinen) und Leistungen als **Treppe am roten Faden** („mit einem roten Faden“ stand schon im Text). Merke: keine Karten-Raster, keine Nummern ohne echte Reihenfolge, keine „große Zahl + kleiner Text“-Reihe; Gestaltungsidee aus dem Namen/der Sprache des Kunden ableiten.
+- Falle: eigene CSS-Variable `--d` überschrieb die Schrift-Variable `--d` → Überschriften fielen auf Inter zurück. Neue Variablennamen vorher per grep prüfen.
+- Kopfleiste weicht beim Runterscrollen, kommt beim Hochscrollen mit schwarzem Hintergrund zurück (vorher lief Text sichtbar hinter dem Menü durch).
+
 ### 2026-12-02 · Barcode: Prüfung nach Kriterien, Tunnel am iPhone
 - Gründer sah die Scroll-Animation auf iPhone/iPad nicht, weil Touch-Geräte absichtlich nur einen Auto-Ablauf hatten. Mit WebGL-Canvas klebt der Tunnel jetzt auch auf Touch (`position: sticky`, 380svh) – iOS-Regeln eingehalten: kein `overflow-x: clip` auf body, nichts Transformiertes am Pin. Gemessen 60 fps in iPhone-Emulation. **Auf echtem iPhone gegenprüfen lassen.**
 - Eigenes Prüfskript `audit.js` (8 Geräte von iPhone SE bis 1920, alle 23 Seiten, parallel als Hintergrundprozesse): Wörter, die mitten im Wort umbrechen (Range.getClientRects über mehrere Zeilen), Text über Bildschirmrand oder von `overflow:hidden` abgeschnitten, seitliches Überlaufen, Schrift < 12 px, Tippflächen < 40 px, JS-Fehler, tote Links. Fand u. a. „Maschine-n“ (Ursache: `white-space:pre`-Abstände + `overflow-wrap:break-word`), „Porsch|e“ abgeschnitten auf 1920 (rechtsbündiges Wort breiter als `max-width`).
