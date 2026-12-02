@@ -4,6 +4,12 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Einträge
 
+### 2026-12-02 · Barcode: Prüfung nach Kriterien, Tunnel am iPhone
+- Gründer sah die Scroll-Animation auf iPhone/iPad nicht, weil Touch-Geräte absichtlich nur einen Auto-Ablauf hatten. Mit WebGL-Canvas klebt der Tunnel jetzt auch auf Touch (`position: sticky`, 380svh) – iOS-Regeln eingehalten: kein `overflow-x: clip` auf body, nichts Transformiertes am Pin. Gemessen 60 fps in iPhone-Emulation. **Auf echtem iPhone gegenprüfen lassen.**
+- Eigenes Prüfskript `audit.js` (8 Geräte von iPhone SE bis 1920, alle 23 Seiten, parallel als Hintergrundprozesse): Wörter, die mitten im Wort umbrechen (Range.getClientRects über mehrere Zeilen), Text über Bildschirmrand oder von `overflow:hidden` abgeschnitten, seitliches Überlaufen, Schrift < 12 px, Tippflächen < 40 px, JS-Fehler, tote Links. Fand u. a. „Maschine-n“ (Ursache: `white-space:pre`-Abstände + `overflow-wrap:break-word`), „Porsch|e“ abgeschnitten auf 1920 (rechtsbündiges Wort breiter als `max-width`).
+- Texte gegen Quelle prüfen: selbst ergänzte Versprechen („ein Ansprechpartner“, „ohne Umweg über Kundenberater“) entfernt – nur belegbare Aussagen.
+- Lighthouse-Kontrast schlägt bei Wort-für-Wort-Einblendung an (Startdeckkraft .28) → mindestens .56.
+
 ### 2026-12-02 · Barcode: Feinschliff „perfektionieren“
 - Gründer: „doppelte Fotoblöcke“ → Regel: **jede Arbeit pro Seite nur einmal** (Startseite: Tunnel, Farbbühnen, Wand, Leistungen je andere Arbeiten; Leistungskarten ohne Foto als Typo-Karten). Prüfen per Skript: alle Bildpfade je Seite zählen.
 - Glas-Navigation + Pillen-Knöpfe = motionsites/Startup-Baukasten-Look. Für eine Werbeagentur (Plakat, Strichcode) passt redaktionell-kantig besser: Textlinks mit Unterstrich, Knöpfe 6 px, Rahmen 10 px.
