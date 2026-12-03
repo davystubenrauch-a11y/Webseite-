@@ -210,3 +210,8 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Ohne neue Bausteine: Überschriften steigen einmal aus Maske (clip-path), Bilder öffnen sich aus Ausschnitt (clip-path inset 7 % + scale 1.12), Linien ziehen sich, Strichcode-Schluss wird Strich für Strich „gedruckt“ (rect scaleY mit `transform-box: fill-box`, Verzögerung je Strich), Computer leichte Parallaxe (`translate`, nicht auf Touch).
 - **Falle:** Ein per `clip-path: inset(0 0 100% 0)` ganz ausgeblendetes Element meldet IntersectionObserver nie als sichtbar → Elternelement beobachten. Nach dem Aufdecken die Klassen wieder abnehmen (clip-path schneidet sonst Schatten ab).
 - Prüfen: ganze Seite in 300-px-Schritten durchscrollen und zählen, ob noch etwas versteckt ist.
+
+## Erster Bildschirm: keine toten Momente (Barcode, 3.12.)
+- Scroll-Hero mit mehreren Stationen (Intro → Arbeit 1 → Arbeit 2): in Schritten von 10 % des Scrollwegs Screenshots machen. Jeder Moment braucht Text oder ein klares Motiv. Intro erst ausblenden, wenn das erste Motiv schon halb da ist (überblenden statt Pause).
+- Ein Scroll-Film braucht ein Ende: eine Schlusszeile mit echter Aussage (hier „Von Porsche bis Caritas.“ = erste und letzte echte Arbeit) und einem Link weiter. Hintergrund dabei abdunkeln, sonst ist die Schrift über bunten Kacheln schlecht lesbar.
+- Falle: `style.visibility = ""` fällt auf das CSS zurück (dort `hidden`) → immer ausdrücklich `"visible"` setzen.
