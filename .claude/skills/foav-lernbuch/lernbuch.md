@@ -205,3 +205,8 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Barcode: Zeitstrahl „sieht nach KI aus“ (3.12.)
 - 4 Spalten mit 01–04, Linie oben, Überschrift + Satz je Schritt = Standard-Baustein jeder KI-/Vorlagen-Seite. **Regel: Ablauf nie als Zeitstrahl/Spalten mit Nummern.** Besser: Schritte als große Schriftzeilen („Zuhören. Ihre Aufgabe, …“, Schritt fett, Rest hell), eine Zeile je Schritt (Schriftgröße deckeln, damit nichts umbricht), Markenmoment (hier roter Scanner-Strich, der die Zeilen einmal liest).
+
+## Barcode: „Startseite dynamischer“ (3.12.)
+- Ohne neue Bausteine: Überschriften steigen einmal aus Maske (clip-path), Bilder öffnen sich aus Ausschnitt (clip-path inset 7 % + scale 1.12), Linien ziehen sich, Strichcode-Schluss wird Strich für Strich „gedruckt“ (rect scaleY mit `transform-box: fill-box`, Verzögerung je Strich), Computer leichte Parallaxe (`translate`, nicht auf Touch).
+- **Falle:** Ein per `clip-path: inset(0 0 100% 0)` ganz ausgeblendetes Element meldet IntersectionObserver nie als sichtbar → Elternelement beobachten. Nach dem Aufdecken die Klassen wieder abnehmen (clip-path schneidet sonst Schatten ab).
+- Prüfen: ganze Seite in 300-px-Schritten durchscrollen und zählen, ob noch etwas versteckt ist.
