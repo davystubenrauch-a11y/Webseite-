@@ -202,3 +202,6 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Beispiele einer Leistung als dieselben farbigen Markenbühnen wie auf der Startseite → Unterseite fühlt sich wie Startseite an, ohne neuen Baustein.
 - Leistungsumfang als große Wortzeile (fett/hell im Wechsel) statt Liste. **Falle:** Inline-Spans ohne Leerzeichen dazwischen + `nowrap` brechen nie um → Seite am Computer 2× zu breit. Immer mit `" ".join(...)` verbinden.
 - Querformat-Plakat (21:9) nur mit Film/Bild, das den Anschnitt verträgt; TV-Spots schneiden Köpfe ab → Standbild nehmen.
+
+## Barcode: Zeitstrahl „sieht nach KI aus“ (3.12.)
+- 4 Spalten mit 01–04, Linie oben, Überschrift + Satz je Schritt = Standard-Baustein jeder KI-/Vorlagen-Seite. **Regel: Ablauf nie als Zeitstrahl/Spalten mit Nummern.** Besser: Schritte als große Schriftzeilen („Zuhören. Ihre Aufgabe, …“, Schritt fett, Rest hell), eine Zeile je Schritt (Schriftgröße deckeln, damit nichts umbricht), Markenmoment (hier roter Scanner-Strich, der die Zeilen einmal liest).
