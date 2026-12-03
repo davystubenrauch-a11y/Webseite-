@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Reel: Vom Grundstück zum Haus</title>
+<link rel="stylesheet" href="../../style.css">
+<style>
+  .layer { position: absolute; top: 0; left: 0; height: 1920px; width: 2560px; max-width: none; object-fit: cover; will-change: transform; }
+  .stack { position: absolute; inset: 0; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 22%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,.55) 100%); }
+  .scan { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #fff; box-shadow: 0 0 40px 18px rgba(255,255,255,.55), 0 0 140px 60px rgba(255,255,255,.25); opacity: 0; }
+  .t { position: absolute; left: var(--side); right: var(--side); top: var(--safe-top); }
+  .t span { display: block; }
+  .end-bg { position: absolute; inset: 0; background: #0b0b0c; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="reel">
+  <div class="stack" id="stack">
+    <img class="layer" id="l0" src="../../assets/neubau-grundstueck-1800.webp" alt="">
+    <img class="layer" id="l1" src="../../assets/neubau-tag-1800.webp" alt="">
+    <img class="layer" id="l2" src="../../assets/neubau-abend-1800.webp" alt="">
+    <img class="layer" id="l3" src="../../assets/neubau-sonne-1800.webp" alt="">
+    <img class="layer" id="l4" src="../../assets/neubau-nacht-1800.webp" alt="">
+  </div>
+  <div class="shade"></div>
+  <i class="scan" id="scan"></i>
+
+  <div class="hook t" id="h1">Das ist ein leeres <em>Grundstück.</em></div>
+  <div class="hook t" id="h2">In 48 Stunden sehen Sie <em>Ihr Haus.</em></div>
+  <div class="hook t" id="h3"><span id="a">Bei Tag.</span><span id="b">Am Abend.</span><span id="c"><em>In der Nacht.</em></span></div>
+
+  <span class="chip" id="chip" style="left:72px; top:1330px">Ihr Foto</span>
+  <span class="note" id="ki" style="top:1418px">Visualisierung · mit KI erstellt</span>
+
+  <div class="end-bg" id="endbg"></div>
+  <div class="end" id="end">
+    <img class="logo" src="../../assets/logo-foav.svg" alt="FOAV">
+    <p class="claim">Sehen, bevor<br><em>gebaut wird.</em></p>
+    <p class="price">Rendering ab 49 €</p>
+    <p class="url">foav.de/renderings</p>
+  </div>
+</div>
+<script>
+window.DURATION = 14;
+const $ = (id) => document.getElementById(id);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const ease = (x) => x * x * (3 - 2 * x);
+const io = (t, a, b, c, d) => ease(seg(t, a, b)) * (1 - ease(seg(t, c, d)));   // in a→b, out c→d
+function show(el, v, dy = 40) { el.style.opacity = v.toFixed(3); el.style.transform = `translateY(${((1 - v) * dy).toFixed(1)}px)`; }
+
+window.renderAt = function (t) {
+  // slow camera: pan across the house and a gentle push-in
+  const k = ease(seg(t, 0, 11.6)), x = -560 - 440 * k, s = 1 + 0.06 * k;
+  for (let i = 0; i <= 4; i++) $("l" + i).style.transform = `translateX(${x}px) scale(${s})`;
+  // 1: the house appears behind a line of light
+  const w = ease(seg(t, 2.0, 3.4));
+  $("l1").style.clipPath = `inset(0 ${((1 - w) * 100).toFixed(2)}% 0 0)`;
+  $("scan").style.left = (w * 1080).toFixed(1) + "px";
+  $("scan").style.opacity = (w > 0 && w < 1 ? Math.min(1, Math.min(w, 1 - w) * 8) : 0).toFixed(2);
+  // 2–4: evening sun, sunset, night
+  $("l2").style.opacity = ease(seg(t, 5.0, 6.4)).toFixed(3);
+  $("l3").style.opacity = ease(seg(t, 7.6, 9.0)).toFixed(3);
+  $("l4").style.opacity = ease(seg(t, 10.2, 11.6)).toFixed(3);
+  // text
+  show($("h1"), io(t, 0.1, 0.7, 1.9, 2.2));
+  show($("h2"), io(t, 2.3, 2.9, 4.7, 5.0));
+  $("h3").style.opacity = (1 - ease(seg(t, 11.6, 12.0))).toFixed(3);
+  show($("a"), ease(seg(t, 5.0, 5.5)), 30); show($("b"), ease(seg(t, 7.6, 8.1)), 30); show($("c"), ease(seg(t, 10.2, 10.7)), 30);
+  // label of the current state
+  const labels = ["Ihr Foto", "Tag", "Abendsonne", "Abendrot", "Nacht"];
+  const n = t < 2.7 ? 0 : t < 5.7 ? 1 : t < 8.3 ? 2 : t < 10.9 ? 3 : 4;
+  $("chip").textContent = labels[n];
+  $("chip").className = n ? "chip chip--light" : "chip";
+  $("chip").style.opacity = (1 - ease(seg(t, 11.6, 12.0))).toFixed(3);
+  $("ki").style.opacity = (ease(seg(t, 2.6, 3.2)) * (1 - ease(seg(t, 11.6, 12.0)))).toFixed(3);
+  // end card
+  $("endbg").style.opacity = (0.82 * ease(seg(t, 11.6, 12.4))).toFixed(3);
+  show($("end"), ease(seg(t, 11.9, 12.7)), 60);
+};
+window.renderAt(0);
+</script>
+</body>
+</html>

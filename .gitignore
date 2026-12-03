@@ -13,3 +13,4 @@ next-env.d.ts
 
 # Graphify-Code-Karte (wird lokal erzeugt)
 graphify-out/
+marketing/reel-studio/exports/*-vorschau-*.jpg
