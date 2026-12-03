@@ -196,3 +196,9 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Jede Arbeit nur einmal auf der Startseite (Tunnel, Bühnen, Leistungs-Plakate teilen sich die 10 Arbeiten); doppelte Wände streichen.
 - Lange Kundennamen in `nowrap`-Riesentiteln: Schriftgröße per Faktor `--k = min(1, 8.5/Zeichen)` oder Kurzname mit vollem Namen für Screenreader.
 - Audit-Hinweis: „Wort über Bildschirmrand“ in einer Wischreihe ist gewollt; trotzdem `scrollWidth == innerWidth` prüfen.
+
+## Barcode: Unterseiten so hochwertig wie die Startseite (3.12.)
+- Leistungsseiten wirkten schwach: Text lag auf Plakaten mit eigener Schrift (kika „I bin a kika!“), dazu ein einsamer Absatz „Was wir machen“. **Muster „Kopf über Plakat“:** Überschrift + Satz + Anfrage-Knopf auf Schwarz, darunter das Bild groß und unberührt (nur kleines Namensschild). Text nie auf Bildern mit eingebrannter Schrift.
+- Beispiele einer Leistung als dieselben farbigen Markenbühnen wie auf der Startseite → Unterseite fühlt sich wie Startseite an, ohne neuen Baustein.
+- Leistungsumfang als große Wortzeile (fett/hell im Wechsel) statt Liste. **Falle:** Inline-Spans ohne Leerzeichen dazwischen + `nowrap` brechen nie um → Seite am Computer 2× zu breit. Immer mit `" ".join(...)` verbinden.
+- Querformat-Plakat (21:9) nur mit Film/Bild, das den Anschnitt verträgt; TV-Spots schneiden Köpfe ab → Standbild nehmen.
