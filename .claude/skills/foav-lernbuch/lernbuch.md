@@ -217,3 +217,5 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Falle: `style.visibility = ""` fällt auf das CSS zurück (dort `hidden`) → immer ausdrücklich `"visible"` setzen.
 - Videos am Handy prüfen (Barcode, 3.12.): mit Playwright in iPhone-Emulation jedes Video ins Bild scrollen und prüfen, ob `paused` false ist und `currentTime` weiterläuft. Vorher mit ffprobe prüfen: H.264, yuv420p, `moov` vorne (faststart). Filme über 5 MB bekommen eine Handy-Fassung (`data-m`, 960 px, crf 25).
 - Bewegung im Hero: eine ständige, langsame Drehung (5°/s, beim Scrollen schneller) zeigt sofort, dass etwas lebt. Bei Software-Grafik (swiftshader) ist sie aus, also zum Testen den Renderer-Namen im Browser überschreiben.
+- Scroll-Film mit Schlusszeile: das Scroll-Zeichen bis zum Ende stehen lassen, sonst hält man die Schlusszeile für das Seitenende (Gründer, Barcode 3.12.).
+- Neuladen = immer ganz oben (Inline-Skript im `<head>`: bei `reload` `scrollRestoration = "manual"`, Hash weg, `scrollTo(0,0)`, nach dem Laden wieder `"auto"`, damit der Zurück-Knopf seine Position behält).
