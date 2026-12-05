@@ -238,3 +238,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - „Röhre schief“: dauerhafte Drehung lässt die Röhre beim Stehenbleiben schräg wirken. Besser: in festen Schritten drehen (40° = eine Kachelreihe), so dass jede Arbeit gerade vor der Kamera steht.
 - Medien mit `width`/`height`-Attributen brauchen im CSS `height:auto`, sonst übernimmt der Browser die Attribut-Höhe: leerer Rahmen um ein Video (kika) bzw. gestauchtes Bild bei `max-height` + `max-width` (PAYBACK-Flyer). Prüfskript `lbox.js`: vergleicht Seitenverhältnis von Box und Medium auf allen Seiten der Sitemap.
 - Prüfreihenfolge vor Übergabe: Ganzseiten-Screenshots Handy (zusammengekachelt) → Medien-Seitenverhältnis → JS-Fehler (Computer/Handy/reduzierte Bewegung) → Überlauf → alle Videos laufen → Formular (Fehler + Erfolg) → interne Links/Anker.
+
+### Barcode – Unterseiten „sieht oft das Gleiche“ (5.12.)
+- Kunde fand Arbeiten/Leistungen/Agentur nicht überzeugend, weil überall dieselben 10 Motive kamen. Lösung ohne Erfundenes: **Standbilder aus den echten Filmen des Kunden** ziehen (`ffmpeg -nostdin -ss <t> -i film.mp4 -frames:v 1`, erst Kontaktbogen `fps=1/1.5,scale=320:-2,tile=6x5`). Szenen mit eingeblendeter Schrift oder Logo unten meiden (stören die Bildunterschrift).
+- Agentur ohne Teamfotos: Filmstreifen (Endlos-Laufband aus Szenen, pausiert bei Maus), Geschäftsführung als ein großer Satz mit Namen, drei Zusagen aus echten Leistungen, Branchen-Liste mit den Kunden, die wirklich passen (Branche ohne Beispiel ohne Namen lassen).
+- Leistungen-Übersicht als nummerierte Kette (01–05) mit Leistungs-Chips und je 2–4 Beispielkarten statt abwechselnd Bild/Text – wirkt weniger wie eine Liste.
+- Kachelwand mit `grid-auto-flow: dense`: Lücken vorher mit kleinem Simulator für Computer UND Tablet nachrechnen (Spannweiten durchprobieren).
+- `ffmpeg` in einer `while read`-Schleife braucht `-nostdin`, sonst frisst es die Eingabezeilen.
+- CSS-Nachträge für den Computer immer in `@media (min-width:…)` setzen, sonst überschreiben sie später die Handy-Regeln (Agentur-Kopf stand am Handy zweispaltig).
