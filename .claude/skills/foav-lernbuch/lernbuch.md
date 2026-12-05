@@ -246,3 +246,8 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Kachelwand mit `grid-auto-flow: dense`: Lücken vorher mit kleinem Simulator für Computer UND Tablet nachrechnen (Spannweiten durchprobieren).
 - `ffmpeg` in einer `while read`-Schleife braucht `-nostdin`, sonst frisst es die Eingabezeilen.
 - CSS-Nachträge für den Computer immer in `@media (min-width:…)` setzen, sonst überschreiben sie später die Handy-Regeln (Agentur-Kopf stand am Handy zweispaltig).
+
+### Barcode – zu viele Projektbilder wirken klein (5.12.)
+- Kunde: „Wenn überall dieselben Projekte zu sehen sind, denkt man, das Unternehmen hatte nur wenige Projekte.“ Regel: **Jedes Projekt höchstens auf Startseite, Arbeiten und seiner eigenen Seite zeigen**; Unterseiten (Leistungen, Agentur) brauchen eigene Bildsprache, Kunden nur als Textnennung („Zum Beispiel für …“).
+- Umsetzung: Leistungen mit echtem Code-128-Strichcode je Leistung (Encoder in `build.py`, Tabelle vorher gegen einen bekannten Code geprüft), Linie wird beim Erscheinen mit rotem Laser „gedruckt“ (clip-path, nur mit JS-Klasse `scan-js`, sonst unsichtbar ohne JS). Agentur: eigener Imagefilm statt Projekt-Laufband. Leistungsseiten: 1 Beispiel, weitere Leistungen als Textzeilen.
+- Bei wenigen Referenzen Kunden um mehr Namen/Logos und Fotos von Team und Büro bitten.
