@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Reel: Renderings mit Motion</title>
+<link rel="stylesheet" href="../../style.css">
+<style>
+  .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .abs { position: absolute; }
+  .dim { position: absolute; inset: 0; background: #000; }
+  .slam { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; letter-spacing: -.045em; line-height: .95; text-shadow: 0 6px 50px rgba(0,0,0,.5); }
+  .slam em { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+  .w { display: inline-block; }
+  /* technical overlay */
+  svg.grid { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .brk { position: absolute; width: 90px; height: 90px; border: 0 solid #fff; }
+  .hud { position: absolute; left: 140px; right: 140px; top: 1240px; font: 600 30px Geist; letter-spacing: .14em; text-transform: uppercase; }
+  .bar { margin-top: 22px; height: 6px; background: rgba(255,255,255,.25); border-radius: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; }
+  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  /* card */
+  .stage3d { position: absolute; inset: 0; perspective: 1800px; }
+  .card { position: absolute; left: 90px; top: 560px; width: 900px; height: 675px; border-radius: 36px; overflow: hidden; box-shadow: 0 60px 120px -30px rgba(0,0,0,.8); transform-style: preserve-3d; }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pill { position: absolute; display: inline-flex; align-items: center; gap: 16px; padding: 18px 34px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 40px; font-weight: 650; }
+  .pill b { font-variant-numeric: tabular-nums; font-weight: 650; color: #6e6e73; }
+  .ki { position: absolute; left: 0; right: 0; top: 1440px; text-align: center; font-size: 28px; color: rgba(255,255,255,.65); }
+  /* device */
+  .dev { position: absolute; left: 60px; top: 620px; width: 960px; height: 540px; border-radius: 34px; background: #111; padding: 14px; box-shadow: 0 60px 120px -30px rgba(0,0,0,.8), inset 0 0 0 2px #2a2a2c; }
+  .dev img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; display: block; }
+  .ba { position: absolute; left: 190px; top: 470px; width: 700px; height: 875px; border-radius: 34px; overflow: hidden; box-shadow: 0 60px 120px -30px rgba(0,0,0,.8); }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ba .line { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #fff; box-shadow: 0 0 30px rgba(255,255,255,.8); }
+  .tag { position: absolute; padding: 10px 20px; border-radius: 999px; font-size: 28px; font-weight: 650; }
+  .grain { position: absolute; inset: -50%; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"); pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="reel" id="reel" style="background:#0b0b0c">
+
+  <!-- A: empty plot + hook + render HUD -->
+  <div id="A" class="abs" style="inset:0">
+    <img class="full" id="plot" src="../../assets/neubau-grundstueck-1800.webp" alt="">
+    <div class="dim" id="Adim" style="opacity:.35"></div>
+    <svg class="grid" id="grid" viewBox="0 0 1080 1920" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2">
+      <line x1="0" y1="700" x2="1080" y2="700"/><line x1="0" y1="960" x2="1080" y2="960"/><line x1="0" y1="1220" x2="1080" y2="1220"/>
+      <line x1="270" y1="0" x2="270" y2="1920"/><line x1="540" y1="0" x2="540" y2="1920"/><line x1="810" y1="0" x2="810" y2="1920"/>
+    </svg>
+    <i class="brk" id="b1" style="left:120px;top:560px;border-top-width:6px;border-left-width:6px"></i>
+    <i class="brk" id="b2" style="right:120px;top:560px;border-top-width:6px;border-right-width:6px"></i>
+    <i class="brk" id="b3" style="left:120px;top:1290px;border-bottom-width:6px;border-left-width:6px"></i>
+    <i class="brk" id="b4" style="right:120px;top:1290px;border-bottom-width:6px;border-right-width:6px"></i>
+    <div class="slam" id="hook" style="top:300px;font-size:150px"><span class="w" id="w1">Leeres</span><br><span class="w" id="w2"><em>Grundstück?</em></span></div>
+    <div class="hud" id="hud"><div style="display:flex;justify-content:space-between"><span>Rendering</span><span id="pct">0 %</span></div><div class="bar"><i id="barI"></i></div></div>
+  </div>
+
+  <!-- B/C: house, time of day on a tilting card -->
+  <div id="C" class="stage3d">
+    <div class="card" id="card">
+      <img id="c0" src="../../assets/neubau-tag-1800.webp" alt="">
+      <img id="c1" src="../../assets/neubau-abend-1800.webp" alt="">
+      <img id="c2" src="../../assets/neubau-sonne-1800.webp" alt="">
+      <img id="c3" src="../../assets/neubau-nacht-1800.webp" alt="">
+    </div>
+    <div class="slam" id="cT" style="top:270px;font-size:120px">Ihr <em>Haus.</em></div>
+    <span class="pill" id="pill" style="left:50%;top:1320px">Tag <b id="clock">14:00</b></span>
+  </div>
+
+  <!-- D: real video, empty flat gets furnished -->
+  <div id="D" class="abs" style="inset:0">
+    <div class="slam" id="dT" style="top:300px;font-size:104px">Leere Wohnung?<br><em>Eingerichtet.</em></div>
+    <div class="dev" id="dev"><img id="we" src="../../assets/we/001.jpg" alt=""></div>
+  </div>
+
+  <!-- E: bathroom before/after wipe -->
+  <div id="E" class="abs" style="inset:0">
+    <div class="slam" id="eT" style="top:250px;font-size:104px">Altes Bad?<br><em>Neues Bad.</em></div>
+    <div class="ba" id="ba">
+      <img src="../../assets/bad-nachher.jpg" alt="">
+      <img id="baB" src="../../assets/bad-vorher.jpg" alt="">
+      <i class="line" id="baL"></i>
+      <span class="tag" style="left:24px;bottom:24px;background:rgba(0,0,0,.6);color:#fff">Vorher</span>
+      <span class="tag" style="right:24px;bottom:24px;background:#fff;color:#1d1d1f">Nachher</span>
+    </div>
+  </div>
+
+  <span class="ki" id="ki">Visualisierung · mit KI erstellt</span>
+
+  <!-- F: end card -->
+  <div class="end" id="end">
+    <img class="logo" id="eLogo" src="../../assets/logo-foav.svg" alt="FOAV">
+    <p class="claim"><span class="w" id="e1">Sehen, bevor</span><br><span class="w" id="e2"><em>gebaut wird.</em></span></p>
+    <p class="price" id="e3">Rendering ab 49 € · in 48 Stunden</p>
+    <p class="url" id="e4">foav.de/renderings</p>
+  </div>
+
+  <div class="flash" id="flash"></div>
+  <div class="grain" id="grain"></div>
+</div>
+<script>
+window.DURATION = 13.5;
+const $ = (id) => document.getElementById(id);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const sm = (x) => x * x * (3 - 2 * x);
+const out = (x) => 1 - Math.pow(1 - x, 4);           // fast start, soft landing
+const back = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function css(el, o, tf, extra) { el.style.opacity = o.toFixed(3); el.style.transform = tf || ""; if (extra !== undefined) el.style.filter = extra; }
+const vis = (t, a, b) => t >= a && t < b;
+
+window.renderAt = async function (t) {
+  // grain jitters every frame
+  $("grain").style.transform = `translate(${(Math.sin(t * 91) * 40).toFixed(0)}px, ${(Math.cos(t * 77) * 40).toFixed(0)}px)`;
+
+  // ---------- A 0–2.5: hook slams in, technical render overlay ----------
+  $("A").style.display = vis(t, 0, 2.62) ? "" : "none";
+  if (vis(t, 0, 2.62)) {
+    const push = out(seg(t, 0, 2.6));
+    $("plot").style.transform = `scale(${(1.28 - .16 * push).toFixed(4)}) rotate(${(-2.5 + 2.5 * push).toFixed(3)}deg)`;
+    const w1 = back(seg(t, 0.05, 0.4)), w2 = back(seg(t, 0.3, 0.65));
+    css($("w1"), cl(w1 * 1.2), `scale(${(1.8 - .8 * w1).toFixed(3)})`, `blur(${((1 - cl(w1)) * 14).toFixed(1)}px)`);
+    css($("w2"), cl(w2 * 1.2), `scale(${(1.8 - .8 * w2).toFixed(3)})`, `blur(${((1 - cl(w2)) * 14).toFixed(1)}px)`);
+    const g = out(seg(t, 1.0, 1.7));
+    [...$("grid").children].forEach((l, i) => { l.style.strokeDasharray = 2000; l.style.strokeDashoffset = (2000 * (1 - out(seg(t, 1.0 + i * .06, 1.6 + i * .06)))).toFixed(0); });
+    $("grid").style.opacity = (1 - sm(seg(t, 2.25, 2.5))).toFixed(2);
+    ["b1", "b2", "b3", "b4"].forEach((b, i) => { const k = back(seg(t, 1.0 + i * .05, 1.35 + i * .05)); css($(b), cl(k), `scale(${(1.6 - .6 * k).toFixed(3)})`); });
+    const p = out(seg(t, 1.2, 2.4));
+    css($("hud"), sm(seg(t, 1.1, 1.3)), `translateY(${((1 - sm(seg(t, 1.1, 1.3))) * 30).toFixed(1)}px)`);
+    $("barI").style.transform = `scaleX(${p.toFixed(4)})`;
+    $("pct").textContent = Math.round(p * 100) + " %";
+    $("Adim").style.opacity = (.35 + .25 * g).toFixed(2);
+    $("hook").style.opacity = (1 - sm(seg(t, 2.2, 2.45))).toFixed(2);
+  }
+
+  // flash at the reveal
+  $("flash").style.opacity = (Math.max(0, 1 - Math.abs(t - 2.55) / .18) * .95).toFixed(3);
+
+  // ---------- C 2.55–6.6: house on a slowly tilting card, quick cuts through the day ----------
+  $("C").style.display = vis(t, 2.5, 6.75) ? "" : "none";
+  if (vis(t, 2.5, 6.75)) {
+    const k = out(seg(t, 2.55, 3.2)), tilt = -14 + 28 * sm(seg(t, 2.55, 6.6));
+    const leave = sm(seg(t, 6.35, 6.7));
+    $("card").style.transform = `translateY(${((1 - k) * 160 - leave * 1400).toFixed(1)}px) scale(${(1.25 - .25 * k).toFixed(4)}) rotateY(${tilt.toFixed(2)}deg) rotateX(${(4 - 4 * k).toFixed(2)}deg)`;
+    const cuts = [3.7, 4.55, 5.4];                                  // whip-style changes
+    ["c1", "c2", "c3"].forEach((id, i) => {
+      const a = seg(t, cuts[i], cuts[i] + .28);
+      css($(id), sm(a), `translateX(${((1 - out(a)) * 220).toFixed(1)}px) scale(${(1.08 - .08 * out(a)).toFixed(3)})`, `blur(${((1 - a) * (a > 0 ? 10 : 0)).toFixed(1)}px)`);
+    });
+    const ct = back(seg(t, 2.65, 3.05));
+    css($("cT"), cl(ct) * (1 - leave), `scale(${(1.7 - .7 * ct).toFixed(3)})`, `blur(${((1 - cl(ct)) * 12).toFixed(1)}px)`);
+    const n = t < cuts[0] ? 0 : t < cuts[1] ? 1 : t < cuts[2] ? 2 : 3;
+    const names = ["Tag", "Abendsonne", "Abendrot", "Nacht"], times = [[14, 0], [18, 30], [20, 10], [22, 0]];
+    const from = times[Math.max(0, n - 1)], to = times[n], cp = n ? out(seg(t, cuts[n - 1], cuts[n - 1] + .5)) : 1;
+    const mins = Math.round((from[0] * 60 + from[1]) + ((to[0] * 60 + to[1]) - (from[0] * 60 + from[1])) * cp);
+    $("pill").firstChild.textContent = names[n] + " ";
+    $("clock").textContent = String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0");
+    const pk = back(seg(t, 3.0, 3.35));
+    css($("pill"), cl(pk) * (1 - leave), `translateX(-50%) scale(${(.6 + .4 * pk).toFixed(3)})`);
+  }
+
+  // ---------- D 6.5–9.7: real video, empty flat gets furnished ----------
+  $("D").style.display = vis(t, 6.45, 9.85) ? "" : "none";
+  if (vis(t, 6.45, 9.85)) {
+    const k = out(seg(t, 6.5, 7.05)), leave = sm(seg(t, 9.5, 9.85));
+    $("dev").style.transform = `translateY(${((1 - k) * 1300 - leave * 300).toFixed(1)}px) rotate(${((1 - k) * 8).toFixed(2)}deg) scale(${(1 - leave * .2).toFixed(3)})`;
+    $("dev").style.opacity = (1 - leave).toFixed(3);
+    const tt = back(seg(t, 6.6, 7.0));
+    css($("dT"), cl(tt) * (1 - leave), `scale(${(1.6 - .6 * tt).toFixed(3)})`, `blur(${((1 - cl(tt)) * 12).toFixed(1)}px)`);
+    const f = Math.min(181, Math.max(1, Math.round(1 + seg(t, 6.9, 9.5) * 180)));  // ~2x speed
+    const src = `../../assets/we/${String(f).padStart(3, "0")}.jpg`;
+    if (!$("we").src.endsWith(src.slice(5))) { $("we").src = src; await $("we").decode().catch(() => {}); }
+  }
+
+  // ---------- E 9.6–11.4: bathroom wipe ----------
+  $("E").style.display = vis(t, 9.55, 11.55) ? "" : "none";
+  if (vis(t, 9.55, 11.55)) {
+    const k = out(seg(t, 9.6, 10.1)), leave = sm(seg(t, 11.2, 11.5));
+    $("ba").style.transform = `scale(${(.7 + .3 * k - leave * .1).toFixed(3)}) rotate(${((1 - k) * -6).toFixed(2)}deg)`;
+    $("ba").style.opacity = (k * (1 - leave)).toFixed(3);
+    const w = sm(seg(t, 10.1, 11.0));
+    $("baB").style.clipPath = `inset(0 ${(w * 100).toFixed(2)}% 0 0)`;
+    $("baL").style.left = ((1 - w) * 100).toFixed(2) + "%";
+    $("baL").style.opacity = w > 0 && w < 1 ? "1" : "0";
+    const tt = back(seg(t, 9.65, 10.05));
+    css($("eT"), cl(tt) * (1 - leave), `scale(${(1.6 - .6 * tt).toFixed(3)})`, `blur(${((1 - cl(tt)) * 12).toFixed(1)}px)`);
+  }
+  $("ki").style.opacity = (sm(seg(t, 2.8, 3.2)) * (1 - sm(seg(t, 11.2, 11.5)))).toFixed(3);
+
+  // ---------- F 11.4–13.5: end card ----------
+  $("end").style.display = t >= 11.35 ? "" : "none";
+  if (t >= 11.35) {
+    const parts = [["eLogo", 11.45], ["e1", 11.6], ["e2", 11.8], ["e3", 12.1], ["e4", 12.3]];
+    parts.forEach(([id, a]) => { const k = out(seg(t, a, a + .45)); css($(id), k, `translateY(${((1 - k) * 70).toFixed(1)}px)`); });
+  }
+};
+window.renderAt(0);
+</script>
+</body>
+</html>

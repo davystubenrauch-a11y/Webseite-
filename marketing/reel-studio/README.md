@@ -27,7 +27,8 @@ Befehle (für Claude):
 - **Ton:** Musik am besten direkt in Instagram/TikTok als Trend-Sound auswählen (mehr Reichweite, lizenzfrei innerhalb der App). Text im Video so, dass es auch ohne Ton funktioniert.
 
 ## Reel-Ideen (mit vorhandenem Material, 0 Credits)
-1. **Vom Grundstück zum Haus** – fertig: `exports/haus-tag-nacht.mp4`
+1. **Vom Grundstück zum Haus** – fertig: `exports/haus-tag-nacht.mp4` (ruhig, nur Fotos)
+2. **Renderings mit Motion** – fertig: `exports/renderings-motion.mp4` (Hook, Render-Raster, Karte mit Tageszeiten, echtes Wohnungsvideo, Bad-Wischer, Abspann)
 2. **Echt oder KI?** – Rendering zeigen, Frage einblenden, Auflösung mit Vorher-Foto.
 3. **Leere Wohnung → eingerichtet** (Wohnung vorher/nachher, Regler-Wisch).
 4. **Altes Bad → neues Bad** (Bad vorher/nachher).
