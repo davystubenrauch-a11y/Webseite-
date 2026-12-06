@@ -34,6 +34,7 @@ Gründer: Florian Dressler (+49 155 66456417) und Davy Stubenrauch (+49 176 5661
 - Website-Fragebogen: Pflicht-Häkchen `#c-hosting` (nur `kind === "website"`), Server prüft (`validateBriefing` → 422) und setzt `hostingAt` (Berliner Zeit); Zustimmung + Link stehen in der Mail an FOAV und in der Bestätigung an den Kunden. AGB 3a verweist auf die Vereinbarung. Kunden ohne Online-Bestellung (z. B. fremde Website übernehmen): Word/PDF ausfüllen und unterschreiben lassen. **Vor Einsatz anwaltlich prüfen lassen.**
 
 ## Stand: Startbereich füllt den Bildschirm, bündig mit der Seite (26.11.)
+- 06.12.: Seitenbreite jetzt fast bildschirmfüllend: `--gutter` (Computer clamp(40px, 4.6vw, 96px)), `.wrap` max 1920 px, Start-Überschrift bis 112 px.
 - Gründer: „warum so viel leerer Rand“ (großer Monitor). Ab 1000 px: `.hero` `min-height: 100svh`, Inhalt senkrecht mittig (`align-content: center`), Breite jetzt gleich `.wrap` (1320 / ab 1600 px 1500 / ab 1900 px 1680; vorher fest 1440 und dadurch nicht bündig mit Logo/Menü). `.wrap` ab 1900 px 1680 breit, Überschrift dort größer.
 
 ## Stand: Renderings gleichwertig, nicht dominant (25.11.)
