@@ -173,7 +173,10 @@ Maßgeblich ist **`public/site/index.html`** (Startseite `/` leitet dorthin). De
 - Next.js-Projekt im Root (`app/`, `components/`); eigenständige HTML-Seiten liegen in `public/` und werden von Vercel mit ausgeliefert.
 - `public/studio/index.html` braucht kein Three.js mehr (alles CSS/SVG).
 
-## Kundenprojekt INSTATE GMBH (30.10.)
-- Statische One-Page für instate.de (v2 „ansprechender“: große Light-Überschrift, Haarlinien-Zeichnung zweier Ferienhäuser DE/IT zeichnet sich beim Laden, Eckdaten-Zeile, Länder groß, Spalten, Kontakt im Marine-Footer) in `public/instate/` (index, impressum, datenschutz, style.css, Raleway 300/400/600 lokal in `fonts/`). Kein JS, keine Cookies, kein Formular. Auf der F&D-Domain per `app/robots.ts` vom Index ausgeschlossen; Canonical zeigt auf instate.de.
-- Briefpapier-Stil: Weiß, Text #1a1a1a, Grau #8a8d91 (Linien), kleiner Nebentext #6b6e73 (Kontrast), Marine #1f2a4a (kurze Linien, Footer). Randspalte mit Abschnittsname + Lesespalte.
-- Offen: Adresse/Registerdaten Instate Italy S.r.l., Hosting-Anbieter und Log-Löschfrist im Datenschutz (als [Platzhalter] markiert).
+## Kundenprojekt INSTATE GMBH (30.10., v3 am 09.12.)
+- Statische Seite für instate.de in `public/instate/` (index, impressum, datenschutz, 404, style.css, Raleway 300/400/600 lokal in `fonts/`). Kein JS, keine Cookies, kein Formular. Auf der F&D-Domain per `app/robots.ts` vom Index ausgeschlossen; Canonicals zeigen auf instate.de.
+- **Hosting jetzt Cloudflare Pages** (Kunde gewechselt): Ausgabeordner `public/instate`, kein Build-Befehl. `_headers` (strenge CSP ohne Inline-Styles/-Skripte, HSTS, Font-Cache), `404.html`, `robots.txt` + `sitemap.xml` (saubere URLs ohne .html). Datenschutz nennt Cloudflare, Inc. (DPF + SCC). Cloudflare Web Analytics muss AUS bleiben.
+- **v3 „Die Linie“** (Kunde: „kreativ“): eine durchgehende marineblaue Linie zeichnet beim Laden das Panorama München (Frauenkirche) – Alpen – See – Toskana mit Villa, Zypressen, Meer über volle Breite; Schwerpunkte als Bildpaar Deutschland/Italien, Häuser zeichnen sich beim Scrollen (`view-timeline: --house`); Entwicklungen als Marine-Band; Grundsätze als große Wortzeilen; Kontakt mit großer Adresse im Marine-Footer; Lesefortschritt-Linie oben. Strichstärke in SVG-Einheiten (`--sw`), **kein `vector-effect: non-scaling-stroke`** (bricht das Zeichnen per pathLength).
+- Archiv v2 unter `public/instate-archiv/v2/` (nutzt die Schriften aus `instate/fonts`).
+- Farben: Weiß, Text #1a1a1a, Grau #8a8d91 (Linien), kleiner Nebentext #6b6e73, Marine #1f2a4a.
+- Offen: Adresse/Registerdaten Instate Italy S.r.l. (als [Platzhalter] markiert).
