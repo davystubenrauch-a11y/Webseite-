@@ -67,7 +67,7 @@
     </div>
     <figure class="pano">
       <svg class="draw" viewBox="0 0 1400 262" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Eine durchgehende Linie zeichnet die Landschaft von München mit der Frauenkirche über die Alpen und einen See bis zu italienischen Hügeln mit Villa, Zypressen und Meer.">
-      <path d="M0 200 H38 V176 H62 V166 H88 V178 H112 V158 H125 V100 C125 85 145 85 145 100 V140 H160 V100 C160 85 180 85 180 100 V152 H204 V166 H228 V181 H262 V200 C300 200 322 185 352 186 C382 187 404 198 432 196 L470 152 L490 166 L530 96 L556 126 L586 70 L616 113 L642 100 L690 160 L720 131 L760 176 L800 187 L832 200 H962 C1002 200 1022 171 1072 173 C1122 175 1142 190 1182 188 C1216 186 1236 197 1262 199 H1400" pathLength="1" class="d0 main"/>
+      <path id="route" d="M0 200 H38 V176 H62 V166 H88 V178 H112 V158 H125 V100 C125 85 145 85 145 100 V140 H160 V100 C160 85 180 85 180 100 V152 H204 V166 H228 V181 H262 V200 C300 200 322 185 352 186 C382 187 404 198 432 196 L470 152 L490 166 L530 96 L556 126 L586 70 L616 113 L642 100 L690 160 L720 131 L760 176 L800 187 L832 200 H962 C1002 200 1022 171 1072 173 C1122 175 1142 190 1182 188 C1216 186 1236 197 1262 199 H1400" pathLength="1" class="d0 main"/>
       <path d="M135 87 V76 M170 87 V76" pathLength="1" class="d3"/>
       <path d="M515 121 L530 96 L546 116 M570 93 L586 70 L602 94 M630 106 L642 100 L655 118" pathLength="1" class="d4 soft"/>
       <path d="M852 212 H942 M872 222 H924" pathLength="1" class="d5 soft"/>
@@ -79,6 +79,7 @@
       <path d="M1290 212 H1390 M1312 222 H1372" pathLength="1" class="d7 soft"/>
       <circle cx="1340" cy="128" r="22" pathLength="1" class="d7 soft"/>
       <path d="M150 232 V240 M600 232 V240 M1145 232 V240" pathLength="1" class="d8 soft"/>
+      <circle class="traveller" r="5"><animateMotion dur="9s" begin="4s" fill="freeze" keyPoints="0;0.8707" keyTimes="0;1" calcMode="spline" keySplines=".45 .05 .25 1"><mpath href="#route"/></animateMotion></circle>
       <text x="150" y="256" text-anchor="middle">München</text>
       <text x="600" y="256" text-anchor="middle">Alpen</text>
       <text x="1145" y="256" text-anchor="middle">Italien</text>
@@ -167,14 +168,17 @@
     </div>
     <dl class="cols cols--3 sec__wide">
       <div>
+        <svg class="draw draw--view field" viewBox="0 0 240 120" aria-hidden="true"><path d="M10 110 H230" pathLength="1" class="d0"/><path d="M30 110 V50 H130 V110" pathLength="1" class="d1"/><path d="M30 90 H130 M30 70 H130" pathLength="1" class="d2 soft"/><path d="M63 50 V110 M97 50 V110" pathLength="1" class="d2"/><path d="M175 110 V18 M150 18 H232 M175 18 L190 8 L205 18" pathLength="1" class="d3"/><path d="M218 18 V48 M210 48 h16 v10 h-16 Z" pathLength="1" class="d4"/></svg>
         <dt>Planen und Bauen</dt>
         <dd>Lösungen, die Planung und Bau von Immobilien einfacher, genauer und nachhaltiger machen.</dd>
       </div>
       <div>
+        <svg class="draw draw--view field" viewBox="0 0 240 120" aria-hidden="true"><rect x="20" y="14" width="200" height="92" pathLength="1" class="d0"/><path d="M100 14 V62 M100 86 V106 M160 14 V42 M160 66 V106" pathLength="1" class="d1"/><path d="M100 62 A24 24 0 0 1 124 86 M160 42 A24 24 0 0 0 136 66" pathLength="1" class="d2 soft"/><path d="M20 60 H60 M44 14 v-4 h32 v4 M190 106 v4 h-20 v-4" pathLength="1" class="d3 soft"/><rect x="34" y="74" width="40" height="20" pathLength="1" class="d4"/></svg>
         <dt>Betrieb und Bewirtschaftung</dt>
         <dd>Werkzeuge und Abläufe für den täglichen Betrieb von Gebäuden und Ferienobjekten.</dd>
       </div>
       <div>
+        <svg class="draw draw--view field" viewBox="0 0 240 120" aria-hidden="true"><path d="M10 104 H230" pathLength="1" class="d0 soft"/><path d="M10 56 H230 M10 64 H230" pathLength="1" class="d1"/><path d="M40 104 A40 40 0 0 1 120 104 A40 40 0 0 1 200 104" pathLength="1" class="d2"/><path d="M120 64 V104 M40 64 V104 M200 64 V104" pathLength="1" class="d3"/><path d="M70 64 V80 M90 64 V68 M150 64 V68 M170 64 V80" pathLength="1" class="d4 soft"/></svg>
         <dt>Infrastruktur</dt>
         <dd>Vorhaben, die über das einzelne Gebäude hinaus Versorgung und Anbindung verbessern.</dd>
       </div>
@@ -196,6 +200,7 @@
 </main>
 
 <footer class="foot">
+  <svg class="draw draw--view echo" viewBox="0 60 1400 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 200 H38 V176 H62 V166 H88 V178 H112 V158 H125 V100 C125 85 145 85 145 100 V140 H160 V100 C160 85 180 85 180 100 V152 H204 V166 H228 V181 H262 V200 C300 200 322 185 352 186 C382 187 404 198 432 196 L470 152 L490 166 L530 96 L556 126 L586 70 L616 113 L642 100 L690 160 L720 131 L760 176 L800 187 L832 200 H962 C1002 200 1022 171 1072 173 C1122 175 1142 190 1182 188 C1216 186 1236 197 1262 199 H1400" pathLength="1" class="d0"/></svg>
   <section class="contact" id="kontakt" aria-labelledby="t-kontakt">
     <h2 class="sec__name" id="t-kontakt">Kontakt</h2>
     <div>

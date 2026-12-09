@@ -151,6 +151,18 @@ p:last-child { margin-bottom: 0; }
 }
 .draw .main { stroke-width: calc(var(--sw, 1) * 1.3); }
 .land .draw { --sw: .75; }
+
+/* Punkt, der nach dem Zeichnen die Linie von München nach Italien entlangfährt (SMIL) */
+.draw .traveller { fill: var(--navy); stroke: var(--paper); stroke-width: 3; opacity: 0; }
+
+/* Weiße Zeichnungen auf Marineblau */
+.band .draw :is(path, line, rect, circle) { stroke: #fff; }
+.band .draw .soft { stroke: rgba(255, 255, 255, .5); }
+.field { display: block; width: 100%; max-width: 16rem; height: auto; margin: .5rem 0 1.5rem; --sw: 1.1; }
+
+/* Die Panorama-Linie kehrt über dem Kontakt zurück */
+.echo { display: block; width: 100%; height: auto; padding-top: clamp(2rem, 5vw, 4rem); --sw: 1.2; }
+.foot .draw :is(path, line, rect, circle) { stroke: rgba(255, 255, 255, .45); }
 .draw .soft { stroke: var(--grey); }
 .draw text { fill: var(--quiet); font: 400 13px "Raleway", sans-serif; letter-spacing: .04em; }
 
@@ -168,6 +180,7 @@ p:last-child { margin-bottom: 0; }
   .pano .draw .d7 { animation-delay: 3.3s; }
   .pano .draw .d8 { animation-delay: 3.6s; }
   .pano .draw text { opacity: 0; animation: fade 1s ease 3.6s forwards; }
+  .pano .draw .traveller { stroke-dasharray: none; stroke-dashoffset: 0; animation: fade .4s ease 4s forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes fade { to { opacity: 1; } }
 }
@@ -182,6 +195,8 @@ p:last-child { margin-bottom: 0; }
       animation-timeline: --house;
     }
     /* fertig gezeichnet, sobald die Zeichnung ganz im Bild ist */
+    .principles dt { animation: ink linear both; animation-timeline: view(); animation-range: entry 30% cover 45%; }
+    @keyframes ink { from { color: #c4c6ca; } to { color: var(--ink); } }
     .draw--view .d0 { animation-range: entry 0% entry 45%; }
     .draw--view .d1 { animation-range: entry 10% entry 55%; }
     .draw--view .d2 { animation-range: entry 20% entry 65%; }
@@ -268,6 +283,7 @@ main > .hero + .sec { margin-top: clamp(1rem, 3vw, 2rem); }
 .band .cols > div { border-top-color: var(--navy-hair); }
 .band .cols > div::before { background: #fff; }
 .band .cols dd { color: #e4e6eb; }
+.band .cols > div { display: flex; flex-direction: column; }
 .note {
   margin-top: clamp(3rem, 6vw, 4rem); padding-top: 1.5rem;
   border-top: 1px solid #fff;
@@ -369,6 +385,7 @@ main > .hero + .sec { margin-top: clamp(1rem, 3vw, 2rem); }
   .pano text { font-size: 26px; }
   .pano .d8 { display: none; }
   .pano .draw { --sw: 3; }
+  .echo { --sw: 3; }
   .pano { overflow: hidden; }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .facts > div, .facts > div + div { padding: .9rem 0; border-left: 0; }
