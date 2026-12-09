@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entwurf A – Kalk und Eiche</title>
+<style>
+@font-face { font-family: "Newsreader"; src: url("entwurf/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("entwurf/fonts/newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --kalk: #f7f4ef; --sand: #ebe4d9; --linie: #dcd3c6; --tinte: #23211d; --grau: #625c53; --eiche: #8a6a4a; --laden: #2f4a3c; --gut: clamp(20px, 5vw, 72px); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--kalk); color: var(--tinte); font: 400 1.125rem/1.65 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.serif { font-family: "Newsreader", Georgia, serif; }
+.nav { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 40px; padding: 28px var(--gut); color: #fff; }
+.nav__brand { font: 500 1.5rem/1 "Newsreader", serif; letter-spacing: -.01em; }
+.nav__links { display: flex; gap: 32px; margin-left: auto; font-size: .95rem; }
+.nav__btn { padding: 11px 22px; border: 1px solid rgba(255,255,255,.7); font-size: .95rem; }
+.hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; color: #fff; }
+.hero img { position: absolute; inset: 0; animation: drift 24s ease-out both; }
+@keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,14,.35), rgba(20,18,14,0) 28%, rgba(20,18,14,0) 50%, rgba(20,18,14,.6)); }
+.hero__in { position: absolute; z-index: 2; left: var(--gut); right: var(--gut); bottom: 56px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+.hero__place { font-size: .95rem; letter-spacing: .04em; opacity: .9; margin-bottom: 14px; }
+.hero h1 { font: 400 clamp(2.8rem, 6.4vw, 6rem)/1 "Newsreader", serif; letter-spacing: -.025em; max-width: 13ch; }
+.hero h1 em { font-style: italic; font-weight: 300; }
+.book { display: flex; border: 1px solid rgba(255,255,255,.55); background: rgba(20,18,14,.22); backdrop-filter: blur(10px); }
+.book div { padding: 12px 20px; border-right: 1px solid rgba(255,255,255,.35); min-width: 130px; }
+.book small { display: block; font-size: .72rem; opacity: .8; }
+.book span { font-size: .98rem; }
+.book b { display: grid; place-items: center; padding: 0 26px; background: #fff; color: var(--tinte); font-weight: 600; font-size: .95rem; }
+.scroll { position: absolute; z-index: 2; left: 50%; bottom: 18px; width: 1px; height: 34px; background: rgba(255,255,255,.5); }
+.story { display: grid; grid-template-columns: 5fr 6fr; gap: 6vw; padding: 140px var(--gut) 120px; align-items: start; }
+.story h2 { font: 400 clamp(2.2rem, 3.6vw, 3.4rem)/1.08 "Newsreader", serif; letter-spacing: -.02em; }
+.story__txt p { max-width: 36em; color: var(--grau); }
+.story__txt p:first-child { font: 400 1.5rem/1.5 "Newsreader", serif; color: var(--tinte); margin-bottom: 1.2em; }
+.story__txt p + p { margin-top: 1em; }
+.pair { display: grid; grid-template-columns: 7fr 4fr; gap: 4vw; padding: 0 var(--gut) 140px; align-items: end; }
+.pair figure:first-child { aspect-ratio: 3 / 2; }
+.pair figure:last-child { aspect-ratio: 3 / 4; margin-bottom: 12vh; }
+.pair figcaption { margin-top: 12px; font-size: .9rem; color: var(--grau); }
+.pair figure { margin: 0; }
+.pair figure div { height: 100%; }
+.rooms { background: var(--sand); padding: 120px var(--gut); }
+.rooms h2 { font: 400 clamp(2rem, 3.2vw, 3rem)/1.1 "Newsreader", serif; letter-spacing: -.02em; margin-bottom: 48px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.card .img { aspect-ratio: 4 / 5; }
+.card h3 { font: 500 1.4rem/1.2 "Newsreader", serif; margin: 18px 0 8px; }
+.card ul { list-style: none; padding: 0; color: var(--grau); font-size: 1rem; border-top: 1px solid var(--linie); }
+.card li { padding: 8px 0; border-bottom: 1px solid var(--linie); }
+.tag { position: fixed; right: 16px; bottom: 16px; z-index: 9; padding: 8px 14px; background: var(--laden); color: #fff; font-size: .85rem; }
+@media (max-width: 860px) {
+  .nav__links { display: none; } .nav { gap: 16px; } .nav__btn { margin-left: auto; }
+  .hero__in { grid-template-columns: 1fr; bottom: 96px; }
+  .book { display: none; }
+  .story, .pair { grid-template-columns: 1fr; padding-top: 72px; padding-bottom: 72px; }
+  .pair figure:last-child { margin: 0; width: 70%; justify-self: end; }
+  .cards { grid-auto-flow: column; grid-auto-columns: 78%; grid-template-columns: none; overflow-x: auto; }
+  .rooms { padding: 72px var(--gut); }
+  .sticky { position: fixed; z-index: 8; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 10px 18px; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: .95rem; }
+  .sticky b { padding: 12px 18px; background: var(--laden); color: #fff; font-weight: 600; }
+  .tag { display: none; }
+}
+@media (min-width: 861px) { .sticky { display: none; } }
+</style>
+</head>
+<body>
+<header class="nav"><span class="nav__brand">Der Johannishof</span><nav class="nav__links"><span>Das Haus</span><span>Räume</span><span>Lage</span><span>Preise</span></nav><span class="nav__btn">Anfragen</span></header>
+<section class="hero">
+  <img src="images/aussen/pool-haus.webp" alt="Haus mit Pool und Liegewiese">
+  <div class="hero__in">
+    <div><p class="hero__place">Nikolaushöhe, Würzburg</p><h1>Ein Bauernhaus über den <em>Weinbergen.</em></h1></div>
+    <div class="book"><div><small>Anreise</small><span>Datum wählen</span></div><div><small>Abreise</small><span>Datum wählen</span></div><div><small>Gäste</small><span>4</span></div><b>Verfügbarkeit prüfen</b></div>
+  </div>
+  <i class="scroll"></i>
+</section>
+<section class="story">
+  <h2>Ein Tag beginnt hier auf der Terrasse.</h2>
+  <div class="story__txt">
+    <p>Kaffee am Holztisch, der Pool noch glatt, unten im Tal die Stadt. Hinter dem Haus beginnen Obstwiese und Weinberge.</p>
+    <p>Drinnen alte fränkische Möbel, Holzböden und ein Kaminofen, draußen Salzwasser-Pool, Sauna und eine Küche unter freiem Himmel. Ein ganzes Haus für bis zu zehn Gäste.</p>
+  </div>
+</section>
+<section class="pair">
+  <figure><div><img src="images/aussen/terrasse-tafel.webp" alt=""></div><figcaption>Die Natursteinterrasse am Pool</figcaption></figure>
+  <figure><div><img src="images/innen/kueche-detail.webp" alt=""></div><figcaption>Frühstück in der Küche</figcaption></figure>
+</section>
+<section class="rooms">
+  <h2>Fünf Schlafzimmer, jedes mit Ruhe.</h2>
+  <div class="cards">
+    <article class="card"><div class="img"><img src="images/innen/schlafzimmer-1.webp" alt=""></div><h3>Schlafzimmer eins</h3><ul><li>Doppelbett, Größe folgt</li><li>Bad und Blick folgen</li></ul></article>
+    <article class="card"><div class="img"><img src="images/innen/schlafzimmer-2.webp" alt=""></div><h3>Schlafzimmer zwei</h3><ul><li>Doppelbett, Größe folgt</li><li>Bad und Blick folgen</li></ul></article>
+    <article class="card"><div class="img"><img src="images/innen/schlafzimmer-einzel.webp" alt=""></div><h3>Das kleine Zimmer</h3><ul><li>Einzelbett</li><li>Bad und Blick folgen</li></ul></article>
+  </div>
+</section>
+<div class="sticky"><span><strong>ab 389 €</strong> pro Nacht</span><b>Verfügbarkeit prüfen</b></div>
+<p class="tag">Entwurf A · Kalk und Eiche</p>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entwurf B – Tannengrün</title>
+<style>
+@font-face { font-family: "Gloock"; src: url("entwurf/fonts/gloock.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("entwurf/fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --tanne: #1e2a23; --moos: #26342b; --creme: #efe8dc; --grau: #b9b2a4; --gold: #c29a66; --gut: clamp(20px, 5vw, 72px); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--tanne); color: var(--creme); font: 400 1.125rem/1.65 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 26px var(--gut); font-size: .95rem; }
+.nav__brand { font: 400 1.35rem/1 "Gloock", serif; }
+.nav__links { display: flex; gap: 32px; color: var(--grau); }
+.hero { padding: 0 var(--gut) 0; text-align: center; }
+.hero__frame { position: relative; height: calc(100svh - 82px); min-height: 560px; overflow: hidden; border-radius: 4px; }
+.hero__frame img { animation: drift 24s ease-out both; }
+@keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero__frame::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(20,28,23,.55), rgba(20,28,23,.15) 70%); }
+.hero__in { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; justify-items: center; padding: 24px; }
+.hero__place { color: var(--creme); opacity: .85; font-size: .95rem; margin-bottom: 18px; }
+.hero h1 { font: 400 clamp(3rem, 9vw, 8.4rem)/.95 "Gloock", serif; letter-spacing: -.02em; }
+.hero__sub { max-width: 30em; margin: 22px auto 34px; font-size: 1.1rem; }
+.book { display: inline-flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: var(--creme); color: var(--tanne); font-size: .95rem; }
+.book span { padding: 10px 18px; border-right: 1px solid #d6ccbb; }
+.book span:nth-child(3) { border: 0; }
+.book b { padding: 13px 24px; border-radius: 999px; background: var(--tanne); color: var(--creme); font-weight: 600; }
+.story { max-width: 1100px; margin: 0 auto; padding: 150px var(--gut) 110px; text-align: center; }
+.story h2 { font: 400 clamp(2.2rem, 4.4vw, 4rem)/1.08 "Gloock", serif; letter-spacing: -.015em; max-width: 18ch; margin: 0 auto 32px; }
+.story p { max-width: 36em; margin: 0 auto; color: var(--grau); }
+.trio { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 22px; padding: 0 var(--gut) 140px; align-items: center; }
+.trio div { aspect-ratio: 3 / 4; border-radius: 4px; overflow: hidden; }
+.trio div:nth-child(2) { aspect-ratio: 4 / 5; }
+.rooms { background: var(--moos); padding: 120px var(--gut); }
+.rooms__head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 48px; }
+.rooms h2 { font: 400 clamp(2rem, 3.4vw, 3.2rem)/1.1 "Gloock", serif; }
+.rooms__head p { color: var(--grau); max-width: 26em; }
+.cards { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 22px; }
+.card { position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 3 / 4; }
+.card:first-child { aspect-ratio: auto; }
+.card::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(20,28,23,.85)); }
+.card div { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 20px; }
+.card h3 { font: 400 1.6rem/1.15 "Gloock", serif; }
+.card p { color: var(--creme); opacity: .85; font-size: .95rem; margin-top: 6px; }
+.tag { position: fixed; right: 16px; bottom: 16px; z-index: 9; padding: 8px 14px; background: var(--gold); color: var(--tanne); font-size: .85rem; border-radius: 999px; }
+.sticky { display: none; }
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .hero { padding: 0 12px; } .hero__frame { height: calc(100svh - 82px); }
+  .book { display: none; }
+  .story { padding: 80px var(--gut) 60px; }
+  .trio { grid-template-columns: 1fr 1fr; padding-bottom: 80px; } .trio div:nth-child(2) { grid-column: 1 / -1; order: -1; }
+  .rooms { padding: 72px var(--gut); } .rooms__head { display: block; } .rooms__head p { margin-top: 12px; }
+  .cards { grid-auto-flow: column; grid-auto-columns: 80%; grid-template-columns: none; overflow-x: auto; }
+  .card:first-child { aspect-ratio: 3 / 4; }
+  .sticky { position: fixed; z-index: 8; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--creme); color: var(--tanne); box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: .95rem; }
+  .sticky b { padding: 12px 18px; border-radius: 999px; background: var(--tanne); color: var(--creme); font-weight: 600; }
+  .tag { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="nav"><span class="nav__brand">Der Johannishof</span><nav class="nav__links"><span>Das Haus</span><span>Räume</span><span>Lage</span><span>Preise</span></nav><span>Anfragen</span></header>
+<section class="hero">
+  <div class="hero__frame">
+    <img src="images/aussen/pool-sauna-2.webp" alt="Pool und Saunahaus am Abend">
+    <div class="hero__in">
+      <p class="hero__place">Nikolaushöhe, Würzburg</p>
+      <h1>Der Johannishof</h1>
+      <p class="hero__sub">Ein Bauernhaus über den Weinbergen, mit Salzwasser-Pool, Sauna und Blick über die Stadt.</p>
+      <div class="book"><span>Anreise</span><span>Abreise</span><span>4 Gäste</span><b>Verfügbarkeit prüfen</b></div>
+    </div>
+  </div>
+</section>
+<section class="story">
+  <h2>Abends wird der Hof still, und unten im Tal gehen die Lichter an.</h2>
+  <p>Ein ganzes Haus für bis zu zehn Gäste: alte fränkische Möbel und Holzböden innen, Pool, Sauna und Küche unter freiem Himmel draußen. Hinter dem Garten beginnen die Weinberge.</p>
+</section>
+<section class="trio">
+  <div><img src="images/innen/bauernstube.webp" alt=""></div>
+  <div><img src="images/aussen/terrasse-tafel.webp" alt=""></div>
+  <div><img src="images/innen/kamin.webp" alt=""></div>
+</section>
+<section class="rooms">
+  <div class="rooms__head"><h2>Fünf Schlafzimmer</h2><p>Jedes Zimmer anders eingerichtet. Bettgrößen und Bäder pro Zimmer ergänzen wir mit Ihren Angaben.</p></div>
+  <div class="cards">
+    <article class="card"><img src="images/innen/schlafzimmer-1.webp" alt=""><div><h3>Schlafzimmer eins</h3><p>Doppelbett, Größe folgt</p></div></article>
+    <article class="card"><img src="images/innen/schlafzimmer-2.webp" alt=""><div><h3>Schlafzimmer zwei</h3><p>Doppelbett, Größe folgt</p></div></article>
+    <article class="card"><img src="images/innen/schlafzimmer-einzel.webp" alt=""><div><h3>Das kleine Zimmer</h3><p>Einzelbett</p></div></article>
+  </div>
+</section>
+<div class="sticky"><span><strong>ab 389 €</strong> pro Nacht</span><b>Verfügbarkeit prüfen</b></div>
+<p class="tag">Entwurf B · Tannengrün</p>
+</body>
+</html>
