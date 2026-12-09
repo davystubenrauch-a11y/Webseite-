@@ -1,0 +1,101 @@
+{
+  "_quelle": "derjohannishof.de (Wix, Stand 09.12.2026), Lodgify-Beschreibung, Booking.com-Bewertungen (Stand 11/2026)",
+  "name": "Der Johannishof",
+  "untertitel": "Exklusives Ferienhaus mit Pool, Sauna und großem Garten in Würzburg",
+  "kontakt": {
+    "betreiber": "Ferienhaus Der Johannishof, Sven Stubenrauch",
+    "gastgeberin": "Patrizia Stubenrauch",
+    "adresse": "Hinterer Johannishof, Oberer Steinbachweg 1b, 97082 Würzburg",
+    "telefon": "+49 176 24208065",
+    "telefonAnzeige": "+49 (0) 176 24 20 80 65",
+    "email": "info@derjohannishof.de",
+    "instagram": "https://www.instagram.com/derjohannishof.de/",
+    "ustId": "DE172029097",
+    "koordinaten": [49.77636, 9.91495]
+  },
+  "buchung": {
+    "lodgify": "https://checkout.lodgify.com/de/sven-stubenrauch-392193/544873/reservation",
+    "parameter": "currency=EUR&arrival=JJJJ-MM-TT&departure=JJJJ-MM-TT&adults=N",
+    "direktRabatt": "bis zu 10 % günstiger als die Tagesraten der Buchungsportale"
+  },
+  "haus": {
+    "wohnflaecheHaupthaus": "über 220 m² auf 2 Etagen",
+    "wohnflaecheApartment": "ca. 80 m² im 2. Obergeschoss",
+    "gaesteHaupthaus": 6,
+    "gaesteApartment": 4,
+    "gaesteMax": 10,
+    "weitererGast": "auf Anfrage",
+    "etagen": [
+      {
+        "id": "eg",
+        "name": "Erdgeschoss",
+        "text": "Großer Flur, Gäste-WC, große Stube/Esszimmer für bis zu 12 Personen, großzügige und gut ausgestattete Küche mit Küchenblock und 6-flammigem Gasherd, Haushaltsraum, Gute Stube mit historischem Kachelofen, Kinderspielzimmer und großes Wohnzimmer mit Sofa-Lounge und 65-Zoll-TV, von dort Zugang zum Poolbereich mit Garten und großer Terrasse."
+      },
+      {
+        "id": "og",
+        "name": "Obergeschoss",
+        "text": "2 Schlafzimmer mit Kingsize-Bett und 1 Schlafzimmer mit 2 Einzelbetten und Sekretär für Home-Office, davon 2 mit Waschbecken und Spiegel. 1 Durchgangszimmer mit Schlafcouch (90 × 200 cm) und Schreibtisch. Flur und großzügiges Bad mit Doppelwaschbecken, Badewanne, Walk-in-Dusche, WC und Blick ins Grüne. Holzfußböden und hochwertige Einrichtung."
+      },
+      {
+        "id": "apartment",
+        "name": "Apartment im 2. Obergeschoss",
+        "text": "Nur als Erweiterung des Haupthauses für weitere 4 Gäste. 2 Schlafzimmer mit Doppelbett, Kommoden und Sekretär, Flur und großes Bad mit Badewanne/Dusche und WC. Küchenzeile mit Herd/Ofen und Spülmaschine, Steh-/Bartisch, Wohnbereich mit Lounge-Sofa. Zugang über Außentreppe mit Blick ins Maintal."
+      }
+    ],
+    "draussen": "Beheizter Salzwasser-Pool mit Außendusche (je nach Witterung beheizt Mitte April bis Ende Oktober), Saunahaus mit finnischer Trockensauna, Natursteinterrasse mit Teak-Gartenmöbeln für 6–8 Personen und Outdoor-Lounge, große Liegewiese mit Sonnenliegen, Outdoor-Küche mit Gasgrill und Weber-Kohlegrill, Sonnenschirme, Trampolin, Spielwiese, Fußballplatz, Spielturm.",
+    "hof": "Großzügiger Innenhof, kostenloser Carport für 2 Pkw, Wallbox (Freischaltung gegen Gebühr), weiterer Stellplatz vor dem Haus, Unterstand für Fahrräder.",
+    "weiteres": ["Waschmaschine und Trockner", "Schnelles WLAN", "Bettwäsche und Handtücher inklusive", "Ofen mit Pizzastein", "Kühl-Gefrierkombination"]
+  },
+  "preise": {
+    "haupthausProNacht": [389, 529],
+    "haupthausEndreinigung": 269,
+    "apartmentProNacht": [249, 299],
+    "apartmentEndreinigung": 100,
+    "zusatzgastLodgify": 85,
+    "mwst": "7 % MwSt. (nach § 12 II Nr. 11 UStG)",
+    "mindestNaechte": 3,
+    "mindestNaechteHauptsaison": 4,
+    "hauptsaisonMonate": [7, 8],
+    "checkIn": "ab 16:00 Uhr",
+    "checkOut": "bis 11:00 Uhr",
+    "kaution": 300,
+    "anzahlung": "mind. 50 % nach Buchungsbestätigung, Rest spätestens 2 Wochen vor Anreise",
+    "extras": [
+      { "id": "keller1", "name": "Weinkeller, 1 Abend", "preis": 150 },
+      { "id": "keller2", "name": "Weinkeller, 2 Abende", "preis": 250 },
+      { "id": "holz", "name": "Korb Kaminholz", "preis": 20 }
+    ],
+    "storno": [
+      "Bis 14 Tage vor Anreise: Umbuchung oder Stornierung ohne Gebühr.",
+      "8 bis 13 Tage vor Anreise: 50 % des Mietbetrags oder Umbuchung gegen 50 €.",
+      "Ab 7 Tage vor Anreise: Gesamtmiete (verbrauchsabhängige Kosten wie Strom und Endreinigung werden abgezogen)."
+    ],
+    "hausregeln": ["Keine Haustiere", "Rauchen in den Räumen und im Innenhof nicht erlaubt (750 € Sonderreinigung)", "Externe Besucher vorab anmelden, ab 22 Uhr nicht mehr auf dem Grundstück"]
+  },
+  "bewertungen": {
+    "quelle": "Booking.com, Stand November 2026",
+    "anzahl": 14,
+    "hervorragend": 10,
+    "werte": { "Ausstattung": 10.0, "Sauberkeit": 9.9, "Komfort": 9.0, "Gastgeber": 9.0 },
+    "zitate": [
+      { "text": "Ein wirklich einmaliger Ort mit schöner Aussicht und liebevoller Gestaltung, zum Wohlfühlen!", "name": "Veronika", "reise": "mit Freunden", "datum": "September 2025" },
+      { "text": "Das Haus ist fantastisch. Der Garten mit Pool und Sauna außergewöhnlich und luxuriös.", "name": "Andrea", "reise": "mit Freunden", "datum": "März 2025" },
+      { "text": "Tolle Lage, richtig gute Ausstattung, sehr sauber und sehr viel Platz.", "name": "Christiane", "reise": "mit Familie", "datum": "April 2026" },
+      { "text": "Tolles, großzügiges Haus, tolle Garten-Anlage, gute Betten, gut ausgestattete Küche. Top Location!", "name": "Bernd", "reise": "mit Freunden", "datum": "Oktober 2025" }
+    ]
+  },
+  "anfahrt": "Per Pkw über die A3, Ausfahrt Heidingsfeld (ca. 2 km), Richtung Würzburg Stadt. Über die Mergentheimer Straße am Zollhaus links Richtung Steinbachtal, dann rechts über die Hubertusschlucht hinauf über die kleine Brücke zum Oberen Steinbachweg. An der Kreuzung links halten, am hinteren Gebäude rechts in den Hof fahren. Bus: Linie 35 in die Stadt.",
+  "umgebung": [
+    { "name": "Käppele", "info": "5 Minuten zu Fuß", "url": "https://www.kaeppele-wuerzburg.de/" },
+    { "name": "Frankenwarte-Turm", "info": "15 Minuten zu Fuß", "url": "https://www.verschoenerungsverein-wuerzburg.de/liegenschaften/liegenschaft-frankenwarte/" },
+    { "name": "Nikolaushof & Schützenhof", "info": "10 Minuten zu Fuß", "url": "https://www.schuetzenhof-wuerzburg.de/" },
+    { "name": "Kneipp-Garten & Bogenschießplatz", "info": "direkt nebenan" },
+    { "name": "Dallenbergbad", "info": "wenige Minuten" },
+    { "name": "Festung Marienberg", "url": "https://www.schloesser.bayern.de/deutsch/schloss/objekte/wu_fest.htm" },
+    { "name": "Würzburger Residenz", "info": "UNESCO-Welterbe", "url": "https://www.residenz-wuerzburg.de/" },
+    { "name": "Alte Mainmühle", "url": "https://www.alte-mainmuehle.de/" },
+    { "name": "Weingut am Stein", "url": "https://www.weingut-am-stein.de/" },
+    { "name": "Juliusspital", "url": "https://www.juliusspital-weingut.de/" },
+    { "name": "Bürgerspital", "url": "https://www.buergerspital.de/weingut/weinmacher/index.html" }
+  ]
+}

@@ -3,6 +3,12 @@
 Website der Agentur F&D Solutions (München): NFC-Platten für Google-Bewertungen, Webseiten-Erstellung, KI-Roomtours.
 Gründer: Florian Dressler (+49 155 66456417) und Davy Stubenrauch (+49 176 56612709), fd.solutions@web.de.
 
+## Johannishof (eigenes Projekt, Stand 09.12.)
+- Neue Website für das Ferienhaus „Der Johannishof“ (vorher Wix) im Ordner **`johannishof/`**: statisch, für Cloudflare Pages (Ausgabeverzeichnis `johannishof`, kein Build). README dort erklärt Einrichtung.
+- Alle Fakten in `johannishof/data/johannishof.json` (Preise, Kontakt, Regeln); Rechtstexte `impressum.html`, `agb.html` (1:1 von Wix), `datenschutz.html` (neu, ohne Wix/Cookies/Analyse – juristisch prüfen lassen).
+- Design: Kalk #ecebe6, Fensterladen-Grün #22362b, Sand #b5a385; Fraunces + Figtree selbst gehostet. Signatur: Scrollen durch ein Bauernfenster, die grünen Läden öffnen sich (GSAP, clip-path). Buchung über Lodgify-Link mit Daten; Formular → `functions/api/anfrage.js` (Resend, sonst mailto).
+- Offene Widersprüche der alten Seite: Check-in 16 Uhr (Preise) vs. 15 Uhr (AGB); Apartment-Aufpreis 249–299 €/Nacht vs. Lodgify 85 €/Person; max. 10 (+1) vs. 11 Gäste.
+
 ## Stand 28.10.: Design v19 „Schaufenster“ (komplett neu, vollständige Seite) — AKTUELL
 - Kunde: „nochmal eine komplett neue Seite mit neuem Design, vollständig mit allem, was eine Seite braucht“.
 - **Quelle `design/v19-template.html`**, bauen mit `python3 design/build.py v19`. Archiv v18 unter `public/v18/`. NFC-Demo + Rechner aus v18 übernommen.
