@@ -6,7 +6,7 @@
 <title>Der Johannishof – Ferienhaus mit Pool und Sauna über Würzburg</title>
 <meta name="description" content="Renoviertes Bauernhaus auf der Nikolaushöhe in Würzburg für bis zu 10 Gäste: beheizter Salzwasser-Pool, finnische Sauna, Outdoor-Küche, großer Garten und Blick über die Stadt. Direkt buchen und bis zu 10 % sparen.">
 <link rel="canonical" href="https://www.derjohannishof.de/">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1e2a23">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Der Johannishof">
 <meta property="og:title" content="Der Johannishof – Ferienhaus mit Pool und Sauna über Würzburg">
@@ -15,7 +15,9 @@
 <meta property="og:url" content="https://www.derjohannishof.de/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="images/aussen/pool-haus.webp" imagesrcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus.webp 2400w" imagesizes="100vw" media="(min-width: 701px)">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {
@@ -71,106 +73,152 @@
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="top top--hero">
+<header class="top">
   <div class="top__in">
     <a class="brand" href="#" aria-label="Der Johannishof, nach oben">Der Johannishof</a>
     <nav class="top__nav" aria-label="Abschnitte">
       <a href="#fotos">Fotos</a>
       <a href="#raeume">Räume</a>
-      <a href="#anlaesse">Anlässe</a>
-      <a href="#bewertungen">Bewertungen</a>
+      <a href="#schlafen">Schlafzimmer</a>
+      <a href="#ausstattung">Ausstattung</a>
       <a href="#lage">Lage</a>
       <a href="#buchen">Preise</a>
+      <a href="#fragen">Fragen</a>
     </nav>
     <div class="top__end">
       <a class="top__tel" href="tel:+4917624208065">+49 176 24 20 80 65</a>
-      <a class="btn btn--dark btn--sm" href="#buchen">Buchen</a>
+      <a class="btn btn--gold btn--sm" href="#buchen">Buchen</a>
     </div>
   </div>
 </header>
 
 <main id="inhalt">
 
-<section class="hero" id="start" aria-label="Der Johannishof">
-  <div class="hero__slides" aria-hidden="true">
-    <img class="hero__img is-on" src="images/aussen/pool-haus-sm.webp" srcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus.webp 2400w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
-    <img class="hero__img" src="images/aussen/pool-sauna-sm.webp" srcset="images/aussen/pool-sauna-sm.webp 800w, images/aussen/pool-sauna.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
-    <img class="hero__img" src="images/innen/bauernstube-sm.webp" srcset="images/innen/bauernstube-sm.webp 800w, images/innen/bauernstube.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
-    <img class="hero__img" src="images/aussen/ausblick-garten-sm.webp" srcset="images/aussen/ausblick-garten-sm.webp 800w, images/aussen/ausblick-garten.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
-    <img class="hero__img" src="images/aussen/terrasse-tafel-sm.webp" srcset="images/aussen/terrasse-tafel-sm.webp 800w, images/aussen/terrasse-tafel.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+<section class="hero" id="start" aria-labelledby="h-start">
+  <div class="hero__frame">
+    <picture>
+      <source media="(max-width: 700px)" srcset="images/aussen/haus-pool-hoch-sm.webp 533w, images/aussen/haus-pool-hoch.webp 1066w" sizes="100vw" width="1066" height="1600">
+      <img class="hero__img" src="images/aussen/pool-haus-sm.webp" srcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus.webp 2400w" sizes="100vw" width="2400" height="1600" alt="Das Bauernhaus mit grünen Fensterläden über dem Pool und der Liegewiese" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero__in">
+      <p class="hero__place">Nikolaushöhe, Würzburg</p>
+      <h1 class="hero__title" id="h-start">Der Johannishof</h1>
+      <p class="hero__sub">Ein ganzes Bauernhaus über den Weinbergen, mit Salzwasser-Pool, Sauna und Blick über die Stadt.</p>
+      <a class="hero__rating" href="#bewertungen"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> 9,5 von 10 <span>aus 14 Bewertungen auf Booking.com</span></a>
+    </div>
   </div>
-  <div class="hero__shade" aria-hidden="true"></div>
-  <div class="hero__in">
-    <p class="hero__place">Nikolaushöhe, Würzburg</p>
-    <h1 class="hero__title">Der Johannishof</h1>
-    <p class="hero__sub">Ein Bauernhaus über den Weinbergen, mit Salzwasser-Pool, Sauna und Blick über die Stadt.</p>
-    <p class="hero__facts"><span>Ab 389 € pro Nacht für das ganze Haus</span><a href="#bewertungen"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> 9,5 von 10 aus 14 Bewertungen</a></p>
-  </div>
-  <form class="quick" id="quick" action="https://checkout.lodgify.com/de/sven-stubenrauch-392193/544873/reservation" method="get" novalidate aria-label="Verfügbarkeit prüfen">
+
+  <form class="quick" id="quick" action="https://checkout.lodgify.com/de/sven-stubenrauch-392193/544873/reservation" method="get" novalidate aria-label="Verfügbarkeit prüfen und buchen">
     <input type="hidden" name="currency" value="EUR">
+    <p class="quick__price"><strong>ab 389 €</strong> pro Nacht<span>für das ganze Haus</span></p>
     <label class="quick__cell"><span>Anreise</span><input type="date" name="arrival" required></label>
     <label class="quick__cell"><span>Abreise</span><input type="date" name="departure" required></label>
-    <label class="quick__cell"><span>Gäste</span>
+    <label class="quick__cell quick__cell--guests"><span>Gäste</span>
       <select name="adults">
         <option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option>
         <option value="7">7, mit Apartment</option><option value="8">8, mit Apartment</option><option value="9">9, mit Apartment</option><option value="10">10, mit Apartment</option>
       </select>
     </label>
-    <button class="btn btn--light" type="submit">Verfügbarkeit prüfen</button>
+    <button class="btn btn--dark" type="submit">Verfügbarkeit prüfen</button>
     <p class="quick__msg" role="status" aria-live="polite"></p>
   </form>
-  <ol class="hero__dots" aria-label="Bilder">
-    <li><button type="button" aria-current="true"><span>Pool und Liegewiese</span></button></li>
-    <li><button type="button"><span>Saunahaus</span></button></li>
-    <li><button type="button"><span>Große Stube</span></button></li>
-    <li><button type="button"><span>Blick über Würzburg</span></button></li>
-    <li><button type="button"><span>Terrasse</span></button></li>
-  </ol>
-</section>
+  <p class="hero__hint">Direkt bei den Gastgebern buchen, bis zu 10&nbsp;% günstiger als auf Buchungsportalen.</p>
 
-<section class="intro wrap" id="haus" aria-labelledby="h-intro">
-  <div class="intro__grid">
-    <h2 id="h-intro">Ein ganzes Bauernhaus über Würzburg, nur für Sie und Ihre Gäste.</h2>
-    <div class="intro__txt">
-      <p>Der Johannishof ist ein liebevoll renoviertes Bauernhaus auf der Nikolaushöhe. Vor Ihnen liegt ein unverbauter Blick auf die Stadt, ringsum Weinberge, Obstwiesen und Felder.</p>
-      <p>Alte fränkische Möbel, Holzböden und ein modernes Farbkonzept geben dem Haus seinen Charakter. Draußen warten ein beheizter Salzwasser-Pool, eine finnische Sauna und eine Outdoor-Küche.</p>
-      <img class="intro__sign" src="images/unterschrift.png" width="240" height="67" alt="Patrizia Stubenrauch, Gastgeberin" loading="lazy">
-    </div>
-  </div>
-  <ul class="keyfacts">
+  <ul class="facts" aria-label="Das Haus auf einen Blick">
     <li><svg aria-hidden="true"><use href="#i-users"/></svg><strong>10 Gäste</strong><span>ein weiterer auf Anfrage</span></li>
     <li><svg aria-hidden="true"><use href="#i-bed"/></svg><strong>5 Schlafzimmer</strong><span>dazu eine Schlafcouch</span></li>
     <li><svg aria-hidden="true"><use href="#i-bath"/></svg><strong>2 Bäder</strong><span>und ein Gäste-WC</span></li>
     <li><svg aria-hidden="true"><use href="#i-area"/></svg><strong>über 300 m²</strong><span>Haus und Apartment</span></li>
     <li><svg aria-hidden="true"><use href="#i-pool"/></svg><strong>Pool und Sauna</strong><span>im eigenen Garten</span></li>
+    <li><svg aria-hidden="true"><use href="#i-wine"/></svg><strong>Weinkeller</strong><span>privat, dazubuchbar</span></li>
   </ul>
 </section>
 
-<section class="reel" id="fotos" aria-labelledby="h-reel">
-  <div class="reel__stick">
-    <div class="reel__track" data-set>
-      <div class="reel__head">
-        <h2 id="h-reel">Ansichten</h2>
-        <p>Ein erster Rundgang durch Haus und Garten, vom Frühstück auf der Terrasse bis zum Abend am Pool.</p>
-        <button class="reel__all" type="button" data-album-open><svg aria-hidden="true"><use href="#i-grid"/></svg> Alle 75 Fotos ansehen</button>
-      </div>
-      <figure class="reel__item reel__item--tall"><a class="ph" href="images/aussen/haus-pool-hoch.webp" data-caption="Das Haus mit Außentreppe über dem Pool"><img src="images/aussen/haus-pool-hoch-sm.webp" srcset="images/aussen/haus-pool-hoch-sm.webp 800w, images/aussen/haus-pool-hoch.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="533" height="800" alt="Das Haus mit Außentreppe über dem Pool" loading="lazy" decoding="async"></a><figcaption>Das Haus über dem Pool</figcaption></figure>
-      <figure class="reel__item reel__item--tall"><a class="ph" href="images/aussen/terrasse-pool.webp" data-caption="Frühstück auf der Terrasse am Pool"><img src="images/aussen/terrasse-pool-sm.webp" srcset="images/aussen/terrasse-pool-sm.webp 800w, images/aussen/terrasse-pool.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="475" height="800" alt="Frühstück auf der Terrasse am Pool" loading="lazy" decoding="async"></a><figcaption>Frühstück auf der Terrasse</figcaption></figure>
-      <figure class="reel__item"><a class="ph" href="images/innen/bauernstube.webp" data-caption="Große Stube mit Holzbalkendecke und Esstisch für zwölf"><img src="images/innen/bauernstube-sm.webp" srcset="images/innen/bauernstube-sm.webp 800w, images/innen/bauernstube.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="800" height="533" alt="Große Stube mit Holzbalkendecke und Esstisch für zwölf" loading="lazy" decoding="async"></a><figcaption>Die große Stube</figcaption></figure>
-      <figure class="reel__item"><a class="ph" href="images/aussen/pool-sauna-2.webp" data-caption="Pool und Saunahaus am Abend"><img src="images/aussen/pool-sauna-2-sm.webp" srcset="images/aussen/pool-sauna-2-sm.webp 800w, images/aussen/pool-sauna-2.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="800" height="533" alt="Pool und Saunahaus am Abend" loading="lazy" decoding="async"></a><figcaption>Pool und Saunahaus am Abend</figcaption></figure>
-      <figure class="reel__item reel__item--tall"><a class="ph" href="images/innen/gute-stube.webp" data-caption="Gute Stube mit historischem Kachelofen"><img src="images/innen/gute-stube-sm.webp" srcset="images/innen/gute-stube-sm.webp 800w, images/innen/gute-stube.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="533" height="800" alt="Gute Stube mit historischem Kachelofen" loading="lazy" decoding="async"></a><figcaption>Der historische Kachelofen</figcaption></figure>
-      <figure class="reel__item"><a class="ph" href="images/aussen/ausblick-garten.webp" data-caption="Blick vom Garten über Würzburg"><img src="images/aussen/ausblick-garten-sm.webp" srcset="images/aussen/ausblick-garten-sm.webp 800w, images/aussen/ausblick-garten.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="800" height="533" alt="Blick vom Garten über Würzburg" loading="lazy" decoding="async"></a><figcaption>Vom Garten über Würzburg</figcaption></figure>
-      <figure class="reel__item"><a class="ph" href="images/innen/schlafzimmer-4.webp" data-caption="Schlafzimmer mit großem Bett"><img src="images/innen/schlafzimmer-4-sm.webp" srcset="images/innen/schlafzimmer-4-sm.webp 800w, images/innen/schlafzimmer-4.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="800" height="533" alt="Schlafzimmer mit großem Bett" loading="lazy" decoding="async"></a><figcaption>Eines der fünf Schlafzimmer</figcaption></figure>
-      <figure class="reel__item"><a class="ph" href="images/aussen/terrasse-lounge.webp" data-caption="Terrasse mit Lounge und Außentreppe"><img src="images/aussen/terrasse-lounge-sm.webp" srcset="images/aussen/terrasse-lounge-sm.webp 800w, images/aussen/terrasse-lounge.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="800" height="533" alt="Terrasse mit Lounge und Außentreppe" loading="lazy" decoding="async"></a><figcaption>Die Lounge auf der Terrasse</figcaption></figure>
-      <figure class="reel__item"><a class="ph" href="images/umgebung/weinberg-maintal.webp" data-caption="Weinberg mit Blick ins Maintal"><img src="images/umgebung/weinberg-maintal-sm.webp" srcset="images/umgebung/weinberg-maintal-sm.webp 800w, images/umgebung/weinberg-maintal.webp 1600w" sizes="(min-width: 960px) 50vw, 85vw" width="800" height="600" alt="Weinberg mit Blick ins Maintal" loading="lazy" decoding="async"></a><figcaption>Weinberge vor der Tür</figcaption></figure>
+<section class="gal" id="fotos" aria-labelledby="h-gal">
+  <div class="wrap gal__head">
+    <div>
+      <h2 id="h-gal">Einblicke</h2>
+      <p>Ein Rundgang durch Haus und Garten, von der Terrasse bis zum Weinkeller. Seitlich blättern und ein Foto antippen für die Großansicht.</p>
     </div>
+    <div class="gal__ctrl">
+      <button class="gal__arrow" type="button" data-dir="-1" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="gal__arrow" type="button" data-dir="1" aria-label="Weiter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="wrap gal__bar">
+    <div class="gal__tabs" aria-label="Fotos filtern">
+      <button type="button" data-cat="alle" aria-pressed="true">Alle</button>
+      <button type="button" data-cat="garten" aria-pressed="false">Pool und Garten</button>
+      <button type="button" data-cat="wohnen" aria-pressed="false">Wohnen</button>
+      <button type="button" data-cat="kueche" aria-pressed="false">Küche</button>
+      <button type="button" data-cat="schlafen" aria-pressed="false">Schlafen und Bad</button>
+      <button type="button" data-cat="umgebung" aria-pressed="false">Umgebung</button>
+    </div>
+    <button class="gal__all" type="button" data-album-open><svg aria-hidden="true"><use href="#i-grid"/></svg> Alle 75 Fotos</button>
+  </div>
+  <div class="gal__track" data-set tabindex="0" aria-label="Fotos, seitlich blättern">
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/haus-pool-hoch.webp" data-caption="Das Haus mit Außentreppe über dem Pool"><img src="images/aussen/haus-pool-hoch-sm.webp" srcset="images/aussen/haus-pool-hoch-sm.webp 800w, images/aussen/haus-pool-hoch.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="533" height="800" alt="Das Haus mit Außentreppe über dem Pool" loading="lazy" decoding="async"></a><figcaption>Das Haus über dem Pool</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/terrasse-pool.webp" data-caption="Frühstück auf der Terrasse am Pool"><img src="images/aussen/terrasse-pool-sm.webp" srcset="images/aussen/terrasse-pool-sm.webp 800w, images/aussen/terrasse-pool.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="475" height="800" alt="Frühstück auf der Terrasse am Pool" loading="lazy" decoding="async"></a><figcaption>Frühstück auf der Terrasse</figcaption></figure>
+    <figure class="gal__item" data-cat="wohnen"><a class="ph" href="images/innen/bauernstube.webp" data-caption="Große Stube mit Holzbalkendecke und Esstisch für zwölf"><img src="images/innen/bauernstube-sm.webp" srcset="images/innen/bauernstube-sm.webp 800w, images/innen/bauernstube.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Große Stube mit Holzbalkendecke und Esstisch für zwölf" loading="lazy" decoding="async"></a><figcaption>Die große Stube, Tisch für zwölf</figcaption></figure>
+    <figure class="gal__item" data-cat="kueche"><a class="ph" href="images/innen/kueche.webp" data-caption="Küche mit Kochinsel und Barhockern"><img src="images/innen/kueche-sm.webp" srcset="images/innen/kueche-sm.webp 800w, images/innen/kueche.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Küche mit Kochinsel und Barhockern" loading="lazy" decoding="async"></a><figcaption>Küche mit Kochinsel</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/pool-sauna.webp" data-caption="Pool mit Lavendel und Saunahaus"><img src="images/aussen/pool-sauna-sm.webp" srcset="images/aussen/pool-sauna-sm.webp 800w, images/aussen/pool-sauna.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Pool mit Lavendel und Saunahaus" loading="lazy" decoding="async"></a><figcaption>Pool und Saunahaus</figcaption></figure>
+    <figure class="gal__item" data-cat="wohnen"><a class="ph" href="images/innen/gute-stube.webp" data-caption="Gute Stube mit historischem Kachelofen"><img src="images/innen/gute-stube-sm.webp" srcset="images/innen/gute-stube-sm.webp 800w, images/innen/gute-stube.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="533" height="800" alt="Gute Stube mit historischem Kachelofen" loading="lazy" decoding="async"></a><figcaption>Gute Stube mit Kachelofen</figcaption></figure>
+    <figure class="gal__item" data-cat="schlafen"><a class="ph" href="images/innen/schlafzimmer-1.webp" data-caption="Schlafzimmer mit Kingsize-Bett"><img src="images/innen/schlafzimmer-1-sm.webp" srcset="images/innen/schlafzimmer-1-sm.webp 800w, images/innen/schlafzimmer-1.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Schlafzimmer mit Kingsize-Bett" loading="lazy" decoding="async"></a><figcaption>Schlafzimmer mit Kingsize-Bett</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/terrasse-tafel.webp" data-caption="Gedeckter Teaktisch auf der Natursteinterrasse"><img src="images/aussen/terrasse-tafel-sm.webp" srcset="images/aussen/terrasse-tafel-sm.webp 800w, images/aussen/terrasse-tafel.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Gedeckter Teaktisch auf der Natursteinterrasse" loading="lazy" decoding="async"></a><figcaption>Natursteinterrasse</figcaption></figure>
+    <figure class="gal__item" data-cat="wohnen"><a class="ph" href="images/innen/wohnzimmer.webp" data-caption="Wohnzimmer mit Lounge-Sofa und Tür zur Terrasse"><img src="images/innen/wohnzimmer-sm.webp" srcset="images/innen/wohnzimmer-sm.webp 800w, images/innen/wohnzimmer.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Wohnzimmer mit Lounge-Sofa und Tür zur Terrasse" loading="lazy" decoding="async"></a><figcaption>Wohnzimmer mit Tür zur Terrasse</figcaption></figure>
+    <figure class="gal__item" data-cat="schlafen"><a class="ph" href="images/innen/bad.webp" data-caption="Bad mit Doppelwaschbecken und Badewanne"><img src="images/innen/bad-sm.webp" srcset="images/innen/bad-sm.webp 800w, images/innen/bad.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Bad mit Doppelwaschbecken und Badewanne" loading="lazy" decoding="async"></a><figcaption>Bad mit Doppelwaschbecken und Badewanne</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/sauna-innen.webp" data-caption="Finnische Sauna mit Blick in den Garten"><img src="images/aussen/sauna-innen-sm.webp" srcset="images/aussen/sauna-innen-sm.webp 800w, images/aussen/sauna-innen.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="600" height="800" alt="Finnische Sauna mit Blick in den Garten" loading="lazy" decoding="async"></a><figcaption>Finnische Sauna</figcaption></figure>
+    <figure class="gal__item" data-cat="kueche"><a class="ph" href="images/innen/kueche-2.webp" data-caption="Kochinsel mit Blick zu den Fenstern"><img src="images/innen/kueche-2-sm.webp" srcset="images/innen/kueche-2-sm.webp 800w, images/innen/kueche-2.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="607" alt="Kochinsel mit Blick zu den Fenstern" loading="lazy" decoding="async"></a><figcaption>Kochinsel</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/ausblick-garten.webp" data-caption="Blick vom Garten über Würzburg"><img src="images/aussen/ausblick-garten-sm.webp" srcset="images/aussen/ausblick-garten-sm.webp 800w, images/aussen/ausblick-garten.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Blick vom Garten über Würzburg" loading="lazy" decoding="async"></a><figcaption>Vom Garten über Würzburg</figcaption></figure>
+    <figure class="gal__item" data-cat="schlafen"><a class="ph" href="images/innen/schlafzimmer-2.webp" data-caption="Schlafzimmer mit bemaltem Bauernschrank"><img src="images/innen/schlafzimmer-2-sm.webp" srcset="images/innen/schlafzimmer-2-sm.webp 800w, images/innen/schlafzimmer-2.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Schlafzimmer mit bemaltem Bauernschrank" loading="lazy" decoding="async"></a><figcaption>Schlafzimmer mit Bauernschrank</figcaption></figure>
+    <figure class="gal__item" data-cat="wohnen"><a class="ph" href="images/innen/kamin.webp" data-caption="Kaminofen mit Ziegeleinfassung"><img src="images/innen/kamin-sm.webp" srcset="images/innen/kamin-sm.webp 800w, images/innen/kamin.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="533" height="800" alt="Kaminofen mit Ziegeleinfassung" loading="lazy" decoding="async"></a><figcaption>Kaminofen</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/terrasse-lounge.webp" data-caption="Terrasse mit Lounge und Außentreppe"><img src="images/aussen/terrasse-lounge-sm.webp" srcset="images/aussen/terrasse-lounge-sm.webp 800w, images/aussen/terrasse-lounge.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Terrasse mit Lounge und Außentreppe" loading="lazy" decoding="async"></a><figcaption>Lounge auf der Terrasse</figcaption></figure>
+    <figure class="gal__item" data-cat="kueche"><a class="ph" href="images/innen/essecke.webp" data-caption="Eckbank unter dem Sprossenfenster"><img src="images/innen/essecke-sm.webp" srcset="images/innen/essecke-sm.webp 800w, images/innen/essecke.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Eckbank unter dem Sprossenfenster" loading="lazy" decoding="async"></a><figcaption>Eckbank unter dem Sprossenfenster</figcaption></figure>
+    <figure class="gal__item" data-cat="schlafen"><a class="ph" href="images/innen/schlafzimmer-4.webp" data-caption="Schlafzimmer mit großem Bett"><img src="images/innen/schlafzimmer-4-sm.webp" srcset="images/innen/schlafzimmer-4-sm.webp 800w, images/innen/schlafzimmer-4.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Schlafzimmer mit großem Bett" loading="lazy" decoding="async"></a><figcaption>Schlafzimmer mit großem Bett</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/outdoor-kueche.webp" data-caption="Outdoor-Küche mit Gasgrill"><img src="images/aussen/outdoor-kueche-sm.webp" srcset="images/aussen/outdoor-kueche-sm.webp 800w, images/aussen/outdoor-kueche.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Outdoor-Küche mit Gasgrill" loading="lazy" decoding="async"></a><figcaption>Outdoor-Küche</figcaption></figure>
+    <figure class="gal__item" data-cat="wohnen"><a class="ph" href="images/innen/wohnzimmer-tv.webp" data-caption="Wohnzimmer mit Smart-TV und Klavier"><img src="images/innen/wohnzimmer-tv-sm.webp" srcset="images/innen/wohnzimmer-tv-sm.webp 800w, images/innen/wohnzimmer-tv.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Wohnzimmer mit Smart-TV und Klavier" loading="lazy" decoding="async"></a><figcaption>Smart-TV und Klavier</figcaption></figure>
+    <figure class="gal__item" data-cat="schlafen"><a class="ph" href="images/innen/dusche.webp" data-caption="Walk-in-Dusche"><img src="images/innen/dusche-sm.webp" srcset="images/innen/dusche-sm.webp 800w, images/innen/dusche.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="600" height="800" alt="Walk-in-Dusche" loading="lazy" decoding="async"></a><figcaption>Walk-in-Dusche</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/pool-liegewiese.webp" data-caption="Liegewiese mit Sonnenliegen"><img src="images/aussen/pool-liegewiese-sm.webp" srcset="images/aussen/pool-liegewiese-sm.webp 800w, images/aussen/pool-liegewiese.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Liegewiese mit Sonnenliegen" loading="lazy" decoding="async"></a><figcaption>Liegewiese</figcaption></figure>
+    <figure class="gal__item" data-cat="kueche"><a class="ph" href="images/innen/kueche-detail.webp" data-caption="Brot und Tomaten auf der Arbeitsplatte"><img src="images/innen/kueche-detail-sm.webp" srcset="images/innen/kueche-detail-sm.webp 800w, images/innen/kueche-detail.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="533" height="800" alt="Brot und Tomaten auf der Arbeitsplatte" loading="lazy" decoding="async"></a><figcaption>Morgens in der Küche</figcaption></figure>
+    <figure class="gal__item" data-cat="schlafen"><a class="ph" href="images/innen/schlafzimmer-einzel.webp" data-caption="Helles Zimmer mit Holzkommode"><img src="images/innen/schlafzimmer-einzel-sm.webp" srcset="images/innen/schlafzimmer-einzel-sm.webp 800w, images/innen/schlafzimmer-einzel.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="533" alt="Helles Zimmer mit Holzkommode" loading="lazy" decoding="async"></a><figcaption>Helles Zimmer</figcaption></figure>
+    <figure class="gal__item" data-cat="wohnen"><a class="ph" href="images/innen/spielzimmer.webp" data-caption="Kinderspielzimmer"><img src="images/innen/spielzimmer-sm.webp" srcset="images/innen/spielzimmer-sm.webp 800w, images/innen/spielzimmer.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="533" height="800" alt="Kinderspielzimmer" loading="lazy" decoding="async"></a><figcaption>Kinderspielzimmer</figcaption></figure>
+    <figure class="gal__item" data-cat="schlafen"><a class="ph" href="images/innen/apartment-wohnen.webp" data-caption="Wohnbereich im Apartment unter dem Dach"><img src="images/innen/apartment-wohnen-sm.webp" srcset="images/innen/apartment-wohnen-sm.webp 800w, images/innen/apartment-wohnen.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Wohnbereich im Apartment unter dem Dach" loading="lazy" decoding="async"></a><figcaption>Apartment unter dem Dach</figcaption></figure>
+    <figure class="gal__item" data-cat="schlafen"><a class="ph" href="images/innen/schlafzimmer-5.webp" data-caption="Helles Schlafzimmer mit Doppelbett"><img src="images/innen/schlafzimmer-5-sm.webp" srcset="images/innen/schlafzimmer-5-sm.webp 800w, images/innen/schlafzimmer-5.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="533" height="800" alt="Helles Schlafzimmer mit Doppelbett" loading="lazy" decoding="async"></a><figcaption>Schlafzimmer im Apartment</figcaption></figure>
+    <figure class="gal__item" data-cat="wohnen"><a class="ph" href="images/innen/weinkeller.webp" data-caption="Gewölbekeller mit Holzfass und langer Tafel"><img src="images/innen/weinkeller-sm.webp" srcset="images/innen/weinkeller-sm.webp 800w, images/innen/weinkeller.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="600" height="800" alt="Gewölbekeller mit Holzfass und langer Tafel" loading="lazy" decoding="async"></a><figcaption>Der Weinkeller</figcaption></figure>
+    <figure class="gal__item" data-cat="garten"><a class="ph" href="images/aussen/garten.webp" data-caption="Garten mit Obstbäumen"><img src="images/aussen/garten-sm.webp" srcset="images/aussen/garten-sm.webp 800w, images/aussen/garten.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Garten mit Obstbäumen" loading="lazy" decoding="async"></a><figcaption>Garten mit Obstbäumen</figcaption></figure>
+    <figure class="gal__item" data-cat="umgebung"><a class="ph" href="images/umgebung/weinberg-maintal.webp" data-caption="Weinberg mit Blick ins Maintal"><img src="images/umgebung/weinberg-maintal-sm.webp" srcset="images/umgebung/weinberg-maintal-sm.webp 800w, images/umgebung/weinberg-maintal.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Weinberg mit Blick ins Maintal" loading="lazy" decoding="async"></a><figcaption>Weinberge vor der Tür</figcaption></figure>
+    <figure class="gal__item" data-cat="umgebung"><a class="ph" href="images/umgebung/ausblick-wuerzburg.webp" data-caption="Blick über Würzburg vom Weg am Haus"><img src="images/umgebung/ausblick-wuerzburg-sm.webp" srcset="images/umgebung/ausblick-wuerzburg-sm.webp 800w, images/umgebung/ausblick-wuerzburg.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Blick über Würzburg vom Weg am Haus" loading="lazy" decoding="async"></a><figcaption>Blick über Würzburg vom Weg am Haus</figcaption></figure>
+    <figure class="gal__item" data-cat="umgebung"><a class="ph" href="images/umgebung/kaeppele.webp" data-caption="Wallfahrtskirche Käppele"><img src="images/umgebung/kaeppele-sm.webp" srcset="images/umgebung/kaeppele-sm.webp 800w, images/umgebung/kaeppele.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="600" height="800" alt="Wallfahrtskirche Käppele" loading="lazy" decoding="async"></a><figcaption>Käppele, 5 Minuten zu Fuß</figcaption></figure>
+    <figure class="gal__item" data-cat="umgebung"><a class="ph" href="images/umgebung/frankenwarte.webp" data-caption="Aussichtsturm Frankenwarte"><img src="images/umgebung/frankenwarte-sm.webp" srcset="images/umgebung/frankenwarte-sm.webp 800w, images/umgebung/frankenwarte.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="600" height="800" alt="Aussichtsturm Frankenwarte" loading="lazy" decoding="async"></a><figcaption>Frankenwarte-Turm</figcaption></figure>
+    <figure class="gal__item" data-cat="umgebung"><a class="ph" href="images/umgebung/festung-main.webp" data-caption="Festung Marienberg über dem Main"><img src="images/umgebung/festung-main-sm.webp" srcset="images/umgebung/festung-main-sm.webp 800w, images/umgebung/festung-main.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Festung Marienberg über dem Main" loading="lazy" decoding="async"></a><figcaption>Festung Marienberg über dem Main</figcaption></figure>
+    <figure class="gal__item" data-cat="umgebung"><a class="ph" href="images/umgebung/alte-mainbruecke.webp" data-caption="Alte Mainbrücke"><img src="images/umgebung/alte-mainbruecke-sm.webp" srcset="images/umgebung/alte-mainbruecke-sm.webp 800w, images/umgebung/alte-mainbruecke.webp 1600w" sizes="(min-width: 860px) 45vw, 80vw" width="800" height="600" alt="Alte Mainbrücke" loading="lazy" decoding="async"></a><figcaption>Alte Mainbrücke</figcaption></figure>
   </div>
 </section>
 
-<section class="rooms wrap" id="raeume" aria-labelledby="h-rooms">
+<section class="intro light" id="haus" aria-labelledby="h-intro">
+  <div class="wrap intro__grid">
+    <div>
+      <h2 id="h-intro">Ein Haus nur für Ihre Gruppe, über den Dächern von Würzburg.</h2>
+      <div class="intro__txt">
+        <p>Der Johannishof ist ein liebevoll renoviertes Bauernhaus auf der Nikolaushöhe. Vor Ihnen liegt ein unverbauter Blick auf die Stadt, ringsum Weinberge, Obstwiesen und Felder.</p>
+        <p>Drinnen alte fränkische Möbel, Holzböden und zwei Öfen. Draußen ein beheizter Salzwasser-Pool, eine finnische Sauna und eine Küche unter freiem Himmel. Sie mieten immer das ganze Haus, ohne andere Gäste.</p>
+        <img class="intro__sign" src="images/unterschrift.png" width="240" height="67" alt="Patrizia Stubenrauch, Gastgeberin" loading="lazy">
+      </div>
+    </div>
+    <aside class="praise" aria-label="Bewertung">
+      <p class="praise__score">9,5</p>
+      <p class="praise__label">von 10, aus 14 Bewertungen auf Booking.com</p>
+      <blockquote><p>„Ein wirklich einmaliger Ort mit schöner Aussicht und liebevoller Gestaltung, zum Wohlfühlen!“</p><footer>Veronika, mit Freunden, September 2025</footer></blockquote>
+      <a class="link" href="#bewertungen">Alle Bewertungen</a>
+    </aside>
+  </div>
+</section>
+
+<section class="rooms light" id="raeume" aria-labelledby="h-rooms">
+  <div class="wrap">
   <header class="rooms__head">
     <h2 id="h-rooms">Das Haus, Raum für Raum</h2>
-    <p>Über 220 m² im Haupthaus auf zwei Etagen, dazu auf Wunsch das Apartment unter dem Dach.</p>
+    <p>Über 220 m² im Haupthaus auf zwei Etagen, dazu ab sieben Gästen das Apartment unter dem Dach.</p>
   </header>
     <article class="room" id="wohnen" data-set>
       <div class="room__img"><a class="ph room__main" href="images/innen/bauernstube.webp" data-caption="Große Stube mit Holzbalkendecke und Esstisch für zwölf"><img src="images/innen/bauernstube-sm.webp" srcset="images/innen/bauernstube-sm.webp 800w, images/innen/bauernstube.webp 1600w" sizes="(min-width: 960px) 58vw, 100vw" alt="Große Stube mit Holzbalkendecke und Esstisch für zwölf" loading="lazy" decoding="async"></a></div>
@@ -191,17 +239,7 @@
         <div class="room__thumbs"><a class="ph" href="images/innen/kueche-2.webp" data-caption="Kochinsel mit Blick zu den Fenstern"><img src="images/innen/kueche-2-sm.webp" srcset="images/innen/kueche-2-sm.webp 800w, images/innen/kueche-2.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Kochinsel mit Blick zu den Fenstern" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/kueche-detail.webp" data-caption="Brot und Tomaten auf der Arbeitsplatte"><img src="images/innen/kueche-detail-sm.webp" srcset="images/innen/kueche-detail-sm.webp 800w, images/innen/kueche-detail.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Brot und Tomaten auf der Arbeitsplatte" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/essecke.webp" data-caption="Eckbank unter dem Sprossenfenster"><img src="images/innen/essecke-sm.webp" srcset="images/innen/essecke-sm.webp 800w, images/innen/essecke.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Eckbank unter dem Sprossenfenster" loading="lazy" decoding="async"></a></div>
       </div>
     </article>
-    <article class="room" id="schlafen" data-set>
-      <div class="room__img"><a class="ph room__main" href="images/innen/schlafzimmer-1.webp" data-caption="Schlafzimmer mit Kingsize-Bett"><img src="images/innen/schlafzimmer-1-sm.webp" srcset="images/innen/schlafzimmer-1-sm.webp 800w, images/innen/schlafzimmer-1.webp 1600w" sizes="(min-width: 960px) 58vw, 100vw" alt="Schlafzimmer mit Kingsize-Bett" loading="lazy" decoding="async"></a></div>
-      <div class="room__txt">
-        <h3>Schlafen und Baden</h3>
-        <p class="room__lead">Ruhige Zimmer mit Holzböden und guten Betten. Bettwäsche und Handtücher sind inklusive.</p>
-        <ul class="room__facts"><li>Zwei Schlafzimmer mit Kingsize-Bett</li><li>Ein Schlafzimmer mit zwei Einzelbetten und Sekretär</li><li>Durchgangszimmer mit Schlafcouch, 90 × 200 cm</li><li>Großes Bad mit Doppelwaschbecken, Badewanne und Walk-in-Dusche</li></ul>
-        <a class="link" href="images/grundriss/obergeschoss.webp" data-plan data-caption="Grundriss Obergeschoss, Skizze der Gastgeber">Grundriss Obergeschoss</a>
-        <div class="room__thumbs"><a class="ph" href="images/innen/schlafzimmer-2.webp" data-caption="Schlafzimmer mit bemaltem Bauernschrank"><img src="images/innen/schlafzimmer-2-sm.webp" srcset="images/innen/schlafzimmer-2-sm.webp 800w, images/innen/schlafzimmer-2.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Schlafzimmer mit bemaltem Bauernschrank" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/bad.webp" data-caption="Bad mit Doppelwaschbecken und Badewanne"><img src="images/innen/bad-sm.webp" srcset="images/innen/bad-sm.webp 800w, images/innen/bad.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Bad mit Doppelwaschbecken und Badewanne" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/dusche.webp" data-caption="Walk-in-Dusche"><img src="images/innen/dusche-sm.webp" srcset="images/innen/dusche-sm.webp 800w, images/innen/dusche.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Walk-in-Dusche" loading="lazy" decoding="async"></a></div>
-      </div>
-    </article>
-    <article class="room room--flip" id="garten" data-set>
+    <article class="room" id="garten" data-set>
       <div class="room__img"><a class="ph room__main" href="images/aussen/pool-sauna.webp" data-caption="Pool mit Lavendel und Saunahaus"><img src="images/aussen/pool-sauna-sm.webp" srcset="images/aussen/pool-sauna-sm.webp 800w, images/aussen/pool-sauna.webp 1600w" sizes="(min-width: 960px) 58vw, 100vw" alt="Pool mit Lavendel und Saunahaus" loading="lazy" decoding="async"></a></div>
       <div class="room__txt">
         <h3>Pool, Sauna und Garten</h3>
@@ -210,7 +248,7 @@
         <div class="room__thumbs"><a class="ph" href="images/aussen/sauna-innen.webp" data-caption="Finnische Sauna mit Blick in den Garten"><img src="images/aussen/sauna-innen-sm.webp" srcset="images/aussen/sauna-innen-sm.webp 800w, images/aussen/sauna-innen.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Finnische Sauna mit Blick in den Garten" loading="lazy" decoding="async"></a><a class="ph" href="images/aussen/outdoor-kueche.webp" data-caption="Outdoor-Küche mit Gasgrill"><img src="images/aussen/outdoor-kueche-sm.webp" srcset="images/aussen/outdoor-kueche-sm.webp 800w, images/aussen/outdoor-kueche.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Outdoor-Küche mit Gasgrill" loading="lazy" decoding="async"></a><a class="ph" href="images/aussen/fussballplatz.webp" data-caption="Eigener Rasen-Fußballplatz"><img src="images/aussen/fussballplatz-sm.webp" srcset="images/aussen/fussballplatz-sm.webp 800w, images/aussen/fussballplatz.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Eigener Rasen-Fußballplatz" loading="lazy" decoding="async"></a></div>
       </div>
     </article>
-    <article class="room" id="apartment" data-set>
+    <article class="room room--flip" id="apartment" data-set>
       <div class="room__img"><a class="ph room__main" href="images/innen/apartment-wohnen.webp" data-caption="Wohnbereich im Apartment unter dem Dach"><img src="images/innen/apartment-wohnen-sm.webp" srcset="images/innen/apartment-wohnen-sm.webp 800w, images/innen/apartment-wohnen.webp 1600w" sizes="(min-width: 960px) 58vw, 100vw" alt="Wohnbereich im Apartment unter dem Dach" loading="lazy" decoding="async"></a></div>
       <div class="room__txt">
         <h3>Das Apartment</h3>
@@ -220,6 +258,65 @@
         <div class="room__thumbs"><a class="ph" href="images/innen/schlafzimmer-5.webp" data-caption="Helles Schlafzimmer mit Doppelbett"><img src="images/innen/schlafzimmer-5-sm.webp" srcset="images/innen/schlafzimmer-5-sm.webp 800w, images/innen/schlafzimmer-5.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Helles Schlafzimmer mit Doppelbett" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/schlafzimmer-7.webp" data-caption="Schlafzimmer unter dem Dach"><img src="images/innen/schlafzimmer-7-sm.webp" srcset="images/innen/schlafzimmer-7-sm.webp 800w, images/innen/schlafzimmer-7.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Schlafzimmer unter dem Dach" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/schlafzimmer-6.webp" data-caption="Schlafzimmer mit Holzboden"><img src="images/innen/schlafzimmer-6-sm.webp" srcset="images/innen/schlafzimmer-6-sm.webp 800w, images/innen/schlafzimmer-6.webp 1600w" sizes="(min-width: 960px) 12vw, 30vw" alt="Schlafzimmer mit Holzboden" loading="lazy" decoding="async"></a></div>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="sleep" id="schlafen" aria-labelledby="h-sleep">
+  <div class="wrap sleep__grid">
+    <div class="sleep__txt">
+      <h2 id="h-sleep">Wo Sie schlafen</h2>
+      <p>Fünf Schlafzimmer für zehn Gäste, dazu eine Schlafcouch. Bettwäsche und Handtücher sind inklusive.</p>
+      <dl class="beds">
+        <div class="beds__group"><dt>Haupthaus</dt><dd>bis 6 Gäste</dd></div>
+        <div><dt>Schlafzimmer 1</dt><dd>Kingsize-Bett</dd></div>
+        <div><dt>Schlafzimmer 2</dt><dd>Kingsize-Bett</dd></div>
+        <div><dt>Schlafzimmer 3</dt><dd>zwei Einzelbetten, Sekretär</dd></div>
+        <div><dt>Durchgangszimmer</dt><dd>Schlafcouch, 90 × 200 cm</dd></div>
+        <div><dt>Bad</dt><dd>Doppelwaschbecken, Badewanne, Walk-in-Dusche</dd></div>
+        <div><dt>Gäste-WC</dt><dd>zusätzlich</dd></div>
+        <div class="beds__group"><dt>Apartment unter dem Dach</dt><dd>4 weitere Gäste</dd></div>
+        <div><dt>Schlafzimmer 4</dt><dd>Doppelbett</dd></div>
+        <div><dt>Schlafzimmer 5</dt><dd>Doppelbett</dd></div>
+        <div><dt>Bad</dt><dd>Badewanne und Dusche</dd></div>
+      </dl>
+      <p class="sleep__plans"><a class="link" href="images/grundriss/obergeschoss.webp" data-plan data-caption="Grundriss Obergeschoss, Skizze der Gastgeber">Grundriss Obergeschoss</a> <a class="link" href="images/grundriss/apartment.webp" data-plan data-caption="Grundriss Apartment, Skizze der Gastgeber">Grundriss Apartment</a></p>
+    </div>
+    <div class="sleep__pics" data-set>
+      <a class="ph sleep__big" href="images/innen/schlafzimmer-1.webp" data-caption="Schlafzimmer mit Kingsize-Bett"><img src="images/innen/schlafzimmer-1-sm.webp" srcset="images/innen/schlafzimmer-1-sm.webp 800w, images/innen/schlafzimmer-1.webp 1600w" sizes="(min-width: 960px) 34vw, 100vw" alt="Schlafzimmer mit Kingsize-Bett" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/schlafzimmer-2.webp" data-caption="Schlafzimmer mit bemaltem Bauernschrank"><img src="images/innen/schlafzimmer-2-sm.webp" srcset="images/innen/schlafzimmer-2-sm.webp 800w, images/innen/schlafzimmer-2.webp 1600w" sizes="(min-width: 960px) 17vw, 50vw" alt="Schlafzimmer mit bemaltem Bauernschrank" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/schlafzimmer-4.webp" data-caption="Schlafzimmer mit großem Bett"><img src="images/innen/schlafzimmer-4-sm.webp" srcset="images/innen/schlafzimmer-4-sm.webp 800w, images/innen/schlafzimmer-4.webp 1600w" sizes="(min-width: 960px) 17vw, 50vw" alt="Schlafzimmer mit großem Bett" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/schlafzimmer-einzel.webp" data-caption="Helles Zimmer mit Holzkommode"><img src="images/innen/schlafzimmer-einzel-sm.webp" srcset="images/innen/schlafzimmer-einzel-sm.webp 800w, images/innen/schlafzimmer-einzel.webp 1600w" sizes="(min-width: 960px) 17vw, 50vw" alt="Helles Zimmer mit Holzkommode" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/schlafzimmer-5.webp" data-caption="Helles Schlafzimmer mit Doppelbett"><img src="images/innen/schlafzimmer-5-sm.webp" srcset="images/innen/schlafzimmer-5-sm.webp 800w, images/innen/schlafzimmer-5.webp 1600w" sizes="(min-width: 960px) 17vw, 50vw" alt="Helles Schlafzimmer mit Doppelbett" loading="lazy" decoding="async"></a><a class="ph" href="images/innen/bad.webp" data-caption="Bad mit Doppelwaschbecken und Badewanne"><img src="images/innen/bad-sm.webp" srcset="images/innen/bad-sm.webp 800w, images/innen/bad.webp 1600w" sizes="(min-width: 960px) 17vw, 50vw" alt="Bad mit Doppelwaschbecken und Badewanne" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+
+<section class="light amen-sec" id="ausstattung" aria-labelledby="h-ausstattung">
+  <div class="wrap">
+    <h2 id="h-ausstattung">Ausstattung</h2>
+    <ul class="hl">
+      <li><svg aria-hidden="true"><use href="#i-pool"/></svg><strong>Salzwasser-Pool</strong><span>beheizt, Mitte April bis Ende Oktober</span></li>
+      <li><svg aria-hidden="true"><use href="#i-sauna"/></svg><strong>Finnische Sauna</strong><span>im eigenen Saunahaus am Pool</span></li>
+      <li><svg aria-hidden="true"><use href="#i-grill"/></svg><strong>Outdoor-Küche</strong><span>Gas- und Kohlegrill</span></li>
+      <li><svg aria-hidden="true"><use href="#i-kitchen"/></svg><strong>Große Küche</strong><span>Kochinsel, 6-flammiger Gasherd</span></li>
+      <li><svg aria-hidden="true"><use href="#i-wifi"/></svg><strong>Schnelles WLAN</strong><span>und Arbeitsplätze</span></li>
+      <li><svg aria-hidden="true"><use href="#i-car"/></svg><strong>Carport</strong><span>2 Autos, Wallbox gegen Gebühr</span></li>
+      <li><svg aria-hidden="true"><use href="#i-fire"/></svg><strong>Kachelofen und Kamin</strong><span>für kühle Abende</span></li>
+      <li><svg aria-hidden="true"><use href="#i-child"/></svg><strong>Für Kinder</strong><span>Spielzimmer, Trampolin, Fußballplatz</span></li>
+    </ul>
+    <details class="more">
+      <summary>Alle Ausstattungsmerkmale</summary>
+      <ul class="amen">
+        <li><svg aria-hidden="true"><use href="#i-pool"/></svg>Außendusche und große Liegewiese</li>
+        <li><svg aria-hidden="true"><use href="#i-view"/></svg>Natursteinterrasse mit Teak-Möbeln für 6 bis 8 Personen</li>
+        <li><svg aria-hidden="true"><use href="#i-tv"/></svg>65-Zoll-Smart-TV</li>
+        <li><svg aria-hidden="true"><use href="#i-sofa"/></svg>Wohnzimmer mit Sofa-Lounge und Klavier</li>
+        <li><svg aria-hidden="true"><use href="#i-kitchen"/></svg>Ofen mit Pizzastein, Kühl-Gefrierkombination</li>
+        <li><svg aria-hidden="true"><use href="#i-desk"/></svg>Arbeitsplätze für Home-Office</li>
+        <li><svg aria-hidden="true"><use href="#i-wash"/></svg>Waschmaschine und Trockner</li>
+        <li><svg aria-hidden="true"><use href="#i-linen"/></svg>Bettwäsche und Handtücher inklusive</li>
+        <li><svg aria-hidden="true"><use href="#i-plug"/></svg>Wallbox für E-Autos, gegen Gebühr</li>
+        <li><svg aria-hidden="true"><use href="#i-wine"/></svg>Privater Weinkeller, buchbar</li>
+        <li><svg aria-hidden="true"><use href="#i-child"/></svg>Spielturm im Garten</li>
+      </ul>
+    </details>
+  </div>
 </section>
 
 <section class="cellar" id="weinkeller" aria-labelledby="h-keller">
@@ -235,6 +332,28 @@
       </dl>
       <p class="note">Getränke sind nicht enthalten. Buchbar bei der Reservierung oder per Anfrage.</p>
     </div>
+  </div>
+</section>
+
+<section class="light revs" id="bewertungen" aria-labelledby="h-bew">
+  <div class="wrap">
+    <div class="revs__head">
+      <h2 id="h-bew">Was Gäste sagen</h2>
+      <p class="revs__score"><strong>9,5</strong><span>von 10, aus 14 Bewertungen auf Booking.com</span></p>
+    </div>
+    <dl class="scores">
+      <div style="--v:1"><dt>Ausstattung</dt><dd>10,0</dd></div>
+      <div style="--v:.99"><dt>Sauberkeit</dt><dd>9,9</dd></div>
+      <div style="--v:.9"><dt>Komfort</dt><dd>9,0</dd></div>
+      <div style="--v:.9"><dt>Gastgeber</dt><dd>9,0</dd></div>
+    </dl>
+    <div class="reviews">
+      <blockquote><p>„Das Haus ist fantastisch. Der Garten mit Pool und Sauna außergewöhnlich und luxuriös.“</p><footer><strong>Andrea</strong> mit Freunden, März 2025</footer></blockquote>
+      <blockquote><p>„Tolle Lage, richtig gute Ausstattung, sehr sauber und sehr viel Platz.“</p><footer><strong>Christiane</strong> mit Familie, April 2026</footer></blockquote>
+      <blockquote><p>„Tolles, großzügiges Haus, tolle Garten-Anlage, gute Betten, gut ausgestattete Küche. Top Location!“</p><footer><strong>Bernd</strong> mit Freunden, Oktober 2025</footer></blockquote>
+      <blockquote><p>„Ein wirklich einmaliger Ort mit schöner Aussicht und liebevoller Gestaltung, zum Wohlfühlen!“</p><footer><strong>Veronika</strong> mit Freunden, September 2025</footer></blockquote>
+    </div>
+    <p class="note">Werte und Zitate von Booking.com, Stand November 2026.</p>
   </div>
 </section>
 
@@ -274,46 +393,8 @@
   </div>
 </section>
 
-<section class="wrap section" id="ausstattung" aria-labelledby="h-ausstattung">
-  <div class="section__head"><h2 id="h-ausstattung">Ausstattung</h2></div>
-  <ul class="amen">
-          <li><svg aria-hidden="true"><use href="#i-pool"/></svg>Beheizter Salzwasser-Pool mit Außendusche</li>
-          <li><svg aria-hidden="true"><use href="#i-sauna"/></svg>Saunahaus mit finnischer Sauna</li>
-          <li><svg aria-hidden="true"><use href="#i-grill"/></svg>Outdoor-Küche, Gas- und Kohlegrill</li>
-          <li><svg aria-hidden="true"><use href="#i-kitchen"/></svg>Küche mit Kochinsel und 6-flammigem Gasherd</li>
-          <li><svg aria-hidden="true"><use href="#i-wifi"/></svg>Schnelles WLAN</li>
-          <li><svg aria-hidden="true"><use href="#i-desk"/></svg>Arbeitsplätze für Home-Office</li>
-          <li><svg aria-hidden="true"><use href="#i-car"/></svg>Carport für 2 Autos, kostenlos</li>
-          <li><svg aria-hidden="true"><use href="#i-plug"/></svg>Wallbox für E-Autos, gegen Gebühr</li>
-          <li><svg aria-hidden="true"><use href="#i-tv"/></svg>65-Zoll-Smart-TV</li>
-          <li><svg aria-hidden="true"><use href="#i-fire"/></svg>Kachelofen und Kaminofen</li>
-          <li><svg aria-hidden="true"><use href="#i-wash"/></svg>Waschmaschine und Trockner</li>
-          <li><svg aria-hidden="true"><use href="#i-linen"/></svg>Bettwäsche und Handtücher inklusive</li>
-          <li><svg aria-hidden="true"><use href="#i-child"/></svg>Spielzimmer, Trampolin, Fußballplatz</li>
-          <li><svg aria-hidden="true"><use href="#i-wine"/></svg>Privater Weinkeller, buchbar</li>
-        </ul>
-</section>
-
-<section class="band" id="bewertungen" aria-labelledby="h-bew">
+<section class="light section" id="lage" aria-labelledby="h-lage">
   <div class="wrap">
-    <h2 id="h-bew" class="band__title"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> 9,5 von 10 <span>aus 14 Bewertungen auf Booking.com</span></h2>
-    <dl class="scores">
-      <div style="--v:1"><dt>Ausstattung</dt><dd>10,0</dd></div>
-      <div style="--v:.99"><dt>Sauberkeit</dt><dd>9,9</dd></div>
-      <div style="--v:.9"><dt>Komfort</dt><dd>9,0</dd></div>
-      <div style="--v:.9"><dt>Gastgeber</dt><dd>9,0</dd></div>
-    </dl>
-    <div class="reviews">
-      <blockquote><p>„Ein wirklich einmaliger Ort mit schöner Aussicht und liebevoller Gestaltung, zum Wohlfühlen!“</p><footer><strong>Veronika</strong> mit Freunden, September 2025</footer></blockquote>
-      <blockquote><p>„Das Haus ist fantastisch. Der Garten mit Pool und Sauna außergewöhnlich und luxuriös.“</p><footer><strong>Andrea</strong> mit Freunden, März 2025</footer></blockquote>
-      <blockquote><p>„Tolle Lage, richtig gute Ausstattung, sehr sauber und sehr viel Platz.“</p><footer><strong>Christiane</strong> mit Familie, April 2026</footer></blockquote>
-      <blockquote><p>„Tolles, großzügiges Haus, tolle Garten-Anlage, gute Betten, gut ausgestattete Küche. Top Location!“</p><footer><strong>Bernd</strong> mit Freunden, Oktober 2025</footer></blockquote>
-    </div>
-    <p class="note">Werte und Zitate von Booking.com, Stand November 2026.</p>
-  </div>
-</section>
-
-<section class="wrap section" id="lage" aria-labelledby="h-lage">
   <div class="section__head">
     <h2 id="h-lage">Wo Sie wohnen</h2>
     <p>Nikolaushöhe, Würzburg. Das Haus steht mitten im Naherholungsgebiet Frankenwarte, direkt über der Stadt. Weinwanderwege führen hinab in die Altstadt.</p>
@@ -376,6 +457,7 @@
       <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Oberer+Steinbachweg+1b,+97082+W%C3%BCrzburg" target="_blank" rel="noopener">Route in Google Maps planen</a></p>
     </div>
   </div>
+  </div>
 </section>
 
 <section class="buchen" id="buchen" aria-labelledby="h-buchen">
@@ -383,14 +465,21 @@
     <div class="buchen__grid">
       <div class="buchen__info">
         <h2 id="h-buchen">Preise und Buchung</h2>
-        <p class="buchen__lead">Sie buchen direkt bei uns, ohne Portal dazwischen. Das ist bis zu 10 % günstiger als auf den Buchungsportalen.</p>
-      <dl class="rows rows--small">
-        <div><dt>Haupthaus bis 6 Gäste, pro Nacht</dt><dd>389 – 529 €</dd></div>
-        <div><dt>Endreinigung Haupthaus</dt><dd>269 €</dd></div>
-        <div><dt>Apartment für 4 weitere Gäste, pro Nacht</dt><dd>249 – 299 €</dd></div>
-        <div><dt>Endreinigung Apartment</dt><dd>100 €</dd></div>
-      </dl>
-      <p class="note">Preis je nach Zeitraum. Alle Preise inkl. 7 % MwSt. Strom, Heizung, Wasser, Bettwäsche und Handtücher inklusive.</p>
+        <p class="buchen__lead">Sie buchen direkt bei uns, ohne Portal dazwischen. Das ist bis zu 10&nbsp;% günstiger als auf den Buchungsportalen.</p>
+        <dl class="rows">
+          <div><dt>Haupthaus bis 6 Gäste, pro Nacht</dt><dd>389 – 529 €</dd></div>
+          <div><dt>Endreinigung Haupthaus</dt><dd>269 €</dd></div>
+          <div><dt>Apartment für 4 weitere Gäste, pro Nacht</dt><dd>249 – 299 €</dd></div>
+          <div><dt>Endreinigung Apartment</dt><dd>100 €</dd></div>
+          <div><dt>Weinkeller, ein oder zwei Abende</dt><dd>150 € / 250 €</dd></div>
+        </dl>
+        <p class="note">Preis je nach Zeitraum. Alle Preise inkl. 7&nbsp;% MwSt. Strom, Heizung, Wasser, Bettwäsche und Handtücher inklusive.</p>
+        <ul class="trust">
+          <li>Bis 14 Tage vor Anreise kostenlos stornieren oder umbuchen</li>
+          <li>Persönlicher Kontakt zu den Gastgebern, vor und während Ihres Aufenthalts</li>
+          <li>Mindestens 3 Nächte, im Juli und August 4 Nächte</li>
+          <li>Check-in ab 16 Uhr, Check-out bis 11 Uhr</li>
+        </ul>
       </div>
       <div class="buchen__form">
       <form class="book" id="book" action="https://checkout.lodgify.com/de/sven-stubenrauch-392193/544873/reservation" method="get" novalidate>
@@ -422,34 +511,32 @@
         <p class="side__ask">Fragen zum Haus? <a href="#anfrage">Schreiben Sie uns</a></p>
       </div>
     </div>
-    <div class="know">
+  </div>
+</section>
+
+<section class="light faq" id="fragen" aria-labelledby="h-faq">
+  <div class="wrap faq__grid">
     <div>
-      <h3>Hausregeln</h3>
-      <ul>
-        <li>Check-in ab 16 Uhr, Check-out bis 11 Uhr</li>
-        <li>Mindestens 3 Nächte, im Juli und August 4 Nächte</li>
-        <li>Bis 10 Gäste, ein weiterer auf Anfrage</li>
-        <li>Keine Haustiere</li>
-        <li>Rauchen in den Räumen und im Innenhof nicht erlaubt</li>
-        <li>Besucher bitte vorab anmelden, ab 22 Uhr nicht mehr auf dem Grundstück</li>
-      </ul>
+      <h2 id="h-faq">Gut zu wissen</h2>
+      <p>Die häufigsten Fragen vor der Buchung. Alles Weitere beantworten wir gern persönlich.</p>
     </div>
-    <div>
-      <h3>Zahlung und Stornierung</h3>
-      <ul>
-        <li>Anzahlung mindestens 50 % nach der Buchungsbestätigung, der Rest spätestens 2 Wochen vor Anreise</li>
-        <li>Kaution 300 € bei Anreise, Rückzahlung nach der Übergabe</li>
-        <li>Bis 14 Tage vor Anreise kostenlos stornieren oder umbuchen</li>
-        <li>8 bis 13 Tage vorher: 50 % des Mietbetrags oder Umbuchung gegen 50 €</li>
-        <li>Ab 7 Tage vorher: die Gesamtmiete, abzüglich Strom und Endreinigung</li>
-      </ul>
-      <p><a href="agb">Alle Geschäftsbedingungen</a></p>
-    </div>
+    <div class="faq__list">
+      <details><summary>Wie viele Gäste können im Johannishof wohnen?</summary><p>Bis zu 10 Gäste, ein weiterer auf Anfrage. Das Haupthaus bietet Platz für 6 Gäste und eine Schlafcouch. Ab 7 Gästen kommt das Apartment unter dem Dach für 4 weitere Gäste dazu.</p></details>
+      <details><summary>Wie lange muss ich mindestens bleiben?</summary><p>Mindestens 3 Nächte, im Juli und August 4 Nächte.</p></details>
+      <details><summary>Wann kann ich anreisen und abreisen?</summary><p>Check-in ab 16 Uhr, Check-out bis 11 Uhr.</p></details>
+      <details><summary>Was ist im Preis enthalten?</summary><p>Strom, Heizung, Wasser, Bettwäsche und Handtücher sowie 7&nbsp;% MwSt. Dazu kommt einmalig die Endreinigung, 269 € für das Haupthaus und 100 € für das Apartment.</p></details>
+      <details><summary>Ist der Pool beheizt?</summary><p>Ja, je nach Witterung von Mitte April bis Ende Oktober. Der Pool ist ein Salzwasser-Pool mit Außendusche.</p></details>
+      <details><summary>Wie bezahle ich, und gibt es eine Kaution?</summary><p>Mindestens 50&nbsp;% Anzahlung nach der Buchungsbestätigung, der Rest spätestens 2 Wochen vor Anreise. Bei Anreise hinterlegen Sie 300 € Kaution, die Sie nach der Übergabe zurückbekommen.</p></details>
+      <details><summary>Kann ich kostenlos stornieren?</summary><p>Bis 14 Tage vor Anreise kostenlos stornieren oder umbuchen. 8 bis 13 Tage vorher: 50&nbsp;% des Mietbetrags oder Umbuchung gegen 50 €. Ab 7 Tage vorher: die Gesamtmiete, abzüglich Strom und Endreinigung. <a href="agb">Alle Geschäftsbedingungen</a></p></details>
+      <details><summary>Sind Haustiere erlaubt?</summary><p>Nein, Haustiere sind im Johannishof leider nicht möglich.</p></details>
+      <details><summary>Wo parke ich, und kann ich mein E-Auto laden?</summary><p>Im Carport ist kostenlos Platz für 2 Autos. Eine Wallbox für E-Autos gibt es gegen Gebühr.</p></details>
+      <details><summary>Komme ich auch ohne Auto hin?</summary><p>Ja, mit dem Bus der Linie 35. Zu Fuß führen Weinwanderwege hinab in die Altstadt.</p></details>
+      <details><summary>Welche Hausregeln gibt es?</summary><p>Rauchen ist in den Räumen und im Innenhof nicht erlaubt. Besucher melden Sie bitte vorab an, ab 22 Uhr sind keine Besucher mehr auf dem Grundstück.</p></details>
     </div>
   </div>
 </section>
 
-<section class="band band--host" id="anfrage" aria-labelledby="h-anfrage">
+<section class="ask-sec" id="anfrage" aria-labelledby="h-anfrage">
   <div class="wrap ask">
     <div class="ask__host">
       <h2 id="h-anfrage">Ihre Gastgeber</h2>
@@ -502,8 +589,8 @@
 </footer>
 
 <div class="dock">
-  <p><strong>ab 389 €</strong> pro Nacht</p>
-  <a class="btn btn--dark" href="#buchen">Verfügbarkeit prüfen</a>
+  <p><strong>ab 389 €</strong> / Nacht</p>
+  <a class="btn btn--gold" href="#buchen">Verfügbarkeit prüfen</a>
 </div>
 
 <dialog class="album" id="album" aria-labelledby="albumTitle">

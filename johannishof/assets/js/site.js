@@ -99,59 +99,33 @@
   if (book) book.addEventListener('submit', goBook(book, $('.book__msg', book)));
   if (quick) quick.addEventListener('submit', goBook(quick, $('.quick__msg', quick)));
 
-  /* Start: Bilder wechseln langsam, Kopfzeile wird nach dem Startbild weiß */
-  const hero = $('.hero');
-  const top = $('.top--hero');
-  if (top && hero) {
-    const onScroll = () => top.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < 80);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-  if (hero) {
-    const imgs = $$('.hero__img', hero), dots = $$('.hero__dots button', hero);
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let k = 0, timer = null;
-    const go = (n) => {
-      imgs[k].classList.remove('is-on'); imgs[k].classList.add('is-past');
-      k = (n + imgs.length) % imgs.length;
-      const img = imgs[k];
-      img.classList.remove('is-past');
-      void img.offsetWidth; // Zoom neu starten
-      img.classList.add('is-on');
-      dots.forEach((d, i) => (i === k ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
-      const nx = imgs[(k + 1) % imgs.length]; nx.loading = 'eager';
+  /* Einblicke: Filter und Pfeile für die wischbare Fotoreihe */
+  const gal = $('.gal');
+  if (gal) {
+    const track = $('.gal__track', gal), items = $$('.gal__item', gal), tabs = $$('.gal__tabs button', gal);
+    const [prev, next] = $$('.gal__arrow', gal);
+    const state = () => {
+      const max = track.scrollWidth - track.clientWidth - 4;
+      if (prev) prev.disabled = track.scrollLeft <= 4;
+      if (next) next.disabled = track.scrollLeft >= max;
     };
-    const play = () => { clearInterval(timer); if (!still) timer = setInterval(() => { if (!document.hidden) go(k + 1); }, 6500); };
-    dots.forEach((d, i) => d.addEventListener('click', () => { go(i); play(); }));
-    imgs[1] && (imgs[1].loading = 'eager');
-    play();
-  }
-
-  /* Bildstrecke: am Computer läuft sie beim Runterscrollen seitlich durch */
-  const reel = $('.reel');
-  if (reel) {
-    const track = $('.reel__track', reel);
-    const wide = matchMedia('(min-width: 861px)');
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    let dist = 0;
-    const move = () => {
-      if (!reel.classList.contains('reel--pin')) return;
-      const p = Math.min(1, Math.max(0, -reel.getBoundingClientRect().top / Math.max(1, reel.offsetHeight - innerHeight)));
-      track.style.transform = 'translate3d(' + (-p * dist) + 'px,0,0)';
-    };
-    const size = () => {
-      const pin = wide.matches && !calm.matches;
-      reel.classList.toggle('reel--pin', pin);
-      if (!pin) { reel.style.height = ''; track.style.transform = ''; return; }
-      dist = Math.max(0, track.scrollWidth - innerWidth);
-      reel.style.height = (dist + innerHeight) + 'px';
-      move();
-    };
-    addEventListener('scroll', () => requestAnimationFrame(move), { passive: true });
-    addEventListener('resize', size);
-    if (wide.addEventListener) wide.addEventListener('change', size);
-    $$('img', reel).forEach((i) => { if (!i.complete) i.addEventListener('load', size, { once: true }); });
-    size();
+    // ein Bildschirm weiter, das Einrasten übernimmt scroll-snap
+    const step = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    [prev, next].forEach((b) => b && b.addEventListener('click', () => step(+b.dataset.dir)));
+    track.addEventListener('scroll', () => requestAnimationFrame(state), { passive: true });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      const cat = t.dataset.cat;
+      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+      items.forEach((i) => { i.hidden = cat !== 'alle' && i.dataset.cat !== cat; });
+      track.scrollTo({ left: 0, behavior: 'instant' });
+      state();
+    }));
+    addEventListener('resize', state);
+    state();
   }
 
   /* Anlässe: Name antippen oder überfahren zeigt Text und Bild */
@@ -205,7 +179,7 @@
       if (!a) return;
       e.preventDefault();
       const group = a.matches('[data-plan]') ? null : a.closest('[data-set]');
-      set = group ? $$('a.ph', group) : [a];
+      set = group ? $$('a.ph', group).filter((x) => !x.closest('[hidden]')) : [a];
       show(set.indexOf(a));
       box.showModal();
     });
