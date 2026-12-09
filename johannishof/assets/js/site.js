@@ -27,8 +27,9 @@
 
   /* Reisedaten: Buchungsbox und Anfrageformular bleiben gleich */
   const book = $('#book');
+  const quick = $('#quick');
   const ask = $('#inquiry');
-  const pairs = [[book, 'arrival', 'departure', 'adults'], [ask, 'anreise', 'abreise', 'gaeste']].filter((p) => p[0]);
+  const pairs = [[quick, 'arrival', 'departure', 'adults'], [book, 'arrival', 'departure', 'adults'], [ask, 'anreise', 'abreise', 'gaeste']].filter((p) => p[0]);
   pairs.forEach(([f, a, d, g]) => {
     const ai = f.elements[a], di = f.elements[d];
     ai.min = today; di.min = today;
@@ -81,18 +82,49 @@
   if (book) {
     book.addEventListener('change', calc);
     fetch('data/johannishof.json').then((r) => r.json()).then((j) => { P = j.preise; calc(); }).catch(() => {});
-    book.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const f = book.elements, msg = $('.book__msg', book);
-      const a = parse(f.arrival.value), d = parse(f.departure.value);
-      if (!a || !d) { msg.textContent = 'Bitte wählen Sie An- und Abreise.'; (a ? f.departure : f.arrival).focus(); return; }
-      const n = nightsBetween(a, d), min = minNights(a, d);
-      if (n < 1) { msg.textContent = 'Die Abreise muss nach der Anreise liegen.'; f.departure.focus(); return; }
-      if (n < min) { msg.textContent = `Bitte mindestens ${min} Nächte wählen${min === 4 ? ' (Juli und August)' : ''}.`; f.departure.focus(); return; }
-      msg.textContent = '';
-      const q = new URLSearchParams({ currency: 'EUR', arrival: f.arrival.value, departure: f.departure.value, adults: f.adults.value, guests: f.adults.value });
-      location.href = book.action + '?' + q.toString();
-    });
+  }
+  // Weiter zu Lodgify, vorher Mindestaufenthalt prüfen
+  const goBook = (form, msg) => (e) => {
+    e.preventDefault();
+    const f = form.elements;
+    const a = parse(f.arrival.value), d = parse(f.departure.value);
+    if (!a || !d) { msg.textContent = 'Bitte wählen Sie An- und Abreise.'; (a ? f.departure : f.arrival).focus(); return; }
+    const n = nightsBetween(a, d), min = minNights(a, d);
+    if (n < 1) { msg.textContent = 'Die Abreise muss nach der Anreise liegen.'; f.departure.focus(); return; }
+    if (n < min) { msg.textContent = `Bitte mindestens ${min} Nächte wählen${min === 4 ? ' (Juli und August)' : ''}.`; f.departure.focus(); return; }
+    msg.textContent = '';
+    const q = new URLSearchParams({ currency: 'EUR', arrival: f.arrival.value, departure: f.departure.value, adults: f.adults.value, guests: f.adults.value });
+    location.href = form.action + '?' + q.toString();
+  };
+  if (book) book.addEventListener('submit', goBook(book, $('.book__msg', book)));
+  if (quick) quick.addEventListener('submit', goBook(quick, $('.quick__msg', quick)));
+
+  /* Start: Bilder wechseln langsam, Kopfzeile wird nach dem Startbild weiß */
+  const hero = $('.hero');
+  const top = $('.top--hero');
+  if (top && hero) {
+    const onScroll = () => top.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < 80);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  if (hero) {
+    const imgs = $$('.hero__img', hero), dots = $$('.hero__dots button', hero);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let k = 0, timer = null;
+    const go = (n) => {
+      imgs[k].classList.remove('is-on'); imgs[k].classList.add('is-past');
+      k = (n + imgs.length) % imgs.length;
+      const img = imgs[k];
+      img.classList.remove('is-past');
+      void img.offsetWidth; // Zoom neu starten
+      img.classList.add('is-on');
+      dots.forEach((d, i) => (i === k ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      const nx = imgs[(k + 1) % imgs.length]; nx.loading = 'eager';
+    };
+    const play = () => { clearInterval(timer); if (!still) timer = setInterval(() => { if (!document.hidden) go(k + 1); }, 6500); };
+    dots.forEach((d, i) => d.addEventListener('click', () => { go(i); play(); }));
+    imgs[1] && (imgs[1].loading = 'eager');
+    play();
   }
 
   /* Leiste unten auf dem Handy: erscheint nach den Fotos, verschwindet bei der Buchungsbox und beim Formular */
@@ -101,10 +133,10 @@
     const seen = new Map();
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => seen.set(e.target, e.isIntersecting));
-      const [photos, side, form] = [$('.photos'), $('#buchen'), $('#anfrage')].map((el) => seen.get(el));
-      dock.classList.toggle('is-on', !photos && !side && !form && scrollY > 200);
+      const [start, side, form] = ['.hero', '#buchen', '#anfrage'].map((q) => seen.get($(q)));
+      dock.classList.toggle('is-on', !start && !side && !form);
     });
-    ['.photos', '#buchen', '#anfrage'].forEach((s) => io.observe($(s)));
+    ['.hero', '#buchen', '#anfrage'].forEach((q) => io.observe($(q)));
   }
 
   /* Alle Fotos */

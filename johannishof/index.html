@@ -64,13 +64,15 @@
     <symbol id="i-linen" viewBox="0 0 24 24"><path d="M4 6h16v4H4zM4 10v9h16v-9M9 14h6"/></symbol>
     <symbol id="i-desk" viewBox="0 0 24 24"><path d="M3 9h18M5 9v11M19 9v11M14 9v6h5M8 5h5v4H8z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 5.6V21"/></symbol>
+    <symbol id="i-area" viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14zM3 21h18M9 21v-7h6v7"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
   </defs>
 </svg>
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="top">
+<header class="top top--hero">
   <div class="top__in">
     <a class="brand" href="#" aria-label="Der Johannishof, nach oben">Der Johannishof</a>
     <nav class="top__nav" aria-label="Abschnitte">
@@ -89,33 +91,71 @@
 
 <main id="inhalt">
 
+<section class="hero" id="start" aria-label="Der Johannishof">
+  <div class="hero__slides" aria-hidden="true">
+    <img class="hero__img is-on" src="images/aussen/pool-haus-sm.webp" srcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus.webp 2400w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+    <img class="hero__img" src="images/aussen/pool-sauna-sm.webp" srcset="images/aussen/pool-sauna-sm.webp 800w, images/aussen/pool-sauna.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    <img class="hero__img" src="images/innen/bauernstube-sm.webp" srcset="images/innen/bauernstube-sm.webp 800w, images/innen/bauernstube.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    <img class="hero__img" src="images/aussen/ausblick-garten-sm.webp" srcset="images/aussen/ausblick-garten-sm.webp 800w, images/aussen/ausblick-garten.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    <img class="hero__img" src="images/aussen/terrasse-tafel-sm.webp" srcset="images/aussen/terrasse-tafel-sm.webp 800w, images/aussen/terrasse-tafel.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__in">
+    <p class="hero__place">Nikolaushöhe, Würzburg</p>
+    <h1 class="hero__title">Der Johannishof</h1>
+    <p class="hero__sub">Ein Bauernhaus über den Weinbergen, mit Salzwasser-Pool, Sauna und Blick über die Stadt.</p>
+  </div>
+  <form class="quick" id="quick" action="https://checkout.lodgify.com/de/sven-stubenrauch-392193/544873/reservation" method="get" novalidate aria-label="Verfügbarkeit prüfen">
+    <input type="hidden" name="currency" value="EUR">
+    <label class="quick__cell"><span>Anreise</span><input type="date" name="arrival" required></label>
+    <label class="quick__cell"><span>Abreise</span><input type="date" name="departure" required></label>
+    <label class="quick__cell"><span>Gäste</span>
+      <select name="adults">
+        <option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option>
+        <option value="7">7, mit Apartment</option><option value="8">8, mit Apartment</option><option value="9">9, mit Apartment</option><option value="10">10, mit Apartment</option>
+      </select>
+    </label>
+    <button class="btn btn--light" type="submit">Verfügbarkeit prüfen</button>
+    <p class="quick__msg" role="status" aria-live="polite"></p>
+  </form>
+  <ol class="hero__dots" aria-label="Bilder">
+    <li><button type="button" aria-current="true"><span>Pool und Liegewiese</span></button></li>
+    <li><button type="button"><span>Saunahaus</span></button></li>
+    <li><button type="button"><span>Große Stube</span></button></li>
+    <li><button type="button"><span>Blick über Würzburg</span></button></li>
+    <li><button type="button"><span>Terrasse</span></button></li>
+  </ol>
+</section>
+
 <div class="wrap">
-  <header class="title">
-    <h1>Der Johannishof</h1>
+  <header class="title" id="haus">
+    <h2>Ein ganzes Bauernhaus für bis zu 10 Gäste</h2>
     <div class="title__meta">
       <p>Ferienhaus mit Pool und Sauna, Nikolaushöhe, Würzburg</p>
       <a class="title__rating" href="#bewertungen"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> 9,5 von 10 <span>aus 14 Bewertungen</span></a>
     </div>
   </header>
+  <ul class="keyfacts">
+    <li><svg aria-hidden="true"><use href="#i-users"/></svg><strong>10 Gäste</strong><span>ein weiterer auf Anfrage</span></li>
+    <li><svg aria-hidden="true"><use href="#i-bed"/></svg><strong>5 Schlafzimmer</strong><span>dazu eine Schlafcouch</span></li>
+    <li><svg aria-hidden="true"><use href="#i-bath"/></svg><strong>2 Bäder</strong><span>und ein Gäste-WC</span></li>
+    <li><svg aria-hidden="true"><use href="#i-area"/></svg><strong>über 300 m²</strong><span>Haus und Apartment</span></li>
+    <li><svg aria-hidden="true"><use href="#i-pool"/></svg><strong>Pool und Sauna</strong><span>im eigenen Garten</span></li>
+  </ul>
 
   <div class="photos">
     <div class="mosaic" data-set>
-<a class="ph mosaic__main" href="images/aussen/pool-haus.webp" data-caption="Haus mit Pool und Liegewiese"><img src="images/aussen/pool-haus-sm.webp" srcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" alt="Haus mit Pool und Liegewiese" decoding="async"></a>
-<a class="ph" href="images/innen/bauernstube.webp" data-caption="Große Stube mit Holzbalkendecke und Esstisch für zwölf"><img src="images/innen/bauernstube-sm.webp" srcset="images/innen/bauernstube-sm.webp 800w, images/innen/bauernstube.webp 1600w" sizes="(min-width: 760px) 25vw, 100vw" alt="Große Stube mit Holzbalkendecke und Esstisch für zwölf" decoding="async"></a>
-<a class="ph" href="images/aussen/pool-sauna.webp" data-caption="Pool mit Lavendel und Saunahaus"><img src="images/aussen/pool-sauna-sm.webp" srcset="images/aussen/pool-sauna-sm.webp 800w, images/aussen/pool-sauna.webp 1600w" sizes="(min-width: 760px) 25vw, 100vw" alt="Pool mit Lavendel und Saunahaus" decoding="async"></a>
-<a class="ph" href="images/innen/schlafzimmer-1.webp" data-caption="Schlafzimmer mit Kingsize-Bett"><img src="images/innen/schlafzimmer-1-sm.webp" srcset="images/innen/schlafzimmer-1-sm.webp 800w, images/innen/schlafzimmer-1.webp 1600w" sizes="(min-width: 760px) 25vw, 100vw" alt="Schlafzimmer mit Kingsize-Bett" decoding="async"></a>
-<a class="ph" href="images/aussen/terrasse-tafel.webp" data-caption="Gedeckter Teaktisch auf der Natursteinterrasse"><img src="images/aussen/terrasse-tafel-sm.webp" srcset="images/aussen/terrasse-tafel-sm.webp 800w, images/aussen/terrasse-tafel.webp 1600w" sizes="(min-width: 760px) 25vw, 100vw" alt="Gedeckter Teaktisch auf der Natursteinterrasse" decoding="async"></a>
+<a class="ph mosaic__main" href="images/aussen/pool-liegewiese.webp" data-caption="Liegewiese mit Sonnenliegen"><img src="images/aussen/pool-liegewiese-sm.webp" srcset="images/aussen/pool-liegewiese-sm.webp 800w, images/aussen/pool-liegewiese.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" alt="Liegewiese mit Sonnenliegen" loading="lazy" decoding="async"></a>
+<a class="ph" href="images/innen/kueche.webp" data-caption="Küche mit Kochinsel und Barhockern"><img src="images/innen/kueche-sm.webp" srcset="images/innen/kueche-sm.webp 800w, images/innen/kueche.webp 1600w" sizes="(min-width: 760px) 25vw, 100vw" alt="Küche mit Kochinsel und Barhockern" loading="lazy" decoding="async"></a>
+<a class="ph" href="images/innen/gute-stube-2.webp" data-caption="Kachelofen und Holzbalkendecke"><img src="images/innen/gute-stube-2-sm.webp" srcset="images/innen/gute-stube-2-sm.webp 800w, images/innen/gute-stube-2.webp 1600w" sizes="(min-width: 760px) 25vw, 100vw" alt="Kachelofen und Holzbalkendecke" loading="lazy" decoding="async"></a>
+<a class="ph" href="images/innen/schlafzimmer-1.webp" data-caption="Schlafzimmer mit Kingsize-Bett"><img src="images/innen/schlafzimmer-1-sm.webp" srcset="images/innen/schlafzimmer-1-sm.webp 800w, images/innen/schlafzimmer-1.webp 1600w" sizes="(min-width: 760px) 25vw, 100vw" alt="Schlafzimmer mit Kingsize-Bett" loading="lazy" decoding="async"></a>
+<a class="ph" href="images/aussen/pool-sauna-2.webp" data-caption="Pool und Saunahaus am Abend"><img src="images/aussen/pool-sauna-2-sm.webp" srcset="images/aussen/pool-sauna-2-sm.webp 800w, images/aussen/pool-sauna-2.webp 1600w" sizes="(min-width: 760px) 25vw, 100vw" alt="Pool und Saunahaus am Abend" loading="lazy" decoding="async"></a>
     </div>
     <button class="mosaic__all" type="button" data-album-open><svg aria-hidden="true"><use href="#i-grid"/></svg> Alle 75 Fotos</button>
   </div>
 
   <div class="listing">
     <div class="listing__main">
-
-      <section class="summary" id="haus">
-        <h2>Ein ganzes Bauernhaus über den Weinbergen</h2>
-        <p class="summary__facts">Bis 10 Gäste, 5 Schlafzimmer, 2 große Bäder und Gäste-WC, über 300 m² Wohnfläche</p>
-      </section>
 
       <ul class="highlights">
         <li><svg aria-hidden="true"><use href="#i-pool"/></svg><div><strong>Beheizter Salzwasser-Pool und finnische Sauna</strong><span>Im eigenen Garten, der Pool ist je nach Witterung von Mitte April bis Ende Oktober beheizt.</span></div></li>
