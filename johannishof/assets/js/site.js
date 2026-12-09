@@ -127,6 +127,46 @@
     play();
   }
 
+  /* Bildstrecke: am Computer läuft sie beim Runterscrollen seitlich durch */
+  const reel = $('.reel');
+  if (reel) {
+    const track = $('.reel__track', reel);
+    const wide = matchMedia('(min-width: 861px)');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let dist = 0;
+    const move = () => {
+      if (!reel.classList.contains('reel--pin')) return;
+      const p = Math.min(1, Math.max(0, -reel.getBoundingClientRect().top / Math.max(1, reel.offsetHeight - innerHeight)));
+      track.style.transform = 'translate3d(' + (-p * dist) + 'px,0,0)';
+    };
+    const size = () => {
+      const pin = wide.matches && !calm.matches;
+      reel.classList.toggle('reel--pin', pin);
+      if (!pin) { reel.style.height = ''; track.style.transform = ''; return; }
+      dist = Math.max(0, track.scrollWidth - innerWidth);
+      reel.style.height = (dist + innerHeight) + 'px';
+      move();
+    };
+    addEventListener('scroll', () => requestAnimationFrame(move), { passive: true });
+    addEventListener('resize', size);
+    if (wide.addEventListener) wide.addEventListener('change', size);
+    $$('img', reel).forEach((i) => { if (!i.complete) i.addEventListener('load', size, { once: true }); });
+    size();
+  }
+
+  /* Anlässe: Name antippen oder überfahren zeigt Text und Bild */
+  const occ = $$('.occ__item');
+  const pick = (li) => occ.forEach((o) => {
+    o.classList.toggle('is-on', o === li);
+    $('.occ__name', o).setAttribute('aria-expanded', String(o === li));
+  });
+  occ.forEach((li) => {
+    const b = $('.occ__name', li);
+    b.addEventListener('click', () => pick(li));
+    b.addEventListener('focus', () => pick(li));
+    b.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) pick(li); });
+  });
+
   /* Leiste unten auf dem Handy: erscheint nach den Fotos, verschwindet bei der Buchungsbox und beim Formular */
   const dock = $('.dock');
   if (dock && 'IntersectionObserver' in window) {
@@ -164,7 +204,7 @@
       const a = e.target.closest('a.ph, a[data-plan]');
       if (!a) return;
       e.preventDefault();
-      const group = a.closest('[data-set]');
+      const group = a.matches('[data-plan]') ? null : a.closest('[data-set]');
       set = group ? $$('a.ph', group) : [a];
       show(set.indexOf(a));
       box.showModal();
