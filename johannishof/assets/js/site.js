@@ -279,3 +279,20 @@
     });
   }
 })();
+
+// Menü auf Handy und Tablet
+(() => {
+  const btn = document.querySelector('.top__menu');
+  const nav = document.getElementById('topnav');
+  if (!btn || !nav) return;
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+    btn.querySelector('.top__menu-label').textContent = open ? 'Schließen' : 'Menü';
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (nav.classList.contains('is-open') && !e.target.closest('.top')) set(false); });
+  matchMedia('(min-width: 1100px)').addEventListener('change', () => set(false));
+})();
