@@ -26,10 +26,12 @@
   }
 
   /* Kopfzeile wird nach dem Startbild fest, Handy-Leiste erscheint, Startbild gleitet langsamer */
-  const top = $('[data-top]'), dock = $('.dock'), heroSec = $('.hero'), par = $('.hero__par'), heroText = $('.hero__text');
+  const top = $('[data-top]'), dock = $('.dock'), heroSec = $('.hero'), par = $('.hero__par'), heroText = $('.hero__text'), heroMedia = $('.hero__media');
+  let onScrollFx;
   const onScroll = () => {
     const y = scrollY, h = heroSec ? heroSec.offsetHeight : 600;
-    top.classList.toggle('is-solid', y > h - 80);
+    const mh = heroMedia ? heroMedia.offsetHeight : h;
+    top.classList.toggle('is-solid', y > Math.min(h, mh) - 80);
     if (dock) {
       const b = $('#buchen').getBoundingClientRect();
       dock.classList.toggle('is-on', y > h && !(b.top < innerHeight && b.bottom > 0));
@@ -39,10 +41,50 @@
       if (heroText) heroText.style.opacity = Math.max(0, 1 - y / (h * 0.55)).toFixed(3);
     }
   };
+  /* Kapitel-Auftakt: Bild zoomt beim Hereinkommen zurück und dunkelt ab, sobald die Fotos darüber gleiten */
+  const covers = $$('.chap__cover');
+  const coverFx = () => {
+    const vh = innerHeight;
+    covers.forEach((c) => {
+      const sec = c.parentElement, r = sec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = Math.min(1, Math.max(0, 1 - r.top / vh));            // 0 → 1 beim Hereinscrollen
+      const q = Math.min(1, Math.max(0, -r.top / (vh * 0.9)));       // 0 → 1 während die Fotos darübergleiten
+      c.style.setProperty('--p', p.toFixed(3));
+      c.style.setProperty('--q', q.toFixed(3));
+    });
+  };
+  /* Einleitung: Wörter leuchten nacheinander auf */
+  const introH = $('.intro h2');
+  let words = [];
+  if (introH && !still) {
+    introH.innerHTML = introH.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
+    words = $$('.w', introH);
+  }
+  const introFx = () => {
+    if (!words.length) return;
+    const r = introH.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.5)));
+    const n = p * words.length;
+    words.forEach((w, i) => w.style.setProperty('--o', Math.min(1, Math.max(0, n - i)).toFixed(2)));
+  };
+  onScrollFx = onScroll;
+  if (!still) { const base = onScroll; onScrollFx = () => { base(); coverFx(); introFx(); }; }
+
   let ticking = false;
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScrollFx(); ticking = false; }); } }, { passive: true });
+  addEventListener('resize', () => onScrollFx());
+  onScrollFx();
+
+  /* Fotos und Kapitel-Titel öffnen sich, sobald sie ins Bild kommen */
+  if ('IntersectionObserver' in window && !still) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    $$('.mosaic .ph, .chap__cover').forEach((el) => io.observe(el));
+  } else {
+    $$('.mosaic .ph, .chap__cover').forEach((el) => el.classList.add('is-in'));
+  }
 
   /* Datum und Buchung */
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -153,7 +195,11 @@
       const nx = set[(at + 1) % set.length]; if (nx) (new Image()).src = nx.href;
     };
     const go = (d) => { at = (at + d + set.length) % set.length; render(); };
-    photos.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); open(photos, k); }));
+    photos.forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const shown = photos.filter((p) => p.offsetParent !== null);   // doppelte Bilder je nach Bildschirm ausblenden
+      open(shown, Math.max(0, shown.indexOf(a)));
+    }));
     $$('[data-plan]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open([a], 0); }));
     lb.addEventListener('click', (e) => {
       const b = e.target.closest('[data-lb]');

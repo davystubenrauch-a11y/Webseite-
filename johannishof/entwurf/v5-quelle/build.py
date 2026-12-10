@@ -16,13 +16,16 @@ ALT.update({
 })
 
 def ratio(key):
+    key = key.lstrip('!')
     w, h = Image.open(ROOT / f'images/{key}.webp').size
     return w / h
 
 def fig(key, sizes, lead=False):
+    land = key.startswith('!')
+    key = key.lstrip('!')
     r = ratio(key)
     alt = ALT[key]
-    cls = 'ph lead' if lead else 'ph'
+    cls = 'ph' + (' lead' if lead else '') + (' ph--land' if land else '')
     return (f'<a class="{cls}" href="images/{key}.webp" style="--r:{r:.3f}" data-alt="{alt}">'
             f'<img src="images/{key}-sm.webp" srcset="images/{key}-sm.webp 800w, images/{key}.webp 1600w" '
             f'sizes="{sizes}" alt="{alt}" loading="lazy" decoding="async"></a>')
@@ -37,38 +40,50 @@ def rows(spec):
         out.append(f'<div class="row row--{len(row)}">{figs}</div>')
     return '\n      '.join(out)
 
+# Kapitel: Auftakt-Foto (quer, hochkant), dann Fotozeilen.
+# „!“ vor einem Bild = nur bei Querformat-Bildschirmen (auf Hochkant ist es schon das Auftakt-Foto);
+# das quer-Auftaktbild erscheint auf Hochkant-Bildschirmen zusätzlich als erste Zeile.
 CHAPTERS = [
-    ('draussen', 'Der Garten', 'Pool, Sauna und Terrasse liegen hinter dem Haus, nur für Ihre Gruppe.', [
-        ['aussen/pool-sauna'],
-        ['aussen/terrasse-pool', 'aussen/pool-liegewiese', 'aussen/pool-kraeuter'],
+    ('draussen', 'Der Garten', 'Pool, Sauna und Terrasse liegen hinter dem Haus, nur für Ihre Gruppe.',
+     'aussen/pool-sauna', 'aussen/terrasse-pool', [
+        ['aussen/pool-kraeuter', 'aussen/pool-liegewiese', '!aussen/terrasse-pool'],
         ['aussen/terrasse-tafel', 'aussen/outdoor-kueche'],
         ['aussen/sauna-innen', 'aussen/pool-sauna-2', 'aussen/blick-tuer-pool'],
         ['aussen/terrasse-lounge', 'aussen/ausblick-garten'],
     ]),
-    ('wohnen', 'Die Stuben', 'Holzbalken, Kachelofen und alte fränkische Möbel. Am großen Tisch sitzen zwölf.', [
-        ['innen/bauernstube'],
-        ['innen/gute-stube', 'innen/wohnzimmer', 'innen/kamin'],
+    ('wohnen', 'Die Stuben', 'Holzbalken, Kachelofen und alte fränkische Möbel. Am großen Tisch sitzen zwölf.',
+     'innen/bauernstube', 'innen/gute-stube', [
+        ['!innen/gute-stube', 'innen/wohnzimmer', 'innen/kamin'],
         ['innen/wohnzimmer-tv', 'innen/klavier', 'innen/sofa-detail'],
     ]),
-    ('kueche', 'Kochen und Essen', 'Kochinsel, Gasherd mit sechs Flammen und eine Eckbank unter dem Sprossenfenster.', [
-        ['innen/kueche', 'innen/kueche-detail'],
-        ['innen/kueche-2', 'innen/essecke'],
+    ('kueche', 'Kochen und Essen', 'Kochinsel, Gasherd mit sechs Flammen und eine Eckbank unter dem Sprossenfenster.',
+     'innen/kueche', 'innen/kueche', [
+        ['innen/kueche-2', 'innen/essecke', 'innen/kueche-detail'],
     ]),
-    ('schlafen', 'Schlafen', 'Fünf Schlafzimmer, Bettwäsche und Handtücher sind dabei.', [
-        ['innen/schlafzimmer-1', 'innen/bett-detail'],
-        ['innen/schlafzimmer-2', 'innen/schlafzimmer-3'],
+    ('schlafen', 'Schlafen', 'Fünf Schlafzimmer, Bettwäsche und Handtücher sind dabei.',
+     'innen/schlafzimmer-1', 'innen/bett-detail', [
+        ['innen/schlafzimmer-2', '!innen/bett-detail', 'innen/schlafzimmer-3'],
         ['innen/detail-uhr', 'innen/schlafzimmer-4', 'innen/schreibtisch-2'],
         ['innen/bad', 'innen/dusche', 'innen/bad-detail'],
     ]),
 ]
 
-def chapter(cid, title, lead, spec):
+def chapter(cid, title, lead, wide, tall, spec):
+    w, t = wide, tall
+    cover = (f'<picture><source media="(max-width: 1100px) and (orientation: portrait)" '
+             f'srcset="images/{t}-sm.webp 800w, images/{t}.webp 1600w" sizes="100vw">'
+             f'<img src="images/{w}-sm.webp" srcset="images/{w}-sm.webp 800w, images/{w}.webp 1600w" sizes="100vw" alt="{ALT[w]}" loading="lazy" decoding="async"></picture>')
+    port = '' if w == t else f'<div class="row row--1 row--port">{fig(w, "100vw")}</div>'
     return f'''<section class="chap" id="{cid}" aria-labelledby="h-{cid}">
-  <header class="chap__head wrap">
-    <h2 id="h-{cid}">{title}</h2>
-    <p>{lead}</p>
-  </header>
+  <div class="chap__cover">
+    {cover}
+    <div class="chap__title wrap">
+      <h2 id="h-{cid}">{title}</h2>
+      <p>{lead}</p>
+    </div>
+  </div>
   <div class="mosaic">
+      {port}
       {rows(spec)}
   </div>
 </section>'''
