@@ -1,4 +1,4 @@
-/* Der Johannishof, Entwurf v5 „Film“ – Interaktion.
+/* Der Johannishof, Entwurf v5 – Interaktion.
    Ohne JavaScript bleibt alles bedienbar: Fotos öffnen als Bild, die Formulare senden direkt an Lodgify. */
 (() => {
   'use strict';
@@ -8,38 +8,25 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = navigator.connection && navigator.connection.saveData;
 
-  /* Filme: Größe passend zum Bildschirm, nur abspielen, solange sichtbar */
-  const hero = $('.hero__film');
-  if (hero) {
-    const tall = matchMedia('(max-width: 1100px) and (orientation: portrait)').matches;
-    if (tall) hero.poster = hero.dataset.posterTall;
-    hero.dataset.src = tall ? hero.dataset.srcTall : (innerWidth * devicePixelRatio > 1600 ? hero.dataset.srcWide : hero.dataset.srcMid);
-  }
-  const films = $$('video[data-src]');
-  const pauseBtn = $('.hero__pause');
-  let userPaused = false;
-  if (!still && !saveData) {
-    const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
-      if (isIntersecting) {
-        if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; }
-        if (!(v === hero && userPaused)) v.play().catch(() => {});
-      } else v.pause();
-    }), { threshold: 0.05 });
-    films.forEach((v) => io.observe(v));
-    if (pauseBtn && hero) {
-      pauseBtn.hidden = false;
-      pauseBtn.addEventListener('click', () => {
-        userPaused = !userPaused;
-        if (userPaused) hero.pause(); else hero.play().catch(() => {});
-        pauseBtn.setAttribute('aria-pressed', String(userPaused));
-        pauseBtn.setAttribute('aria-label', userPaused ? 'Film abspielen' : 'Film anhalten');
-      });
-    }
+  /* Drohnenfilm: öffnet im Vollbild, Größe passend zum Bildschirm */
+  const filmBtn = $('[data-film]'), filmBox = $('#filmbox');
+  if (filmBtn && filmBox && filmBox.showModal) {
+    const v = $('video', filmBox);
+    filmBtn.hidden = false;
+    filmBtn.addEventListener('click', () => {
+      if (!v.src) {
+        const tall = matchMedia('(max-width: 1100px) and (orientation: portrait)').matches;
+        v.src = tall ? v.dataset.srcTall : (innerWidth * devicePixelRatio > 1600 && !saveData ? v.dataset.srcWide : v.dataset.srcMid);
+      }
+      filmBox.showModal();
+      v.play().catch(() => {});
+    });
+    filmBox.addEventListener('click', (e) => { if (e.target.closest('[data-film-close]') || e.target === filmBox) filmBox.close(); });
+    filmBox.addEventListener('close', () => v.pause());
   }
 
-  /* Kopfzeile wird nach dem Startbild fest, Handy-Leiste erscheint */
-  const top = $('[data-top]'), dock = $('.dock'), heroSec = $('.hero');
-  const flight = $('.flight'), frame = $('.flight__stage');
+  /* Kopfzeile wird nach dem Startbild fest, Handy-Leiste erscheint, Startbild gleitet langsamer */
+  const top = $('[data-top]'), dock = $('.dock'), heroSec = $('.hero'), par = $('.hero__par'), heroText = $('.hero__text');
   const onScroll = () => {
     const y = scrollY, h = heroSec ? heroSec.offsetHeight : 600;
     top.classList.toggle('is-solid', y > h - 80);
@@ -47,17 +34,14 @@
       const b = $('#buchen').getBoundingClientRect();
       dock.classList.toggle('is-on', y > h && !(b.top < innerHeight && b.bottom > 0));
     }
-    // Flug: Rahmen öffnet sich über die erste Hälfte des Abschnitts
-    if (flight && !still) {
-      const r = flight.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / ((r.height - innerHeight) * 0.75)));
-      frame.style.setProperty('--k', (1 - p * p * (3 - 2 * p)).toFixed(4));
+    if (!still && par && y < h * 1.2) {
+      par.style.transform = `translate3d(0, ${(y * 0.32).toFixed(1)}px, 0)`;
+      if (heroText) heroText.style.opacity = Math.max(0, 1 - y / (h * 0.55)).toFixed(3);
     }
   };
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
   addEventListener('resize', onScroll);
-  if (still && frame) frame.style.setProperty('--k', '0');
   onScroll();
 
   /* Datum und Buchung */

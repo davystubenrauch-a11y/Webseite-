@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://www.derjohannishof.de/images/og-johannishof.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="media/film-poster.webp" media="(min-width: 1101px), (orientation: landscape)" fetchpriority="high">
-<link rel="preload" as="image" href="media/film-poster-hoch.webp" media="(max-width: 1100px) and (orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="images/aussen/pool-haus.webp" imagesrcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus-md.webp 1600w, images/aussen/pool-haus.webp 2400w" imagesizes="100vw" media="(min-width: 1101px), (orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="images/aussen/haus-pool-hoch-md.webp" imagesrcset="images/aussen/haus-pool-hoch-sm.webp 533w, images/aussen/haus-pool-hoch-md.webp 800w, images/aussen/haus-pool-hoch.webp 1066w" imagesizes="100vw" media="(max-width: 1100px) and (orientation: portrait)" fetchpriority="high">
 <link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/neu.css">
@@ -36,17 +36,20 @@
 
 <main id="inhalt">
 
-<section class="hero" id="start" aria-label="Der Johannishof aus der Luft">
+<section class="hero" id="start" aria-label="Der Johannishof">
   <div class="hero__media">
-    <video class="hero__film" muted loop playsinline preload="none" poster="media/film-poster.webp"
-      data-src-wide="media/film-1920.mp4" data-src-mid="media/film-1280.mp4" data-src-tall="media/film-hoch.mp4"
-      data-poster-tall="media/film-poster-hoch.webp" aria-hidden="true"></video>
+    <div class="hero__par">
+      <picture>
+        <source media="(max-width: 1100px) and (orientation: portrait)" srcset="images/aussen/haus-pool-hoch-sm.webp 533w, images/aussen/haus-pool-hoch-md.webp 800w, images/aussen/haus-pool-hoch.webp 1066w" sizes="100vw">
+        <img class="hero__img" src="images/aussen/pool-haus-md.webp" srcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus-md.webp 1600w, images/aussen/pool-haus.webp 2400w" sizes="100vw" alt="Das Haus mit Außentreppe, davor Pool und Liegewiese" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </div>
   <div class="hero__text">
     <h1><span class="hero__line">Der</span> <span class="hero__line">Johannishof</span></h1>
     <p class="hero__sub">Ferienhaus mit Pool und Sauna über Würzburg</p>
+    <button class="hero__film-btn" type="button" data-film hidden><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span>Film ansehen</button>
   </div>
-  <button class="hero__pause" type="button" aria-pressed="false" aria-label="Film anhalten" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
   <form class="quick" id="quick" action="https://checkout.lodgify.com/de/sven-stubenrauch-392193/544873/reservation" method="get" novalidate>
     <label class="quick__field"><span>Anreise</span><input type="date" name="arrival" required></label>
     <label class="quick__field"><span>Abreise</span><input type="date" name="departure" required></label>
@@ -96,7 +99,7 @@
 
     <h3 class="haus__sub">Das gehört dazu</h3>
     <div class="feat">
-      <a class="ph feat__tile" href="images/aussen/pool-haus.webp" style="--r:1.5" data-alt="Salzwasser-Pool, beheizt"><img src="images/aussen/pool-haus-sm.webp" srcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Salzwasser-Pool, beheizt</span></a>
+      <a class="ph feat__tile" href="images/luft/haus-terrasse.webp" style="--r:1.78" data-alt="Salzwasser-Pool, beheizt"><img src="images/luft/haus-terrasse-sm.webp" srcset="images/luft/haus-terrasse-sm.webp 1200w, images/luft/haus-terrasse.webp 2400w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Salzwasser-Pool, beheizt</span></a>
       <a class="ph feat__tile" href="images/aussen/sauna-innen.webp" style="--r:0.75" data-alt="Finnische Sauna"><img src="images/aussen/sauna-innen-sm.webp" srcset="images/aussen/sauna-innen-sm.webp 800w, images/aussen/sauna-innen.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Finnische Sauna</span></a>
       <a class="ph feat__tile" href="images/aussen/outdoor-kueche.webp" style="--r:1.5" data-alt="Outdoor-Küche"><img src="images/aussen/outdoor-kueche-sm.webp" srcset="images/aussen/outdoor-kueche-sm.webp 800w, images/aussen/outdoor-kueche.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Outdoor-Küche</span></a>
       <a class="ph feat__tile" href="images/innen/bauernstube.webp" style="--r:1.5" data-alt="Tafel für 12"><img src="images/innen/bauernstube-sm.webp" srcset="images/innen/bauernstube-sm.webp 800w, images/innen/bauernstube.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Tafel für 12</span></a>
@@ -106,13 +109,6 @@
     <ul class="chips" aria-label="Weitere Ausstattung">
       <li>WLAN</li><li>65-Zoll-TV</li><li>Klavier</li><li>Gasherd mit 6 Flammen</li><li>Trampolin</li><li>Spielturm</li><li>Fußballplatz</li><li>Carport für 2 Autos</li><li>Wallbox</li>
     </ul>
-
-    <h3 class="haus__sub">Grundrisse</h3>
-    <div class="plans">
-      <a class="plan" href="images/grundriss/erdgeschoss.webp" data-plan data-alt="Grundriss Erdgeschoss, Skizze der Gastgeber"><img src="images/grundriss/erdgeschoss-sm.webp" alt="" loading="lazy" decoding="async"><span>Erdgeschoss</span></a>
-      <a class="plan" href="images/grundriss/obergeschoss.webp" data-plan data-alt="Grundriss Obergeschoss, Skizze der Gastgeber"><img src="images/grundriss/obergeschoss-sm.webp" alt="" loading="lazy" decoding="async"><span>Obergeschoss</span></a>
-      <a class="plan" href="images/grundriss/apartment.webp" data-plan data-alt="Grundriss Apartment, Skizze der Gastgeber"><img src="images/grundriss/apartment-sm.webp" alt="" loading="lazy" decoding="async"><span>Apartment</span></a>
-    </div>
   </div>
 </section>
 
@@ -247,6 +243,11 @@
   <button class="lb__btn lb__close" type="button" data-lb="close" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="lb__btn lb__prev" type="button" data-lb="-1" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="lb__btn lb__next" type="button" data-lb="1" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+
+<dialog class="filmbox" id="filmbox" aria-label="Film: Der Johannishof aus der Luft">
+  <video class="filmbox__video" controls playsinline muted loop preload="none" data-src-wide="media/film-1920.mp4" data-src-mid="media/film-1280.mp4" data-src-tall="media/film-hoch.mp4"></video>
+  <button class="lb__btn lb__close" type="button" data-film-close aria-label="Film schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
 <script src="assets/js/neu.js" defer></script>
