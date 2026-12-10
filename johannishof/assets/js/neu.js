@@ -11,7 +11,7 @@
   /* Filme: Größe passend zum Bildschirm, nur abspielen, solange sichtbar */
   const hero = $('.hero__film');
   if (hero) {
-    const tall = matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+    const tall = matchMedia('(max-width: 1100px) and (orientation: portrait)').matches;
     if (tall) hero.poster = hero.dataset.posterTall;
     hero.dataset.src = tall ? hero.dataset.srcTall : (innerWidth * devicePixelRatio > 1600 ? hero.dataset.srcWide : hero.dataset.srcMid);
   }
@@ -32,7 +32,7 @@
         userPaused = !userPaused;
         if (userPaused) hero.pause(); else hero.play().catch(() => {});
         pauseBtn.setAttribute('aria-pressed', String(userPaused));
-        pauseBtn.textContent = userPaused ? 'Film abspielen' : 'Film anhalten';
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Film abspielen' : 'Film anhalten');
       });
     }
   }

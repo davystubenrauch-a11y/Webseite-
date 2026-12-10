@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://www.derjohannishof.de/images/og-johannishof.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="media/film-poster.webp" media="(min-width: 701px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/film-poster-hoch.webp" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/film-poster.webp" media="(min-width: 1101px), (orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="media/film-poster-hoch.webp" media="(max-width: 1100px) and (orientation: portrait)" fetchpriority="high">
 <link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/neu.css">
@@ -66,7 +66,7 @@
     <h1><span class="hero__line">Der</span> <span class="hero__line">Johannishof</span></h1>
     <p class="hero__sub">Ferienhaus mit Pool und Sauna über Würzburg</p>
   </div>
-  <button class="hero__pause" type="button" aria-pressed="false" hidden>Film anhalten</button>
+  <button class="hero__pause" type="button" aria-pressed="false" aria-label="Film anhalten" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
   <form class="quick" id="quick" action="https://checkout.lodgify.com/de/sven-stubenrauch-392193/544873/reservation" method="get" novalidate>
     <label class="quick__field"><span>Anreise</span><input type="date" name="arrival" required></label>
     <label class="quick__field"><span>Abreise</span><input type="date" name="departure" required></label>
@@ -83,12 +83,10 @@
   <div class="wrap intro__grid">
     <h2 id="h-intro">Ein fränkisches Bauernhaus auf der Nikolaushöhe. Unten liegt die Stadt, hinter dem Haus beginnen die Weinberge.</h2>
     <dl class="facts">
-      <div><dt>Gäste</dt><dd>bis 10</dd></div>
+      <div><dt>Gäste</dt><dd>10</dd></div>
       <div><dt>Schlafzimmer</dt><dd>5</dd></div>
-      <div><dt>Bäder</dt><dd>2 und Gäste-WC</dd></div>
-      <div><dt>Wohnfläche</dt><dd>rund 300 m²</dd></div>
-      <div><dt>Pool</dt><dd>Salzwasser, beheizt</dd></div>
-      <div><dt>Sauna</dt><dd>im eigenen Saunahaus</dd></div>
+      <div><dt>Bäder</dt><dd>2</dd></div>
+      <div><dt>m² Wohnfläche</dt><dd>300</dd></div>
     </dl>
   </div>
 </section>
@@ -154,60 +152,40 @@
 
 <section class="haus" id="haus" aria-labelledby="h-haus">
   <div class="wrap">
-    <h2 id="h-haus">Das Haus im Überblick</h2>
-    <div class="haus__grid">
-      <div class="haus__col">
-        <h3>Haupthaus, bis 6 Gäste</h3>
-        <dl class="list">
-          <div><dt>Schlafzimmer 1</dt><dd>Kingsize-Bett</dd></div>
-          <div><dt>Schlafzimmer 2</dt><dd>Kingsize-Bett</dd></div>
-          <div><dt>Schlafzimmer 3</dt><dd>zwei Einzelbetten, Sekretär</dd></div>
-          <div><dt>Durchgangszimmer</dt><dd>Schlafcouch 90 × 200 cm, Schreibtisch</dd></div>
-          <div><dt>Bad</dt><dd>Doppelwaschbecken, Wanne, Walk-in-Dusche</dd></div>
-          <div><dt>Gäste-WC</dt><dd>im Erdgeschoss</dd></div>
-        </dl>
-        <h3>Apartment, 4 weitere Gäste</h3>
-        <dl class="list">
-          <div><dt>Schlafzimmer 4 und 5</dt><dd>je ein Doppelbett</dd></div>
-          <div><dt>Bad</dt><dd>Badewanne und Dusche</dd></div>
-          <div><dt>Eingang</dt><dd>eigener, über die Außentreppe</dd></div>
-        </dl>
-        <p class="haus__plans">Grundrisse:
-          <a href="images/grundriss/erdgeschoss.webp" data-plan data-alt="Grundriss Erdgeschoss, Skizze der Gastgeber">Erdgeschoss</a>,
-          <a href="images/grundriss/obergeschoss.webp" data-plan data-alt="Grundriss Obergeschoss, Skizze der Gastgeber">Obergeschoss</a>,
-          <a href="images/grundriss/apartment.webp" data-plan data-alt="Grundriss Apartment, Skizze der Gastgeber">Apartment</a></p>
-      </div>
-      <div class="haus__col">
-        <h3>Im Haus</h3>
-        <ul class="ticks">
-          <li>Große Stube mit Tisch für 12</li>
-          <li>Gute Stube mit Kachelofen</li>
-          <li>Wohnzimmer mit 65-Zoll-TV und Klavier</li>
-          <li>Küche mit Kochinsel und 6-flammigem Gasherd</li>
-          <li>Kinderspielzimmer</li>
-          <li>WLAN</li>
-        </ul>
-        <h3>Draußen</h3>
-        <ul class="ticks">
-          <li>Salzwasser-Pool, Mitte April bis Ende Oktober beheizt</li>
-          <li>Finnische Sauna im Saunahaus</li>
-          <li>Terrasse und Lounge</li>
-          <li>Outdoor-Küche mit Gas- und Weber-Grill</li>
-          <li>Trampolin, Spielturm, Fußballplatz</li>
-          <li>Carport für 2 Autos, Wallbox gegen Gebühr</li>
-        </ul>
-      </div>
-      <div class="haus__col">
-        <h3>Dazubuchen</h3>
-        <p>Der Gewölbekeller mit Holzfass und langer Tafel, für Weinproben und lange Abende: 150 € für einen Abend, 250 € für zwei.</p>
-        <h3>Hausregeln</h3>
-        <ul class="ticks">
-          <li>Check-in ab 16 Uhr, Check-out bis 11 Uhr</li>
-          <li>Keine Haustiere</li>
-          <li>Nichtraucherhaus</li>
-          <li>Besuch bitte vorher anmelden, bis 22 Uhr</li>
-        </ul>
-      </div>
+    <header class="haus__head">
+      <h2 id="h-haus">Das Haus im Überblick</h2>
+      <p>Das Haupthaus ist für 6 Gäste. Ab 7 Gästen kommt das Apartment unter dem Dach mit eigenem Eingang dazu.</p>
+    </header>
+
+    <h3 class="haus__sub">Schlafen</h3>
+    <ul class="beds">
+      <li class="bed"><svg class="bed__ico" viewBox="0 0 64 72" aria-hidden="true"><rect x="6" y="8" width="52" height="58" rx="3"/><rect x="11" y="13" width="19" height="10" rx="3"/><rect x="34" y="13" width="19" height="10" rx="3"/><path d="M6 30h52"/><path d="M6 36h52" opacity=".5"/></svg><strong>Schlafzimmer 1</strong><span>Kingsize-Bett</span></li>
+      <li class="bed"><svg class="bed__ico" viewBox="0 0 64 72" aria-hidden="true"><rect x="6" y="8" width="52" height="58" rx="3"/><rect x="11" y="13" width="19" height="10" rx="3"/><rect x="34" y="13" width="19" height="10" rx="3"/><path d="M6 30h52"/><path d="M6 36h52" opacity=".5"/></svg><strong>Schlafzimmer 2</strong><span>Kingsize-Bett</span></li>
+      <li class="bed"><svg class="bed__ico" viewBox="0 0 64 72" aria-hidden="true"><rect x="5" y="10" width="24" height="54" rx="3"/><rect x="35" y="10" width="24" height="54" rx="3"/><rect x="9" y="15" width="16" height="9" rx="3"/><rect x="39" y="15" width="16" height="9" rx="3"/><path d="M5 31h24M35 31h24"/></svg><strong>Schlafzimmer 3</strong><span>2 Einzelbetten</span></li>
+      <li class="bed"><svg class="bed__ico" viewBox="0 0 64 72" aria-hidden="true"><rect x="8" y="22" width="48" height="34" rx="4"/><path d="M8 32h48"/><rect x="4" y="26" width="6" height="26" rx="3"/><rect x="54" y="26" width="6" height="26" rx="3"/><path d="M26 32v24M38 32v24" opacity=".5"/></svg><strong>Durchgangszimmer</strong><span>Schlafcouch</span></li>
+      <li class="bed"><svg class="bed__ico" viewBox="0 0 64 72" aria-hidden="true"><rect x="10" y="10" width="44" height="54" rx="3"/><rect x="14" y="15" width="16" height="9" rx="3"/><rect x="34" y="15" width="16" height="9" rx="3"/><path d="M10 31h44"/></svg><strong>Schlafzimmer 4</strong><span>Doppelbett</span><span class="bed__tag">Apartment</span></li>
+      <li class="bed"><svg class="bed__ico" viewBox="0 0 64 72" aria-hidden="true"><rect x="10" y="10" width="44" height="54" rx="3"/><rect x="14" y="15" width="16" height="9" rx="3"/><rect x="34" y="15" width="16" height="9" rx="3"/><path d="M10 31h44"/></svg><strong>Schlafzimmer 5</strong><span>Doppelbett</span><span class="bed__tag">Apartment</span></li>
+    </ul>
+    <p class="haus__note">2 Bäder mit Wanne und Dusche, dazu ein Gäste-WC. Bettwäsche und Handtücher sind dabei.</p>
+
+    <h3 class="haus__sub">Das gehört dazu</h3>
+    <div class="feat">
+      <a class="ph feat__tile" href="images/aussen/pool-haus.webp" style="--r:1.5" data-alt="Salzwasser-Pool, beheizt"><img src="images/aussen/pool-haus-sm.webp" srcset="images/aussen/pool-haus-sm.webp 800w, images/aussen/pool-haus.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Salzwasser-Pool, beheizt</span></a>
+      <a class="ph feat__tile" href="images/aussen/sauna-innen.webp" style="--r:0.75" data-alt="Finnische Sauna"><img src="images/aussen/sauna-innen-sm.webp" srcset="images/aussen/sauna-innen-sm.webp 800w, images/aussen/sauna-innen.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Finnische Sauna</span></a>
+      <a class="ph feat__tile" href="images/aussen/outdoor-kueche.webp" style="--r:1.5" data-alt="Outdoor-Küche"><img src="images/aussen/outdoor-kueche-sm.webp" srcset="images/aussen/outdoor-kueche-sm.webp 800w, images/aussen/outdoor-kueche.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Outdoor-Küche</span></a>
+      <a class="ph feat__tile" href="images/innen/bauernstube.webp" style="--r:1.5" data-alt="Tafel für 12"><img src="images/innen/bauernstube-sm.webp" srcset="images/innen/bauernstube-sm.webp 800w, images/innen/bauernstube.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Tafel für 12</span></a>
+      <a class="ph feat__tile" href="images/innen/gute-stube-2.webp" style="--r:1.333" data-alt="Kachelofen"><img src="images/innen/gute-stube-2-sm.webp" srcset="images/innen/gute-stube-2-sm.webp 800w, images/innen/gute-stube-2.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Kachelofen</span></a>
+      <a class="ph feat__tile" href="images/innen/spielzimmer.webp" style="--r:0.667" data-alt="Spielzimmer"><img src="images/innen/spielzimmer-sm.webp" srcset="images/innen/spielzimmer-sm.webp 800w, images/innen/spielzimmer.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" alt="" loading="lazy" decoding="async"><span class="feat__label">Spielzimmer</span></a>
+    </div>
+    <ul class="chips" aria-label="Weitere Ausstattung">
+      <li>WLAN</li><li>65-Zoll-TV</li><li>Klavier</li><li>Gasherd mit 6 Flammen</li><li>Trampolin</li><li>Spielturm</li><li>Fußballplatz</li><li>Carport für 2 Autos</li><li>Wallbox</li>
+    </ul>
+
+    <h3 class="haus__sub">Grundrisse</h3>
+    <div class="plans">
+      <a class="plan" href="images/grundriss/erdgeschoss.webp" data-plan data-alt="Grundriss Erdgeschoss, Skizze der Gastgeber"><img src="images/grundriss/erdgeschoss-sm.webp" alt="" loading="lazy" decoding="async"><span>Erdgeschoss</span></a>
+      <a class="plan" href="images/grundriss/obergeschoss.webp" data-plan data-alt="Grundriss Obergeschoss, Skizze der Gastgeber"><img src="images/grundriss/obergeschoss-sm.webp" alt="" loading="lazy" decoding="async"><span>Obergeschoss</span></a>
+      <a class="plan" href="images/grundriss/apartment.webp" data-plan data-alt="Grundriss Apartment, Skizze der Gastgeber"><img src="images/grundriss/apartment-sm.webp" alt="" loading="lazy" decoding="async"><span>Apartment</span></a>
     </div>
   </div>
 </section>
@@ -284,17 +262,20 @@
       </form>
     </div>
     <div class="buchen__facts">
-      <dl class="list list--price">
-        <div><dt>Haupthaus, bis 6 Gäste</dt><dd>389 bis 529 € pro Nacht</dd></div>
-        <div><dt>Apartment, ab 7 Gästen</dt><dd>249 bis 299 € pro Nacht</dd></div>
-        <div><dt>Endreinigung</dt><dd>269 €, Apartment 100 €</dd></div>
-        <div><dt>Mindestaufenthalt</dt><dd>3 Nächte, Juli und August 4</dd></div>
-        <div><dt>Inklusive</dt><dd>Strom, Heizung, Wasser, Bettwäsche, Handtücher</dd></div>
-        <div><dt>Anzahlung</dt><dd>50 % nach Bestätigung</dd></div>
-        <div><dt>Kaution</dt><dd>300 €, zurück nach der Übergabe</dd></div>
-        <div><dt>Stornieren</dt><dd>bis 14 Tage vorher kostenlos</dd></div>
-      </dl>
-      <p class="note">Beispiel: 4 Nächte im Haupthaus kosten 1.825 bis 2.385 €, mit Endreinigung. <a href="agb">Geschäftsbedingungen</a></p>
+      <div class="prices">
+        <div><span>Haupthaus, bis 6 Gäste</span><strong>ab 389 €</strong><span>pro Nacht</span></div>
+        <div><span>Apartment, ab 7 Gästen</span><strong>ab 249 €</strong><span>pro Nacht</span></div>
+      </div>
+      <ul class="terms">
+        <li>Mindestens 3 Nächte, im Juli und August 4</li>
+        <li>Endreinigung 269 €, Apartment 100 €</li>
+        <li>Anreise ab 16 Uhr, Abreise bis 11 Uhr</li>
+        <li>Bis 14 Tage vorher kostenlos stornieren</li>
+        <li>Strom, Heizung, Bettwäsche und Handtücher inklusive</li>
+        <li>Weinkeller dazubuchen: 150 € für einen Abend</li>
+        <li>Keine Haustiere, Nichtraucherhaus</li>
+      </ul>
+      <p class="note">Beispiel: 4 Nächte im Haupthaus kosten mit Endreinigung 1.825 bis 2.385 €. <a href="agb">Geschäftsbedingungen</a></p>
     </div>
   </div>
   <div class="wrap hosts">
