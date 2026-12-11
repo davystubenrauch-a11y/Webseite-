@@ -232,20 +232,30 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .lage__fine { margin: 14px 0 0; font-size: .85rem; color: var(--text-2); }
 @media (max-width: 960px) {
   .lage__stage { display: block; min-height: 0; }
-  .lage__imgs { position: relative; height: 64svh; min-height: 380px; }
-  .lage__imgs::after { background: linear-gradient(0deg, rgba(20, 28, 23, .75) 0%, rgba(20, 28, 23, 0) 50%); }
+  .lage__imgs { position: relative; height: 60svh; min-height: 360px; }
+  .lage__imgs::after { background: linear-gradient(0deg, rgba(20, 28, 23, .8) 0%, rgba(20, 28, 23, 0) 45%); }
   .lage__img { object-position: 70% 66%; }
-  .lage__over, .lage--r .lage__over { grid-template-columns: 1fr; gap: 24px; padding-top: 0; margin-top: -210px; }
-  .lage__over.is-fading { opacity: 1; }
-  .lage__card, .lage--r .lage__card { max-width: 560px; order: 0; }
   .lage__img[data-side="r"] { object-position: 42% 60%; }
-  .lage__title { text-align: left; align-items: flex-start; display: block; }
-  .lage__title .lage__thumbs { justify-content: flex-start; }
+  .lage__over, .lage--r .lage__over { display: block; padding-top: 0; padding-bottom: clamp(48px, 8vw, 80px); }
+  .lage__over.is-fading { opacity: 1; }
+  .lage__title, .lage--r .lage__title { display: block; text-align: left; }
+  /* Titel liegt unten auf dem Foto, alles andere darunter auf Tanne */
+  .lage h2 { position: relative; margin: calc(-.88em - 24px) 0 24px; }
+  .lage__thumbs, .lage__title .lage__thumbs, .lage--r .lage__title .lage__thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-top: 22px; }
+  .lage__thumb { width: auto; }
+  .lage__thumb span { font-size: .85rem; }
+  .lage__card, .lage--r .lage__card { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; grid-template-areas: "lead facts" "addr facts" "btn facts" "fine facts"; align-content: start; }
+  .lage__lead { grid-area: lead; }
+  .lage__facts { grid-area: facts; margin: 0; }
+  .lage__addr { grid-area: addr; }
+  .lage__card .btn { grid-area: btn; }
+  .lage__fine { grid-area: fine; }
 }
-@media (max-width: 600px) {
-  .lage__over { margin-top: -190px; }
-  .lage__thumb { width: calc((100% - 20px) / 3); }
-  .lage__card { padding: 24px 20px 22px; }
+@media (max-width: 640px) {
+  .lage__card, .lage--r .lage__card { display: block; padding: 24px 20px 22px; }
+  .lage__facts { margin: 0 0 20px; }
+  .lage__thumbs, .lage__title .lage__thumbs, .lage--r .lage__title .lage__thumbs { gap: 8px; }
+  .lage__thumb span { font-size: .78rem; margin-top: 6px; }
 }
 /* Lage: Was ist in der Nähe? */
 .near { background: var(--tanne); color: var(--creme); padding: clamp(64px, 8vw, 120px) 0; }
