@@ -211,32 +211,26 @@
 </section>
 
 <section class="lage" id="lage" aria-labelledby="h-lage">
-  <div class="lage__pano">
-    <img src="images/aussen/ausblick-garten-sm.webp" srcset="images/aussen/ausblick-garten-sm.webp 800w, images/aussen/ausblick-garten.webp 2400w" sizes="100vw" alt="Blick vom Garten über Würzburg" loading="lazy" decoding="async">
-    <div class="wrap lage__panotxt">
-      <h2 id="h-lage">Über der Stadt</h2>
-      <p>Blick vom Garten über Würzburg</p>
+  <div class="lage__stage">
+    <div class="lage__imgs"><img class="lage__img is-on" src="images/aussen/ausblick-garten-sm.webp" srcset="images/aussen/ausblick-garten-sm.webp 800w, images/aussen/ausblick-garten.webp 2400w" sizes="100vw" alt="Blick vom Garten über Würzburg" loading="lazy" decoding="async"><img class="lage__img" src="images/umgebung/ausblick-wuerzburg-sm.webp" srcset="images/umgebung/ausblick-wuerzburg-sm.webp 800w, images/umgebung/ausblick-wuerzburg.webp 1600w" sizes="100vw" alt="Blick vom Weg am Haus über das Maintal" loading="lazy" decoding="async"><img class="lage__img" src="images/luft/pool-stadt-sm.webp" srcset="images/luft/pool-stadt-sm.webp 800w, images/luft/pool-stadt.webp 2400w" sizes="100vw" alt="Haus und Pool, dahinter die Stadt" loading="lazy" decoding="async"></div>
+    <div class="wrap lage__over">
+      <div class="lage__title">
+        <h2 id="h-lage">Über der Stadt</h2>
+        <div class="lage__thumbs" role="group" aria-label="Ausblick wählen"><button type="button" class="lage__thumb is-on" data-view="0" aria-pressed="true"><img src="images/aussen/ausblick-garten-sm.webp" alt="" loading="lazy" decoding="async"><span>Vom Garten</span></button><button type="button" class="lage__thumb" data-view="1" aria-pressed="false"><img src="images/umgebung/ausblick-wuerzburg-sm.webp" alt="" loading="lazy" decoding="async"><span>Vom Weg</span></button><button type="button" class="lage__thumb" data-view="2" aria-pressed="false"><img src="images/luft/pool-stadt-sm.webp" alt="" loading="lazy" decoding="async"><span>Von oben</span></button></div>
+      </div>
+      <div class="lage__card">
+        <p class="lage__lead">Ruhig am Südosthang des Nikolausbergs, ringsum Wiesen, Wald und Weinberge. Die Altstadt liegt zwei Kilometer weiter unten am Main.</p>
+        <ul class="lage__facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l4-3 4 3v11M13 21v-7h6v7M9 21v-4"/><path d="M9 7V3"/></svg><span>Altstadt</span><strong>ca. 10 Min.</strong></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 21l1.5-4M15 21l-1.5-4"/></svg><span>Hauptbahnhof</span><strong>ca. 15 Min.</strong></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 11h14M8 18v3M16 18v3"/></svg><span>Bus, Haltestelle vor Ort</span><strong>Linie 35</strong></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 9v11M19 9v11"/><path d="M8 17v-3l1.5-3h5L16 14v3zM8 17v1.5M16 17v1.5"/></svg><span>Carport mit Wallbox</span><strong>2 Plätze</strong></li>
+        </ul>
+        <address class="lage__addr">Oberer Steinbachweg 1b, 97082 Würzburg</address>
+        <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oberer+Steinbachweg+1b,+97082+W%C3%BCrzburg" target="_blank" rel="noopener">Route planen</a>
+        <p class="lage__fine">Minuten mit Auto oder Taxi. Direkt nebenan: Kneipp-Garten, Wiesen und Waldwege.</p>
+      </div>
     </div>
-  </div>
-  <div class="wrap lage__head">
-    <div class="lage__intro">
-      <p class="lage__lead">Ruhig am Südosthang des Nikolausbergs, ringsum Wiesen, Wald und Weinberge. Die Altstadt liegt gut zwei Kilometer weiter unten am Main.</p>
-      <p class="lage__sub">Die Straße ist verkehrsberuhigt. Wer abends in die Stadt möchte, ist mit dem Taxi in zehn Minuten am Main.</p>
-      <address class="lage__addr">Oberer Steinbachweg 1b, 97082 Würzburg</address>
-      <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oberer+Steinbachweg+1b,+97082+W%C3%BCrzburg" target="_blank" rel="noopener">Route planen</a>
-    </div>
-    <div class="lage__views">
-      <a class="ph lage__view" href="images/luft/pool-stadt.webp" data-alt="Haus und Pool, dahinter die Stadt"><img src="images/luft/pool-stadt-sm.webp" srcset="images/luft/pool-stadt-sm.webp 800w, images/luft/pool-stadt.webp 2400w" sizes="(min-width: 900px) 25vw, 50vw" alt="Haus und Pool, dahinter die Stadt" loading="lazy" decoding="async"><span class="lage__tag">Haus und Pool, dahinter die Stadt</span></a>
-      <a class="ph lage__view" href="images/umgebung/ausblick-wuerzburg.webp" data-alt="Blick vom Weg am Haus"><img src="images/umgebung/ausblick-wuerzburg-sm.webp" srcset="images/umgebung/ausblick-wuerzburg-sm.webp 800w, images/umgebung/ausblick-wuerzburg.webp 1600w" sizes="(min-width: 900px) 25vw, 50vw" alt="Blick vom Weg am Haus" loading="lazy" decoding="async"><span class="lage__tag">Blick vom Weg am Haus</span></a>
-    </div>
-  </div>
-  <div class="wrap">
-    <ul class="lage__facts">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 11h14M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r=".6"/><circle cx="15.5" cy="14.5" r=".6"/></svg><strong>Linie 35</strong><span>Bus, Haltestelle Oberer Steinbachweg</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="13.5" r=".6"/><circle cx="14.5" cy="13.5" r=".6"/></svg><strong>15 Min.</strong><span>zum Hauptbahnhof mit Auto oder Taxi</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 9v11M19 9v11"/><path d="M8 17v-3l1.5-3h5L16 14v3zM8 17v1.5M16 17v1.5"/></svg><strong>2 Stellplätze</strong><span>Carport mit Wallbox</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-6M12 15l-5-1 3-3-2-1 4-6 4 6-2 1 3 3z"/></svg><strong>Nebenan</strong><span>Kneipp-Garten, Wiesen und Waldwege</span></li>
-    </ul>
   </div>
   <div class="near">
     <div class="wrap">

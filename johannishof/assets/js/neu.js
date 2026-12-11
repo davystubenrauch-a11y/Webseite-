@@ -233,4 +233,11 @@
     pins.forEach((p) => p.addEventListener('mouseenter', () => on(p.dataset.n)));
     $('.near__layout').addEventListener('mouseleave', () => on(null));
   }
+  /* Lage: Ausblick umschalten */
+  const lageImgs = $$('.lage__img'), lageThumbs = $$('.lage__thumb');
+  lageThumbs.forEach((t) => t.addEventListener('click', () => {
+    const i = +t.dataset.view;
+    lageImgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+    lageThumbs.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
+  }));
 })();
