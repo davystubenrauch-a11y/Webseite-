@@ -93,6 +93,9 @@ ld = re.search(r'<script type="application/ld\+json">.*?</script>', index, re.S)
 faq = re.findall(r'<details><summary>.*?</details>', index, re.S)
 
 tpl = (Path(__file__).parent / 'template.html').read_text()
+from lage import build as build_map
+msvg, mtabs, mpanels, _ = build_map()
+tpl = tpl.replace('{{MAPSVG}}', msvg).replace('{{MAPTABS}}', mtabs).replace('{{MAPPANELS}}', mpanels)
 html = (tpl.replace('{{LD}}', ld)
            .replace('{{DRAUSSEN}}', chapter(*CHAPTERS[0]))
            .replace('{{INNEN}}', '\n\n'.join(chapter(*c) for c in CHAPTERS[1:]))
