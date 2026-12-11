@@ -86,45 +86,6 @@
     $$('.mosaic .ph, .chap__cover').forEach((el) => el.classList.add('is-in'));
   }
 
-  /* Lage-Karte: Reiter wählen eine Gruppe, ein Ziel zeichnet den Weg vom Haus */
-  const map = $('[data-map]');
-  if (map) {
-    const route = $('.map__route', map), home = $('.map__home', map);
-    const hm = /translate\(([\d.]+),([\d.]+)\)/.exec(home.getAttribute('transform'));
-    const hx = +hm[1], hy = +hm[2];
-    const pts = $$('.map__pt', map), items = $$('.map__item', map), tabs = $$('.map__tab', map);
-    const pick = (btn) => {
-      items.forEach((b) => b.classList.toggle('is-on', b === btn));
-      pts.forEach((p) => p.classList.toggle('is-on', p.dataset.id === btn.dataset.id));
-      const x = +btn.dataset.x, y = +btn.dataset.y;
-      const mx = (hx + x) / 2 + (y - hy) * 0.18, my = (hy + y) / 2 - (x - hx) * 0.18;
-      route.setAttribute('d', `M${hx},${hy} Q${mx.toFixed(1)},${my.toFixed(1)} ${x},${y}`);
-      route.style.setProperty('--len', route.getTotalLength().toFixed(0));
-      route.classList.toggle('is-draw', false);
-      void route.getBoundingClientRect();
-      route.classList.toggle('is-draw', true);
-    };
-    const show = (gid) => {
-      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.tab === gid)));
-      $$('.map__panel', map).forEach((p) => p.toggleAttribute('data-off', p.dataset.panel !== gid));
-      pts.forEach((p) => p.classList.toggle('is-group', p.dataset.g === gid));
-      pick($(`.map__panel[data-panel="${gid}"] .map__item`, map));
-    };
-    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab)));
-    items.forEach((b) => {
-      b.addEventListener('click', () => pick(b));
-      b.addEventListener('mouseenter', () => pick(b));
-      b.addEventListener('focus', () => pick(b));
-    });
-    pts.forEach((p) => p.addEventListener('click', () => {
-      const b = $(`.map__item[data-id="${p.dataset.id}"]`, map);
-      const panel = b.closest('.map__panel');
-      if (panel.hasAttribute('data-off')) show(panel.dataset.panel);
-      pick(b);
-    }));
-    show(tabs[0].dataset.tab);
-  }
-
   /* Datum und Buchung */
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const parse = (v) => (v ? new Date(v + 'T12:00:00') : null);
