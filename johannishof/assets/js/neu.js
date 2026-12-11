@@ -212,4 +212,25 @@
     lb.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); x0 = null; });
     lb.addEventListener('close', () => { img.removeAttribute('src'); });
   }
+  /* Karte „Was ist in der Nähe?“: Zeile und Punkt hervorheben */
+  const nmap = $('.nmap');
+  if (nmap) {
+    const rows = $$('.near__row'), pins = $$('.nmap__pin');
+    const on = (n) => {
+      rows.forEach((r) => r.classList.toggle('is-on', r.dataset.n === n));
+      pins.forEach((p) => p.classList.toggle('is-on', p.dataset.n === n));
+    };
+    rows.forEach((r) => {
+      r.tabIndex = 0;
+      r.addEventListener('mouseenter', () => on(r.dataset.n));
+      r.addEventListener('focus', () => on(r.dataset.n));
+      r.addEventListener('click', () => {
+        on(r.dataset.n);
+        const b = nmap.getBoundingClientRect();
+        if (b.bottom < 80 || b.top > innerHeight) nmap.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+    pins.forEach((p) => p.addEventListener('mouseenter', () => on(p.dataset.n)));
+    $('.near__layout').addEventListener('mouseleave', () => on(null));
+  }
 })();
