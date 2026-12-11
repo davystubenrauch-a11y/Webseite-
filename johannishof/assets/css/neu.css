@@ -165,9 +165,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .feat { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: repeat(2, clamp(200px, 22vw, 320px)); gap: var(--tile); }
 .feat__tile { aspect-ratio: auto; cursor: zoom-in; background: var(--moos); }
 .feat__tile:first-child { grid-row: span 2; }
-.feat__tile:first-child img { object-position: 50% 62%; }
+.feat__tile:first-child img { object-position: 74% 84%; }
 .feat__tile--sauna img { object-position: 58% 45%; }
-.feat__tile--ofen img { object-position: 0% 50%; }
+.feat__tile--ofen img { object-position: 50% 38%; }
 .feat__tile:nth-child(6) { display: none; }
 .feat__tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18, 26, 21, .72), rgba(18, 26, 21, 0) 48%); }
 .feat__label { position: absolute; left: 20px; bottom: 16px; right: 20px; z-index: 1; font: 400 clamp(1.25rem, 1.9vw, 1.7rem)/1.15 var(--display); color: var(--creme); }
