@@ -200,7 +200,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .lage__imgs, .lage__img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lage__img { object-fit: cover; object-position: 50% 62%; opacity: 0; transition: opacity 1s var(--ease), transform 6s var(--ease); transform: scale(1.04); }
 .lage__img.is-on { opacity: 1; transform: scale(1); }
-.lage__imgs::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 28, 23, .72) 0%, rgba(20, 28, 23, .2) 35%, rgba(20, 28, 23, 0) 55%); pointer-events: none; }
+.lage__imgs::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 28, 23, .72) 0%, rgba(20, 28, 23, .2) 35%, rgba(20, 28, 23, 0) 55%), linear-gradient(180deg, rgba(20, 28, 23, .35) 0%, rgba(20, 28, 23, 0) 30%); pointer-events: none; }
 .lage__over { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 48px; align-items: end; padding-top: 120px; padding-bottom: clamp(32px, 5vw, 64px); }
 .lage h2 { font-size: clamp(3.4rem, 8.5vw, 8.5rem); line-height: .88; letter-spacing: -.03em; color: #fbf7ef; text-shadow: 0 2px 40px rgba(10, 16, 12, .3); margin-bottom: 28px; }
 .lage__thumbs { display: flex; gap: 10px; }
@@ -213,6 +213,13 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .lage__thumb:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .lage__title { text-align: right; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
 .lage__title .lage__thumbs { justify-content: flex-end; }
+.lage__over { transition: opacity .3s ease; }
+.lage__over.is-fading { opacity: 0; }
+.lage--r .lage__over { grid-template-columns: minmax(0, 1fr) 420px; }
+.lage--r .lage__card { order: 1; }
+.lage--r .lage__title { text-align: left; align-items: flex-start; }
+.lage--r .lage__title .lage__thumbs { justify-content: flex-start; }
+.lage__img[data-side="r"] { object-position: 50% 58%; }
 .lage__card { order: -1; background: var(--papier); color: var(--tanne); border-radius: 4px; padding: 30px 30px 26px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .55); }
 .lage__lead { font: 400 1.35rem/1.3 var(--display); margin: 0 0 20px; }
 .lage__facts { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid var(--line); }
@@ -228,8 +235,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   .lage__imgs { position: relative; height: 64svh; min-height: 380px; }
   .lage__imgs::after { background: linear-gradient(0deg, rgba(20, 28, 23, .75) 0%, rgba(20, 28, 23, 0) 50%); }
   .lage__img { object-position: 70% 66%; }
-  .lage__over { grid-template-columns: 1fr; gap: 24px; padding-top: 0; margin-top: -210px; }
-  .lage__card { max-width: 560px; order: 0; }
+  .lage__over, .lage--r .lage__over { grid-template-columns: 1fr; gap: 24px; padding-top: 0; margin-top: -210px; }
+  .lage__over.is-fading { opacity: 1; }
+  .lage__card, .lage--r .lage__card { max-width: 560px; order: 0; }
+  .lage__img[data-side="r"] { object-position: 42% 60%; }
   .lage__title { text-align: left; align-items: flex-start; display: block; }
   .lage__title .lage__thumbs { justify-content: flex-start; }
 }

@@ -233,11 +233,16 @@
     pins.forEach((p) => p.addEventListener('mouseenter', () => on(p.dataset.n)));
     $('.near__layout').addEventListener('mouseleave', () => on(null));
   }
-  /* Lage: Ausblick umschalten */
+  /* Lage: Ansicht umschalten; die Infokarte weicht dem Haus aus */
+  const lageSec = $('.lage'), lageOver = $('.lage__over');
   const lageImgs = $$('.lage__img'), lageThumbs = $$('.lage__thumb');
   lageThumbs.forEach((t) => t.addEventListener('click', () => {
-    const i = +t.dataset.view;
+    const i = +t.dataset.view, side = lageImgs[i].dataset.side;
     lageImgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
     lageThumbs.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
+    if (lageSec.classList.contains('lage--r') === (side === 'r')) return;
+    const flip = () => { lageSec.classList.toggle('lage--r', side === 'r'); lageOver.classList.toggle('is-fading', false); };
+    if (still || innerWidth <= 960) { flip(); return; }
+    lageOver.classList.toggle('is-fading', true); setTimeout(flip, 300);
   }));
 })();
