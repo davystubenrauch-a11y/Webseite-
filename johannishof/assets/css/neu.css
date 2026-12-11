@@ -195,15 +195,25 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .no-js .voices blockquote + blockquote { margin-top: 40px; }
 
 /* Lage */
-.lage { padding-bottom: 0; }
-.lage__img { display: block; aspect-ratio: auto; max-height: 90vh; }
-.lage__img img { aspect-ratio: 16 / 9; max-height: 90vh; }
-.lage__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding-top: clamp(56px, 7vw, 100px); padding-bottom: clamp(40px, 5vw, 64px); }
-.lage h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); margin-bottom: 22px; }
-.lage__grid p { max-width: 52ch; color: var(--text-2); margin-bottom: 8px; }
-.list--walk { border-top: 1px solid var(--tanne); }
+.chap.lage { padding-bottom: 0; }
+.lage__cover img { object-position: 50% 60%; }
+.lage__body { position: relative; z-index: 1; background: var(--papier); box-shadow: 0 -30px 60px rgba(10, 16, 12, .18); }
+.lage__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
+.lage__lead { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.25 var(--display); color: var(--tanne); max-width: 26ch; margin: 0 0 32px; }
+.lage__addr { font-style: normal; font-size: 1.05rem; line-height: 1.5; color: var(--text-2); margin-bottom: 20px; padding-left: 16px; border-left: 2px solid var(--gold); }
+.lage__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--tanne); }
+.lage__facts li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; padding: 26px 20px 26px 0; border-bottom: 1px solid var(--line); }
+.lage__facts li:nth-child(odd) { border-right: 1px solid var(--line); }
+.lage__facts li:nth-child(even) { padding-left: 24px; }
+.lage__facts svg { width: 32px; height: 32px; color: var(--gold); grid-row: span 2; margin-top: 2px; }
+.lage__facts strong { font: 400 clamp(1.6rem, 2.2vw, 2rem)/1.1 var(--display); color: var(--tanne); }
+.lage__facts span { font-size: .95rem; color: var(--text-2); margin-top: 4px; }
+@media (max-width: 600px) {
+  .lage__facts { grid-template-columns: 1fr; }
+  .lage__facts li, .lage__facts li:nth-child(even) { padding: 20px 0; border-right: 0; }
+}
 /* Lage: Was ist in der Nähe? */
-.near { background: var(--tanne); color: var(--creme); padding: clamp(64px, 8vw, 120px) 0; margin-top: clamp(24px, 4vw, 56px); }
+.near { background: var(--tanne); color: var(--creme); padding: clamp(64px, 8vw, 120px) 0; }
 .near__title { font-size: clamp(2.4rem, 4.6vw, 4.2rem); color: #fbf7ef; margin-bottom: clamp(32px, 4vw, 56px); }
 .near__group + .near__group { margin-top: clamp(48px, 6vw, 80px); }
 .near__h { display: flex; align-items: center; gap: 12px; font: 400 clamp(1.4rem, 2vw, 1.8rem)/1.1 var(--display); color: #fbf7ef; padding-bottom: 16px; border-bottom: 1px solid rgba(239, 232, 220, .25); }
@@ -386,7 +396,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   .list div { flex-direction: column; gap: 2px; }
   .list dd { text-align: left; }
   .book { grid-template-columns: 1fr; }
-  .lage__img img { aspect-ratio: 4 / 3; }
   .dock { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--papier); color: var(--tanne); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .35s var(--ease); }
   .dock.is-on { transform: none; }
   .dock .btn { min-height: 46px; padding: 0 18px; }
