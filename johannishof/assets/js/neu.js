@@ -28,30 +28,35 @@
   /* Kopfzeile wird nach dem Startbild fest, Handy-Leiste erscheint, Startbild gleitet langsamer */
   const top = $('[data-top]'), dock = $('.dock'), heroSec = $('.hero'), par = $('.hero__par'), heroText = $('.hero__text'), heroMedia = $('.hero__media');
   let onScrollFx;
+  /* Maße nur bei Größenänderung messen, nicht bei jedem Scroll-Schritt */
+  let heroH = 600, mediaH = 600, vh = innerHeight;
+  const measure = () => { vh = innerHeight; heroH = heroSec ? heroSec.offsetHeight : 600; mediaH = heroMedia ? heroMedia.offsetHeight : heroH; };
+  measure();
+  addEventListener('load', measure);
+  const buchenEl = $('#buchen');
   const onScroll = () => {
-    const y = scrollY, h = heroSec ? heroSec.offsetHeight : 600;
-    const mh = heroMedia ? heroMedia.offsetHeight : h;
-    top.classList.toggle('is-solid', y > Math.min(h, mh) - 80);
-    if (dock) {
-      const b = $('#buchen').getBoundingClientRect();
-      dock.classList.toggle('is-on', y > h && !(b.top < innerHeight && b.bottom > 0));
-    }
-    if (!still && par && y < h * 1.2) {
+    const y = scrollY;
+    const b = dock && buchenEl ? buchenEl.getBoundingClientRect() : null;   // erst alles lesen …
+    top.classList.toggle('is-solid', y > Math.min(heroH, mediaH) - 80);     // … dann schreiben
+    if (dock) dock.classList.toggle('is-on', y > heroH && !(b.top < vh && b.bottom > 0));
+    if (!still && par && y < heroH * 1.2) {
       par.style.transform = `translate3d(0, ${(y * 0.32).toFixed(1)}px, 0)`;
-      if (heroText) heroText.style.opacity = Math.max(0, 1 - y / (h * 0.55)).toFixed(3);
+      if (heroText) heroText.style.opacity = Math.max(0, 1 - y / (heroH * 0.55)).toFixed(3);
     }
   };
   /* Kapitel-Auftakt: Bild zoomt beim Hereinkommen zurück und dunkelt ab, sobald die Fotos darüber gleiten */
   const covers = $$('.chap__cover');
   const coverFx = () => {
-    const vh = innerHeight;
-    covers.forEach((c) => {
-      const sec = c.parentElement, r = sec.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      const p = Math.min(1, Math.max(0, 1 - r.top / vh));            // 0 → 1 beim Hereinscrollen
-      const q = Math.min(1, Math.max(0, -r.top / (vh * 0.9)));       // 0 → 1 während die Fotos darübergleiten
-      c.style.setProperty('--p', p.toFixed(3));
-      c.style.setProperty('--q', q.toFixed(3));
+    // erst alle Positionen lesen, dann schreiben – sonst misst der Browser die Seite pro Bild neu
+    const rs = covers.map((c) => c.parentElement.getBoundingClientRect());
+    covers.forEach((c, i) => {
+      const r = rs[i], near = !(r.bottom < 0 || r.top > vh);
+      if (c._near !== near) { c._near = near; c.classList.toggle('is-near', near); }
+      if (!near) return;
+      const p = Math.min(1, Math.max(0, 1 - r.top / vh)).toFixed(2);   // 0 → 1 beim Hereinscrollen
+      const q = Math.min(1, Math.max(0, -r.top / (vh * 0.9))).toFixed(2); // 0 → 1 während die Fotos darübergleiten
+      if (c._p !== p) { c._p = p; c.style.setProperty('--p', p); }
+      if (c._q !== q) { c._q = q; c.style.setProperty('--q', q); }
     });
   };
   /* Einleitung: Wörter leuchten nacheinander auf */
@@ -63,7 +68,8 @@
   }
   const introFx = () => {
     if (!words.length) return;
-    const r = introH.getBoundingClientRect(), vh = innerHeight;
+    const r = introH.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) return;
     const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.5)));
     const n = p * words.length;
     words.forEach((w, i) => w.style.setProperty('--o', Math.min(1, Math.max(0, n - i)).toFixed(2)));
@@ -73,7 +79,7 @@
 
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScrollFx(); ticking = false; }); } }, { passive: true });
-  addEventListener('resize', () => onScrollFx());
+  addEventListener('resize', () => { measure(); onScrollFx(); });
   onScrollFx();
 
   /* Fotos und Kapitel-Titel öffnen sich, sobald sie ins Bild kommen */
@@ -238,6 +244,8 @@
   const lageImgs = $$('.lage__img'), lageThumbs = $$('.lage__thumb');
   lageThumbs.forEach((t) => t.addEventListener('click', () => {
     const i = +t.dataset.view, side = lageImgs[i].dataset.side;
+    const im = lageImgs[i];
+    if (im.dataset.srcset) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.srcset; }
     lageImgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
     lageThumbs.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     if (lageSec.classList.contains('lage--r') === (side === 'r')) return;

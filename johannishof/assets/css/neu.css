@@ -116,7 +116,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .chap { position: relative; padding-bottom: clamp(72px, 9vw, 140px); }
 .chap__cover { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: var(--tanne); color: var(--creme); }
 .chap__cover picture, .chap__cover img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.chap__cover img { object-fit: cover; transform: scale(calc(1.12 - var(--p, 0) * .12)); filter: brightness(calc(1 - var(--q, 0) * .45)); will-change: transform; }
+.chap__cover img { object-fit: cover; transform: scale(calc(1.12 - var(--p, 0) * .12)); }
+/* Abdunkeln über eine Fläche statt Bildfilter: läuft auf der Grafikkarte, Safari muss das Foto nicht neu zeichnen */
+.chap__cover::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #141c17; opacity: calc(var(--q, 0) * .45); pointer-events: none; }
+.chap__cover.is-near img { will-change: transform; }
 .chap__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 28, 23, .28) 0%, rgba(20, 28, 23, 0) 34%, rgba(20, 28, 23, .08) 55%, rgba(20, 28, 23, .7) 100%); pointer-events: none; }
 .chap__title { position: absolute; left: 0; right: 0; bottom: clamp(36px, 7vh, 88px); z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
 .chap h2 { font-size: clamp(3.4rem, 12.5vw, 13rem); line-height: .86; letter-spacing: -.035em; color: #fbf7ef; text-shadow: 0 2px 40px rgba(10, 16, 12, .25); }
@@ -128,9 +131,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   .js .chap__title p { transition-delay: .25s; }
   .js .chap__cover.is-in .chap__title h2, .js .chap__cover.is-in .chap__title p { opacity: 1; transform: none; }
   /* Fotos öffnen sich aus der Mitte, wie das Startbild */
-  .js .mosaic .ph { clip-path: inset(9% 9% 9% 9%); transition: clip-path 1.5s cubic-bezier(.7, 0, .2, 1); }
-  .js .mosaic .ph img { transform: scale(1.18); transition: transform 2s var(--ease); }
-  .js .mosaic .ph.is-in { clip-path: inset(0); }
+  .js .mosaic .ph { opacity: 0; transition: opacity 1.1s var(--ease); }
+  .js .mosaic .ph img { transform: scale(1.12); transition: transform 1.6s var(--ease); }
+  .js .mosaic .ph.is-in { opacity: 1; }
   .js .mosaic .ph.is-in img { transform: scale(1); }
   .js .mosaic .ph.is-in:hover img { transform: scale(1.025); transition-duration: 1.2s; }
   .js .row .ph:nth-child(2) { transition-delay: .12s; }
@@ -198,8 +201,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .lage { padding: 0; background: var(--tanne); }
 .lage__stage { position: relative; min-height: min(92vh, 980px); display: flex; align-items: flex-end; overflow: hidden; color: var(--creme); }
 .lage__imgs, .lage__img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lage__img { object-fit: cover; object-position: 50% 62%; opacity: 0; transition: opacity 1s var(--ease), transform 6s var(--ease); transform: scale(1.04); }
-.lage__img.is-on { opacity: 1; transform: scale(1); }
+.lage__img { object-fit: cover; object-position: 50% 62%; opacity: 0; transition: opacity .8s var(--ease); }
+.lage__img.is-on { opacity: 1; }
 .lage__imgs::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 28, 23, .72) 0%, rgba(20, 28, 23, .2) 35%, rgba(20, 28, 23, 0) 55%), linear-gradient(180deg, rgba(20, 28, 23, .35) 0%, rgba(20, 28, 23, 0) 30%); pointer-events: none; }
 .lage__over { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 48px; align-items: end; padding-top: 120px; padding-bottom: clamp(32px, 5vw, 64px); }
 .lage h2 { font-size: clamp(3.4rem, 8.5vw, 8.5rem); line-height: .88; letter-spacing: -.03em; color: #fbf7ef; text-shadow: 0 2px 40px rgba(10, 16, 12, .3); margin-bottom: 28px; }
@@ -459,6 +462,7 @@ tion: reduce) {
   .ph--land { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chap__cover img { transform: none; filter: none; }
+  .chap__cover img { transform: none; }
+  .chap__cover::before { opacity: 0; }
   .intro h2 .w { opacity: 1; }
 }
