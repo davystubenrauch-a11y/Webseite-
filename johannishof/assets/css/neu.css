@@ -195,22 +195,38 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .no-js .voices blockquote + blockquote { margin-top: 40px; }
 
 /* Lage */
-.chap.lage { padding-bottom: 0; }
-.lage__cover img { object-position: 50% 60%; }
-.lage__body { position: relative; z-index: 1; background: var(--papier); box-shadow: 0 -30px 60px rgba(10, 16, 12, .18); }
-.lage__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
-.lage__lead { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.25 var(--display); color: var(--tanne); max-width: 26ch; margin: 0 0 32px; }
-.lage__addr { font-style: normal; font-size: 1.05rem; line-height: 1.5; color: var(--text-2); margin-bottom: 20px; padding-left: 16px; border-left: 2px solid var(--gold); }
-.lage__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--tanne); }
+.lage { padding: clamp(80px, 10vw, 150px) 0 0; }
+.lage__head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
+.lage h2 { font-size: clamp(3.2rem, 8vw, 7.5rem); line-height: .9; letter-spacing: -.03em; color: var(--tanne); }
+.lage__lead { font-size: 1.15rem; line-height: 1.6; color: var(--text-2); max-width: 46ch; margin: 0 0 18px; }
+.lage__addr { font-style: normal; font-weight: 600; color: var(--tanne); margin-bottom: 18px; padding-left: 14px; border-left: 2px solid var(--gold); }
+.lage__views { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 10px; height: clamp(420px, 46vw, 720px); }
+.lage__view { aspect-ratio: auto; border-radius: 3px; }
+.lage__view--main { grid-row: span 2; }
+.lage__tag { position: absolute; left: 14px; bottom: 14px; font-size: .85rem; font-weight: 600; color: var(--tanne); background: rgba(245, 240, 231, .92); padding: 6px 10px; border-radius: 3px; pointer-events: none; }
+.lage .wrap:has(.lage__facts) { padding-top: clamp(28px, 3vw, 44px); padding-bottom: clamp(64px, 8vw, 110px); }
+.lage__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--tanne); }
 .lage__facts li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; padding: 26px 20px 26px 0; border-bottom: 1px solid var(--line); }
-.lage__facts li:nth-child(odd) { border-right: 1px solid var(--line); }
-.lage__facts li:nth-child(even) { padding-left: 24px; }
+.lage__facts li + li { border-left: 1px solid var(--line); padding-left: 22px; }
 .lage__facts svg { width: 32px; height: 32px; color: var(--gold); grid-row: span 2; margin-top: 2px; }
 .lage__facts strong { font: 400 clamp(1.6rem, 2.2vw, 2rem)/1.1 var(--display); color: var(--tanne); }
 .lage__facts span { font-size: .95rem; color: var(--text-2); margin-top: 4px; }
+@media (max-width: 1100px) {
+  .lage__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lage__facts li + li { border-left: 0; padding-left: 0; }
+  .lage__facts li:nth-child(even) { border-left: 1px solid var(--line); padding-left: 22px; }
+}
+@media (max-width: 860px) {
+  .lage__head { grid-template-columns: 1fr; align-items: start; }
+  .lage__views { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; }
+  .lage__view--main { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
+  .lage__view:not(.lage__view--main) { aspect-ratio: 1; }
+  .lage__view:not(.lage__view--main) .lage__tag { left: 8px; bottom: 8px; font-size: .75rem; }
+}
 @media (max-width: 600px) {
+  .lage__view:not(.lage__view--main) .lage__tag { display: none; }
   .lage__facts { grid-template-columns: 1fr; }
-  .lage__facts li, .lage__facts li:nth-child(even) { padding: 20px 0; border-right: 0; }
+  .lage__facts li, .lage__facts li:nth-child(even) { padding: 20px 0; border-left: 0; }
 }
 /* Lage: Was ist in der Nähe? */
 .near { background: var(--tanne); color: var(--creme); padding: clamp(64px, 8vw, 120px) 0; }

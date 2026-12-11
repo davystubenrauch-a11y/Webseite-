@@ -49,7 +49,7 @@ CHAPTERS = [
         ['aussen/pool-kraeuter', 'aussen/pool-liegewiese', '!aussen/terrasse-pool'],
         ['aussen/terrasse-tafel', 'aussen/outdoor-kueche'],
         ['aussen/sauna-innen', 'aussen/pool-sauna-2', 'aussen/blick-tuer-pool'],
-        ['aussen/terrasse-lounge', 'aussen/ausblick-garten'],
+        ['aussen/terrasse-lounge', 'aussen/garten'],
     ]),
     ('wohnen', 'Die Stuben', 'Holzbalken, Kachelofen und alte fränkische Möbel. Am großen Tisch sitzen zwölf.',
      'innen/bauernstube', 'innen/gute-stube', [
