@@ -202,7 +202,18 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .lage h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); margin-bottom: 22px; }
 .lage__grid p { max-width: 52ch; color: var(--text-2); margin-bottom: 8px; }
 .list--walk { border-top: 1px solid var(--tanne); }
-.lage__pics { padding: 0 var(--tile); max-width: none; }
+.near { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); }
+.near__img { display: block; aspect-ratio: 4 / 3; margin-bottom: 22px; }
+.near h3 { font: 400 clamp(1.5rem, 2.2vw, 2rem)/1.1 var(--display); letter-spacing: -.01em; padding-bottom: 12px; border-bottom: 1px solid var(--tanne); }
+.near__list div { align-items: baseline; }
+.near__list dt { color: var(--tanne); }
+.near__list dd { color: var(--text-2); font-size: .95rem; flex: 0 1 auto; max-width: 48%; }
+@media (max-width: 1100px) {
+  .near { grid-template-columns: 1fr; gap: 56px; }
+  .near__col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 32px; align-items: start; }
+  .near__img { grid-row: span 2; margin-bottom: 0; }
+}
+.near__note { margin-top: 28px; font-size: .9rem; color: var(--text-2); }
 
 /* Preise und Buchung */
 .buchen { background: var(--moos); color: var(--creme); padding: clamp(80px, 10vw, 140px) 0; --line: rgba(239, 232, 220, .16); --text-2: var(--grau); }
@@ -333,6 +344,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   .feat__label { left: 14px; bottom: 12px; font-size: 1.15rem; }
   .prices { gap: 16px; }
   .prices strong { font-size: 2.2rem; }
+  .near__col { display: block; }
+  .near__img { margin-bottom: 18px; }
+  .near__list dd { max-width: none; }
   .list div { flex-direction: column; gap: 2px; }
   .list dd { text-align: left; }
   .book { grid-template-columns: 1fr; }
