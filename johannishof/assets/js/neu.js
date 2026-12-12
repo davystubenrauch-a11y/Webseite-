@@ -29,15 +29,22 @@
   const top = $('[data-top]'), dock = $('.dock'), heroSec = $('.hero'), par = $('.hero__par'), heroText = $('.hero__text'), heroMedia = $('.hero__media');
   let onScrollFx;
   /* Maße nur bei Größenänderung messen, nicht bei jedem Scroll-Schritt */
-  let heroH = 600, mediaH = 600, vh = innerHeight;
-  const measure = () => { vh = innerHeight; heroH = heroSec ? heroSec.offsetHeight : 600; mediaH = heroMedia ? heroMedia.offsetHeight : heroH; };
+  let heroH = 600, mediaH = 600, vh = innerHeight, solidAt = 520;
+  const quickBar = $('.quick');
+  const measure = () => {
+    vh = innerHeight; heroH = heroSec ? heroSec.offsetHeight : 600; mediaH = heroMedia ? heroMedia.offsetHeight : heroH;
+    // Kopfzeile wird fest, bevor die Buchungsleiste unter sie gleitet (sonst Schrift auf heller Leiste)
+    const topH = top ? top.offsetHeight : 72;
+    solidAt = Math.min(heroH, mediaH) - 80;
+    if (quickBar && quickBar.offsetParent) solidAt = Math.min(solidAt, quickBar.getBoundingClientRect().top + scrollY - topH - 8);
+  };
   measure();
   addEventListener('load', measure);
   const buchenEl = $('#buchen');
   const onScroll = () => {
     const y = scrollY;
     const b = dock && buchenEl ? buchenEl.getBoundingClientRect() : null;   // erst alles lesen …
-    top.classList.toggle('is-solid', y > Math.min(heroH, mediaH) - 80);     // … dann schreiben
+    top.classList.toggle('is-solid', y > solidAt);     // … dann schreiben
     if (dock) dock.classList.toggle('is-on', y > heroH && !(b.top < vh && b.bottom > 0));
     if (!still && par && y < heroH * 1.2) {
       par.style.transform = `translate3d(0, ${(y * 0.32).toFixed(1)}px, 0)`;
@@ -96,7 +103,7 @@
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const parse = (v) => (v ? new Date(v + 'T12:00:00') : null);
   const nights = (a, b) => Math.round((b - a) / DAY);
-  const euro = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 0 }) + ' €';
+  const euro = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 0 }) + '\u00a0€';
   const range = (lo, hi) => (lo === hi ? euro(lo) : `${euro(lo)} bis ${euro(hi)}`);
   const minNights = (a, b) => {
     for (let t = a.getTime(); t < b.getTime(); t += DAY) { const m = new Date(t).getMonth() + 1; if (m === 7 || m === 8) return 4; }
