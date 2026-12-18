@@ -12,4 +12,11 @@ export function stripe(): Stripe | null {
   return client;
 }
 
+// Online payment (Stripe Checkout) only when PAYMENT_MODE=online is set in Cloudflare. Otherwise
+// the shop takes orders "auf Rechnung": the order goes to info@foav.de and FOAV sends an invoice
+// with bank details (Überweisung). Stand 18.12.: kein Geschäftskonto, deshalb Rechnung.
+export function onlinePay(): boolean {
+  return process.env.PAYMENT_MODE === "online" && Boolean(process.env.STRIPE_SECRET_KEY);
+}
+
 export const cryptoProvider = Stripe.createSubtleCryptoProvider();

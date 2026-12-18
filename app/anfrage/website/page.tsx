@@ -3,7 +3,7 @@ import WebsiteBriefing from "@/components/forms/WebsiteBriefing";
 
 export const metadata: Metadata = {
   title: "Website-Fragebogen | FOAV",
-  description: "Fragebogen für Ihre Website: Angaben, Texte und Fotos senden, danach sicher online bezahlen. Fertig in bis zu 7 Tagen.",
+  description: "Fragebogen für Ihre Website: Angaben, Texte und Fotos senden, danach auf Rechnung bestellen. Fertig in bis zu 7 Tagen.",
   alternates: { canonical: "https://www.foav.de/anfrage/website" },
 };
 

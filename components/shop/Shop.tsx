@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { euro, isService, products, shipping, totals, vatNote, type Cart, type ProductId } from "@/lib/shop";
 
 // Shop: NFC plates (Classic and Custom Brand Edition), KI-Werbevideos and websites, cart with the shipping rule, then Stripe Checkout
-// (or, while Stripe is not set up, the order is delivered to us and we send a payment link).
+// (or, without online payment, the order is delivered to us and we send an invoice: Überweisung).
 // Cart persists in localStorage ("foav-cart").
 
 const css = `
@@ -127,19 +127,19 @@ export default function Shop({ online = false }: { online?: boolean }) {
   const done = state === "sent" ? (
     <div className="bf-done" role="status">
       <h1>Danke für Ihre Bestellung.</h1>
-      <p className="bf-lead">Ihre Bestellung ist bei uns. Wir schicken Ihnen innerhalb eines Tages den Zahlungslink per E-Mail. Nach der Zahlung geht Ihre Bestellung auf den Weg.</p>
+      <p className="bf-lead">Ihre Bestellung ist bei uns. Innerhalb eines Werktags bekommen Sie die Rechnung per E-Mail und bezahlen bequem per Überweisung. Sobald das Geld da ist, legen wir los.</p>
       <a className="bf-btn" href="/">Zur Startseite</a>
     </div>
   ) : undefined;
 
   return (
     <Shell
-      title={hasService ? "Letzter Schritt: bezahlen." : "Direkt bestellen."}
-      lead={hasService ? "Ihre Angaben sind bei uns. Nach der Zahlung legen wir sofort los." : "Normale NFC-Platten (Weiß, Google-Design) bestellen Sie hier direkt. Websites, KI-Werbevideos und Platten mit Ihrem Logo starten mit einem kurzen Fragebogen, danach landen Sie wieder hier."}
+      title={hasService ? (online ? "Letzter Schritt: bezahlen." : "Letzter Schritt: bestellen.") : "Direkt bestellen."}
+      lead={hasService ? (online ? "Ihre Angaben sind bei uns. Nach der Zahlung legen wir sofort los." : "Ihre Angaben sind bei uns. Sie zahlen bequem auf Rechnung, nach Zahlungseingang legen wir los.") : "Normale NFC-Platten (Weiß, Google-Design) bestellen Sie hier direkt. Websites, KI-Werbevideos und Platten mit Ihrem Logo starten mit einem kurzen Fragebogen, danach landen Sie wieder hier."}
       steps={[
         ["Paket wählen", "Der Preis steht vorher fest."],
         ["Fragebogen", "Websites, KI-Werbevideos, Renderings und Logo-Platten: Angaben und Fotos senden."],
-        ["Bezahlen", online ? "Sicher per Karte, Apple Pay oder Google Pay." : "Per sicherem Zahlungslink, den wir Ihnen innerhalb eines Tages per E-Mail schicken."],
+        ["Bezahlen", online ? "Sicher per Karte, Apple Pay oder Google Pay." : "Auf Rechnung: Sie bekommen die Rechnung per E-Mail und überweisen."],
         ["Ergebnis erhalten", "NFC-Platten in 3 bis 7 Werktagen per Post, KI-Werbevideos in 48 bis 72 Stunden, Renderings in 48 Stunden (Rundgang-Film 72 Stunden), Website in 5 bis 7 Tagen."],
       ]}
       done={done}
@@ -206,6 +206,7 @@ export default function Shop({ online = false }: { online?: boolean }) {
             {errors.early && <p className="bf-err">{errors.early}</p>}
             {errors.cart && <p className="bf-err">{errors.cart}</p>}
             <button className="bf-btn" type="submit" disabled={state === "sending" || !t.lines.length}>{state === "sending" ? "Wird vorbereitet …" : `Zahlungspflichtig bestellen für ${euro(t.total)}`}</button>
+            {!online && <p className="bf-hint">Sie zahlen per Überweisung. Die Rechnung mit unserer Bankverbindung kommt innerhalb eines Werktags per E-Mail.</p>}
             {online && <p className="bf-hint">Rechnungs{t.plates > 0 ? "- und Liefer" : ""}adresse geben Sie im nächsten Schritt bei Stripe ein. Ihre Rechnung kommt nach der Zahlung per E-Mail.</p>}
             {errors.form && <p className="bf-err" role="alert">{errors.form}</p>}
             {errors.form && <p className="bf-hint">Telefon: {site.founders.map((p, i) => <span key={p.phone}>{i ? " oder " : ""}<a href={`tel:${p.phone.replace(/\s/g, "")}`}>{p.phone}</a></span>)}</p>}

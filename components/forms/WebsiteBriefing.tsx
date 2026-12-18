@@ -151,7 +151,7 @@ export default function WebsiteBriefing() {
       lead="Wir brauchen nur das Wichtigste: Paket, Ihr Unternehmen und Ihr Angebot (die mit „Pflicht“ markierten Felder, etwa 10 Minuten). Alles andere ist freiwillig und macht das Ergebnis besser. Was Sie nicht wissen, lassen Sie einfach leer, das klären wir kurz am Telefon. Ihre Eingaben bleiben in diesem Browser gespeichert, Sie können jederzeit weitermachen."
       steps={[
         ["Fragebogen ausfüllen", "Stichpunkte reichen. Logo und Fotos direkt hochladen."],
-        ["Bestellen und bezahlen", "Im Warenkorb bestellen. Bezahlt wird sicher online, die Rechnung kommt per E-Mail."],
+        ["Bestellen und bezahlen", "Im Warenkorb bestellen. Die Rechnung kommt per E-Mail, Sie zahlen per Überweisung."],
         ["Entwurf ansehen", "Per E-Mail-Link: Basis in 5, Business und Premium in 7 Tagen ab Zahlung."],
         ["Freigeben, online gehen", "Sie sagen, was wir ändern. Dann ist die Seite live."],
       ]}

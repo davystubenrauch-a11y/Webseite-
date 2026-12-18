@@ -98,7 +98,7 @@ export default function RenderBriefing() {
       lead="Sie fotografieren den heutigen Zustand mit dem Handy und beschreiben, was sich ändern soll. Wir machen daraus ein fotorealistisches Bild: die leere Wohnung eingerichtet, das Bad nach dem Umbau, das Haus nach der Sanierung. Pflicht sind nur 3 Dinge: Paket, ein Foto und ein Satz, was sich ändern soll. Alles andere ist freiwillig. Ihre Angaben bleiben in diesem Browser gespeichert, falls Sie zwischendurch aufhören."
       steps={[
         ["Paket und Foto", "Ein normales Handyfoto pro Raum reicht."],
-        ["Bestellen und bezahlen", "Im Warenkorb bestellen. Bezahlt wird sicher online, die Rechnung kommt per E-Mail."],
+        ["Bestellen und bezahlen", "Im Warenkorb bestellen. Die Rechnung kommt per E-Mail, Sie zahlen per Überweisung."],
         ["Bilder erhalten", "Bilder in 48 Stunden, Rundgang-Film in 72 Stunden, als Download-Link."],
         ["Korrektur", "Passt etwas nicht, korrigieren wir es mit Ihnen."],
       ]}

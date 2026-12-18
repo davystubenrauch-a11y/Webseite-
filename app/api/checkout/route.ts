@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { euro, isService, products, shipping, totals, vatNote, type Cart } from "@/lib/shop";
-import { stripe } from "@/lib/stripe";
+import { onlinePay, stripe } from "@/lib/stripe";
 import { deliver } from "@/lib/deliver";
 import { hello, signature } from "@/lib/mailtext";
 
 // Creates a Stripe Checkout session for the shop (STRIPE_SECRET_KEY) with a post-purchase invoice.
 // Fulfilment runs in /api/stripe/webhook, not on the thank-you page. Without a key the order is
-// delivered like an inquiry (lib/deliver.ts) and we send a payment link.
+// delivered like an inquiry (lib/deliver.ts) and we send an invoice (Überweisung). Stripe only with
+// PAYMENT_MODE=online (see lib/stripe.ts).
 
 type Order = { cart: Cart; ref?: string; name: string; email: string; phone?: string; company?: string; business?: string; glink?: string; address?: string; consent: boolean; early?: boolean; website?: string };
 
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
   if (!t.lines.length) errors.cart = "Ihr Warenkorb ist leer.";
   if (!o.name?.trim()) errors.name = "Bitte geben Sie Ihren Namen an.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email?.trim() ?? "")) errors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
-  if (!stripe() && !o.address?.trim()) errors.address = t.plates ? "Bitte geben Sie die Rechnungs- und Lieferadresse an." : "Bitte geben Sie die Rechnungsadresse an.";
+  if (!onlinePay() && !o.address?.trim()) errors.address = t.plates ? "Bitte geben Sie die Rechnungs- und Lieferadresse an." : "Bitte geben Sie die Rechnungsadresse an.";
   if (t.plates && !o.business?.trim()) errors.business = "Bitte nennen Sie Ihren Betrieb, wie er bei Google heißt.";
   if (o.glink?.trim() && !/^https?:\/\/\S+$/i.test(o.glink.trim())) errors.business = "Bitte prüfen Sie den Link zu Ihrem Google-Profil (beginnt mit https://).";
   // the logo for custom plates comes with the NFC questionnaire, so its reference must be there
@@ -41,7 +42,7 @@ export async function POST(req: Request) {
   const origin = new URL(req.url).origin;
   const tag = Array.from({ length: 8 }, () => String.fromCharCode(97 + Math.floor(Math.random() * 26))).join("");
 
-  const s = stripe();
+  const s = onlinePay() ? stripe() : null;
   if (s) {
     const plates = t.plates > 0;
     const meta = { order: id, ref: String(o.ref ?? "").slice(0, 70), name: o.name, company: o.company ?? "", phone: o.phone ?? "", business: o.business ?? "", google_link: o.glink ?? "", note_address: o.address ?? "", early_start: o.early ? "ja" : "nein" };
@@ -91,6 +92,8 @@ export async function POST(req: Request) {
     `Versand: ${euro(t.ship)}`,
     `Summe: ${euro(t.total)}`,
     "",
+    "Zahlung: auf Rechnung (Überweisung). Bitte Rechnung mit Bankverbindung an den Kunden schicken.",
+    "",
     `Name: ${o.name}`,
     `E-Mail: ${o.email}`,
     o.phone ? `Telefon: ${o.phone}` : "",
@@ -114,8 +117,9 @@ export async function POST(req: Request) {
       `Gesamt: ${euro(t.total)} (Endpreis, gemäß § 19 UStG ohne Umsatzsteuer)`,
       "",
       "So geht es weiter:",
-      "1. Innerhalb eines Werktags schicken wir Ihnen einen sicheren Zahlungslink und die Rechnung.",
-      "2. Nach der Zahlung legen wir sofort los." + (t.plates ? " NFC-Platten sind in 3 bis 7 Werktagen bei Ihnen." : ""),
+      "1. Innerhalb eines Werktags schicken wir Ihnen die Rechnung per E-Mail.",
+      "2. Sie bezahlen bequem per Überweisung. Die Bankverbindung steht auf der Rechnung.",
+      "3. Sobald das Geld da ist, legen wir los." + (t.plates ? " NFC-Platten sind dann in 3 bis 7 Werktagen bei Ihnen." : ""),
       "",
       `Ihre Bestellnummer: ${id}. Antworten Sie einfach auf diese E-Mail, wenn Sie etwas ändern möchten.`,
       signature,

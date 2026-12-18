@@ -113,7 +113,7 @@ export default function ShotsBriefing() {
       lead="Sie fotografieren Ihr Café, Ihre Gerichte oder Ihren Laden mit dem Handy. Wir machen daraus kurze Werbefilme mit ruhigen Kamerafahrten, Musik und Text, fertig für Instagram, TikTok und Ihre Website. Etwa 5 Minuten, Pflicht sind nur die markierten Felder. Ihre Angaben bleiben in diesem Browser gespeichert, falls Sie zwischendurch aufhören."
       steps={[
         ["Paket und Fotos", "3 bis 10 normale Handyfotos reichen."],
-        ["Bestellen und bezahlen", "Im Warenkorb bestellen. Bezahlt wird sicher online, die Rechnung kommt per E-Mail."],
+        ["Bestellen und bezahlen", "Im Warenkorb bestellen. Die Rechnung kommt per E-Mail, Sie zahlen per Überweisung."],
         ["Film erhalten", "Starter in 48 Stunden, Pro und Brand-Paket in 72 Stunden, als Download-Link."],
         ["Gemeinsam anpassen", "Passt etwas nicht, ändern wir es mit Ihnen."],
       ]}

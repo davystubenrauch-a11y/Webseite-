@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "AGB | FOAV", robots: { index: false 
 export default function Agb() {
   return (
     <LegalPage title="Allgemeine Geschäftsbedingungen">
-      <p>Stand: November 2026</p>
+      <p>Stand: Dezember 2026</p>
 
       <h2>1. Geltungsbereich</h2>
       <p>
@@ -62,8 +62,8 @@ export default function Agb() {
       <h2>4. Preise und Zahlung</h2>
       <p>
         Es gilt der Preis des gewählten Pakets bzw. aus unserem Angebot. Alle Preise sind Endpreise. Als Kleinunternehmer im Sinne von
-        § 19 UStG berechnen wir keine Umsatzsteuer und weisen sie auf unseren Rechnungen nicht aus. Der Betrag ist im Voraus fällig. Sie bezahlen bei der Bestellung über unseren Zahlungsdienstleister Stripe
-        und erhalten eine Rechnung per E-Mail. Mit der Arbeit beginnen wir nach Zahlungseingang.
+        § 19 UStG berechnen wir keine Umsatzsteuer und weisen sie auf unseren Rechnungen nicht aus. Der Betrag ist im Voraus fällig. Nach Ihrer Bestellung erhalten Sie eine Rechnung per E-Mail und bezahlen per
+        Überweisung innerhalb von 7 Tagen. Mit der Arbeit beginnen wir nach Zahlungseingang.
       </p>
 
       <h2>5. Lieferzeiten</h2>

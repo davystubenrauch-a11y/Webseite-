@@ -461,7 +461,7 @@ export function Submit({
         <div className="bf-sec__h">
           <b>{n}</b>
           <h2 id={`sec-${n}`}>Ihre Kontaktdaten</h2>
-          <p className="bf-intro">{pay && pay() ? "Danach liegt Ihr Paket im Warenkorb und Sie bezahlen sicher online. Dann legen wir los." : "Wir melden uns innerhalb von 24 Stunden mit Ihrem Festpreis."}</p>
+          <p className="bf-intro">{pay && pay() ? "Danach liegt Ihr Paket im Warenkorb und Sie bestellen auf Rechnung. Nach Zahlungseingang legen wir los." : "Wir melden uns innerhalb von 24 Stunden mit Ihrem Festpreis."}</p>
         </div>
         <div className="bf-qs">
           <div className="bf-q half">
@@ -502,9 +502,9 @@ export function Submit({
           <div className="bf-q">
             <div className="bf-submit">
               <button className="bf-btn" type="submit" disabled={state === "sending" || photos.busy}>
-                {state === "sending" ? "Wird gespeichert …" : photos.busy ? "Fotos werden hochgeladen …" : pay && pay() ? "In den Warenkorb und bezahlen" : button}
+                {state === "sending" ? "Wird gespeichert …" : photos.busy ? "Fotos werden hochgeladen …" : pay && pay() ? "In den Warenkorb und bestellen" : button}
               </button>
-              <span className="bf-small">{pay && pay() ? `Ihre Angaben werden gespeichert, dann liegt ${pay()!.label} in Ihrem Warenkorb. Bezahlt wird im nächsten Schritt.` : "Noch keine Zahlung. Wir melden uns mit Ihrem Festpreis."}</span>
+              <span className="bf-small">{pay && pay() ? `Ihre Angaben werden gespeichert, dann liegt ${pay()!.label} in Ihrem Warenkorb. Bestellt wird im nächsten Schritt.` : "Noch keine Zahlung. Wir melden uns mit Ihrem Festpreis."}</span>
             </div>
             {miss.length > 0 && (
               <div className="bf-miss" role="alert">
@@ -529,12 +529,12 @@ export function Done({ kind, id, mail, photos, pay }: DoneInfo & { kind: Briefin
     const href = pay.href + (id ? `${pay.href.includes("?") ? "&" : "?"}ref=${encodeURIComponent(id)}` : "");
     return (
       <div className="bf-done" role="status">
-        <h1>Angaben sind da.<br />Letzter Schritt: bezahlen.</h1>
+        <h1>Angaben sind da.<br />Letzter Schritt: bestellen.</h1>
         <p className="bf-lead">
-          {pay.label}. Sobald die Zahlung da ist, beginnen wir.
+          {pay.label}. Sie bestellen auf Rechnung, sobald die Zahlung da ist, beginnen wir.
           {photos > 0 && ` ${photos} ${photos === 1 ? "Foto ist" : "Fotos sind"} dabei.`} {id && <>Ihre Referenz: <code>{id}</code></>}
         </p>
-        <a className="bf-btn" href={href}>Weiter zur Bezahlung</a>
+        <a className="bf-btn" href={href}>Weiter zur Bestellung</a>
         <p className="bf-small" style={{ marginTop: 16 }}>Noch eine Frage vorher? Schreiben Sie uns über das Beratungsformular auf foav.de, Ihre Angaben bleiben gespeichert.</p>
       </div>
     );

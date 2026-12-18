@@ -44,8 +44,8 @@ export default function Datenschutz() {
       <h2>5. Bestellungen und Zahlung</h2>
       <p>
         Wenn Sie im Shop bestellen, verarbeiten wir Name, E-Mail, Telefon (freiwillig), Lieferadresse und den Namen Ihres Betriebs, um die
-        Bestellung auszuführen (Art. 6 Abs. 1 lit. b DSGVO). Die Zahlung wickelt Stripe Payments Europe Ltd. (Dublin, Irland) ab; Ihre
-        Zahlungsdaten gibt Stripe nicht an uns weiter. Rechnungsdaten bewahren wir nach den gesetzlichen Fristen auf (Art. 6 Abs. 1 lit. c
+        Bestellung auszuführen (Art. 6 Abs. 1 lit. b DSGVO). In der Regel zahlen Sie per Überweisung auf unsere Rechnung. Zahlen Sie online,
+        wickelt Stripe Payments Europe Ltd. (Dublin, Irland) die Zahlung ab; Ihre Zahlungsdaten gibt Stripe nicht an uns weiter. Rechnungsdaten bewahren wir nach den gesetzlichen Fristen auf (Art. 6 Abs. 1 lit. c
         DSGVO).
       </p>
       <h2>6. Schriftarten</h2>

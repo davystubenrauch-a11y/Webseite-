@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Shop from "@/components/shop/Shop";
+import { onlinePay } from "@/lib/stripe";
 
 export const metadata: Metadata = {
   title: "Shop: NFC-Platten direkt bestellen · FOAV München",
@@ -10,5 +11,5 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default function Page() {
-  return <Shop online={Boolean(process.env.STRIPE_SECRET_KEY)} />;
+  return <Shop online={onlinePay()} />;
 }

@@ -72,7 +72,7 @@ export default function NfcBriefing() {
       lead="Ein Antippen mit dem Handy öffnet Ihre Google-Bewertungsseite, wie bei der normalen Platte. Statt des Google-Designs trägt die Platte Ihr Logo. Bevor wir produzieren, bekommen Sie eine Design-Vorschau zur Freigabe."
       steps={[
         ["Logo und Angaben", "Etwa 3 Minuten."],
-        ["Bestellen und bezahlen", "Im Warenkorb bestellen. Bezahlt wird sicher online, die Rechnung kommt per E-Mail."],
+        ["Bestellen und bezahlen", "Im Warenkorb bestellen. Die Rechnung kommt per E-Mail, Sie zahlen per Überweisung."],
         ["Vorschau freigeben", "Innerhalb von 2 Werktagen per E-Mail. Änderungen inklusive."],
         ["Platten erhalten", "Nach Ihrer Freigabe produziert, getestet und per Post verschickt."],
       ]}
