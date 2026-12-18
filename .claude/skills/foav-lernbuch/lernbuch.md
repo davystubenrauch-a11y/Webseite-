@@ -159,3 +159,14 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Werkzeug: `marketing/reel-baukasten/` (`reel2.py plan.json`, Beispielpläne in `beispiele/`). Epidemic-Sound-Effekte von Higgsfield sind hier nicht ladbar (Host gesperrt).
 - Recht: trotz Content-Look TikTok-Schalter „eigene Marke“ an, isAiGenerated/isAigc an. Metricool verlangt für TikTok einen `title`.
 - Figuren-Videos (Strichmännchen, bunte 3D-Welt) gehen im Code mit Skill `3d-animator`, Higgsfield nur für die Stimme. Nie Roblox-Optik/Marke. Plan: `marketing/social-3d-nfc/PLAN.md`.
+
+## 18.12. Regeln der Gründer für Social-Videos und Higgsfield (verbindlich)
+- **Kein Preis in Videos** (weder Stimme noch Untertitel noch Endkarte), sonst klickt niemand auf die Seite. Preis höchstens auf der Website. Auch Beitragstexte ohne Preis, stattdessen „Link im Profil“. Werkzeug: `marketing/reel-baukasten/cut.py` schneidet eine Szene samt Stimme/Untertitel/Effekten heraus.
+- **Higgsfield, strikte Credit-Disziplin:**
+  1. Nie KI-Videos für Websites, Apps, Handy-Displays, Text-Overlays oder UI-Animationen. Im Schnittplan als „Echtes Screenrecording (0 Credits)“ markieren bzw. im Code bauen (Playwright wie `social-video-4/5`).
+  2. Standard: Clips 3–5 s, Batch-Größe 1, zum Testen.
+  3. **Keine Videogenerierung ohne Freigabe der Referenzbilder** (Character Sheet + Location Sheet) durch die Gründer.
+  4. Bei Fehlern zuerst prüfen, ob es am Referenzbild oder am Prompt liegt, nie blind neu rendern.
+  5. Prompts im natürlichen Smartphone-/UGC-Look: kein Kino-Look, kein Hochglanz, kein „commercial lighting“.
+- Erste Freigabe-Vorlage: Character Sheet „28-jähriger Mann, navy Pullover“ (Job f4d4eb1e-0924-4a31-8283-2195b687548b, Scratchpad `social/ugc/character-sheet.png`).
+- Gebäude/Räume: nie ein Haus in ein Weitwinkel-Grundstücksfoto setzen lassen (wird winzig, falsche Proportionen). Besser abgenommene Bilder (Website-Neubau mit Pool) zuschneiden und mit Higgsfield-Upscale schärfen; Kamerafahrt nur aus einem fertigen Standbild (nur Kamera bewegt sich).
