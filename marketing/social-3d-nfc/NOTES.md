@@ -1,0 +1,5 @@
+# Notizen Figuren-Reel NFC
+- 18.12.: Stimme fertig: sound/vo-b.mp3 (stability 0.2, 29,3 s, lebendigster Take). Pausen (silencedetect −38 dB):
+  2.74 3.02 | 4.49 4.75 | 7.15 7.42 | 8.68 8.95 | 11.42 11.68 | 13.71 13.83 | 15.70 16.03 | 16.66 16.91 | 17.87 18.06 | 18.66 18.87 | 21.68 21.95 | 23.43 23.68 | 25.60 25.88 | 27.70 27.93
+- Text: „Warum stellt der eine weiße Platte auf jeden Tisch? / Alle haben ihn ausgelacht. / Sein Nachbar hängt lieber ein schönes Schild auf: Bitte bewerten Sie uns! / Und am Anfang sieht's so aus, als hätte er recht. / Aber kein Gast tippt den Namen ein, sucht das Café und schreibt los. / Bei Toni: Handy an die Platte. Fertig! / Zwei Sekunden, und das Bewertungsfenster ist offen. / Deswegen die komische Platte. / Kostet übrigens nur vierzehn neunzig. / Welcher Laden bei dir braucht so eine? Schreib's in die Kommentare!“
+- Pausiert, weil Gründer zuerst die Rendering-Reels realistischer neu wollte. Nächster Schritt: film.js im Strichmännchen-Stil (1080×1920), Kit kopiert, three.js installiert, Chrome: /opt/pw-browsers/chromium-1243/chrome-linux64/chrome.

@@ -11,7 +11,7 @@ const [,, mode, out, fpsArg] = process.argv;
   const DUR = await p.evaluate(() => window.DUR), fps = +fpsArg || 60;
   console.log(JSON.stringify(await p.evaluate(() => window.M)));
   const times = mode === 'preview' ? [0, .6, 2.2, 3.6, 5.0, 6.3, 7.6, 8.9, 10.0, 11.2, 12.2, 13.5, 15.5, 16.9, 17.8, 18.6, 19.6, 20.4, 21.6, 22.8, 24.2, 25.5, 27.0, 28.2] : [...Array(Math.round(DUR * fps)).keys()].map(i => i / fps);
-  let i = 0;
-  for (const t of times) { await p.evaluate(async (t) => { render(t); await document.getElementById('dimg').decode().catch(() => {}); }, t); await p.screenshot({ path: `${out}/f${String(i++).padStart(5, '0')}.jpg`, type: 'jpeg', quality: mode === 'preview' ? 70 : 92 }); }
+  let i = 0; const FROM = +(process.env.FROM || 0);
+  for (const t of times) { if (i < FROM) { i++; continue; } await p.evaluate(async (t) => { render(t); await document.getElementById('dimg').decode().catch(() => {}); }, t); await p.screenshot({ path: `${out}/f${String(i++).padStart(5, '0')}.jpg`, type: 'jpeg', quality: mode === 'preview' ? 70 : 92 }); }
   console.log('frames', i, errs); await b.close();
 })();
