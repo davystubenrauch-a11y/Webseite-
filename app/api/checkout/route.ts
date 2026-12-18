@@ -93,6 +93,7 @@ export async function POST(req: Request) {
     `Summe: ${euro(t.total)}`,
     "",
     "Zahlung: auf Rechnung (Überweisung). Bitte Rechnung mit Bankverbindung an den Kunden schicken.",
+    `Rechnung erstellen (fertig ausgefüllt): ${origin}/rechnung#d=${Buffer.from(JSON.stringify({ o: id, n: o.name, c: o.company ?? "", a: o.address ?? "", e: o.email, i: [...t.lines.map((l) => [l.name, l.qty, l.price]), ...(t.ship ? [[shipping.label, 1, t.ship]] : [])] })).toString("base64url")}`,
     "",
     `Name: ${o.name}`,
     `E-Mail: ${o.email}`,

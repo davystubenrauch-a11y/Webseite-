@@ -9,6 +9,7 @@ Gründer: Florian Dressler (+49 155 66456417) und Davy Stubenrauch (+49 176 5661
 
 ## Stand: Bestellen auf Rechnung statt Stripe (18.12.)
 - Gründer: kein Geschäftskonto möglich (ein Gründer minderjährig, Genehmigung Familiengericht § 112 BGB offen) → **Shop nimmt Bestellungen auf Rechnung an**: Bestellung geht an info@foav.de („Zahlung: auf Rechnung (Überweisung)“), Kunde bekommt Bestätigung „Rechnung per E-Mail, Überweisung, nach Zahlungseingang legen wir los“. Rechnung schreiben die Gründer selbst.
+- **Rechnungen schreiben: foav.de/rechnung** (intern, noindex, nicht verlinkt; `components/rechnung/Invoice.tsx`). Jede Bestell-Mail enthält „Rechnung erstellen (fertig ausgefüllt)“ = Link mit `#d=<base64url>` (Kunde, Posten, Versand, Bestellnr.). Steuernummer, IBAN, Kürzel und laufende Nummer stehen nur im Browser (localStorage), Nummern `KÜRZEL-JAHR-NNN`. Drucken → „Als PDF sichern“. Pflichtangaben § 34a UStDV + § 19-Hinweis.
 - Schalter `onlinePay()` in `lib/stripe.ts`: Stripe nur mit Cloudflare-Variable **`PAYMENT_MODE=online`** (+ Schlüssel). Texte „sicher online bezahlen“ überall auf Rechnung umgestellt (Template, Fragebögen, Shop, AGB 4 „Überweisung innerhalb von 7 Tagen“, Datenschutz 5). Beim Zurückschalten auf Stripe diese Texte wieder anpassen.
 
 ## Stand: Renderings günstiger (18.12.)
