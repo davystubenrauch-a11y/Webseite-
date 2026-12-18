@@ -7,9 +7,9 @@ import { Done, PhotoSlots, Question, Sec, Shell, Submit, useDraft, usePhotos, us
 // After saving, the package lands in the cart (/shop?render=1|3|film&ref=FOAV-…).
 
 export const renderPackages = {
-  "1 Rendering": { key: "1", price: "49 €", what: "1 fotorealistisches Bild", images: 1, time: "48 Stunden", maxUpload: 6 },
-  "3 Renderings": { key: "3", price: "119 €", what: "3 fotorealistische Bilder (3 Räume oder 3 Varianten)", images: 3, time: "48 Stunden", maxUpload: 12 },
-  "Rundgang-Film": { key: "film", price: "199 €", what: "bis zu 3 Räume virtuell eingerichtet, als Rundgang-Film (15 bis 20 Sekunden) und als Bilder", images: 3, time: "72 Stunden", maxUpload: 12 },
+  "1 Rendering": { key: "1", price: "15 €", what: "1 fotorealistisches Bild", images: 1, time: "48 Stunden", maxUpload: 6 },
+  "3 Renderings": { key: "3", price: "39 €", what: "3 fotorealistische Bilder (3 Räume oder 3 Varianten)", images: 3, time: "48 Stunden", maxUpload: 12 },
+  "Rundgang-Film": { key: "film", price: "79 €", what: "bis zu 3 Räume virtuell eingerichtet, als Rundgang-Film (15 bis 20 Sekunden) und als Bilder", images: 3, time: "72 Stunden", maxUpload: 12 },
 } as const;
 type Tier = keyof typeof renderPackages;
 
@@ -18,7 +18,7 @@ const sections: Section[] = [
     title: "Paket und Projekt",
     intro: "Den Preis sehen Sie sofort. Unsicher? Wählen Sie „Noch unsicher“, dann empfehlen wir Ihnen ein Paket.",
     questions: [
-      { id: "paket", label: "Paket", type: "one", req: true, options: ["1 Rendering|1 Bild, 49 €", "3 Renderings|3 Bilder, 119 €", "Rundgang-Film|bis 3 Räume als Film, 199 €", "Noch unsicher|wir empfehlen Ihnen eines"] },
+      { id: "paket", label: "Paket", type: "one", req: true, options: ["1 Rendering|1 Bild, 15 €", "3 Renderings|3 Bilder, 39 €", "Rundgang-Film|bis 3 Räume als Film, 79 €", "Noch unsicher|wir empfehlen Ihnen eines"] },
       { id: "art", label: "Was möchten Sie zeigen? (optional)", type: "one", options: ["Leere Wohnung einrichten", "Umbau oder Renovierung", "Haus oder Fassade sanieren", "Neubau auf dem Grundstück", "Garten oder Terrasse", "Laden, Café oder Praxis gestalten", "Sonstiges"] },
       { id: "wofuer", label: "Wofür brauchen Sie die Bilder? (optional, mehrere möglich)", type: "many", options: ["Exposé oder Immobilienanzeige", "Vermieter, Bank oder Familie überzeugen", "Planung mit Handwerkern", "Website oder Social Media", "Für mich selbst"] },
       { id: "firma", label: "Unternehmen (optional)", type: "text", placeholder: "z. B. Immobilien Huber", half: true, hint: "Leer lassen, wenn Sie privat bestellen." },
@@ -110,8 +110,8 @@ export default function RenderBriefing() {
           {i === 0 && (
             <div className="bf-q" aria-live="polite">
               <div className="bf-quote">
-                <span className="bf-price">{pk ? pk.price : "ab 49 €"}</span>
-                <span>{pk ? `${pk.what}, mit Korrekturrunde, fertig in ${pk.time}.` : "1 Rendering 49 €, 3 Renderings 119 €, Rundgang-Film 199 €. Festpreis, ohne Abo."}</span>
+                <span className="bf-price">{pk ? pk.price : "ab 15 €"}</span>
+                <span>{pk ? `${pk.what}, mit Korrekturrunde, fertig in ${pk.time}.` : "1 Rendering 15 €, 3 Renderings 39 €, Rundgang-Film 79 €. Festpreis, ohne Abo."}</span>
               </div>
             </div>
           )}
