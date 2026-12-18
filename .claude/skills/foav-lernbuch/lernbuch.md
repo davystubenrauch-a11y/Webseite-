@@ -170,3 +170,9 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
   5. Prompts im natürlichen Smartphone-/UGC-Look: kein Kino-Look, kein Hochglanz, kein „commercial lighting“.
 - Erste Freigabe-Vorlage: Character Sheet „28-jähriger Mann, navy Pullover“ (Job f4d4eb1e-0924-4a31-8283-2195b687548b, Scratchpad `social/ugc/character-sheet.png`).
 - Gebäude/Räume: nie ein Haus in ein Weitwinkel-Grundstücksfoto setzen lassen (wird winzig, falsche Proportionen). Besser abgenommene Bilder (Website-Neubau mit Pool) zuschneiden und mit Higgsfield-Upscale schärfen; Kamerafahrt nur aus einem fertigen Standbild (nur Kamera bewegt sich).
+
+## 18.12. UGC-Reel „Max vor dem Café“ (Websites)
+- Gründer wollen: **langsamer** (nicht 14 s Hektik, lieber ~25 s), **mit Stimme** (FOAV Sprecher, Gedanken in Ich-Form + Untertitel), **kein KI-Schild im Bild**. KI-Kennzeichnung dann über Plattform-Häkchen (Instagram isAiGenerated, TikTok isAigc) und „(Beispiel, mit KI erstellt)“ im Beitragstext.
+- Ablauf, der funktioniert hat: Character- + Location-Sheet → Startbild → Freigabe → kling3_0 5 s (Clip 2 startet mit letztem Bild von Clip 1) → Website-Teile als echtes Screenrecording (Playwright, 0 Credits). Kosten gesamt ca. 30 Credits.
+- Stimme als **eine** Aufnahme für alle Zeilen, danach an den Pausen zerschneiden (silencedetect) und auf die Bilder legen: Ton bleibt gleich.
+- Bild muss zur Zeile passen: Standbild halten, solange die Stimme davon spricht (z. B. Cookie-Banner).
