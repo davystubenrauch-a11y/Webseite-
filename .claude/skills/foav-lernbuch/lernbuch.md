@@ -176,3 +176,4 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Ablauf, der funktioniert hat: Character- + Location-Sheet → Startbild → Freigabe → kling3_0 5 s (Clip 2 startet mit letztem Bild von Clip 1) → Website-Teile als echtes Screenrecording (Playwright, 0 Credits). Kosten gesamt ca. 30 Credits.
 - Stimme als **eine** Aufnahme für alle Zeilen, danach an den Pausen zerschneiden (silencedetect) und auf die Bilder legen: Ton bleibt gleich.
 - Bild muss zur Zeile passen: Standbild halten, solange die Stimme davon spricht (z. B. Cookie-Banner).
+- **Aussprache FOAV in Stimmen: buchstabiert „F. O. A. V.“, danach „Focus on Aesthetic Value“** (von den Gründern bestätigt, 18.12.).
