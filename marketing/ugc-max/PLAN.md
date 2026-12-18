@@ -17,3 +17,4 @@ Referenzen (warten auf Freigabe): Character f4d4eb1e…, Location 57a69d75…, S
 - Screenrecordings jetzt in Originaltempo (`alt-1x`, `neu-1x`), Cookie-Banner bleibt stehen, solange die Stimme davon spricht.
 - KI-Kennzeichnung nicht mehr im Bild, sondern über die Plattform (TikTok „KI-generiert“, Instagram „Mit KI erstellt“) und im Beitragstext.
 - Bauen: `python3 build2.py` → `public/social/ugc/foav-ugc-max-v2.mp4`.
+- Fassung 3: Schluss-Satz der Stimme jetzt „F. O. A. V. Focus on Aesthetic Value.“ (Job 44f7cbeb), Endkarte mit „Focus on Aesthetic Value“ unter dem Logo, 25,2 s → `foav-ugc-max-v3.mp4`.
