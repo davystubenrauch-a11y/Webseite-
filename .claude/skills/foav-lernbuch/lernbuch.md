@@ -144,3 +144,18 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - **Bildfolgen (Tag → Nacht) müssen deckungsgleich sein:** KI-Varianten immer mit dem besten Bild als Referenz erzeugen und danach per OpenCV (SIFT + Homographie, bei leeren Wänden ECC auf Kantenbild) ausrichten. Halbierte Vorher/Nachher-Bilder und automatisches Hin-und-her-Blenden fand der Gründer schlecht; ein Regler mit deckungsgleichem Paar funktioniert.
 - **Film statt Wischen** war dem Gründer zu langsam („dauert zu lange“): lieber vom Nutzer gesteuert (Scroll), dafür kurz (≈ 2,5 Bildschirmhöhen).
 - **Gründer will sich auf Renderings spezialisieren:** Renderings auf der Startseite gleichwertig zeigen (große Karte im Angebot, Neubau-Abschnitt, Regler), Renderings-Seite beginnt direkt mit dem Bild, wenig Text oben.
+
+## 18.12. Social-Reels, die nicht wie Werbung wirken
+- Gründer: „Man soll nicht direkt merken, dass es Werbung ist.“ Bewährter Aufbau (15–25 s, 9:16):
+  1. **Hook im ersten Bild** als Frage oder Behauptung zum Problem des Kunden, max. 10 Wörter, Text schon in Bild 0 (Vorschaubild), kein Logo.
+  2. **Ein Bild pro Satz**: Punch-ins, Rauszoomen, alle 0,7–2 s eine neue Einstellung, Whoosh bei jedem Schnitt.
+  3. **Aha-Moment**: Riser → Boom + Blitz + kurzer Wackler, genau beim Ergebnis (Verwandlungs-Clip 2,3× schneller).
+  4. **Auflösung + Fakt** („Das nennt man virtuelles Home Staging“), Vorher/Nachher übereinander.
+  5. **Preis nur nebenbei** („Kostet übrigens nur 15 € pro Bild“), keine Preistafel, kein „Link im Profil“ im Film (steht im Beitragstext).
+  6. **Schluss: Frage für die Kommentare**, letztes Bild = erstes Bild → nahtloser Loop.
+- Untertitel: Geist 800, weiß mit schwarzer Kontur, Schlüsselwort in weißer, leicht schräger Box, Mitte des Bildes (nicht unten, dort liegen TikTok-Knöpfe). KI-Hinweis klein unten.
+- Stimme: geklonte Stimme „FOAV Sprecher“ (Higgsfield-Element `86f70a7a-4a22-41d3-b6af-70b223977bdc`, aus `marketing/social-video-4/stimme-mann.wav`), `elevenlabs_v4` mit **stability 0.25, similarity 0.85** → meiste Höhen und Tiefen (`pitch.py` misst das). Satzzeichen steuern die Betonung („Leer. Kalt. Und viel zu klein.“, „…“ für Spannungspause). Eleven v3 gibt es auf Higgsfield nicht. Stimme in Sätze schneiden (Pausen per silencedetect) und einzeln platzieren, atempo 1.08.
+- Ton: Musik per sidechaincompress unter die Stimme, Effekte selbst erzeugt (`sfx/`), Lautheit −14 LUFS **als eigener zweiter Schritt** (loudnorm im großen Filtergraph hat den Ton auf 0,05 s gekürzt).
+- Werkzeug: `marketing/reel-baukasten/` (`reel2.py plan.json`, Beispielpläne in `beispiele/`). Epidemic-Sound-Effekte von Higgsfield sind hier nicht ladbar (Host gesperrt).
+- Recht: trotz Content-Look TikTok-Schalter „eigene Marke“ an, isAiGenerated/isAigc an. Metricool verlangt für TikTok einen `title`.
+- Figuren-Videos (Strichmännchen, bunte 3D-Welt) gehen im Code mit Skill `3d-animator`, Higgsfield nur für die Stimme. Nie Roblox-Optik/Marke. Plan: `marketing/social-3d-nfc/PLAN.md`.
