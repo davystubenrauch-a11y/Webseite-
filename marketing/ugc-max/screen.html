@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Inter; src: url(file:///home/user/Webseite-/public/site/fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; }
+*{margin:0;box-sizing:border-box} html,body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Inter,sans-serif}
+.sb{position:absolute;top:0;left:0;right:0;height:130px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 70px 22px;font:600 40px Inter;z-index:5;background:#f6f6f6}
+.sb i{font-style:normal;letter-spacing:4px;font-size:30px}
+.pg{position:absolute;top:130px;left:0;width:1080px;transform-origin:50% 20%}
+.pg img{width:100%;display:block}
+.url{position:absolute;left:0;right:0;bottom:0;height:230px;background:rgba(246,246,246,.97);z-index:5;border-top:1px solid #ddd}
+.url u{position:absolute;left:44px;right:44px;top:26px;height:92px;border-radius:26px;background:#e4e4e8;text-decoration:none;font:500 36px/92px Inter;color:#333;text-align:center}
+.load{position:absolute;left:44px;top:114px;height:5px;background:#0a7aff;width:0}
+.f{position:absolute;width:110px;height:110px;margin:-55px;border-radius:50%;background:rgba(160,160,170,.45);border:3px solid rgba(255,255,255,.8);opacity:0;z-index:9}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:620px;background:#fff;border-radius:60px 60px 0 0;box-shadow:0 -30px 90px rgba(0,0,0,.35);z-index:8;text-align:center;padding-top:70px;transform:translateY(110%)}
+.sheet .ck{width:170px;height:170px;border-radius:50%;background:#111;margin:0 auto 34px;display:grid;place-items:center}
+.sheet b{font:700 64px Inter;letter-spacing:-.03em;display:block}.sheet span{font:500 40px Inter;color:#777;display:block;margin-top:14px}
+.dim{position:absolute;inset:0;background:#000;opacity:0;z-index:20}
+.ck2{position:absolute;left:0;right:0;bottom:0;height:1180px;background:#f2f2f2;z-index:7;padding:60px 54px;border-top:4px solid #bbb;transform:translateY(110%)}
+.ck2 h3{font:700 46px Inter;margin-bottom:26px}.ck2 p{font:400 30px/1.45 Inter;color:#444}.ck2 .bt{display:flex;gap:20px;margin-top:40px}.ck2 .bt span{font:500 26px Inter;padding:16px 22px;border:2px solid #999;color:#333;border-radius:6px}.ck2 .bt span.ok{background:#5a7d2a;color:#fff;border-color:#5a7d2a;font-size:22px}
+.pdf{position:absolute;left:60px;right:60px;top:820px;background:#fff;border-radius:30px;box-shadow:0 20px 70px rgba(0,0,0,.35);padding:50px;z-index:7;opacity:0}
+.pdf b{font:700 44px Inter;display:block}.pdf span{font:500 34px Inter;color:#777;display:block;margin:14px 0 30px}.pdf .bar{height:18px;border-radius:9px;background:#e5e5e5;overflow:hidden}.pdf .bar i{display:block;height:100%;background:#0a7aff;width:0}
+</style></head><body>
+<div class="sb"><span id="clk">13:42</span><i>●●● 5G ▮</i></div>
+<div class="pg" id="pg"><img id="im" src="alt-mob.jpg"></div>
+<div class="url"><u id="u">morgenduft-beispiel.de</u><div class="load" id="ld"></div></div>
+<div class="f" id="f1"></div><div class="f" id="f2"></div>
+<div class="sheet" id="sh"><div class="ck"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="ck" d="M4 12.5l5.5 5.5L20 6.5" stroke-dasharray="26" stroke-dashoffset="26"/></svg></div><b>Tisch reserviert</b><span>Heute, 13:00 Uhr · 1 Person</span></div>
+<div class="ck2" id="ck2"><h3>Wir respektieren Ihre Privatsphäre</h3><p>Wir und unsere 214 Partner verwenden Cookies und ähnliche Technologien, um Informationen auf Ihrem Gerät zu speichern und/oder darauf zuzugreifen. Mit Ihrer Zustimmung verarbeiten wir personenbezogene Daten wie Browsing-Daten oder eindeutige Kennungen zu Zwecken der Personalisierung, Messung, Analyse und Produktentwicklung. Sie können Ihre Einstellungen jederzeit unter „Datenschutz“ im Fußbereich ändern. Weitere Informationen finden Sie in unserer Datenschutzerklärung und in der Liste der Partner.</p><div class="bt"><span>Einstellungen</span><span>Nur notwendige</span><span class="ok">Alle akzeptieren</span></div></div>
+<div class="pdf" id="pdf"><b>Speisekarte_2012_final.pdf</b><span id="pdft">8,4 MB · wird geladen …</span><div class="bar"><i id="pb"></i></div></div>
+<div class="dim" id="dim"></div>
+<script>
+const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), io=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const M=new URLSearchParams(location.search).get('m')||'alt'; window.DUR = M==='alt'?3.9:4.2;
+$('im').src = M==='alt'?'alt-mob.jpg':'neu-mob.jpg';
+function pinch(t,t0,cx,cy){const k=(t-t0)/.55; if(k<0)return 0; if(k>1.15)return 1; const d=60+io(k)*220, o=k<.1?k*10:(k>1?1-(k-1)/.15:1);
+ [$('f1'),$('f2')].forEach((e,i)=>{e.style.opacity=o;e.style.left=(cx+(i?1:-1)*d*.7)+'px';e.style.top=(cy+(i?1:-1)*d)+'px'}); return io(k)}
+window.render=(t)=>{
+ $('ld').style.width=(cl(t/.5)*992*(t<.55?1:0))+'px';
+ ['f1','f2'].forEach(i=>$(i).style.opacity=0);
+ if(M==='alt'){
+  const ck=t<.35?0:(t<1.05?1-Math.pow(1-cl((t-.35)/.25),3):1-cl((t-1.05)/.2)); $('ck2').style.transform=`translateY(${(1-ck)*110}%)`;
+  const tp=t-.9; if(tp>-.3&&tp<.25){$('f1').style.opacity=1;$('f1').style.left='870px';$('f1').style.top='1810px';$('f1').style.transform=`scale(${tp>0?.8:1})`}
+  let z=1; [[1.3,560,700],[1.85,500,760],[2.4,600,820]].forEach(([t0,x,y])=>{const k=pinch(t,t0,x,y); if(t>=t0) z*=1+ .55*k;});
+  $('pg').style.transform=`scale(${z})`; $('im').style.filter=z>1.3?`blur(${(z-1)*1.1}px)`:'none';
+  const pk=t-2.95; $('pdf').style.opacity=cl(pk*6); $('pdf').style.transform=`scale(${pk>0?.9+.1*cl(pk*5):.9})`; $('pb').style.width=(Math.min(12,pk*60))+'%'; $('pdft').textContent='8,4 MB · wird geladen … '+Math.max(0,Math.round(Math.min(12,pk*60)))+' %';
+  $('dim').style.opacity=0;
+ } else {
+  const s=io((t-.6)/1.4)*1250; $('pg').style.transform=`translateY(${-s}px)`;
+  const tk=t-2.25; if(tk>-.4&&tk<.4){$('f1').style.opacity=tk<.2?1:1-(tk-.2)*5;$('f1').style.left='340px';$('f1').style.top='402px';$('f1').style.transform=`scale(${tk>0&&tk<.12?.8:1})`}
+  const k=cl((t-2.45)/.35); $('sh').style.transform=`translateY(${(1-(1-Math.pow(1-k,3)))*110}%)`; $('ck').style.strokeDashoffset=26*(1-cl((t-2.8)/.35));
+ }
+};
+render(0);
+</script></body></html>

@@ -1,0 +1,5 @@
+@font-face{font-family:G;src:url(geist-latin.woff2);font-weight:100 900}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;font-family:G,sans-serif}
+.cap{position:absolute;left:70px;right:70px;text-align:center;color:#fff;font-weight:800;font-size:76px;line-height:1.12;letter-spacing:-.01em;
+ -webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.lab{position:absolute;right:40px;top:250px;font:600 28px G;color:#fff;background:rgba(0,0,0,.45);padding:8px 16px;border-radius:10px}
