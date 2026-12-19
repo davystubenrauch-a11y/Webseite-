@@ -36,6 +36,7 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
+    "marketing",
     "worker.ts",
     ".open-next",
     "node_modules",
