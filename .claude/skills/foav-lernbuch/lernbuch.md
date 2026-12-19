@@ -177,3 +177,6 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Stimme als **eine** Aufnahme für alle Zeilen, danach an den Pausen zerschneiden (silencedetect) und auf die Bilder legen: Ton bleibt gleich.
 - Bild muss zur Zeile passen: Standbild halten, solange die Stimme davon spricht (z. B. Cookie-Banner).
 - **Aussprache FOAV in Stimmen: buchstabiert „F. O. A. V.“, danach „Focus on Aesthetic Value“** (von den Gründern bestätigt, 18.12.).
+
+## Gelernt aus Videos
+- (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)

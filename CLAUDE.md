@@ -4,7 +4,7 @@ Website der Agentur **FOAV** (= **Focus on Aesthetic Value**) (Domain **foav.de*
 Gründer: Florian Dressler (+49 155 66456417) und Davy Stubenrauch (+49 176 56612709). **Unternehmens-E-Mail: info@foav.de** (Empfänger aller Anfragen, Fragebögen, Bestellungen; öffentlich auf der Seite). Früher fd.solutions@web.de.
 
 ## FOAV-Handbuch (Skills) – für jede Sitzung
-- `.claude/skills/foav-website` (Kunden-Websites: Ablauf, Pakete, Design-Regeln, Recht), `foav-selbstpruefung` (Pflicht vor jeder Übergabe: Screenshots Handy/Computer, 2 Verbesserungsrunden), `foav-roomtour` (Higgsfield → Treue-Prüfung → ffmpeg), `foav-lernbuch` (`lernbuch.md` = Gedächtnis zwischen Sitzungen; zu Beginn lesen, nach jedem Projekt ergänzen).
+- `.claude/skills/foav-website` (Kunden-Websites: Ablauf, Pakete, Design-Regeln, Recht), `foav-selbstpruefung` (Pflicht vor jeder Übergabe: Screenshots Handy/Computer, 2 Verbesserungsrunden), `foav-roomtour` (Higgsfield → Treue-Prüfung → ffmpeg), `foav-lernbuch` (`lernbuch.md` = Gedächtnis zwischen Sitzungen; zu Beginn lesen, nach jedem Projekt ergänzen), `foav-video-lernen` (YouTube-Links per Higgsfield-Videoanalyse, Videodateien selbst per ffmpeg ansehen → Lernbuch).
 - Kundenprojekte: eigene private Repos; neue Sitzung mit **zwei** Repos starten (`Webseite-` + Kunden-Repo), damit die Skills geladen werden. **Standardzweig des Repos muss `claude/hopeful-goodall-m39gmd` sein** (GitHub → Settings → Default branch), sonst sehen neue Sitzungen den alten Stand.
 
 ## Stand: Bestellen auf Rechnung statt Stripe (18.12.)
