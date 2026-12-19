@@ -3,228 +3,250 @@
 @font-face{font-family:G;src:url(geist-latin.woff2)}
 @font-face{font-family:SI;src:url(instrument-serif-italic.woff2)}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;background:#040508;overflow:hidden}
+html,body{width:1080px;height:1920px;background:#0a0218;overflow:hidden}
 #st{position:absolute;inset:0;overflow:hidden;font-family:G;color:#fff}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
 canvas.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.sc{position:absolute;inset:0;opacity:0}
-.w{position:absolute;left:0;right:0;text-align:center;font:800 132px/1.02 G;letter-spacing:-5px}
-.w span{display:inline-block;margin:0 14px;will-change:transform}
-.it{font:400 168px/1 SI;letter-spacing:-3px;background:linear-gradient(95deg,#ffe2b8 0%,#ff9a4d 38%,#b28cff 72%,#6f8dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 10px 18px}
-.sm{font:600 64px/1.15 G;letter-spacing:-1.5px}
+.sc{position:absolute;inset:0;opacity:0;transform-origin:540px 960px}
+.w{position:absolute;left:0;right:0;text-align:center;font:800 140px/1.02 G;letter-spacing:-5px;text-shadow:0 0 40px rgba(255,110,60,.45),0 0 90px rgba(140,80,255,.35);perspective:900px}
+.w>span{display:inline-block;margin:0 14px}
+.ch{display:inline-block;transform-origin:50% 100%}
+.it{display:inline-block;font:400 180px/1 SI;letter-spacing:-3px;background:linear-gradient(95deg,#ffe0b0 0%,#ff7a2f 30%,#ff3d9a 58%,#9b5cff 80%,#4f8bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 14px 22px;text-shadow:none;filter:drop-shadow(0 0 24px rgba(255,90,140,.55))}
+.sm{font:700 68px/1.15 G;letter-spacing:-1.5px}
 .hook{position:absolute;left:50%;top:150px;transform:translateX(-50%);background:#fff;color:#0b0b0b;font:600 40px/1 G;letter-spacing:-.6px;padding:18px 26px 20px;border-radius:14px;white-space:nowrap;z-index:50;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-/* stumpfe Website */
 #dull{position:absolute;left:140px;top:640px;width:800px;height:640px;background:#d9d9d6;border-radius:6px;overflow:hidden;font-family:"Times New Roman",serif;color:#555;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 #dull .bar{height:56px;background:#b7b7b3;display:flex;align-items:center;gap:26px;padding:0 24px;font:20px Arial;color:#666}
 #dull h3{font:400 46px "Times New Roman",serif;margin:30px 34px 14px;color:#666}
 #dull .img{margin:0 34px;height:210px;background:#c4c4c0;display:flex;align-items:center;justify-content:center;font:20px Arial;color:#8a8a86}
 #dull .ln{height:13px;background:#c1c1bd;margin:16px 34px 0;border-radius:3px}
 #dull .lk{font:22px Arial;color:#2a46b8;text-decoration:underline;margin:22px 34px}
-#beam{position:absolute;left:-40px;right:-40px;height:8px;background:#fff;box-shadow:0 0 30px 10px rgba(255,190,120,.9),0 0 120px 40px rgba(140,120,255,.55);border-radius:8px;opacity:0}
-/* Kugel */
+#beam{position:absolute;left:-40px;right:-40px;height:10px;background:#fff;box-shadow:0 0 30px 12px rgba(255,140,60,.95),0 0 140px 50px rgba(255,60,160,.6),0 0 260px 90px rgba(120,80,255,.45);border-radius:8px;opacity:0}
 #orb{position:absolute;left:540px;top:820px;width:560px;height:560px;margin:-280px 0 0 -280px}
-#orb .g{position:absolute;inset:-160px;border-radius:50%;background:conic-gradient(from var(--a),#ff8a3d,#ffcf8f,#b28cff,#4f6dff,#ff6a5c,#ff8a3d);filter:blur(90px);opacity:.75}
-#orb .b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#1a1030}#orb .c{position:absolute;inset:-30%;background:conic-gradient(from var(--a),#ff8a3d,#ffd9a8,#c59bff,#5a74ff,#ff7a63,#ff8a3d);filter:blur(46px)}
-#orb .s{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.35) 18%,rgba(255,255,255,0) 42%),radial-gradient(circle at 60% 75%,rgba(0,0,0,0) 40%,rgba(10,6,30,.55) 100%)}
-.let{position:absolute;top:1170px;font:800 200px/1 G;letter-spacing:-6px}
-/* Geräte */
-.ph{position:absolute;left:0;top:0;width:480px;height:1040px;margin:-520px 0 0 -240px;border-radius:78px;background:#0b0b0d;padding:13px;box-shadow:0 0 0 2px #3a3a40,0 60px 140px rgba(0,0,0,.65),0 0 90px rgba(255,150,80,.12);transform-style:preserve-3d}
-.ph canvas{width:454px;height:1014px;border-radius:66px;display:block;background:#fff}
+#orb .g{position:absolute;inset:-200px;border-radius:50%;background:conic-gradient(from var(--a),#ff6a1a,#ff3d9a,#9b5cff,#2b6cff,#ffb347,#ff6a1a);filter:blur(100px);opacity:.95}
+#orb .b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#1a0830}
+#orb .c{position:absolute;inset:-30%;background:conic-gradient(from var(--a),#ff6a1a,#ffd9a8,#ff3d9a,#9b5cff,#2b6cff,#ff6a1a);filter:blur(40px)}
+#orb .s{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.35) 18%,rgba(255,255,255,0) 42%),radial-gradient(circle at 60% 75%,rgba(0,0,0,0) 40%,rgba(20,0,40,.55) 100%)}
+.let{position:absolute;top:1170px;font:800 210px/1 G;letter-spacing:-6px;text-shadow:0 0 50px rgba(255,120,60,.7),0 0 120px rgba(160,80,255,.6)}
+.ph{position:absolute;left:0;top:0;width:480px;height:1040px;margin:-520px 0 0 -240px}
+.ph .rim{position:absolute;inset:-14px;border-radius:92px;background:conic-gradient(from var(--r,0deg),#ff6a1a,#ff3d9a,#9b5cff,#2b6cff,#ffb347,#ff6a1a);filter:blur(22px);opacity:.95}
+.ph .bz{position:absolute;inset:0;border-radius:78px;background:#0b0b0d;box-shadow:0 0 0 2px #4a4a52,0 60px 140px rgba(0,0,0,.6)}
+.ph canvas{position:absolute;left:13px;top:13px;width:454px;height:1014px;border-radius:66px;background:#fff}
 .ph .isl{position:absolute;left:50%;top:30px;width:136px;height:38px;margin-left:-68px;border-radius:20px;background:#000}
-.ph .gl{position:absolute;inset:13px;border-radius:66px;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%);background-size:300% 300%;pointer-events:none}
-#bw{position:absolute;left:0;top:0;width:1000px;height:669px;margin:-334px 0 0 -500px;border-radius:22px;background:#17171b;overflow:hidden;box-shadow:0 0 0 1.5px #34343a,0 60px 160px rgba(0,0,0,.7),0 0 120px rgba(90,110,255,.18)}
+.ph .gl{position:absolute;inset:13px;border-radius:66px;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 60%);background-size:300% 300%}
+#bw{position:absolute;left:0;top:0;width:1000px;height:669px;margin:-334px 0 0 -500px}
+#bw .rim{position:absolute;inset:-14px;border-radius:34px;background:conic-gradient(from var(--r,0deg),#ff6a1a,#ff3d9a,#9b5cff,#2b6cff,#ffb347,#ff6a1a);filter:blur(24px);opacity:.9}
+#bw .bz{position:absolute;inset:0;border-radius:22px;background:#17171b;overflow:hidden;box-shadow:0 0 0 1.5px #44444c,0 60px 160px rgba(0,0,0,.7)}
 #bw .tb{height:44px;display:flex;align-items:center;padding:0 18px;gap:9px}
 #bw .tb i{width:13px;height:13px;border-radius:50%;background:#3d3d44;display:block}
 #bw .tb b{margin-left:auto;margin-right:auto;font:500 17px G;color:#bbb;background:#26262c;padding:6px 60px;border-radius:9px;transform:translateX(-30px)}
 #bw canvas{width:1000px;height:625px;display:block}
-.chip{position:absolute;display:flex;align-items:center;gap:14px;padding:16px 28px 16px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(18px);font:600 38px G;letter-spacing:-.5px;white-space:nowrap;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.chip svg{width:40px;height:40px}
-.note{position:absolute;display:flex;align-items:center;gap:20px;width:600px;padding:22px 26px;border-radius:34px;background:rgba(30,30,36,.72);border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(24px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;padding:16px 28px 16px 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(18px);font:600 40px G;letter-spacing:-.5px;white-space:nowrap;box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 50px rgba(255,80,160,.35)}
+.chip svg{width:42px;height:42px}
+.note{position:absolute;display:flex;align-items:center;gap:20px;width:600px;padding:22px 26px;border-radius:34px;background:rgba(40,20,60,.72);border:1.5px solid rgba(255,255,255,.3);backdrop-filter:blur(24px);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(255,90,160,.4)}
 .note img{width:76px;height:76px;border-radius:18px}
 .note b{display:block;font:700 34px G;letter-spacing:-.5px}
-.note span{display:block;font:500 27px G;color:rgba(255,255,255,.7);margin-top:4px}
-.note em{margin-left:auto;align-self:flex-start;font:500 24px G;color:rgba(255,255,255,.55);font-style:normal}
-.cur{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.4)}
+.note span{display:block;font:500 27px G;color:rgba(255,255,255,.75);margin-top:4px}
+.note em{margin-left:auto;align-self:flex-start;font:500 24px G;color:rgba(255,255,255,.6);font-style:normal}
+.cur{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 6px rgba(255,255,255,.25),0 0 40px rgba(255,120,200,.8)}
 #lab{position:absolute;left:0;right:0;top:1530px;text-align:center}
 #lab div{position:absolute;left:0;right:0}
-#lab b{display:block;font:800 76px G;letter-spacing:-2.5px}
-#lab span{display:block;font:400 54px SI;color:rgba(255,255,255,.78);margin-top:6px}
+#lab b{display:block;font:800 80px G;letter-spacing:-2.5px;text-shadow:0 0 40px rgba(255,110,60,.55)}
+#lab span{display:block;font:400 56px SI;color:rgba(255,255,255,.85);margin-top:6px}
 #end img.logo{position:absolute;left:50%;top:880px;width:760px;margin-left:-380px}
-.pill{position:absolute;left:50%;transform:translateX(-50%);background:#fff;color:#0a0a0a;font:700 52px G;letter-spacing:-1px;padding:20px 46px 24px;border-radius:999px}
-#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none;z-index:40}
-#grain{z-index:45;mix-blend-mode:overlay;opacity:.16}
-#fx{z-index:30}
-</style></head><body><div id="st">
-<canvas id="aur" class="full" width="540" height="960"></canvas>
+.pill{position:absolute;left:50%;transform:translateX(-50%);background:#fff;color:#0a0a0a;font:700 52px G;letter-spacing:-1px;padding:20px 46px 24px;border-radius:999px;box-shadow:0 0 60px rgba(255,120,80,.6)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 58%,rgba(0,0,0,.5) 100%);pointer-events:none;z-index:40}
+#grain{z-index:45;mix-blend-mode:overlay;opacity:.07}
+#fx{z-index:30}#fxb{z-index:0}
+</style></head><body><div id="st"><div id="cam">
+<canvas id="aur" class="full" width="720" height="1280"></canvas>
+<canvas id="fxb" class="full" width="2160" height="3840"></canvas>
 
-<div class="sc" id="s0"></div>
-
-<div class="sc" id="s1"><div class="w" style="top:760px"><span data-t="1.0">Dein</span><span data-t="1.25">Laden</span></div>
-<div class="w" style="top:900px"><span data-t="1.6">ist</span><span data-t="1.8">richtig</span></div>
-<div class="w" style="top:1010px"><span class="it" data-t="2.25">gut.</span></div></div>
+<div class="sc" id="s1"><div class="w" style="top:740px"><span data-t="1.0">Dein</span><span data-t="1.25">Laden</span></div>
+<div class="w" style="top:885px"><span data-t="1.6">ist</span><span data-t="1.8">richtig</span></div>
+<div class="w" style="top:1000px"><span class="it" data-t="2.25" style="font-size:240px">gut.</span></div></div>
 
 <div class="sc" id="s2"><div class="w sm" style="top:430px"><span data-t="3.25">Aber</span><span data-t="3.45">deine</span><span data-t="3.7">Website …</span></div>
 <div id="dull"><div class="bar"><span>Home</span><span>Über uns</span><span>Galerie</span><span>Kontakt</span></div><h3>Herzlich Willkommen!</h3><div class="img">Bild folgt</div><div class="ln" style="width:80%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:76%"></div><div class="lk">» Hier klicken für Öffnungszeiten (PDF)</div></div>
 <div class="w" style="top:1390px"><span data-t="4.3">zeigt</span><span data-t="4.5">das</span><span class="it" data-t="4.7">nicht.</span></div></div>
 
-<div class="sc" id="s3"><div id="beam"></div><div class="w" style="top:790px"><span data-t="5.55">Wir</span><span data-t="5.72">machen</span><span data-t="5.9">das</span></div>
-<div class="w" style="top:930px"><span class="it" data-t="6.1" style="font-size:210px">einfach.</span></div></div>
+<div class="sc" id="s3"><div id="beam"></div><div class="w" style="top:780px;font-size:122px"><span data-t="5.55">Wir</span><span data-t="5.72">machen</span><span data-t="5.9">das</span></div>
+<div class="w" style="top:920px"><span class="it" data-t="6.1" style="font-size:230px">einfach.</span></div></div>
 
 <div class="sc" id="s4"><div id="orb" style="--a:0deg"><div class="g"></div><div class="b"><div class="c"></div></div><div class="s"></div></div>
 <div class="w sm" style="top:430px"><span data-t="7.06">Hi, wir sind</span></div>
-<div class="let" data-t="7.58" style="left:150px">F</div><div class="let" data-t="7.97" style="left:345px">O</div><div class="let" data-t="8.36" style="left:575px">A</div><div class="let" data-t="8.75" style="left:780px">V</div>
-<div class="w" style="top:1420px"><span class="it" data-t="9.36" style="font-size:104px">Focus on Aesthetic Value</span></div></div>
+<div class="let" data-t="7.58" style="left:140px">F</div><div class="let" data-t="7.97" style="left:340px">O</div><div class="let" data-t="8.36" style="left:575px">A</div><div class="let" data-t="8.75" style="left:785px">V</div>
+<div class="w" style="top:1430px"><span class="it" data-t="9.36" style="font-size:108px">Focus on Aesthetic Value</span></div></div>
 
-<div class="sc" id="s5"><div class="w sm" style="top:840px;font-size:84px"><span data-t="11.45">Lass</span><span data-t="11.6">mich</span><span data-t="11.75">dir</span><span data-t="11.9">zeigen,</span></div>
-<div class="w" style="top:950px"><span class="it" data-t="12.3" style="font-size:150px">wie das aussieht.</span></div></div>
+<div class="sc" id="s5"><div class="w sm" style="top:830px;font-size:88px"><span data-t="11.45">Lass</span><span data-t="11.6">mich</span><span data-t="11.75">dir</span><span data-t="11.9">zeigen,</span></div>
+<div class="w" style="top:950px"><span class="it" data-t="12.3" style="font-size:160px">wie das aussieht.</span></div></div>
 
-<div class="sc" id="s6" style="perspective:1800px"><div id="bw"><div class="tb"><i></i><i></i><i></i><b>foav.de</b></div><canvas id="cbw" width="1000" height="625"></canvas></div></div>
+<div class="sc" id="s6" style="perspective:1800px"><div id="bw"><div class="rim"></div><div class="bz"><div class="tb"><i></i><i></i><i></i><b>foav.de</b></div><canvas id="cbw" width="2000" height="1250"></canvas></div></div></div>
 
-<div class="sc" id="sP" style="perspective:2000px">
- <div class="ph" id="pw"><canvas width="454" height="1014"></canvas><div class="isl"></div><div class="gl"></div></div>
- <div class="ph" id="p1"><canvas width="454" height="1014"></canvas><div class="isl"></div><div class="gl"></div></div>
- <div class="ph" id="p2"><canvas width="454" height="1014"></canvas><div class="isl"></div><div class="gl"></div></div>
- <div class="ph" id="p3"><canvas width="454" height="1014"></canvas><div class="isl"></div><div class="gl"></div></div>
+<div class="sc" id="sP" style="perspective:2000px;opacity:1">
+ <div class="ph" id="pw"><div class="rim"></div><div class="bz"></div><canvas width="908" height="2028"></canvas><div class="isl"></div><div class="gl"></div></div>
+ <div class="ph" id="p1"><div class="rim"></div><div class="bz"></div><canvas width="908" height="2028"></canvas><div class="isl"></div><div class="gl"></div></div>
+ <div class="ph" id="p2"><div class="rim"></div><div class="bz"></div><canvas width="908" height="2028"></canvas><div class="isl"></div><div class="gl"></div></div>
+ <div class="ph" id="p3"><div class="rim"></div><div class="bz"></div><canvas width="908" height="2028"></canvas><div class="isl"></div><div class="gl"></div></div>
  <div class="cur" id="cur"></div>
 </div>
 
 <div class="sc" id="sC" style="opacity:1">
- <div class="chip" id="chH" style="left:600px;top:1650px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M12 20.5l5.5 5.5L28.5 14" stroke="#111" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Am Handy</div>
+ <div class="chip" id="chH" style="left:590px;top:1650px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M12 20.5l5.5 5.5L28.5 14" stroke="#111" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Am Handy</div>
  <div class="chip" id="chC" style="left:90px;top:290px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M12 20.5l5.5 5.5L28.5 14" stroke="#111" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Am Computer</div>
  <div class="note" id="n0"><img src="icon-foav-512.png"><div><b>Neue Anfrage</b><span>über deine Website</span></div><em>jetzt</em></div>
  <div id="lab"><div id="l1"><b>KI-Werbevideos</b><span>aus deinen Handyfotos</span></div><div id="l2"><b>Renderings</b><span>vom Grundstück bis zum Haus</span></div><div id="l3"><b>NFC-Platten</b><span>für Google-Bewertungen</span></div></div>
 </div>
 
 <div class="sc" id="s9"><div class="w" style="top:420px"><span data-t="25.4">Alles</span><span data-t="25.6">aus</span></div><div class="w" style="top:540px"><span class="it" data-t="25.85">einer Hand.</span></div>
- <div class="chip" id="chF" style="left:120px;top:790px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M12 20.5l5.5 5.5L28.5 14" stroke="#111" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Festpreis</div>
- <div class="chip" id="chA" style="left:600px;top:790px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M12 20.5l5.5 5.5L28.5 14" stroke="#111" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Kein Abo</div></div>
+ <div class="chip" id="chF" style="left:110px;top:800px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M12 20.5l5.5 5.5L28.5 14" stroke="#111" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Festpreis</div>
+ <div class="chip" id="chA" style="left:600px;top:800px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M12 20.5l5.5 5.5L28.5 14" stroke="#111" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Kein Abo</div></div>
 
 <div class="sc" id="s10">
- <div class="note" id="n1" style="left:240px;top:620px"><img src="icon-foav-512.png"><div><b>Neue Anfrage</b><span>Website</span></div><em>jetzt</em></div>
- <div class="note" id="n2" style="left:240px;top:800px"><img src="icon-foav-512.png"><div><b>Neue Anfrage</b><span>KI-Werbevideo</span></div><em>jetzt</em></div>
- <div class="note" id="n3" style="left:240px;top:980px"><img src="icon-foav-512.png"><div><b>Neue Anfrage</b><span>Renderings</span></div><em>jetzt</em></div>
- <div class="w" style="top:1190px"><span class="it" data-t="30.15" style="font-size:190px">Anfragen.</span></div></div>
+ <div class="note" id="n1" style="left:240px;top:600px"><img src="icon-foav-512.png"><div><b>Neue Anfrage</b><span>Website</span></div><em>jetzt</em></div>
+ <div class="note" id="n2" style="left:240px;top:780px"><img src="icon-foav-512.png"><div><b>Neue Anfrage</b><span>KI-Werbevideo</span></div><em>jetzt</em></div>
+ <div class="note" id="n3" style="left:240px;top:960px"><img src="icon-foav-512.png"><div><b>Neue Anfrage</b><span>Renderings</span></div><em>jetzt</em></div>
+ <div class="w" style="top:1180px"><span class="it" data-t="30.15" style="font-size:210px">Anfragen.</span></div></div>
 
 <div class="sc" id="end"><img class="logo" id="logo" src="logo-w.svg">
- <div class="w" style="top:1150px"><span class="it" data-t="31.5" style="font-size:96px">Focus on Aesthetic Value</span></div>
+ <div class="w" style="top:1150px"><span class="it" data-t="31.5" style="font-size:100px">Focus on Aesthetic Value</span></div>
  <div class="pill" id="pill" style="top:1330px">foav.de</div>
- <div class="w sm" style="top:1500px;font-size:44px;color:rgba(255,255,255,.75)"><span data-t="32.6">Link im Profil</span></div></div>
-
+ <div class="w sm" style="top:1500px;font-size:46px"><span data-t="32.6">Link im Profil</span></div></div>
+<canvas id="fx" class="full" width="2160" height="3840"></canvas>
+</div>
 <div class="hook" id="hook">Was, wenn dein Laden so eine Website hätte?</div>
-<canvas id="fx" class="full" width="1080" height="1920"></canvas>
 <div id="vig"></div>
-<canvas id="grain" class="full" width="540" height="960"></canvas>
+<canvas id="grain" class="full" width="1080" height="1920"></canvas>
 </div>
 <script>
 const DUR = 35, $ = id => document.getElementById(id);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const A = (t, a, b) => cl((t - a) / (b - a));
-const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-const back = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, e5 = x => 1 - Math.pow(1 - x, 5);
+const back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
-const SEQ = { mh: 75, mw: 60, mk: 75, mr: 90, mn: 60, dh: 90 }, IM = {};
+const SEQ = { mh: 75, mw: 60, mk: 75, mr: 90, mn: 60, dh: 90 };
+const CUTS = [0.85, 3.1, 5.4, 7.0, 11.35, 13.4, 17.3, 19.8, 22.1, 22.85, 25.3, 28.6, 31.05];
+// Buchstaben einzeln
+document.querySelectorAll('.w>span[data-t]:not(.it)').forEach(s => { const t0 = +s.dataset.t; const txt = s.textContent; s.textContent = ''; s.removeAttribute('data-t');
+  [...txt].forEach((c, i) => { const e = document.createElement('span'); e.className = 'ch'; e.textContent = c === ' ' ? '\u00a0' : c; e.dataset.t = (t0 + i * .024).toFixed(3); s.appendChild(e); }); });
+// Bilder bei Bedarf laden
+const CACHE = new Map();
+function img(k, i) { const key = k + i; if (CACHE.has(key)) return CACHE.get(key); const im = new Image(); im.src = `seqhd/${k}${String(i).padStart(3, '0')}.jpg`; const p = new Promise(res => { im.onload = () => res(im); im.onerror = () => res(null); }).then(async r => { if (!r) { const j = new Image(); j.src = im.src + '?r'; await new Promise(q => { j.onload = q; j.onerror = q; }); return j; } try { await im.decode(); } catch (e) {} return im; }); CACHE.set(key, p); if (CACHE.size > 60) CACHE.delete(CACHE.keys().next().value); return p; }
 window.__ready = false;
-(async () => {
-  const ps = [];
-  for (const k in SEQ) { IM[k] = []; for (let i = 0; i < SEQ[k]; i++) { const im = new Image(); im.src = `seq/${k}${String(i).padStart(3, '0')}.jpg`; IM[k].push(im); ps.push(im.decode().catch(() => {})); } }
-  ps.push(document.fonts.ready); document.querySelectorAll('img').forEach(i => ps.push(i.decode().catch(() => {})));
-  await Promise.all(ps);
-  // Körnung
-  window.NZ = []; for (let k = 0; k < 6; k++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const x = c.getContext('2d'), d = x.createImageData(540, 960);
+(async () => { await document.fonts.ready; await Promise.all([...document.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  window.NZ = []; for (let k = 0; k < 6; k++) { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d'), d = x.createImageData(1080, 1920);
     for (let i = 0; i < d.data.length; i += 4) { const v = hash(i * .37 + k * 91.7) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); NZ.push(c); }
-  window.__ready = true;
-})();
-// Szenen-Sichtbarkeit
-const SC = { s0: [0, 1.05], s1: [0.95, 3.15], s2: [3.1, 5.55], s3: [5.4, 6.95], s4: [6.9, 11.5], s5: [11.3, 13.5], s6: [13.4, 17.6], s9: [25.3, 28.8], s10: [28.7, 31.2], end: [31.0, 99] };
-function sceneOp(t, [a, b]) { return A(t, a, a + .25) * (1 - A(t, b - .25, b)); }
-function pop(el, t, ts, d = .42) { const p = A(t, ts, ts + d), e = eo(p); el.style.opacity = e; el.style.filter = `blur(${(1 - e) * 16}px)`; el.style.transform = `translateY(${(1 - e) * 46}px) scale(${.88 + .12 * back(p)})`; }
-// Posen
+  window.__ready = true; })();
+const SC = { s1: [0.9, 3.15], s2: [3.05, 5.5], s3: [5.35, 7.0], s4: [6.9, 11.5], s5: [11.3, 13.5], s6: [13.4, 17.6], s9: [25.25, 28.8], s10: [28.6, 31.2], end: [31.0, 99] };
+function sceneTf(el, t, [a, b]) { const i = e5(A(t, a, a + .4)), o = eio(A(t, b - .32, b)); const op = A(t, a, a + .18) * (1 - A(t, b - .22, b));
+  el.style.opacity = op; el.style.display = op < .005 ? 'none' : 'block'; if (op < .005) return;
+  const s = (.78 + .22 * i) * (1 + .6 * o), bl = (1 - i) * 16 + o * 22; el.style.transform = `scale(${s}) rotate(${(1 - i) * -2 + o * 2}deg)`; el.style.filter = bl > .3 ? `blur(${bl}px)` : 'none'; }
+function popCh(el, t, ts) { const p = A(t, ts, ts + .38), e = e5(p); el.style.opacity = cl(p * 2.2); el.style.transform = `translateY(${(1 - e) * 70}px) rotateX(${(1 - e) * -85}deg) scale(${.7 + .3 * back(p)})`; el.style.filter = p < 1 ? `blur(${(1 - e) * 10}px)` : 'none'; }
+function popIt(el, t, ts) { const p = A(t, ts, ts + .5), e = e5(p); el.style.opacity = cl(p * 2); el.style.transform = `scale(${1.35 - .35 * back(p)}) rotate(${(1 - e) * -6}deg) translateY(${(1 - e) * 30}px)`; el.style.filter = `blur(${(1 - e) * 18}px) drop-shadow(0 0 ${24 + 30 * Math.sin(t * 3) ** 2}px rgba(255,90,140,.6))`; }
 function interp(t, keys) { if (t <= keys[0][0]) return keys[0][1]; for (let i = 0; i < keys.length - 1; i++) { const [ta, a] = keys[i], [tb, b] = keys[i + 1]; if (t <= tb) { const k = eio(A(t, ta, tb)), o = {}; for (const f in a) o[f] = a[f] + ((b[f] ?? a[f]) - a[f]) * k; return o; } } return keys[keys.length - 1][1]; }
-const D = { x: 540, y: 960, s: 1, rx: 0, ry: 0, rz: 0, o: 0, z: 0 };
+const D = { x: 540, y: 960, s: 1, rx: 0, ry: 0, rz: 0, o: 0 };
 const K = (t, o) => [t, Object.assign({}, D, o)];
-const L_ = { x: 190, y: 990, s: .66, ry: 30, o: .7 }, C_ = { x: 540, y: 960, s: 1.0, ry: 0, o: 1 }, R_ = { x: 890, y: 990, s: .66, ry: -30, o: .7 };
+const L_ = { x: 190, y: 990, s: .66, ry: 32, o: .75 }, C_ = { x: 540, y: 960, s: 1.0, ry: 0, o: 1 }, R_ = { x: 890, y: 990, s: .66, ry: -32, o: .75 };
 const FAN = [{ x: 228, y: 1360, s: .46, rz: -14, o: 1 }, { x: 435, y: 1320, s: .46, rz: -5, o: 1 }, { x: 645, y: 1320, s: .46, rz: 5, o: 1 }, { x: 852, y: 1360, s: .46, rz: 14, o: 1 }];
-const out = (f) => Object.assign({}, f, { y: f.y + 900, o: 0 });
+const out = f => Object.assign({}, f, { y: f.y + 900, o: 0, rz: f.rz * 3 });
 const POSE = {
-  pw: [K(14.4, { x: 1320, y: 1250, s: .78, ry: -24 }), K(14.95, { x: 760, y: 1200, s: .78, ry: -12, o: 1 }), K(16.95, { x: 760, y: 1200, s: .78, ry: -8, o: 1 }), K(17.6, { x: 540, y: 1010, s: 1.08, o: 1 }), K(19.6, { x: 540, y: 1010, s: 1.08, o: 1 }), K(19.95, { x: 540, y: 1250, s: .7, o: 0 }), K(25.35, { x: 228, y: 1700, s: .46, rz: -14 }), K(25.85, FAN[0]), K(28.6, FAN[0]), K(29.0, out(FAN[0]))],
-  p1: [K(19.7, { x: 540, y: 1600, s: .7 }), K(20.15, C_), K(21.85, C_), K(22.3, L_), K(22.6, L_), K(23.0, { x: -120, y: 1030, s: .5, ry: 40 }), K(25.35, { x: 435, y: 1700, s: .46, rz: -5 }), K(25.9, FAN[1]), K(28.6, FAN[1]), K(29.0, out(FAN[1]))],
-  p2: [K(19.75, { x: 1250, y: 1010, s: .6, ry: -28 }), K(20.25, R_), K(21.85, R_), K(22.3, C_), K(22.6, C_), K(23.0, L_), K(25.0, L_), K(25.95, FAN[2]), K(28.6, FAN[2]), K(29.0, out(FAN[2]))],
-  p3: [K(22.25, { x: 1250, y: 1010, s: .6, ry: -28 }), K(22.6, R_), K(23.0, C_), K(25.0, C_), K(26.0, FAN[3]), K(28.6, FAN[3]), K(29.0, out(FAN[3]))],
-  bw: [K(13.45, { x: 540, y: 820, s: .86, ry: 24, rx: 10 }), K(13.95, { x: 540, y: 740, s: .92, ry: -10, rx: 6, o: 1 }), K(16.9, { x: 500, y: 700, s: .96, ry: -3, rx: 3, o: 1 }), K(17.5, { x: 540, y: 560, s: .8, ry: 0, o: 0 })]
+  pw: [K(14.4, { x: 1380, y: 1300, s: .7, ry: -50, rz: 12 }), K(14.95, { x: 760, y: 1200, s: .78, ry: -14, o: 1 }), K(16.95, { x: 760, y: 1200, s: .78, ry: -8, o: 1 }), K(17.6, { x: 540, y: 1010, s: 1.08, o: 1 }), K(19.6, { x: 540, y: 1010, s: 1.08, o: 1 }), K(19.95, { x: 540, y: 1250, s: .6, ry: 60, o: 0 }), K(25.3, { x: 228, y: 1800, s: .46, rz: -40 }), K(25.85, FAN[0]), K(28.55, FAN[0]), K(28.95, out(FAN[0]))],
+  p1: [K(19.7, { x: 540, y: 1700, s: .6, rx: 40 }), K(20.15, C_), K(21.85, C_), K(22.3, L_), K(22.6, L_), K(23.0, { x: -160, y: 1030, s: .5, ry: 50 }), K(25.3, { x: 435, y: 1800, s: .46, rz: -30 }), K(25.9, FAN[1]), K(28.55, FAN[1]), K(28.95, out(FAN[1]))],
+  p2: [K(19.75, { x: 1300, y: 1010, s: .6, ry: -50 }), K(20.25, R_), K(21.85, R_), K(22.3, C_), K(22.6, C_), K(23.0, L_), K(25.0, L_), K(25.95, FAN[2]), K(28.55, FAN[2]), K(28.95, out(FAN[2]))],
+  p3: [K(22.25, { x: 1300, y: 1010, s: .6, ry: -50 }), K(22.6, R_), K(23.0, C_), K(25.0, C_), K(26.0, FAN[3]), K(28.55, FAN[3]), K(28.95, out(FAN[3]))],
+  bw: [K(13.45, { x: 540, y: 900, s: .6, ry: 60, rx: 20 }), K(13.95, { x: 540, y: 740, s: .92, ry: -12, rx: 6, o: 1 }), K(16.9, { x: 500, y: 700, s: .96, ry: -3, rx: 3, o: 1 }), K(17.5, { x: 540, y: 500, s: .7, rx: -30, o: 0 })]
 };
-function place(el, p) { el.style.opacity = p.o; el.style.transform = `translate3d(${p.x}px,${p.y}px,${p.z}px) rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale(${p.s})`; el.style.display = p.o < .01 ? 'none' : 'block'; }
-function drawSeq(cv, k, f) { const ims = IM[k]; const i = Math.round(cl(f, 0, 1) * (ims.length - 1)); const x = cv.getContext('2d'); x.drawImage(ims[i], 0, 0, cv.width, cv.height); }
-// Aurora
-function aurora(t, I, wave) {
-  const c = $('aur'), x = c.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.fillStyle = '#040508'; x.fillRect(0, 0, 540, 960);
-  x.globalCompositeOperation = 'lighter';
-  const blob = (cx, cy, r, col, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col.replace('A', a)); g.addColorStop(1, col.replace('A', 0)); x.fillStyle = g; x.fillRect(0, 0, 540, 960); };
-  blob(150 + 90 * Math.sin(t * .31), 760 + 60 * Math.cos(t * .23), 430, 'rgba(255,122,47,A)', .55 * I);
-  blob(420 + 80 * Math.cos(t * .27), 220 + 70 * Math.sin(t * .19), 470, 'rgba(70,95,255,A)', .5 * I);
-  blob(270 + 120 * Math.sin(t * .17 + 1), 480 + 120 * Math.sin(t * .29), 330, 'rgba(160,110,255,A)', .32 * I);
-  blob(460 + 50 * Math.sin(t * .4), 880, 260, 'rgba(255,190,110,A)', .28 * I);
-  if (wave > 0) { for (let b = 0; b < 3; b++) { const yb = 620 + b * 26; x.beginPath(); x.moveTo(0, 960);
-      for (let px = 0; px <= 540; px += 6) x.lineTo(px, yb + 34 * Math.sin(px * .012 + t * (0.9 + b * .3) + b) + 18 * Math.sin(px * .031 - t * 1.3));
-      x.lineTo(540, 960); x.closePath(); const g = x.createLinearGradient(0, 0, 540, 0); g.addColorStop(0, `rgba(255,140,60,${.28 * wave})`); g.addColorStop(.5, `rgba(255,205,150,${.2 * wave})`); g.addColorStop(1, `rgba(90,110,255,${.3 * wave})`); x.fillStyle = g; x.fill(); } }
+function place(el, p, t, i) { el.style.opacity = p.o; el.style.display = p.o < .01 ? 'none' : 'block'; if (p.o < .01) return false;
+  const bob = 14 * Math.sin(t * 1.7 + i * 1.3), sway = 3.5 * Math.sin(t * 1.1 + i * 2.1);
+  el.style.transform = `translate3d(${p.x}px,${p.y + bob}px,0) rotateX(${p.rx + sway * .5}deg) rotateY(${p.ry + sway}deg) rotateZ(${p.rz}deg) scale(${p.s})`;
+  el.style.setProperty('--r', (t * 90 + i * 70) + 'deg'); return true; }
+async function drawSeq(cv, k, f) { const i = Math.round(cl(f, 0, 1) * (SEQ[k] - 1)); const im = await img(k, i); if (im && im.naturalWidth) cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); else window.__miss = (window.__miss || 0) + 1; }
+function aurora(t, I, wave, beat) {
+  const c = $('aur'), x = c.getContext('2d'), W = 720, H = 1280; x.globalCompositeOperation = 'source-over';
+  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0d0326'); bg.addColorStop(.55, '#070114'); bg.addColorStop(1, '#14041c'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'lighter'; const k = .82 * I * (1 + .25 * beat);
+  const blob = (cx, cy, r, col, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col.replace('A', a)); g.addColorStop(.55, col.replace('A', a * .45)); g.addColorStop(1, col.replace('A', 0)); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+  blob(180 + 140 * Math.sin(t * .41), 1000 + 90 * Math.cos(t * .33), 560, 'rgba(255,96,26,A)', .85 * k);
+  blob(560 + 120 * Math.cos(t * .37), 280 + 110 * Math.sin(t * .29), 600, 'rgba(43,108,255,A)', .8 * k);
+  blob(360 + 180 * Math.sin(t * .27 + 1), 640 + 160 * Math.sin(t * .39), 470, 'rgba(155,60,255,A)', .7 * k);
+  blob(620 + 90 * Math.sin(t * .5), 1150, 380, 'rgba(255,47,160,A)', .55 * k);
+  blob(120 + 60 * Math.cos(t * .6), 200, 300, 'rgba(255,179,71,A)', .35 * k);
+  if (wave > 0) for (let b = 0; b < 4; b++) { const yb = 930 + b * 34; x.beginPath(); x.moveTo(0, H);
+    for (let px = 0; px <= W; px += 6) x.lineTo(px, yb + 46 * Math.sin(px * .009 + t * (1.1 + b * .35) + b) + 22 * Math.sin(px * .024 - t * 1.6));
+    x.lineTo(W, H); x.closePath(); const g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, `rgba(255,100,30,${.36 * wave})`); g.addColorStop(.35, `rgba(230,50,140,${.26 * wave})`); g.addColorStop(.7, `rgba(130,70,255,${.3 * wave})`); g.addColorStop(1, `rgba(50,110,255,${.38 * wave})`); x.fillStyle = g; x.fill(); }
 }
-function flare(x, cy, a) { if (a <= 0) return; const g = x.createLinearGradient(0, 0, 1080, 0); g.addColorStop(0, 'rgba(255,170,90,0)'); g.addColorStop(.5, `rgba(255,240,220,${a})`); g.addColorStop(1, 'rgba(120,140,255,0)'); x.fillStyle = g; x.fillRect(0, cy - 3, 1080, 6); const r = x.createRadialGradient(540, cy, 0, 540, cy, 420); r.addColorStop(0, `rgba(255,220,180,${a * .5})`); r.addColorStop(1, 'rgba(255,220,180,0)'); x.fillStyle = r; x.fillRect(0, cy - 420, 1080, 840); }
-function render(t) {
-  // Hintergrund-Intensität
-  const I = .12 + .25 * A(t, .8, 1.3) + .35 * A(t, 6.9, 7.6) - .25 * A(t, 12.8, 13.6) + .1 * A(t, 31, 31.6);
-  const wave = A(t, 11.2, 11.9) * (1 - A(t, 13.2, 13.8)) + .55 * A(t, 19.8, 20.4) * (1 - A(t, 28.6, 29.2)) + .7 * A(t, 31, 31.8);
-  aurora(t, I, wave);
-  for (const k in SC) $(k).style.opacity = sceneOp(t, SC[k]);
-  document.querySelectorAll('[data-t]').forEach(e => pop(e, t, +e.dataset.t));
-  // s2: stumpfe Seite
-  const dl = $('dull'), pd = eo(A(t, 3.2, 3.8)), gl = A(t, 4.3, 5.2);
-  const jit = gl > 0 && gl < 1 ? (hash(Math.round(t * 30)) - .5) * 26 * (hash(Math.round(t * 30) + 3) > .55 ? 1 : 0) : 0;
-  dl.style.transform = `perspective(1600px) translateY(${(1 - pd) * 300}px) rotateX(${(1 - pd) * 30 + 6}deg) translateX(${jit}px) scale(${1 - .06 * gl})`;
-  dl.style.opacity = pd * (1 - .45 * gl); dl.style.filter = `grayscale(1) blur(${gl * 3}px) contrast(${1 - .3 * gl})`;
-  // s3: Lichtschnitt
-  const bp = A(t, 5.4, 5.95); $('beam').style.top = (300 + bp * 1300) + 'px'; $('beam').style.opacity = bp > 0 && bp < 1 ? 1 : 0;
-  // s4: Kugel
+function flare(x, cy, a) { if (a <= 0) return; const g = x.createLinearGradient(0, 0, 1080, 0); g.addColorStop(0, 'rgba(255,90,40,0)'); g.addColorStop(.3, `rgba(255,80,160,${a * .8})`); g.addColorStop(.5, `rgba(255,245,230,${a})`); g.addColorStop(.7, `rgba(120,120,255,${a * .8})`); g.addColorStop(1, 'rgba(60,120,255,0)'); x.fillStyle = g; x.fillRect(0, cy - 4, 1080, 8);
+  const r = x.createRadialGradient(540, cy, 0, 540, cy, 520); r.addColorStop(0, `rgba(255,200,180,${a * .6})`); r.addColorStop(.5, `rgba(255,80,160,${a * .25})`); r.addColorStop(1, 'rgba(255,80,160,0)'); x.fillStyle = r; x.fillRect(0, cy - 520, 1080, 1040); }
+function grid(x, t, a) { if (a <= 0) return; const hy = 1380, vx = 540; x.save(); x.globalAlpha = a;
+  for (let i = -14; i <= 14; i++) { const bx = vx + i * 150; const g = x.createLinearGradient(0, hy, 0, 1920); g.addColorStop(0, 'rgba(255,90,160,0)'); g.addColorStop(1, 'rgba(255,120,60,.8)'); x.strokeStyle = g; x.lineWidth = 2; x.beginPath(); x.moveTo(vx + i * 12, hy); x.lineTo(bx * 1 + (bx - vx) * 1.4, 1920); x.stroke(); }
+  for (let j = 0; j < 14; j++) { const z = ((j + (t * 1.6) % 1) / 14); const y = hy + Math.pow(z, 2.2) * 560; x.strokeStyle = `rgba(${180 + 75 * z | 0},${90 + 40 * z | 0},255,${.15 + .7 * z})`; x.lineWidth = 1 + 2.5 * z; x.beginPath(); x.moveTo(0, y); x.lineTo(1080, y); x.stroke(); }
+  const hg = x.createLinearGradient(0, hy - 30, 0, hy + 30); hg.addColorStop(0, 'rgba(255,120,200,0)'); hg.addColorStop(.5, 'rgba(255,170,220,.9)'); hg.addColorStop(1, 'rgba(255,120,200,0)'); x.fillStyle = hg; x.fillRect(0, hy - 30, 1080, 60); x.restore(); }
+function rings(x, t, cx, cy, a, R) { if (a <= 0) return; for (let i = 0; i < 3; i++) { x.save(); x.translate(cx, cy); x.rotate(t * (.6 + i * .35) * (i % 2 ? -1 : 1) + i); x.scale(1, .28 + i * .08);
+    const g = x.createLinearGradient(-R, 0, R, 0); g.addColorStop(0, `rgba(255,110,40,${a})`); g.addColorStop(.5, `rgba(255,60,170,${a * .3})`); g.addColorStop(1, `rgba(80,140,255,${a})`); x.strokeStyle = g; x.lineWidth = 3.5; x.beginPath(); x.arc(0, 0, R + i * 60, 0, 7); x.stroke();
+    const an = t * 2.2 + i * 2; x.fillStyle = `rgba(255,240,230,${a})`; x.beginPath(); x.arc(Math.cos(an) * (R + i * 60), Math.sin(an) * (R + i * 60), 9, 0, 7); x.fill(); x.restore(); } }
+function streaks(x, t, t0) { const k = A(t, t0, t0 + .35); if (k <= 0 || k >= 1) return; for (let i = 0; i < 26; i++) { const y = hash(i + t0 * 7) * 1920, len = 300 + 500 * hash(i + 3), sp = 2600 * (0.6 + hash(i + 5)); const xx = -600 + k * sp + hash(i + 9) * 400;
+    const g = x.createLinearGradient(xx, y, xx + len, y); const col = i % 3 ? '255,140,80' : '140,120,255'; g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(1, `rgba(255,255,255,${(1 - k) * .8})`); x.strokeStyle = g; x.lineWidth = 2 + 3 * hash(i + 1); x.beginPath(); x.moveTo(xx, y); x.lineTo(xx + len, y); x.stroke(); } }
+async function render(t) {
+  const beatT = t >= 13.4 && t < 31 ? ((t - 13.4) % .6) : 9, beat = Math.exp(-beatT * 7);
+  const I = .25 + .35 * A(t, .8, 1.3) + .4 * A(t, 6.9, 7.6) - .2 * A(t, 12.8, 13.6) + .15 * A(t, 31, 31.6);
+  const wave = A(t, 11.2, 11.9) * (1 - A(t, 13.2, 13.8)) + .75 * A(t, 19.8, 20.4) * (1 - A(t, 28.6, 29.2)) + .55 * A(t, 31, 31.8);
+  aurora(t, I, wave, beat);
+  // Kamera: Stöße bei Schnitten und Beats, langsames Schweben
+  let punch = 0; for (const c of CUTS) if (t >= c) punch += .07 * Math.exp(-(t - c) * 7);
+  const rgb = CUTS.reduce((s, c) => s + Math.max(0, 1 - Math.abs(t - c - .04) / .14), 0);
+  const cam = $('cam'); cam.style.transform = `scale(${1 + punch + .012 * beat + .01 * Math.sin(t * .7)}) rotate(${.35 * Math.sin(t * .53) + 1.2 * punch * Math.sin(t * 40)}deg)`;
+  cam.style.filter = rgb > .02 ? `drop-shadow(${14 * rgb}px 0 0 rgba(255,30,120,${.6 * rgb})) drop-shadow(${-14 * rgb}px 0 0 rgba(30,170,255,${.6 * rgb}))` : 'none';
+  for (const k in SC) sceneTf($(k), t, SC[k]);
+  document.querySelectorAll('.ch').forEach(e => popCh(e, t, +e.dataset.t));
+  document.querySelectorAll('.it[data-t]').forEach(e => popIt(e, t, +e.dataset.t));
+  // stumpfe Seite
+  const dl = $('dull'), pd = eo(A(t, 3.2, 3.8)), gl = A(t, 4.3, 5.2), fr = Math.round(t * 30);
+  const jit = gl > 0 && gl < 1 && hash(fr + 3) > .45 ? (hash(fr) - .5) * 60 : 0;
+  dl.style.transform = `perspective(1600px) translateY(${(1 - pd) * 300}px) rotateX(${(1 - pd) * 30 + 6}deg) translateX(${jit}px) scale(${1 - .08 * gl})`;
+  dl.style.opacity = pd * (1 - .5 * gl); dl.style.filter = `grayscale(1) blur(${gl * 3}px) ${jit ? `drop-shadow(${jit * .4}px 0 0 rgba(255,0,80,.8)) drop-shadow(${-jit * .4}px 0 0 rgba(0,200,255,.8))` : ''}`;
+  const bp = A(t, 5.38, 5.9); $('beam').style.top = (260 + eio(bp) * 1400) + 'px'; $('beam').style.opacity = bp > 0 && bp < 1 ? 1 : 0;
+  // Kugel
   const orb = $('orb'), op = back(A(t, 6.95, 7.6)), grow = eio(A(t, 11.2, 12.1));
-  orb.style.setProperty('--a', (t * 40) + 'deg'); orb.style.transform = `scale(${(.2 + .8 * op) * (1 + .03 * Math.sin(t * 2.2)) * (1 + 5 * grow)})`; orb.style.opacity = 1 - .7 * grow;
-  document.querySelectorAll('.let').forEach(e => { pop(e, t, +e.dataset.t, .32); e.style.top = (1170 - 12 * Math.sin(t * 2 + +e.dataset.t)) + 'px'; });
-  // s6: Browser
-  place($('bw'), interp(t, POSE.bw)); if (t > 13.4 && t < 17.6) drawSeq($('cbw'), 'dh', A(t, 13.95, 16.9));
-  // Handys
-  $('sP').style.opacity = 1;
-  for (const id of ['pw', 'p1', 'p2', 'p3']) place($(id), interp(t, POSE[id]));
+  orb.style.setProperty('--a', (t * 70) + 'deg'); orb.style.transform = `scale(${(.15 + .85 * op) * (1 + .05 * Math.sin(t * 3)) * (1 + 5 * grow)})`; orb.style.opacity = 1 - .7 * grow;
+  document.querySelectorAll('.let').forEach((e, i) => { const ts = +e.dataset.t, p = A(t, ts, ts + .35), q = e5(p); e.style.opacity = cl(p * 2); e.style.transform = `translateY(${(1 - q) * 120 - 14 * Math.sin(t * 2.4 + i)}px) scale(${2.2 - 1.2 * back(p)}) rotate(${(1 - q) * (i % 2 ? 20 : -20)}deg)`; e.style.filter = p < 1 ? `blur(${(1 - q) * 20}px)` : 'none'; });
+  // Geräte
+  const jobs = [];
+  const bwOn = place($('bw'), interp(t, POSE.bw), t, 5); if (bwOn) jobs.push(drawSeq($('cbw'), 'dh', A(t, 13.95, 16.9)));
+  const on = {}; ['pw', 'p1', 'p2', 'p3'].forEach((id, i) => on[id] = place($(id), interp(t, POSE[id]), t, i));
   const cv = id => $(id).querySelector('canvas');
-  if (t < 17.3) drawSeq(cv('pw'), 'mh', A(t, 14.95, 16.95)); else if (t < 17.7) drawSeq(cv('pw'), 'mh', 1 - A(t, 17.3, 17.7)); else drawSeq(cv('pw'), 'mh', 0);
-  drawSeq(cv('p1'), 'mk', .4 * A(t, 20.0, 22.0)); drawSeq(cv('p2'), 'mr', .68 * eio(A(t, 21.4, 23.4))); drawSeq(cv('p3'), 'mn', .45 * A(t, 22.9, 25.0));
-  document.querySelectorAll('.ph .gl').forEach((g, i) => g.style.backgroundPosition = `${100 - ((t * 22 + i * 37) % 100)}% 50%`);
-  // Chips
-  const chip = (id, a, b) => { const e = $(id), p = A(t, a, a + .4), q = A(t, b - .25, b); e.style.opacity = eo(p) * (1 - q); e.style.transform = `scale(${.7 + .3 * back(p)}) translateY(${(1 - eo(p)) * 30}px)`; };
+  if (on.pw) jobs.push(drawSeq(cv('pw'), 'mh', t < 17.3 ? A(t, 14.95, 16.95) : t < 17.7 ? 1 - A(t, 17.3, 17.7) : 0));
+  if (on.p1) jobs.push(drawSeq(cv('p1'), 'mk', .4 * A(t, 20.0, 22.0)));
+  if (on.p2) jobs.push(drawSeq(cv('p2'), 'mr', .68 * eio(A(t, 21.4, 23.4))));
+  if (on.p3) jobs.push(drawSeq(cv('p3'), 'mn', .45 * A(t, 22.9, 25.0)));
+  document.querySelectorAll('.gl').forEach((g, i) => g.style.backgroundPosition = `${100 - ((t * 30 + i * 37) % 100)}% 50%`);
+  const chip = (id, a, b) => { const e = $(id), p = A(t, a, a + .4), q = A(t, b - .25, b); e.style.opacity = cl(p * 2) * (1 - q); e.style.transform = `scale(${.4 + .6 * back(p)}) rotate(${(1 - e5(p)) * -12}deg) translateY(${(1 - eo(p)) * 40}px)`; };
   chip('chH', 14.5, 17.1); chip('chC', 16.55, 17.3); chip('chF', 26.94, 28.7); chip('chA', 27.82, 28.7);
-  // Klick + Anfrage
   const cu = $('cur'), cp = A(t, 17.9, 18.75); const bx = 540 + (102 - 195) * 2.27 * 1.08 * .5, by = 1010 + (458 - 422) * 2.4;
   cu.style.left = (bx + (1 - eio(cp)) * 260) + 'px'; cu.style.top = (by + (1 - eio(cp)) * 380) + 'px';
-  const press = A(t, 18.75, 18.85) * (1 - A(t, 18.85, 19.0)); cu.style.opacity = A(t, 17.8, 18.0) * (1 - A(t, 19.2, 19.45)); cu.style.transform = `scale(${1 - .25 * press})`;
-  const n0 = $('n0'), np = A(t, 19.0, 19.45); n0.style.left = '240px'; n0.style.top = (330 + (1 - eo(np)) * -180) + 'px'; n0.style.opacity = eo(np) * (1 - A(t, 19.7, 20.0)); n0.style.transform = `scale(${.9 + .1 * back(np)})`;
-  // Beschriftung Karussell
-  const lab = (id, a, b) => { const e = $(id), o = A(t, a, a + .3) * (1 - A(t, b, b + .25)); e.style.opacity = o; e.style.transform = `translateY(${(1 - eo(A(t, a, a + .35))) * 40}px)`; e.style.filter = `blur(${(1 - o) * 10}px)`; };
+  const press = A(t, 18.75, 18.85) * (1 - A(t, 18.85, 19.0)); cu.style.opacity = A(t, 17.8, 18.0) * (1 - A(t, 19.2, 19.45)); cu.style.transform = `scale(${1 - .3 * press})`;
+  const n0 = $('n0'), np = A(t, 19.0, 19.45); n0.style.left = '240px'; n0.style.top = (330 + (1 - e5(np)) * -200) + 'px'; n0.style.opacity = cl(np * 2) * (1 - A(t, 19.7, 20.0)); n0.style.transform = `scale(${.7 + .3 * back(np)})`;
+  const lab = (id, a, b) => { const e = $(id), o = A(t, a, a + .3) * (1 - A(t, b, b + .2)); e.style.opacity = o; e.style.transform = `translateY(${(1 - e5(A(t, a, a + .35))) * 60}px) scale(${.8 + .2 * back(A(t, a, a + .4))})`; e.style.filter = o < 1 ? `blur(${(1 - o) * 12}px)` : 'none'; };
   lab('l1', 20.0, 22.05); lab('l2', 22.15, 22.75); lab('l3', 22.9, 25.1);
-  // s10: Anfragen
-  ['n1', 'n2', 'n3'].forEach((id, i) => { const ts = 28.9 + i * .38, p = A(t, ts, ts + .45), e = $(id); e.style.opacity = eo(p); e.style.transform = `translateY(${(1 - eo(p)) * -120}px) scale(${.85 + .15 * back(p)})`; });
-  // Ende
-  const lp = A(t, 31.15, 31.75); $('logo').style.opacity = eo(lp); $('logo').style.filter = `blur(${(1 - eo(lp)) * 24}px)`; $('logo').style.transform = `scale(${.92 + .08 * eo(lp)})`;
-  const pp = A(t, 31.9, 32.3); $('pill').style.opacity = eo(pp); $('pill').style.transform = `translateX(-50%) scale(${.7 + .3 * back(pp)})`;
-  // Effekte
-  const fx = $('fx').getContext('2d'); fx.clearRect(0, 0, 1080, 1920); fx.globalCompositeOperation = 'lighter';
-  for (const [ts, y] of [[.85, 960], [5.45, 960], [11.35, 960], [13.4, 760], [19.8, 1000], [25.3, 960], [31.05, 1000]]) flare(fx, y, 1.1 * Math.max(0, 1 - Math.abs(t - ts - .12) / .3));
-  // Start: Lichtpunkt
-  if (t < 1.2) { const r = 6 + 16 * Math.sin(t * 9) ** 2 + 900 * eio(A(t, .8, 1.15)); const g = fx.createRadialGradient(540, 960, 0, 540, 960, Math.max(1, r)); g.addColorStop(0, `rgba(255,245,230,${1 - A(t, .9, 1.2)})`); g.addColorStop(1, 'rgba(255,200,150,0)'); fx.fillStyle = g; fx.fillRect(0, 0, 1080, 1920); }
-  // Lichtstrahlen zur Anfrage
+  ['n1', 'n2', 'n3'].forEach((id, i) => { const ts = 28.9 + i * .38, p = A(t, ts, ts + .45), e = $(id); e.style.opacity = cl(p * 2); e.style.transform = `translateY(${(1 - e5(p)) * -160}px) scale(${.6 + .4 * back(p)}) rotate(${(1 - e5(p)) * (i % 2 ? 8 : -8)}deg)`; });
+  const lp = A(t, 31.15, 31.75); $('logo').style.opacity = eo(lp); $('logo').style.filter = `blur(${(1 - eo(lp)) * 28}px) drop-shadow(0 0 ${30 + 20 * Math.sin(t * 3) ** 2}px rgba(255,120,80,.65))`; $('logo').style.transform = `scale(${1.5 - .5 * back(lp)})`;
+  const pp = A(t, 31.9, 32.3); $('pill').style.opacity = cl(pp * 2); $('pill').style.transform = `translateX(-50%) scale(${.4 + .6 * back(pp)})`;
+  // Effekte hinten
+  const fb = $('fxb').getContext('2d'); fb.setTransform(2, 0, 0, 2, 0, 0); fb.clearRect(0, 0, 1080, 1920); fb.globalCompositeOperation = 'lighter';
+  grid(fb, t, .8 * A(t, 13.6, 14.2) * (1 - A(t, 28.6, 29.0)) + .7 * A(t, 31.1, 31.8));
+  rings(fb, t, 540, 820, .9 * A(t, 7.0, 7.5) * (1 - A(t, 11.1, 11.5)), 360);
+  rings(fb, t, 540, 960, .7 * A(t, 31.2, 31.9), 470);
+  // Effekte vorn
+  const fx = $('fx').getContext('2d'); fx.setTransform(2, 0, 0, 2, 0, 0); fx.clearRect(0, 0, 1080, 1920); fx.globalCompositeOperation = 'lighter';
+  for (const c of CUTS) flare(fx, c === 13.4 ? 760 : 960, 1.2 * Math.max(0, 1 - Math.abs(t - c - .1) / .28));
+  for (const c of [3.05, 5.35, 11.3, 13.4, 19.8, 22.1, 22.85, 25.3, 28.6]) streaks(fx, t, c);
+  if (t < 1.2) { const r = 6 + 16 * Math.sin(t * 9) ** 2 + 1100 * eio(A(t, .8, 1.15)); const g = fx.createRadialGradient(540, 960, 0, 540, 960, Math.max(1, r)); g.addColorStop(0, `rgba(255,245,230,${1 - A(t, .9, 1.2)})`); g.addColorStop(.4, `rgba(255,80,160,${.7 * (1 - A(t, .9, 1.2))})`); g.addColorStop(1, 'rgba(120,80,255,0)'); fx.fillStyle = g; fx.fillRect(0, 0, 1080, 1920); }
   const bm = A(t, 18.8, 19.35) * (1 - A(t, 19.35, 19.8));
-  if (bm > 0) { for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + .3, sx = 540 + Math.cos(a) * 1200, sy = 400 + Math.sin(a) * 1200, k = eo(A(t, 18.8 + i * .02, 19.3)); const ex = sx + (540 - sx) * k, ey = sy + (400 - sy) * k;
-      const g = fx.createLinearGradient(sx, sy, ex, ey); g.addColorStop(0, 'rgba(255,160,80,0)'); g.addColorStop(1, `rgba(255,235,210,${bm})`); fx.strokeStyle = g; fx.lineWidth = 4; fx.beginPath(); fx.moveTo(sx, sy); fx.lineTo(ex, ey); fx.stroke(); } }
-  // Tipp-Welle
-  const rp = A(t, 18.8, 19.35); if (rp > 0 && rp < 1) { fx.strokeStyle = `rgba(255,255,255,${1 - rp})`; fx.lineWidth = 5; fx.beginPath(); fx.arc(parseFloat(cu.style.left), parseFloat(cu.style.top), 30 + 160 * eo(rp), 0, 7); fx.stroke(); }
-  // Funken bei Kugel und Ende
-  for (const [t0, cy] of [[7.0, 820], [31.1, 1000]]) { const k = A(t, t0, t0 + 1.6); if (k > 0 && k < 1) for (let i = 0; i < 40; i++) { const a = hash(i) * 6.283, d = 80 + 520 * eo(k) * (.4 + hash(i + 9)), s = 2 + 3 * hash(i + 4); fx.fillStyle = `rgba(255,${200 + 50 * hash(i + 2) | 0},${150 + 100 * hash(i + 7) | 0},${(1 - k) * .9})`; fx.beginPath(); fx.arc(540 + Math.cos(a) * d, cy + Math.sin(a) * d, s, 0, 7); fx.fill(); } }
-  // Körnung
-  const gr = $('grain').getContext('2d'); gr.drawImage(NZ[Math.round(t * 30) % 6], 0, 0);
+  if (bm > 0) for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + .3, sx = 540 + Math.cos(a) * 1300, sy = 400 + Math.sin(a) * 1300, k = e5(A(t, 18.8 + i * .015, 19.3)); const ex = sx + (540 - sx) * k, ey = sy + (400 - sy) * k;
+    const g = fx.createLinearGradient(sx, sy, ex, ey); g.addColorStop(0, 'rgba(255,90,40,0)'); g.addColorStop(.6, `rgba(255,70,170,${bm * .8})`); g.addColorStop(1, `rgba(255,240,230,${bm})`); fx.strokeStyle = g; fx.lineWidth = 5; fx.beginPath(); fx.moveTo(sx, sy); fx.lineTo(ex, ey); fx.stroke(); }
+  const rp = A(t, 18.8, 19.4); if (rp > 0 && rp < 1) for (let j = 0; j < 2; j++) { const q = cl(rp * 1.3 - j * .3); fx.strokeStyle = `rgba(255,${200 - j * 80},${230 - j * 40},${1 - q})`; fx.lineWidth = 6; fx.beginPath(); fx.arc(parseFloat(cu.style.left), parseFloat(cu.style.top), 30 + 220 * e5(q), 0, 7); fx.stroke(); }
+  for (const [t0, cy, n] of [[0.85, 960, 70], [7.0, 820, 60], [19.0, 330, 40], [31.1, 1000, 80]]) { const k = A(t, t0, t0 + 1.8); if (k > 0 && k < 1) for (let i = 0; i < n; i++) { const a = hash(i + t0) * 6.283, d = 60 + 700 * e5(k) * (.3 + hash(i + 9)), s = 2 + 4 * hash(i + 4); const c = i % 3 === 0 ? '255,120,60' : i % 3 === 1 ? '255,80,170' : '140,130,255'; fx.fillStyle = `rgba(${c},${(1 - k)})`; fx.beginPath(); fx.arc(540 + Math.cos(a) * d, cy + Math.sin(a) * d, s, 0, 7); fx.fill(); } }
+  $('grain').getContext('2d').drawImage(NZ[Math.round(t * 60) % 6], 0, 0);
+  await Promise.all(jobs);
 }
 window.DUR = DUR;
 </script></body></html>
