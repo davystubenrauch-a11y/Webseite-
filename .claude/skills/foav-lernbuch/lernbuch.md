@@ -181,3 +181,10 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 ## Gelernt aus Videos
 - (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)
 - 19.12.: Gründer: „Beispiel mit KI erstellt muss weg“ → in **keinem** Social-Video/-Bild mehr eingeblendet (auch nicht klein unten). KI-Kennzeichnung nur über die Plattform-Häkchen (IG `isAiGenerated`, TikTok `isAigc`) und den Satz in der Caption. `reel2.py` blendet standardmäßig nichts mehr ein. Schilder „Vorher/Nachher“ bleiben ohne Zusatz.
+
+### 19.12. – Reel @thejimmy.vision „launch video“ (Instagram, 54 s, Datei vom Gründer)
+- Format: Handy filmt einen Laptop in dunklem Raum mit farbigem Licht dahinter, **eine einzige Handaufnahme** ohne Schnitt (einziger Schnitt = Endkarte mit Handle). Wirkt echt, nicht wie Werbung.
+- Hook: Hand drückt in Sekunde 1 eine Taste („Play“), dazu oben die ganze Zeit eine feste weiße Textbox mit einer Frage an Firmeninhaber („Was, wenn dein Betrieb … hätte?“).
+- Auf dem Bildschirm läuft ein Motion-Design-Film: kurze Wörter einzeln eingeblendet (Problem → „wir machen es einfach“ → Name/Logo), dann echte Programm-Oberflächen schwebend in 3D, Mauszeiger klickt, Fortschritt in %, am Ende Logo + Knopf.
+- Lang (54 s) geht, weil sich auf dem Bildschirm alle 1–2 s etwas ändert; außen bleibt alles ruhig.
+- Für FOAV: gleiches Prinzip mit eigenem Inhalt (z. B. Kunden-Website als Mini-Launch-Film), Bildschirm-Inhalt per Code/Screenrecording (0 Credits), Licht warm statt lila (monochrome Marke). Nicht übernehmen: Text, Lila-Look, Musik, fremde Marken.
