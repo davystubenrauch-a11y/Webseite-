@@ -1,0 +1,26 @@
+{
+  "_info": "Alle Zeiten in Sekunden der Sprachspur (voiceover_webseiten.mp3, 44,96 s), gemessen per ffmpeg silencedetect. AO = Vorlauf vor der Stimme.",
+  "AO": 0.35,
+  "DUR": 46.4,
+  "lines": [
+    [0.0, 3.19, "Die meisten schauen auf diese Website und denken: passt doch."],
+    [3.55, 7.18, "Genau deshalb merken sie nicht, warum hier jeden Tag Kunden abspringen."],
+    [7.65, 8.49, "Fehler eins:"],
+    [8.83, 13.33, "In den ersten drei Sekunden ist weder klar, was du anbietest, noch wo man klickt."],
+    [13.76, 14.58, "Fehler zwei:"],
+    [14.9, 20.49, "Öffnungszeiten, Leistungen, Kontakt. Alles versteckt hinter zu vielen Klicks und Textwänden."],
+    [20.93, 26.32, "Und am Handy, wo die meisten suchen, wird's unleserlich, träge und ohne echtes Vertrauen."],
+    [26.76, 35.71, "Wir drehen das um. Klares Angebot ab Sekunde eins, sauber auf jedem Handy, blitzschnelle Ladezeit, und ein Design, dem man sofort vertraut."],
+    [36.11, 41.15, "Egal ob Gastro, Studio oder Dienstleistung: Wir bauen Seiten, die Anfragen bringen."],
+    [41.57, 44.77, "Schau dir deine Seite ehrlich an. Auf Forf punkt d e."]
+  ],
+  "cue": {
+    "passtDoch": 2.68, "click1": 3.3, "kosten": 3.55,
+    "f1": 7.65, "f1text": 8.83, "scan": 9.3, "slogan": 10.25, "badge1": 10.85, "wo": 12.32,
+    "f2": 13.76, "w1": 14.9, "w2": 15.85, "w3": 16.65, "infoClick": 16.95, "versteckt": 17.6, "cookie": 18.25, "pin1": 18.7, "pdf": 19.35, "pin2": 19.85,
+    "handy": 20.93, "unleserlich": 22.96, "stall": 23.2, "traege": 24.18, "drift": 24.7,
+    "flash": 26.6, "umdrehen": 26.76, "fix1": 28.08, "fix2": 30.31, "fix3": 31.95, "trust": 33.4,
+    "refs": 36.11, "gastro": 36.15, "studio": 37.05, "dienst": 37.75, "anfragen": 39.04,
+    "final": 41.4, "foav": 43.51, "finalClick": 44.15
+  }
+}
