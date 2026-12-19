@@ -180,3 +180,4 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Gelernt aus Videos
 - (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)
+- 19.12.: Gründer: „Beispiel mit KI erstellt muss weg“ → in **keinem** Social-Video/-Bild mehr eingeblendet (auch nicht klein unten). KI-Kennzeichnung nur über die Plattform-Häkchen (IG `isAiGenerated`, TikTok `isAigc`) und den Satz in der Caption. `reel2.py` blendet standardmäßig nichts mehr ein. Schilder „Vorher/Nachher“ bleiben ohne Zusatz.

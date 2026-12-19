@@ -53,7 +53,7 @@ def build(p):
     run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'seg/{name}.txt', '-c', 'copy', f'seg/{name}-base.mp4'])
     # 2) Overlays
     ov = []
-    html(f'{name}-hud', p.get('hud', '<div class=ai>Beispiel · mit KI erstellt</div>'))
+    html(f'{name}-hud', p.get('hud', ''))
     shots = [f'{name}-hud']
     for k, c in enumerate(p['caps']):
         n = f'{name}-c{k}'; html(n, c['html']); shots.append(n); ov.append((n, c['a'], c['b'], c.get('anim', 'up')))
