@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import TM from './timing.json';
 import SFX from './sfx.json';
+import { BistroDesktop, BistroMobile, StudioDesktop, ServiceDesktop, SERIF } from './Sites';
 
 // ---------- Grundlagen ----------
 const C = TM.cue;
@@ -137,65 +138,8 @@ const BadMobile: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-// ---------- Die neue FOAV-Version (gleiches fiktives Bistro) ----------
-const Stars: React.FC<{ n?: number; size?: number; fill?: string }> = ({ n = 5, size = 22, fill = '#F5B301' }) => (
-  <div style={{ display: 'flex', gap: 4 }}>{Array.from({ length: n }).map((_, i) => (
-    <svg key={i} width={size} height={size} viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill={fill} /></svg>))}</div>
-);
-
-const GoodDesktop: React.FC<{ t: number }> = ({ t }) => {
-  const cta = win(t, C.fix1 + 0.05, C.fix2, 0.3, 0.6);
-  const speed = k(t, C.fix3 + 0.05, C.fix3 + 0.35);
-  const trust = win(t, C.trust, 36, 0.3, 0.4);
-  const card = (x: number, glow: number, children: React.ReactNode) => (
-    <div style={{ position: 'absolute', left: x, top: 548, width: 272, height: 214, borderRadius: 22, background: '#fff', border: '1px solid #e4e7ee', padding: 24,
-      boxShadow: `0 10px 30px rgba(15,23,42,.07), 0 0 0 ${3 * glow}px rgba(16,185,129,${0.9 * glow}), 0 0 ${40 * glow}px rgba(16,185,129,${0.5 * glow})` }}>{children}</div>
-  );
-  const lab = { fontSize: 15, color: '#64748b', fontWeight: 500 } as React.CSSProperties;
-  const val = { fontSize: 26, color: COL.ink, fontWeight: 700, marginTop: 10, letterSpacing: -0.5 } as React.CSSProperties;
-  return (
-    <div style={{ position: 'absolute', inset: 0, background: '#fff', fontFamily: FONT, color: COL.ink, overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, height: 4, width: `${speed * 100}%`, background: COL.green, boxShadow: `0 0 16px ${COL.green}`, opacity: 1 - k(t, C.fix3 + 1.2, C.fix3 + 1.6) }} />
-      <div style={{ position: 'absolute', left: 60, top: 30, fontSize: 26, fontWeight: 800, letterSpacing: -0.8 }}>Bistro Lindner</div>
-      <div style={{ position: 'absolute', left: 560, top: 38, display: 'flex', gap: 40, fontSize: 17, color: '#475569', fontWeight: 500 }}><span>Speisekarte</span><span>Öffnungszeiten</span><span>Kontakt</span></div>
-      <div style={{ position: 'absolute', right: 60, top: 22, padding: '14px 26px', borderRadius: 999, background: COL.cobalt, color: '#fff', fontWeight: 700, fontSize: 17 }}>Tisch reservieren</div>
-      <div style={{ position: 'absolute', left: 60, top: 128, fontSize: 16, fontWeight: 600, color: COL.cobalt, letterSpacing: 0.5 }}>BISTRO · MITTAGSTISCH & ABENDKARTE</div>
-      <div style={{ position: 'absolute', left: 60, top: 162, width: 590, fontSize: 64, lineHeight: 1.02, fontWeight: 800, letterSpacing: -2.6 }}>Frisch gekocht. Mittags und abends.</div>
-      <div style={{ position: 'absolute', left: 60, top: 310, width: 540, fontSize: 20, lineHeight: 1.45, color: '#475569' }}>Reservieren Sie mit einem Klick – oder rufen Sie direkt an.</div>
-      <div style={{ position: 'absolute', left: 60, top: 400, display: 'flex', gap: 14 }}>
-        <div style={{ padding: '18px 34px', borderRadius: 999, background: COL.cobalt, color: '#fff', fontWeight: 700, fontSize: 20, transform: `scale(${1 + 0.06 * cta})`, transformOrigin: '0 50%',
-          boxShadow: `0 10px 30px rgba(37,99,235,.35), 0 0 0 ${5 * cta}px rgba(16,185,129,.9), 0 0 ${60 * cta}px rgba(16,185,129,.6)` }}>Tisch reservieren</div>
-        <div style={{ padding: '18px 30px', borderRadius: 999, border: '2px solid #cbd5e1', fontWeight: 600, fontSize: 20 }}>Anrufen</div>
-      </div>
-      <div style={{ position: 'absolute', left: 690, top: 110, width: 530, height: 400, borderRadius: 26, overflow: 'hidden' }}>
-        <Img src={staticFile('bistro.jpg')} style={{ width: 530, height: 400, objectFit: 'cover', objectPosition: '50% 60%' }} />
-      </div>
-      {card(60, 0, <><div style={lab}>Öffnungszeiten</div><div style={val}>Mo–Sa</div><div style={{ ...val, marginTop: 2 }}>11–22 Uhr</div></>)}
-      {card(352, 0, <><div style={lab}>Speisekarte</div><div style={val}>Online lesen</div><div style={{ fontSize: 15, color: '#64748b', marginTop: 8 }}>ohne PDF, ohne Zoomen</div></>)}
-      {card(644, speed * (1 - k(t, C.fix3 + 1.4, C.fix3 + 2)), <><div style={lab}>Ladezeit</div><div style={{ height: 12, borderRadius: 6, background: '#e2e8f0', marginTop: 22, overflow: 'hidden' }}><div style={{ width: `${speed * 100}%`, height: '100%', background: COL.green }} /></div><div style={{ ...val, color: COL.green }}>{speed >= 0.99 ? 'Sofort da' : ' '}</div></>)}
-      {card(936, trust, <><div style={lab}>Google-Bewertungen</div><div style={{ marginTop: 16 }}><Stars /></div><div style={{ fontSize: 15, color: '#64748b', marginTop: 14, lineHeight: 1.4 }}>Ihre echten Bewertungen, direkt eingebunden</div></>)}
-    </div>
-  );
-};
-
-const GoodMobile: React.FC = () => (
-  <div style={{ position: 'absolute', inset: 0, background: '#fff', fontFamily: FONT, color: COL.ink, overflow: 'hidden' }}>
-    <div style={{ position: 'absolute', left: 24, top: 66, fontSize: 21, fontWeight: 800, letterSpacing: -0.6 }}>Bistro Lindner</div>
-    <div style={{ position: 'absolute', right: 24, top: 64, width: 30, height: 3, background: COL.ink, boxShadow: `0 9px 0 ${COL.ink}, 0 18px 0 ${COL.ink}` }} />
-    <div style={{ position: 'absolute', left: 24, top: 124, fontSize: 12, fontWeight: 600, color: COL.cobalt, letterSpacing: 0.4 }}>BISTRO · MITTAGSTISCH & ABENDKARTE</div>
-    <div style={{ position: 'absolute', left: 24, top: 148, width: 360, fontSize: 40, lineHeight: 1.02, fontWeight: 800, letterSpacing: -1.6 }}>Frisch gekocht. Mittags und abends.</div>
-    <div style={{ position: 'absolute', left: 24, right: 24, top: 262, padding: '17px 0', textAlign: 'center', borderRadius: 999, background: COL.cobalt, color: '#fff', fontWeight: 700, fontSize: 18 }}>Tisch reservieren</div>
-    <div style={{ position: 'absolute', left: 24, right: 24, top: 330, padding: '15px 0', textAlign: 'center', borderRadius: 999, border: '2px solid #cbd5e1', fontWeight: 600, fontSize: 17 }}>Anrufen</div>
-    <div style={{ position: 'absolute', left: 24, right: 24, top: 400, height: 210, borderRadius: 20, overflow: 'hidden' }}><Img src={staticFile('bistro.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
-    <div style={{ position: 'absolute', left: 24, right: 24, top: 628, display: 'flex', gap: 12 }}>
-      <div style={{ flex: 1, borderRadius: 16, border: '1px solid #e4e7ee', padding: 14 }}><div style={{ fontSize: 12, color: '#64748b' }}>Heute geöffnet</div><div style={{ fontSize: 18, fontWeight: 700, marginTop: 4 }}>11–22 Uhr</div></div>
-      <div style={{ flex: 1, borderRadius: 16, border: '1px solid #e4e7ee', padding: 14 }}><div style={{ fontSize: 12, color: '#64748b' }}>Google</div><div style={{ marginTop: 6 }}><Stars size={15} /></div></div>
-    </div>
-  </div>
-);
-
 // ---------- Rahmen: Browser & Handy ----------
-const Browser: React.FC<{ w: number; h: number; dark?: boolean; children: React.ReactNode; glow?: number; label?: string }> = ({ w, h, dark, children, glow = 0.6, label = 'bistro-lindner.de' }) => (
+const Browser: React.FC<{ w: number; h: number; dark?: boolean; children: React.ReactNode; glow?: number; label?: string }> = ({ w, h, dark, children, glow = 0.6, label = 'Bistro Lindner' }) => (
   <div style={{ position: 'relative', width: w, height: h + 46, borderRadius: 20, background: dark ? '#14171f' : '#eef1f6', overflow: 'hidden',
     boxShadow: `0 50px 120px rgba(0,0,0,.45), 0 0 0 1.5px ${dark ? 'rgba(255,255,255,.12)' : 'rgba(15,23,42,.08)'}, 0 0 ${90 * glow}px rgba(37,99,235,${0.45 * glow})` }}>
     <div style={{ height: 46, display: 'flex', alignItems: 'center', gap: 9, padding: '0 18px' }}>
@@ -289,7 +233,7 @@ const Diagnosis: React.FC<{ t: number }> = ({ t }) => {
           boxShadow: `0 60px 140px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,255,255,.14), 0 0 110px rgba(37,99,235,.35)` }}>
           {toPhone < 1 && <div style={{ height: 46 * (1 - toPhone), opacity: 1 - toPhone * 2, display: 'flex', alignItems: 'center', gap: 9, padding: '0 18px', overflow: 'hidden' }}>
             {['#ff5f57', '#febc2e', '#28c840'].map(c => <i key={c} style={{ width: 13, height: 13, borderRadius: '50%', background: c, display: 'block', opacity: 0.85 }} />)}
-            <div style={{ margin: '0 auto', transform: 'translateX(-30px)', padding: '6px 70px', borderRadius: 9, background: '#20242e', fontFamily: FONT, fontSize: 15, color: '#9aa3b2' }}>bistro-lindner.de</div>
+            <div style={{ margin: '0 auto', transform: 'translateX(-30px)', padding: '6px 70px', borderRadius: 9, background: '#20242e', fontFamily: FONT, fontSize: 15, color: '#9aa3b2' }}>Bistro Lindner</div>
           </div>}
           <div style={{ position: 'relative', width: '100%', height: toPhone > 0 ? `calc(100% - ${46 * (1 - toPhone)}px)` : h, borderRadius: 50 * toPhone, overflow: 'hidden' }}>
             <div style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 800, transform: `scale(${w / 1280})`, transformOrigin: '0 0', opacity: 1 - mob }}>
@@ -341,11 +285,11 @@ const Rebuild: React.FC<{ t: number }> = ({ t }) => {
   const show = k(t, C.flash + 0.75, C.flash + 1.25);
   // Kamera auf der neuen Seite
   const split = k(t, C.fix2 - 0.1, C.fix2 + 0.7);
-  const bx = mix(540, 400, split), bs = mix(0.75, 0.58, split);
+  const bx = mix(540, 400, split), bs = mix(0.8, 0.6, split);
   const ry = -10 + 4 * Math.sin(t * 0.45), rx = 9 + 2 * Math.sin(t * 0.37);
   const ph = k(t, C.fix2 + 0.05, C.fix2 + 0.75);
   // Zeiger
-  const pts: [number, number, number][] = [[C.fix1, 190, 968], [C.fix2, 860, 1080], [C.fix3, 481, 1085], [C.trust, 650, 1085]];
+  const pts: [number, number, number][] = [[C.fix1, 863, 1127], [C.fix2, 860, 1080], [C.fix3, 364, 719], [C.trust, 261, 783]];
   let cx = 980, cy = 1500;
   for (let i = 0; i < pts.length; i++) { const p = k(t, pts[i][0] - 0.55, pts[i][0] - 0.05); if (p > 0) { const [px, py] = i ? [pts[i - 1][1], pts[i - 1][2]] : [980, 1500]; cx = mix(px, pts[i][1], p); cy = mix(py, pts[i][2], p); } }
   const curClick = t < C.fix2 - 0.2 ? C.fix1 : t < C.fix3 - 0.2 ? C.fix2 : t < C.trust - 0.2 ? C.fix3 : C.trust;
@@ -355,13 +299,13 @@ const Rebuild: React.FC<{ t: number }> = ({ t }) => {
         const p = k(t, C.flash + 0.05 + i * 0.05, C.flash + 0.85 + i * 0.05), burst = Math.sin(Math.PI * p) * 90;
         const [fx, fy, fw, fh, fr] = b.f, [tx, ty, tw, th] = b.to;
         return <div key={i} style={{ position: 'absolute', left: mix(fx - fw / 2, tx, p) + (i % 2 ? burst : -burst), top: mix(fy - fh / 2, ty, p), width: mix(fw, tw, p), height: mix(fh, th, p), borderRadius: mix(6, 22, p),
-          transform: `rotate(${fr * (1 - p)}deg)`, background: p > 0.6 ? '#fff' : '#d5dae2', border: `2px solid rgba(37,99,235,${0.6 * p})`, boxShadow: `0 20px 60px rgba(37,99,235,${0.25 * p})`, opacity: 1 - show }} />;
+          transform: `rotate(${fr * (1 - p)}deg)`, background: p > 0.6 ? '#1b1814' : '#d5dae2', border: `2px solid rgba(243,236,225,${0.5 * p})`, boxShadow: `0 20px 60px rgba(37,99,235,${0.25 * p})`, opacity: 1 - show }} />;
       })}
       {show > 0 && <div style={{ position: 'absolute', left: bx, top: 920, transform: `translate(-50%,-50%) rotateX(${rx}deg) rotateY(${ry}deg) scale(${bs * (0.92 + 0.08 * show)})`, opacity: show }}>
-        <Browser w={1280} h={800} glow={0.8} label="bistro-lindner.de"><GoodDesktop t={t} /></Browser>
+        <Browser w={1280} h={800} glow={0.8} dark label="Bistro Lindner"><BistroDesktop t={t} t0={C.flash + 0.75} fx={{ cta: win(t, C.fix1 + 0.05, C.fix2, 0.3, 0.6), menu: k(t, C.fix3 + 0.02, C.fix3 + 0.32) * (1 - k(t, C.trust - 0.15, C.trust + 0.25)), speed: k(t, C.fix3, C.fix3 + 0.28), trust: win(t, C.trust, 36, 0.3, 0.4) }} /></Browser>
       </div>}
       {ph > 0 && <div style={{ position: 'absolute', left: 850, top: 1010, transform: `translate(-50%,-50%) rotateY(${-16 + 4 * Math.sin(t * 0.5)}deg) rotateX(6deg) translateY(${(1 - ph) * 500}px) scale(${0.62 * (0.9 + 0.1 * ph)})`, opacity: ph }}>
-        <Phone w={420} h={880} glow={0.9}><GoodMobile /></Phone>
+        <Phone w={420} h={880} glow={0.9}><BistroMobile t={t} t0={C.fix2} /></Phone>
       </div>}
       {/* Sync-Linie zwischen Handy und Desktop */}
       {ph > 0 && <div style={{ position: 'absolute', left: 640, top: 1000, width: 110 * ph, height: 4, borderRadius: 2, background: `linear-gradient(90deg, ${COL.ice}, ${COL.green})`, boxShadow: `0 0 20px ${COL.green}`, opacity: win(t, C.fix2 + 0.4, C.fix3 + 0.6, 0.3, 0.4) }} />}
@@ -375,9 +319,9 @@ const Rebuild: React.FC<{ t: number }> = ({ t }) => {
 
 // ---------- Szene 7: Referenzen-Fächer ----------
 const REFS = [
-  { img: 'ref-1.jpg', label: 'Ferienvilla · Buchungsseite', url: 'villa-scogliera' },
-  { img: 'ref-2.jpg', label: 'Getränkemarke · Online-Shop', url: 'spiruli' },
-  { img: 'ref-3.jpg', label: 'Agentur · foav.de', url: 'foav.de' },
+  { C: BistroDesktop, word: 'Gastro', sub: 'Bistro & Weinbar', label: 'Bistro Lindner' },
+  { C: StudioDesktop, word: 'Studio', sub: 'Innenarchitektur', label: 'Studio Kern' },
+  { C: ServiceDesktop, word: 'Dienstleistung', sub: 'Badsanierung', label: 'Huber Bad & Raum' },
 ];
 const Refs: React.FC<{ t: number }> = ({ t }) => {
   const a = win(t, S.refs[0], S.refs[1], 0.3, 0.35);
@@ -388,18 +332,16 @@ const Refs: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ perspective: 2000, opacity: a }}>
       {[0, 1, 2].map(i => {
         const p = k(t, ins[i] - 0.05, ins[i] + 0.75), nx = i < 2 ? k(t, ins[i + 1], ins[i + 1] + 0.6) : 0;
-        const X = [470, 610, 500][i], Y = [790, 1105, 1420][i], RZ = [-5, 4, -3][i];
+        const X = [470, 610, 500][i], Y = [800, 1110, 1420][i], RZ = [-5, 4, -3][i];
         const x = X + (1 - p) * (i % 2 ? 700 : -700) + 6 * Math.sin(t * 0.9 + i), y = Y + 8 * Math.sin(t * 1.2 + i * 2) - 14 * spin;
         return (
           <div key={i} style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotateY(${(1 - p) * (i % 2 ? -50 : 50) + (i % 2 ? -8 : 8)}deg) rotateZ(${RZ * p}deg) scale(${0.52 * (1 - 0.04 * nx)})`, filter: `blur(${2.5 * nx}px) brightness(${1 - 0.18 * nx})`, opacity: cl(p * 2) }}>
-            <Browser w={1200} h={780} dark glow={1 - 0.6 * nx} label={REFS[i].url}><Img src={staticFile(REFS[i].img)} style={{ width: 1200, height: 780, objectFit: 'cover', objectPosition: 'top' }} /></Browser>
-            <div style={{ position: 'absolute', [i % 2 ? 'left' : 'right']: -30, top: -52, padding: '20px 40px', borderRadius: 999, background: 'rgba(11,13,18,.78)', border: '2px solid rgba(147,197,253,.55)', backdropFilter: 'blur(18px)', fontFamily: FONT, fontWeight: 600, fontSize: 52, color: '#fff', whiteSpace: 'nowrap', boxShadow: '0 0 40px rgba(37,99,235,.45)' }}>{REFS[i].label}</div>
+            <Browser w={1280} h={800} dark glow={1 - 0.6 * nx} label={REFS[i].label}>{React.createElement(REFS[i].C, { t, t0: ins[i] + 0.15 })}</Browser>
+            <div style={{ position: 'absolute', [i % 2 ? 'left' : 'right']: -30, top: -52, padding: '20px 40px', borderRadius: 999, background: 'rgba(11,13,18,.78)', border: '2px solid rgba(147,197,253,.55)', backdropFilter: 'blur(18px)', fontFamily: FONT, fontWeight: 700, fontSize: 64, color: '#fff', whiteSpace: 'nowrap', boxShadow: '0 0 40px rgba(37,99,235,.45)', display: 'flex', alignItems: 'baseline', gap: 18 }}>{REFS[i].word}<span style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, fontSize: 46, color: 'rgba(191,219,254,.9)' }}>{REFS[i].sub}</span></div>
           </div>
         );
       })}
-      {[['Gastro', C.gastro, 200], ['Studio', C.studio, 540], ['Dienstleistung', C.dienst, 880]].map(([w, at, x]) => (
-        <Pill key={w as string} t={t} at={at as number} out={C.anfragen - 0.3} x={x as number} y={1740} tone="glass" size={36} center>{w}</Pill>
-      ))}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1790, textAlign: 'center', fontFamily: FONT, fontSize: 28, color: 'rgba(246,247,250,.55)', opacity: k(t, C.dienst + 0.4, C.dienst + 1) }}>Beispiel-Designs von FOAV</div>
     </AbsoluteFill>
   );
 };
@@ -481,7 +423,7 @@ export const Reel: React.FC = () => {
   const punch = [C.click1, C.f1, C.f2, C.handy, C.flash, C.refs, C.final].reduce((s, c) => s + (t >= c ? 0.035 * Math.exp(-(t - c) * 6) : 0), 0);
   return (
     <AbsoluteFill style={{ background: COL.ink, overflow: 'hidden' }}>
-      <style>{`@font-face{font-family:Geist;src:url(${staticFile('geist-latin.woff2')}) format('woff2');font-weight:100 900}`}</style>
+      <style>{`@font-face{font-family:Geist;src:url(${staticFile('geist-latin.woff2')}) format('woff2');font-weight:100 900}@font-face{font-family:InstrumentSerif;font-style:italic;src:url(${staticFile('instrument-serif-italic.woff2')}) format('woff2')}`}</style>
       <AbsoluteFill style={{ transform: `scale(${1 + punch})` }}>
         <Background t={t} />
         <Diagnosis t={t} />
