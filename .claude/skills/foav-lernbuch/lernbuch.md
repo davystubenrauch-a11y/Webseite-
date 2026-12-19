@@ -176,7 +176,7 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Ablauf, der funktioniert hat: Character- + Location-Sheet → Startbild → Freigabe → kling3_0 5 s (Clip 2 startet mit letztem Bild von Clip 1) → Website-Teile als echtes Screenrecording (Playwright, 0 Credits). Kosten gesamt ca. 30 Credits.
 - Stimme als **eine** Aufnahme für alle Zeilen, danach an den Pausen zerschneiden (silencedetect) und auf die Bilder legen: Ton bleibt gleich.
 - Bild muss zur Zeile passen: Standbild halten, solange die Stimme davon spricht (z. B. Cookie-Banner).
-- **Aussprache FOAV in Stimmen: buchstabiert „F. O. A. V.“, danach „Focus on Aesthetic Value“** (von den Gründern bestätigt, 18.12.).
+- **Aussprache FOAV in Stimmen (neu ab 19.12., ersetzt „F. O. A. V.“): als ein Wort „Forf“**, danach „Focus on Aesthetic Value“. Im Sprechtext „Forf“ schreiben (ElevenLabs liest „FOAV“ sonst buchstabiert); Ende „Forf punkt d e.“. Gründer: „es muss FORF ausgesprochen werden“.
 
 ## Gelernt aus Videos
 - (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)
@@ -189,3 +189,5 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Lang (54 s) geht, weil sich auf dem Bildschirm alle 1–2 s etwas ändert; außen bleibt alles ruhig.
 - Für FOAV: gleiches Prinzip mit eigenem Inhalt (z. B. Kunden-Website als Mini-Launch-Film), Bildschirm-Inhalt per Code/Screenrecording (0 Credits), Licht warm statt lila (monochrome Marke). Nicht übernehmen: Text, Lila-Look, Musik, fremde Marken.
 - 19.12.: Launch-Reel (Motion-Design wie @thejimmy.vision, aber FOAV): schwarz mit Bernstein/Blau/Violett-Licht, Wort-für-Wort-Text (Geist + Instrument Serif kursiv mit Farbverlauf), leuchtende Kugel, Lichtblitze bei Szenenwechseln, echte foav.de-Aufnahmen in schwebenden Handys, feste weiße Frage-Box oben. Gründer: **nicht auf dem Laptop abspielen**, das Reel ist der Film selbst. Musik selbst per numpy gebaut (Pad + Puls + Arpeggio), Quelle `marketing/launch-reel/`.
+- 19.12. Launch-Reel v3: Gründer „noch nicht ganz flüssig“ → Ursache: Bildschirm-Aufnahmen hatten zu wenige Bilder (30 Bilder für 2 s) und waren schon selbst verlangsamt; Lösung: Aufnahmen **linear, etwa ein Bild pro 60-fps-Bild** (120 Bilder für 2 s), kein schnelles Kamera-Zittern (sin(t·40)) bei Schnitten. Ausgangslage zeigen: **echte, „normal schlechte“ Laden-Website** (erfundenes „Café am Eck“, kein echter Betrieb): lädt lange, Computer-Layout winzig am Handy, springt beim Laden, Cookie-Banner, Speisekarte nur als PDF – jeweils ein ✕-Schild dazu, damit man versteht, *warum* sie schlecht ist. Nicht übertreiben (kein Besucherzähler, kein Comic-Sans).
+
