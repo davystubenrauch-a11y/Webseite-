@@ -15,3 +15,15 @@
 4. „Lade-Speed-Animation“: Die Villa-Scogliera-Seite gibt es nur als Bildschirmfotos (`public/media/ref-villa-desk.webp`, `ref-villa-mob.webp`), keine echte Messung.
 5. „In 7 Tagen live“: auf foav.de steht „Website in 7 Tagen“, im Detail „erster Entwurf in höchstens 7 Tagen“.
 6. Prompt 2 ist ein Higgsfield-Video: erst nach Freigabe von Startbild C.
+
+## Entscheidungen der Gründer (20.12., erste Runde)
+1. Hook: **„Agenturen verlangen ab 1.000 €.“** (an die Aussage auf foav.de angeglichen, statt 15.000 €).
+2. Kein Euro-Betrag im Video: dritte Pill **„Festpreis vorab“** (statt „Festpreis ab 399 €“), Subtext bleibt „Festpreis. Kein Abo.“
+3. MacBook: **Startbild B** (retuschiert).
+4. iPhone: Higgsfield-Startbild. Erzeugt: `startframes/D_iphone-1.jpg` (Auftrag 290b8e23…, dunkles Glas) und `E_iphone-2.jpg` (Auftrag 4801973b…, starke Fensterspiegelung). Hintergrund ist wärmer als beim MacBook und wird beim Einbau auf #FAFAFA abgeglichen. **Wartet auf Auswahl.**
+
+## Noch offen (zweite Runde)
+- iPhone D oder E.
+- Dunkler Übergang: Standbild C mit Kamerafahrt in Remotion (0 Credits) oder Higgsfield-Video (Angebot: 35 Credits für 5 s).
+- Cut „Lade-Speed“: keine echte Messung der Villa-Seite vorhanden.
+- „In 7 Tagen live“ oder Wortlaut der Website.
