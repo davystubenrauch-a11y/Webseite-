@@ -1,6 +1,6 @@
 # Video 01 „Website-Kontrast“ – Stand
 
-**Status: Checkpoint 1 (Startbilder), wartet auf GO der Gründer.** Noch kein Video erzeugt, nichts gebaut.
+**Status: Paket fertig, BLOCKED bis zur Bestätigung der SPIRULI-Freigabe** (siehe `post_manifest.json`). Nichts geplant, nichts gepostet.
 
 ## Startbilder (Higgsfield nano_banana_pro, 2K, zusammen ca. 6 Credits)
 - `startframes/A_macbook-raum.jpg` – Auftrag 48f2f47a…: Raum mit Fenster, Hintergrund nicht einfarbig.
@@ -22,8 +22,11 @@
 3. MacBook: **Startbild B** (retuschiert).
 4. iPhone: Higgsfield-Startbild. Erzeugt: `startframes/D_iphone-1.jpg` (Auftrag 290b8e23…, dunkles Glas) und `E_iphone-2.jpg` (Auftrag 4801973b…, starke Fensterspiegelung). Hintergrund ist wärmer als beim MacBook und wird beim Einbau auf #FAFAFA abgeglichen. **Wartet auf Auswahl.**
 
-## Noch offen (zweite Runde)
-- iPhone D oder E.
-- Dunkler Übergang: Standbild C mit Kamerafahrt in Remotion (0 Credits) oder Higgsfield-Video (Angebot: 35 Credits für 5 s).
-- Cut „Lade-Speed“: keine echte Messung der Villa-Seite vorhanden.
-- „In 7 Tagen live“ oder Wortlaut der Website.
+## Entscheidungen der Gründer (zweite Runde)
+- iPhone: **Startbild D**.
+- Dunkler Übergang: **Standbild C mit Kamerafahrt in Remotion** (kein Higgsfield-Video).
+- Pill 2: **„In 7 Tagen live“** (wörtlich wie im Brief).
+- Beispielseite: **SPIRULI** statt Villa Scogliera („dann nimm spiruli“). Damit sind alle Bildschirmaufnahmen echt (Seite aus `spiruli/`, lokal gestartet, Bild für Bild aufgenommen), auch der Ladevorgang im dritten Cut.
+
+## Higgsfield-Verbrauch
+3 + 2 Startbilder, zusammen rund 10 Credits. Kein Video erzeugt.

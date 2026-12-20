@@ -221,3 +221,13 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Falle: Muted-Gray #6E6E73 reicht auf dunklen Flächen nicht (3,6:1). Sekundärtext auf Dunkel = `--on-dark-muted` (72 %, ca. 9:1).
 - Cards in Surface-Gray verschwinden in grauen Bändern. Lösung: `--card` als Variable, im Band auf Studio-White gestellt.
 - Ohne Farbe müssen Zustände anders erkennbar sein: Fehler fett + kräftiger Rahmen, Auswahl gefüllt in Obsidian, Fokus-Ring Obsidian.
+
+## 20.12. Video 01 „Website-Kontrast“ (erstes Video nach externem Brief)
+- Ablauf, der funktioniert hat: Brief ablegen → Widersprüche sammeln und als Auswahlfragen stellen (Zahl ohne Beleg, Preis im Video, fehlendes Gerät, fehlende Messung) → erst Startbilder, dann bauen. Zwei Fragerunden waren nötig; beim nächsten Mal alles in eine Runde packen.
+- Gründer zu unbelegten Zahlen: lieber an die Aussage auf foav.de angleichen („ab 1.000 €“) als eine große Zahl ohne Beleg.
+- Geräte ohne 3D-Modell: Higgsfield-Startbild mit **ausgeschaltetem, schwarzem Bildschirm** vor einfarbigem Hintergrund. Hintergrund per Kanal-Verstärkung exakt auf die Flächenfarbe ziehen, Display-Ecken per Kanten-Scan + Linien-Fit vermessen, Aufnahme mit `cv2.warpPerspective` einsetzen und die Plate mit Screen-Überblendung darüberlegen: die echte Glasspiegelung bleibt. Als fertigen Clip in Remotion abspielen (kein matrix3d nötig).
+- Nano Banana erzeugt bei „floating“ gern ein Geisterbild über dem Laptop → im Prompt „one single laptop, nothing else“ und Ergebnis prüfen; auf einfarbigem Hintergrund lässt es sich sauber übermalen.
+- **Echte Bildschirmaufnahmen ohne Ruckeln:** Playwright `page.clock.install()` vor dem Laden, `pauseAt(now + 2000)`, dann je Bild `clock.runFor(1000/60)` + Screenshot. Alles, was über `requestAnimationFrame`/`performance.now` läuft (Lenis, GSAP, eigene Ticker), bewegt sich dann exakt in 60 Bildern pro Sekunde.
+- Für „echte Website zeigen“ SPIRULI nehmen (liegt als lauffähige Seite im Repo), nicht Villa Scogliera (nur Bildschirmfotos). Vor Veröffentlichung braucht es das OK von SPIRULI.
+- Zoom über große Spannen exponentiell rechnen (`s = a·(b/a)^z`), sonst wirkt er am Ende ruckartig; kleines Restbild über die Größe ausblenden statt über die Zeit.
+- Lautheit: selbst gebauter Ton mit hohen Spitzen landet bei −18 LUFS; `tanh`-Begrenzung im Mix, dann trifft loudnorm −14.
