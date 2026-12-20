@@ -1,7 +1,6 @@
 # Upload-Anleitung: Renderings-Reel „Sanierung“
 
-Status: **READY_FOR_REVIEW** (noch nicht geplant, noch nicht gepostet). Erst nach eurem OK wird es in Metricool eingeplant.
-Vorschlag für den Termin: **So 27.12.2026, 18:13 Uhr**, Instagram und TikTok.
+Status: **APPROVED** (von den Gründern am 20.12. freigegeben). In Metricool eingeplant für **So 27.12.2026, 18:13 Uhr**, Instagram und TikTok (Metricool-Nr. 477443693). Die Schritte 3 und 4 sind damit erledigt, außer Standort und Bio-Check.
 
 Keine Rechtsberatung. Bei Sonderfällen kurz prüfen lassen.
 

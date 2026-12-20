@@ -2,22 +2,64 @@
   "_info": "Pflicht-Log für die Format-Rotation (MASTER-PROMPT.md, Abschnitt 2). Neue Einträge erst nach APPROVED oder Upload. Ältere Einträge (vor dem Master-Prompt) aus Metricool übernommen, Format nachträglich zugeordnet.",
   "entries": [
     {
-      "date": "2026-12-19", "slot_cet": "10:13", "slug": "wohnung-virtuell-eingerichtet", "pillar": "renderings", "format": "B",
-      "hook_mechanik": "Vorher/Nachher, Frage „Warum will diese Wohnung keiner?“", "einstieg": "leere Wohnung",
-      "platforms": { "instagram": "https://www.instagram.com/reel/DhH-wfmSqu5/", "tiktok": "https://www.tiktok.com/@foav.de/video/7720940738091011350" },
+      "date": "2026-12-19",
+      "slot_cet": "10:13",
+      "slug": "wohnung-virtuell-eingerichtet",
+      "pillar": "renderings",
+      "format": "B",
+      "hook_mechanik": "Vorher/Nachher, Frage „Warum will diese Wohnung keiner?“",
+      "einstieg": "leere Wohnung",
+      "platforms": {
+        "instagram": "https://www.instagram.com/reel/DhH-wfmSqu5/",
+        "tiktok": "https://www.tiktok.com/@foav.de/video/7720940738091011350"
+      },
       "vor_master_prompt": true
     },
     {
-      "date": "2026-12-20", "slot_cet": "10:13", "slug": "launch-reel-v3", "pillar": "markenstory", "format": "E",
-      "hook_mechanik": "Frage an den Betrieb („Zeigt deine Website das auch?“)", "einstieg": "Laden/Website",
-      "platforms": { "instagram": "https://www.instagram.com/reel/DhKjgepNxNz/", "tiktok": "https://www.tiktok.com/@foav.de/video/7721311840260689174" },
+      "date": "2026-12-20",
+      "slot_cet": "10:13",
+      "slug": "launch-reel-v3",
+      "pillar": "markenstory",
+      "format": "E",
+      "hook_mechanik": "Frage an den Betrieb („Zeigt deine Website das auch?“)",
+      "einstieg": "Laden/Website",
+      "platforms": {
+        "instagram": "https://www.instagram.com/reel/DhKjgepNxNz/",
+        "tiktok": "https://www.tiktok.com/@foav.de/video/7721311840260689174"
+      },
       "vor_master_prompt": true
     },
     {
-      "date": "2026-12-20", "slot_cet": "18:13", "slug": "lena-sucht-wohnung", "pillar": "renderings", "format": "B",
-      "hook_mechanik": "Story einer erfundenen Person", "einstieg": "Handy mit Wohnungsanzeige",
-      "platforms": { "instagram": "https://www.instagram.com/reel/DhLacHqAX5V/", "tiktok": "https://www.tiktok.com/@foav.de/video/7721435560899775766" },
+      "date": "2026-12-20",
+      "slot_cet": "18:13",
+      "slug": "lena-sucht-wohnung",
+      "pillar": "renderings",
+      "format": "B",
+      "hook_mechanik": "Story einer erfundenen Person",
+      "einstieg": "Handy mit Wohnungsanzeige",
+      "platforms": {
+        "instagram": "https://www.instagram.com/reel/DhLacHqAX5V/",
+        "tiktok": "https://www.tiktok.com/@foav.de/video/7721435560899775766"
+      },
       "vor_master_prompt": true
+    },
+    {
+      "date": "2026-12-27",
+      "slot_cet": "18:13",
+      "slug": "renderings-sanierung",
+      "pillar": "renderings",
+      "format": "F",
+      "hook_mechanik": "Aussage „Du entscheidest blind.“ über dem alten Bad",
+      "einstieg": "altes Badezimmer, Nahaufnahme Fenster",
+      "status": "APPROVED_SCHEDULED",
+      "approved": "2026-12-20 (Gründer im Chat: „Reel einplanen“)",
+      "metricool_id": 477443693,
+      "export": "marketing/pipeline/exports/2026-12-20_renderings-sanierung/",
+      "platforms": {
+        "instagram": "geplant",
+        "tiktok": "geplant"
+      },
+      "hinweis": "Links nach dem Posten nachtragen."
     }
   ]
 }

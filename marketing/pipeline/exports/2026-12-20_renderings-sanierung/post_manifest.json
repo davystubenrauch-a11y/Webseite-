@@ -5,7 +5,7 @@
   "format": "F (Hybrid ohne Wrapper: Bild-Plates + Motion Design, mit Stimme)",
   "creative_mode": "EXTERNAL_BRIEF",
   "brief": "Video-Vorgabe der Gründer vom 20.12. („VIDEO: 3D-Renderings für Sanierung, Renovierung & Immobilien“), danach auf Wunsch der Gründer an den Master-Prompt angepasst (Palette, Schrift, Safe Zones, Papierblatt entfernt, KI-Label).",
-  "status": "READY_FOR_REVIEW",
+  "status": "APPROVED",
   "block_reasons": [],
   "open_notes": [
     "Higgsfield: Ob euer Tarif die gewerbliche Nutzung der Bilder und der Stimme abdeckt, steht seit 14.11. als offener Punkt in CLAUDE.md. Bitte einmal bestätigen.",
@@ -176,5 +176,16 @@
     ],
     "dm_template_on_keyword": "Hi, danke für deinen Kommentar! Hier findest du alles zu unseren Renderings: https://www.foav.de/renderings?utm_source=instagram&utm_medium=dm&utm_campaign=renderings-sanierung\nWenn du magst, schick uns einfach deinen Grundriss oder ein paar Fotos vom Raum. Wir melden uns innerhalb von 24 Stunden.",
     "cold_icebreaker_note": "Keine Kalt-Mails und keine Kalt-DMs (§ 7 UWG). Das Video nur bei Betrieben zeigen, mit denen schon Kontakt besteht, oder persönlich vor Ort."
+  },
+  "approved": "2026-12-20, Gründer im Chat",
+  "scheduled": {
+    "metricool_id": 477443693,
+    "slot": "2026-12-27T18:13:00+01:00",
+    "netzwerke": [
+      "instagram",
+      "tiktok"
+    ],
+    "video_url": "https://www.foav.de/social/launch/foav-renderings-sanierung.mp4",
+    "standort": "nicht gesetzt (in Metricool von Hand möglich)"
   }
 }
