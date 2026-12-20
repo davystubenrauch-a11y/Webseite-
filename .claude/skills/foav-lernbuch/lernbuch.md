@@ -195,3 +195,9 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 ## 20.12. Marketing-System
 - Vorlage der Gründer: Grafik „40 Agenten, 8 Abteilungen“. Ehrlich umgesetzt mit dem, was wirklich angebunden ist: ein Claude, Skill `foav-marketing`, Marken-Gehirn `marketing/brain/`, Zentrale (Artifact mit Datenbank) für Freigaben + Wochenbrief, zwei Runden pro Woche (Mo/Do 07:13), damit Kosten und Tokens klein bleiben.
 - Nicht automatisierbar (offen sagen): Kommentare/DMs lesen und beantworten (Metricool-Tools können das nicht), E-Mails an info@foav.de (Checkdomain-Postfach, kein Zugriff), Kalt-Akquise per Mail (rechtlich nicht erlaubt) → Briefe/Besuche durch die Gründer.
+
+## 20.12. Webseiten-Reel v2 nach Render-Standard
+- Umsetzung in Remotion (`marketing/webseiten-video/src/Reel.tsx`): Kamera-Rig als Summe von `spring()`-Schritten je Schlüsselbild (damping 15, stiffness 120 → leichter Overshoot) + leichtes Dauer-Driften, Fokuspunkt per `transform-origin` + `translate` in die Bildmitte. Bewegungsunschärfe = Geschwindigkeit des Rigs zwischen zwei Bildern. Tiefenschärfe automatisch, wenn ein Text-Beat `focus` hat (Bühne blur 14 px, brightness .65).
+- Weißer Text auf weißer Website war unlesbar → solche Beats als Fokus markieren (Bühne abgedunkelt) und starker weicher Textschatten.
+- Karten, die die Kamera anfliegt, müssen ihren Inhalt **vorher** geladen haben (t0 vor dem Anflug), sonst sieht man leere Flächen.
+- 20 min Rendern für 46 s; Fehler in 3 s per `--frames=a-b --muted` neu rendern und mit ffmpeg `trim/concat` einsetzen.
