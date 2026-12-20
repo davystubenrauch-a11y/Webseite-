@@ -1,6 +1,14 @@
-# Video 01 „Website-Kontrast“ – Stand
+# Video 01 – Stand
 
-**Status: Paket fertig, BLOCKED bis zur Bestätigung der SPIRULI-Freigabe** (siehe `post_manifest.json`). Nichts geplant, nichts gepostet.
+**Aktueller Brief: „Der 15.000-€-Reality-Check“ (`BRIEF_INPUT.md`, 18 s).** Status: **Checkpoint 1, wartet auf GO** (iPhone-Startbild und Zahlen).
+Der erste Brief und der daraus gebaute Film (12,5 s, liegt noch als `video_master_9x16.mp4` hier) sind verworfen: Gründer „macht keinen Sinn, keine Hook, keine Message“.
+
+## Neuer Brief: was ich übernehme und was ich melde
+- **Preis im Video** („ab 399 €“): steht im Brief als Auflösung, gilt für dieses Video (Ausnahme von „kein Preis in Videos“).
+- **Villa Scogliera**: gibt es nur als ganzseitige Bildschirmfotos (`public/media/ref-villa-desk.webp`, `ref-villa-mob.webp`). Ich lasse diese im Display scrollen; das ist flüssig, aber keine Live-Aufnahme. Vorteil: eigene Beispielseite, keine Freigabe eines Kunden nötig.
+- **MacBook**: freigegebenes Startbild B wird wiederverwendet (gleicher Look wie Plate A im Brief); das Hereingleiten macht Remotion. Kein Higgsfield-Video.
+- **iPhone in der Hand** (Plate B): neue Startbilder `startframes/F_iphone-hand-1.jpg` (Auftrag bf023835…) und `G_iphone-hand-2.jpg` (04a408e8…). Wartet auf Auswahl.
+- **Gemeldet:** „15.000 €“ und „89 €/Monat“ sind Zahlen ohne Beleg (no-go.md „gilt immer“; beim ersten Brief hatten die Gründer auf „ab 1.000 €“ angeglichen). Wartet auf Entscheidung.
 
 ## Startbilder (Higgsfield nano_banana_pro, 2K, zusammen ca. 6 Credits)
 - `startframes/A_macbook-raum.jpg` – Auftrag 48f2f47a…: Raum mit Fenster, Hintergrund nicht einfarbig.

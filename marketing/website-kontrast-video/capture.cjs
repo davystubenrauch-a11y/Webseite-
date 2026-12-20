@@ -1,35 +1,31 @@
 // Echte Bildschirmaufnahmen der SPIRULI-Seite, Bild für Bild mit gesteuerter Uhr (60 Bilder/s, keine Ruckler).
-// node sp_capture.cjs <outdir>   (Seite läuft auf http://localhost:3200)
+// node capture.cjs <outdir>   (Seite läuft auf http://localhost:3200, siehe README)
+//   desk/ 210 Bilder: Abschnitt „Alles drin“, die Dose zerlegt sich beim Scrollen in ihre Zutaten
+//   mob/  120 Bilder: Handy-Ansicht, ruhige Fahrt vom Seitenanfang
 const { chromium } = require('playwright'); const fs = require('node:fs');
-const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const ease = x => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));
 const STEP = 1000 / 60;
 (async () => {
   const out = process.argv[2]; const b = await chromium.launch();
+  for (const d of ['desk', 'mob']) fs.mkdirSync(`${out}/${d}`, { recursive: true });
   async function open(vp, extra = {}) {
     const ctx = await b.newContext({ viewport: vp, ...extra }); const p = await ctx.newPage();
     await p.clock.install({ time: new Date('2026-12-20T10:00:00') });
+    await p.goto('http://localhost:3200/', { waitUntil: 'domcontentloaded' });
+    const now = await p.evaluate(() => Date.now()); await p.clock.pauseAt(now + 2000);
+    for (let i = 0; i < 420; i++) await p.clock.runFor(STEP);        // Lade-Intro vorbei
     return p;
   }
-  async function shot(p, dir, i) { await p.screenshot({ path: `${out}/${dir}/${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 90 }); }
-  for (const d of ['load', 'desk', 'mob']) fs.mkdirSync(`${out}/${d}`, { recursive: true });
-
-  // 1) Ladevorgang (Computer): ab Seitenaufruf, 330 Bilder
+  const run = async (p, dir, n, Y, pre) => {
+    for (let y = 0; y <= pre; y += 40) { await p.evaluate(v => window.scrollTo(0, v), y); await p.clock.runFor(STEP); }   // hinscrollen, damit alles geladen und eingeschwungen ist
+    for (let i = 0; i < 90; i++) { await p.evaluate(v => window.scrollTo(0, v), pre); await p.clock.runFor(STEP); }
+    for (let i = 0; i < n; i++) { await p.evaluate(v => window.scrollTo(0, v), Y(i)); await p.clock.runFor(STEP); await p.screenshot({ path: `${out}/${dir}/${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 90 }); }
+    console.log(dir, 'ok');
+  };
   let p = await open({ width: 1440, height: 900 });
-  await p.goto('http://localhost:3200/', { waitUntil: 'domcontentloaded' });
-  await p.clock.pauseAt(new Date(Date.now() + 0)).catch(() => {});
-  let now = await p.evaluate(() => Date.now()); await p.clock.pauseAt(now + 1);
-  for (let i = 0; i < 330; i++) { await p.clock.runFor(STEP); await shot(p, 'load', i); }
-  console.log('load ok');
-  // 2) Computer: Start halten, dann scrollen (Reveal 222 Bilder), danach schneller Scroll (80 Bilder)
-  for (let i = 0; i < 120; i++) await p.clock.runFor(STEP);          // Intro sicher vorbei
-  const Y = f => f < 60 ? 0 : f < 222 ? 430 * ease((f - 60) / 162) : 430 + (2520 - 430) * ease((f - 222) / 80);
-  for (let i = 0; i < 302; i++) { await p.evaluate(y => window.scrollTo(0, y), Y(i)); await p.clock.runFor(STEP); await shot(p, 'desk', i); }
-  console.log('desk ok'); await p.context().close();
-  // 3) Handy: 80 Bilder, Scroll 0 → 1500
+  const A = +(process.env.DESK_FROM || 1560), B = +(process.env.DESK_TO || 2460);
+  await run(p, 'desk', 210, i => A + (B - A) * ease((i - 15) / 175), A); await p.context().close();
   p = await open({ width: 390, height: 844 }, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-  await p.goto('http://localhost:3200/', { waitUntil: 'domcontentloaded' });
-  now = await p.evaluate(() => Date.now()); await p.clock.pauseAt(now + 1);
-  for (let i = 0; i < 420; i++) await p.clock.runFor(STEP);          // Intro vorbei
-  for (let i = 0; i < 80; i++) { await p.evaluate(y => window.scrollTo(0, y), 1500 * ease(i / 80)); await p.clock.runFor(STEP); await shot(p, 'mob', i); }
-  console.log('mob ok'); await b.close();
+  await run(p, 'mob', 120, i => 820 * ease((i - 10) / 105), 0);
+  await b.close();
 })().catch(e => { console.error(e); process.exit(1); });
