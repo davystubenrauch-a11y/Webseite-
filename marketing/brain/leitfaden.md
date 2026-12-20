@@ -1,9 +1,10 @@
 # Leitfaden: Formate und Werkzeuge
 
 ## Reel (9:16, 15–45 s) – Hauptformat
+**Zuerst `render-standard.md` lesen – gilt für jedes Video und schlägt alles hier.**
 1. Hook im Bild 0 → 2. ein Bild pro Satz, alle 0,7–2 s neue Einstellung, Whoosh → 3. Aha-Moment (Riser, Blitz) → 4. Auflösung + Fakt → 5. Frage für die Kommentare, letztes Bild = erstes Bild.
 - Untertitel Mitte (unten liegen TikTok-Knöpfe), Lautheit −14 LUFS, 1080×1920.
-- Werkzeuge: `marketing/reel-baukasten/` (reel2.py + Plan-JSON), Motion-Design in Remotion `marketing/webseiten-video/`, Figuren/3D mit Skill `3d-animator`, Websites immer als echte Aufnahme (Playwright).
+- Werkzeuge: **Remotion `marketing/webseiten-video/` (Standard, 60 fps)**; `marketing/reel-baukasten/` nur noch für Schnitt-Hilfen, Figuren/3D mit Skill `3d-animator`, Websites immer als echte Aufnahme (Playwright).
 - Öffentlich ablegen: `public/social/<thema>/name.mp4` + Titelbild `.jpg`, auf beide Zweige pushen (`claude/hopeful-goodall-m39gmd`, `claude/sharp-cerf-sdkvuk`), warten bis www.foav.de 200 liefert, erst dann Metricool. Dateien < 25 MB.
 
 ## Karussell (4:5, 5–8 Bilder)

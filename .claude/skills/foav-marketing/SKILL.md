@@ -7,7 +7,7 @@ description: Das FOAV-Marketing-System (8 Abteilungen, Marken-Gehirn, Wochenbrie
 
 Ein Claude führt alle Abteilungen nacheinander aus. Die Gründer (Davy, Florian) haben das letzte Wort: Sie geben Dinge auf der **Marketing-Zentrale** frei und werden nur geholt, wenn es nötig ist (Liste unten).
 
-**Immer zuerst lesen:** `marketing/brain/*.md` (8 Dateien, besonders `no-go.md`) und im Lernbuch `.claude/skills/foav-lernbuch/lernbuch.md` die Abschnitte ab 18.12. Was dort steht, schlägt alles hier.
+**Immer zuerst lesen:** `marketing/brain/*.md` (besonders `no-go.md` und **`render-standard.md`** – Pflicht für jedes Video) und im Lernbuch `.claude/skills/foav-lernbuch/lernbuch.md` die Abschnitte ab 18.12. Was dort steht, schlägt alles hier.
 
 ## Die Zentrale (Freigaben und Wochenbrief)
 
@@ -46,7 +46,7 @@ Ein Claude führt alle Abteilungen nacheinander aus. Die Gründer (Davy, Florian
 3. Google-Profil-Beitrag für Freitag.
 4. Abteilung 6 + 7 kurz. `status/aktuell` setzen, kurz berichten.
 
-Höchstens **150 Higgsfield-Credits pro Runde**. Jedes neue Video vor dem Einplanen selbst prüfen (Skill `foav-selbstpruefung`: Bilder bei 0 s / Mitte / Ende ansehen, Hook im Bild 0, Ton −14 LUFS, kein Preis, keine KI-Einblendung).
+Höchstens **150 Higgsfield-Credits pro Runde**. Jedes Video nach `brain/render-standard.md` bauen (Remotion 60 fps; Stimme erst als Test erster + letzter Satz → Freigabe in der Zentrale, Bau nach OK in der nächsten Runde). Jedes neue Video vor dem Einplanen selbst prüfen (Skill `foav-selbstpruefung`: Bilder bei 0 s / Mitte / Ende ansehen, Hook im Bild 0, Ton −14 LUFS, kein Preis, keine KI-Einblendung).
 
 ## Wochenbrief (`briefe/<JJJJ-KWnn>`)
 

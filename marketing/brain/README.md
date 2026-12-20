@@ -13,6 +13,7 @@ Diese 8 Dateien liest jede Marketing-Runde zuerst (Skill `foav-marketing`). Kurz
 | `kunden.md` | Zielgruppen, ihre Probleme, wo sie zu finden sind |
 | `belege.md` | Echte Belege (Kundenprojekte, Bewertungen). Leer = nichts behaupten |
 | `zahlen.md` | Preise, Lieferzeiten, Kennzahlen der Kanäle (wöchentlich aktualisiert) |
+| `render-standard.md` | **Pflicht für jedes Video**: Remotion 60 fps, 3D-Kamera, Verbote, Audio-Regeln |
 | `antworten.md` | Antwort-Vorlagen für Kommentare und DMs |
 
 ## Zentrale
