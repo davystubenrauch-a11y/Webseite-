@@ -394,7 +394,7 @@ const Act3: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
             <div style={{ filter: bl > 0.3 ? `blur(${bl.toFixed(2)}px) brightness(${(1 - 0.35 * cl(d)).toFixed(3)})` : undefined }}>
               <div style={{ width: 640, height: 423, position: 'relative' }}>
                 <div style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 846, transform: 'scale(0.5)', transformOrigin: '0 0' }}>
-                  <Browser w={1280} h={800} label={r.label} glow={1 - 0.6 * cl(d)}>{React.createElement(r.C, { t, t0: ins[i] + 0.1 })}</Browser>
+                  <Browser w={1280} h={800} label={r.label} glow={1 - 0.6 * cl(d)}>{React.createElement(r.C, { t, t0: ins[i] - 0.7 })}</Browser>
                 </div>
               </div>
               <div style={{ position: 'absolute', [i % 2 ? 'right' : 'left']: -40, bottom: -46, transform: `translateZ(60px) translateY(${(1 - k(t, ins[i] + 0.1, ins[i] + 0.6)) * 40}px)`, opacity: k(t, ins[i] + 0.1, ins[i] + 0.5) }}>
