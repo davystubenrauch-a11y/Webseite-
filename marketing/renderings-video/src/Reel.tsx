@@ -161,6 +161,7 @@ const Limestone: React.FC<{ t: number }> = ({ t }) => {
 const ACT1: Key[] = [
   { at: -AO, s: 2.6, fx: IX(560), fy: IY(820), rx: 18, ry: -28, z: 0 },
   { at: -0.1, s: 1.45, fx: 540, fy: 980, rx: 10, ry: 16, d: 20, st: 70 },
+  { at: 1.2, s: 1.32, fx: IX(760), fy: IY(980), rx: 8, ry: -12, st: 70 },
   { at: C.blind - 0.9, s: 1.12, fx: 540, fy: 960, rx: 6, ry: -8 },
   { at: 4.4, s: 1.5, fx: IX(330), fy: IY(1000), rx: 8, ry: 12, st: 80 },
   { at: C.passt - 0.15, s: 2.5, fx: IX(580), fy: IY(560), rx: 0, ry: 0, st: 60 },
@@ -295,7 +296,7 @@ const Act3: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const roomBlur = 7 * (win(t, 17.3, 17.95, 0.3, 0.15) + win(t, 18.3, C.sl0 + 0.02, 0.25, 0.12));
   const dock = win(t, 17.15, 21.4, 0.45, 0.35);
   // Zeiger (Weltkoordinaten)
-  const DK = { l: 60, t: 1440 };
+  const DK = { l: 120, t: 1440 };
   const bSchiefer = { x: DK.l + 430, y: DK.t + 92 };
   const knob0 = { x: DK.l + 110, y: DK.t + 222 }, knob1 = { x: DK.l + 520, y: DK.t + 222 };
   const knob = lin(t, C.sl0, C.sl1);
