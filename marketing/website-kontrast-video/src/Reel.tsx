@@ -1,38 +1,33 @@
-// FOAV Video 01 „Website-Kontrast“ – nach marketing/pipeline/MASTER-PROMPT.md und BRIEF_INPUT (exports/2026-12-20_website-kontrast).
-// Farben: nur die FOAV-Tokens (design/tokens.css). Farbe kommt allein aus den echten Bildschirmaufnahmen (SPIRULI).
-// Texte liegen in der STRICT-Safe-Zone: y 288–1248, x 120–888; in y 840–1260 rechts nur bis x 780.
+// FOAV Video 01 „Der 15.000-€-Reality-Check“ – nach marketing/pipeline/MASTER-PROMPT.md und BRIEF_INPUT (exports/2026-12-20_website-kontrast).
+// Farben: nur die FOAV-Tokens (design/tokens.css). Farbe kommt allein aus der gezeigten Website (Villa Scogliera, FOAV-Beispielseite) und den Geräte-Plates.
+// Texte liegen in der STRICT-Safe-Zone: y 288–1248, x 120–888; in y 840–1260 rechts nur bis x 780. Kein KI-Hinweis im Bild.
+// Schnitte liegen auf dem Beat (100 BPM, 36 Bilder): 1,8 / 4,2 / 8,4 / 11,4 / 14,7 s.
 import React from 'react';
-import { AbsoluteFill, Audio, Easing, getInputProps, Img, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Easing, getInputProps, Img, interpolateColors, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 
-const FPS = 60;
-export const DUR_FRAMES = 750;                       // 12,5 s
-const T = { reveal: 108, proof: 330, cut2: 410, cut3: 490, cta: 570 };   // Bild-Nummern der Schnitte (1,8 / 5,5 / 6,83 / 8,17 / 9,5 s)
-const COL = { studio: '#FAFAFA', surface: '#F3F3F5', muted: '#6E6E73', graphite: '#141416', obsidian: '#0A0B0E', onDark: '#F4F5F7' };
+export const DUR_FRAMES = 1080;                      // 18 s
+const T = { loop: 108, hero: 252, mob: 504, bill: 684, cta: 882 };
+const COL = { studio: '#FAFAFA', surface: '#F3F3F5', muted: '#6E6E73', graphite: '#141416', obsidian: '#0A0B0E', onDark: '#F4F5F7', line: '#E5E5E7' };
 const SZ = { t: 288, b: 1248, l: 120, r: 888 };
 const FONT = 'Geist, system-ui, sans-serif';
-const EZ = Easing.bezier(0.22, 1, 0.36, 1);
+const EZ = Easing.bezier(0.16, 1, 0.3, 1);           // laut Brief, ohne Nachfedern
 const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lin = (f: number, a: number, b: number) => cl((f - a) / (b - a));
 const k = (f: number, a: number, b: number) => EZ(lin(f, a, b));
-const sp = (f: number, at: number, damping = 18, stiffness = 110) => spring({ frame: f - at, fps: FPS, config: { damping, stiffness, mass: 1 } });
+const inQ = (f: number, a: number, b: number) => Easing.in(Easing.cubic)(lin(f, a, b));
 
-// Wort für Wort aus der Maske (translateY 110 % → 0). `em` = Fokus-Wörter (100 %), der Rest 58 %.
-const Line: React.FC<{ f: number; at: number; text: string; size: number; color: string; em?: string[]; hard?: boolean; weight?: number }> = ({ f, at, text, size, color, em, hard, weight = 700 }) => (
-  <div style={{ fontFamily: FONT, fontWeight: weight, fontSize: size, lineHeight: 1.04, letterSpacing: '-0.03em', color, textAlign: 'center' }}>
-    {text.split(' ').map((w, i) => {
-      if (w === '|') return <br key={i} />;
-      const p = hard ? (f >= at ? 1 : 0) : k(f, at + i * 3, at + i * 3 + 28);
-      const dim = em && !em.includes(w.replace(/[.,!?]/g, '')) ? 0.58 : 1;
-      return (
-        <span key={i} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', padding: `0 ${size * 0.11}px ${size * 0.16}px`, marginBottom: -size * 0.16 }}>
-          <span style={{ display: 'inline-block', opacity: dim, transform: `translateY(${(1 - p) * 110}%)` }}>{w}</span>
-        </span>
-      );
-    })}
+// Zeile, Wort für Wort aus der Maske (translateY 110 % → 0)
+const Line: React.FC<{ f: number; at: number; text: string; size: number; color: string; weight?: number; align?: 'left' | 'center'; step?: number }> = ({ f, at, text, size, color, weight = 700, align = 'center', step = 2 }) => (
+  <div style={{ fontFamily: FONT, fontWeight: weight, fontSize: size, lineHeight: 1.06, letterSpacing: '-0.04em', color, textAlign: align, marginLeft: align === 'left' ? -size * 0.11 : 0 }}>
+    {text.split(' ').map((w, i) => w === '|' ? <br key={i} /> : (
+      <span key={i} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', padding: `0 ${size * 0.11}px ${size * 0.18}px`, marginBottom: -size * 0.18 }}>
+        <span style={{ display: 'inline-block', transform: `translateY(${(1 - k(f, at + i * step, at + i * step + 26)) * 112}%)` }}>{w}</span>
+      </span>
+    ))}
   </div>
 );
 
-// ---------- Szene 1: Hook. Schneller Zoom-Out aus einer überladenen Standard-Website ins Dunkle ----------
+// Überladene Standard-Website (erfunden, entsättigt), Bühne für den Hook
 const Clutter: React.FC = () => {
   const pale: React.CSSProperties = { filter: 'saturate(.3) contrast(.8) brightness(1.12)', objectFit: 'cover', width: '100%', height: '100%' };
   const box = (h: number, c = '#DEE2E6'): React.CSSProperties => ({ height: h, background: c, borderRadius: 3 });
@@ -76,20 +71,50 @@ const Clutter: React.FC = () => {
     </div>
   );
 };
+
+// ---------- Szene 1 (0–1,8 s): Hook auf Obsidian. Standard-Website schräg im Raum, Push-In, bei 1,6 s Wisch ins Dunkle ----------
+const WORDS: [string, number][][] = [[['Eine', 0], ['Website', 9]], [['für', 18], ['bis', 27], ['zu', 36]], [['15.000\u00a0€.', 48]]];
 const Hook: React.FC<{ f: number }> = ({ f }) => {
-  const z = Easing.inOut(Easing.quad)(lin(f, 2, 44)); // Zoom-Out in 0,7 s
-  const s = 2.3 * Math.pow(0.06 / 2.3, z);           // 2,3 → 0,06: exponentiell = fürs Auge gleichmäßig schnell
-  const push = 1 + 0.06 * lin(f, 0, T.reveal);
+  const push = 1 + 0.18 * k(f, 0, 96);
+  const w = inQ(f, 96, 108);                           // Whip-Out
   return (
     <AbsoluteFill style={{ background: COL.obsidian }}>
-      <Img src={staticFile('dark.jpg')} style={{ position: 'absolute', left: 0, top: -8, width: 1080, opacity: 0.5 * k(f, 20, 70), transform: `scale(${push})` }} />
-      <div style={{ position: 'absolute', left: 0, top: 210, width: 1080, height: 1500, transformOrigin: '50% 62%', transform: `scale(${s}) rotate(${-4 * z}deg)`, opacity: cl((s - 0.1) / 0.3), filter: `blur(${(z * (1 - z) * 22).toFixed(2)}px)` }}>
-        <Clutter />
+      <svg width="0" height="0" style={{ position: 'absolute' }}><filter id="whip" x="-50%" width="200%"><feGaussianBlur stdDeviation={`${(w * 110).toFixed(1)} 0`} /></filter></svg>
+      <AbsoluteFill style={{ overflow: 'hidden', filter: w > 0 ? 'url(#whip)' : undefined, transform: `translateX(${-w * 1900}px)` }}>
+        <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: '50% 42%' }}>
+          <div style={{ position: 'absolute', left: 0, top: 170, width: 1080, height: 1500, transformOrigin: '50% 46%', transform: `scale(${push}) rotateX(16deg) rotateY(-24deg) rotateZ(6deg)` }}>
+            <Clutter />
+          </div>
+        </AbsoluteFill>
+        <Grain frame={f} opacity={0.5} />
+        <AbsoluteFill style={{ background: `radial-gradient(120% 70% at 50% 36%, rgba(10,11,14,.74) 0%, rgba(10,11,14,.5) 60%, rgba(10,11,14,.86) 100%)` }} />
+      </AbsoluteFill>
+      <div style={{ position: 'absolute', left: SZ.l, width: SZ.r - SZ.l, top: 478, textAlign: 'center', fontFamily: FONT, color: COL.onDark, letterSpacing: '-0.04em', fontWeight: 700,
+        textShadow: '0 2px 34px rgba(10,11,14,.95)', transform: `translateX(${-w * 1500}px)`, opacity: 1 - w * w, filter: w > 0 ? 'url(#whip)' : undefined }}>
+        {WORDS.map((row, r) => (
+          <div key={r} style={{ fontSize: r === 2 ? 150 : 84, lineHeight: r === 2 ? 1.02 : 1.1 }}>
+            {row.map(([word, at]) => {
+              const p = k(f, at, at + 14);
+              return <span key={word} style={{ display: 'inline-block', margin: '0 0.11em', opacity: f >= at ? 1 : 0, transform: r === 2 ? `scale(${1.08 - 0.08 * p})` : `translateY(${(1 - p) * 14}px)` }}>{word}</span>;
+            })}
+          </div>
+        ))}
       </div>
-      {/* Abdunklung, damit der Text ab Bild 0 lesbar ist */}
-      <AbsoluteFill style={{ background: COL.obsidian, opacity: 0.6 * (1 - lin(f, 24, 44)) }} />
-      <div style={{ position: 'absolute', left: SZ.l, width: SZ.r - SZ.l, top: 640, textShadow: '0 2px 30px rgba(10,11,14,.9)' }}>
-        <Line f={f} at={0} hard text="Agenturen verlangen | ab 1.000 €." size={74} color={COL.onDark} em={['ab', '1000', '€']} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- Szene 2 (1,8–4,2 s): Open Loop auf Studio-White. Linie zeichnet sich von oben nach unten ----------
+const LOOP_LINES: [string, number][] = [['Schau dir an,', 0], ['was du bei uns', 9], ['stattdessen', 18], ['bekommst.', 27]];
+const Loop: React.FC<{ f: number }> = ({ f }) => {
+  const g = f - T.loop;
+  const draw = k(g, 0, 54), out = inQ(g, 128, 144);
+  return (
+    <AbsoluteFill style={{ background: COL.studio }}>
+      <div style={{ position: 'absolute', left: 148, width: 3, top: 1140 * out, height: 1140 * (draw - out), background: COL.obsidian }} />
+      <div style={{ position: 'absolute', left: 204, top: 468, opacity: 1 - out, transform: `translateY(${-out * 60}px)` }}>
+        {LOOP_LINES.map(([t, at]) => <Line key={t} f={g} at={at} text={t} size={88} color={COL.obsidian} align="left" />)}
+        <div style={{ marginTop: 40 }}><Line f={g} at={54} text="Und warte auf den Preis | am Ende." size={46} weight={500} color={COL.muted} align="left" step={1} /></div>
       </div>
     </AbsoluteFill>
   );
@@ -105,85 +130,101 @@ const Clip: React.FC<{ src: string; w: number; h: number; style?: React.CSSPrope
   );
 };
 
-// ---------- Szene 2: Reveal. MacBook schwenkt ins Bild und zeigt die echte Website ----------
-const Reveal: React.FC<{ f: number }> = ({ f }) => {
-  const g = f - T.reveal;
-  const e = sp(g, 2, 20, 70);
-  const drift = lin(g, 40, 222);
+// ---------- Szene 3 (4,2–8,4 s): Hero-Reveal. MacBook gleitet von unten herein, auf dem Bildschirm die Villa-Scogliera-Seite ----------
+const MAC = { w: 1134, h: 979, left: -27, top: 520, sx: 724, sy: 325 };   // sx/sy = Bildschirmmitte im Clip
+const PHONE = { x: 540, y: 1030 };                                          // Bildschirmmitte des Handys in Szene 4
+const Hero: React.FC<{ f: number }> = ({ f }) => {
+  const g = f - T.hero;
+  const rise = k(g, 0, 96);                            // schwere Trägheit: 1,6 s
+  const zoom = 1 + 0.12 * Easing.inOut(Easing.quad)(lin(g, 20, 240));
+  const z = inQ(g, 236, 258);                          // Match-Cut: in den Bildschirm hinein
+  const tone = lin(g, 60, 200);                        // Studio-White → Surface-Gray (multipliziert, damit der Clip mitgeht)
+  const pill = k(g, 72, 100);
   return (
-    <AbsoluteFill style={{ background: COL.studio }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, perspective: 1600 }}>
-        <Clip src="clips/mac_reveal.mp4" w={1134} h={978} style={{ left: -27, top: 640, transformOrigin: '50% 60%',
-          transform: `translateX(${(1 - e) * 980}px) rotateY(${(1 - e) * -26}deg) rotateZ(${(1 - e) * 3}deg) scale(${0.94 + 0.06 * e + 0.035 * drift})`, filter: `blur(${((1 - e) * 10).toFixed(2)}px)` }} />
-      </div>
-      <div style={{ position: 'absolute', left: SZ.l, width: SZ.r - SZ.l, top: 300 }}>
-        <Line f={g} at={4} text="Wir machen’s | besser." size={104} color={COL.obsidian} />
-        <div style={{ marginTop: 26 }}><Line f={g} at={50} text="Festpreis. Kein Abo." size={42} weight={500} color={COL.muted} /></div>
+    <AbsoluteFill style={{ background: COL.studio, opacity: 1 - lin(g, 252, 258) }}>
+      <Clip src="clips/mac_villa.mp4" w={MAC.w} h={MAC.h} style={{ left: MAC.left, top: MAC.top, transformOrigin: `${MAC.sx}px ${MAC.sy}px`,
+        transform: `translate(${(PHONE.x - MAC.left - MAC.sx) * z}px, ${(1 - rise) * 1250 + (PHONE.y - MAC.top - MAC.sy) * z}px) scale(${zoom * (1 + 2.1 * z)})`, filter: z > 0 ? `blur(${(z * 18).toFixed(2)}px)` : undefined }} />
+      <AbsoluteFill style={{ background: 'rgb(248,248,250)', mixBlendMode: 'multiply', opacity: tone }} />
+      <div style={{ position: 'absolute', left: SZ.l, top: 340, display: 'inline-flex', alignItems: 'center', gap: 18, padding: '20px 36px 20px 28px', borderRadius: 999, background: COL.studio,
+        boxShadow: `0 0 0 2px ${COL.line}, 0 16px 36px -18px rgba(10,11,14,.26)`, fontFamily: FONT, fontWeight: 600, fontSize: 46, letterSpacing: '-0.04em', color: COL.obsidian, whiteSpace: 'nowrap',
+        opacity: lin(g, 72, 82) * (1 - z), transform: `translateY(${(1 - pill) * 26}px)` }}>
+        <i style={{ width: 16, height: 16, borderRadius: 8, background: COL.obsidian, flex: 'none' }} />Kein Baukasten
       </div>
     </AbsoluteFill>
   );
 };
 
-// ---------- Szene 3: Proof-Cuts auf Surface-Gray, je Schnitt eine Pill ----------
-const Pill: React.FC<{ g: number; text: string }> = ({ g, text }) => {
-  const p = sp(g, 3, 14, 200);
-  return (
-    <div style={{ position: 'absolute', left: SZ.l, top: 316, display: 'inline-flex', alignItems: 'center', gap: 18, padding: '20px 34px 20px 28px', borderRadius: 999, background: COL.studio,
-      boxShadow: '0 1px 2px rgba(10,11,14,.06), 0 14px 34px -14px rgba(10,11,14,.28), inset 0 0 0 1px rgba(10,11,14,.06)', fontFamily: FONT, fontWeight: 600, fontSize: 44, letterSpacing: '-0.03em', color: COL.obsidian,
-      transform: `scale(${0.86 + 0.14 * p})`, transformOrigin: '0 50%', opacity: cl(g / 3), whiteSpace: 'nowrap' }}>
-      <i style={{ width: 16, height: 16, borderRadius: 8, background: COL.obsidian, flex: 'none' }} />{text}
-    </div>
-  );
-};
-const Proof: React.FC<{ f: number }> = ({ f }) => {
-  const cut = f < T.cut2 ? 0 : f < T.cut3 ? 1 : 2;
-  const g = f - [T.proof, T.cut2, T.cut3][cut];
-  const hit = 1 + 0.035 * (1 - k(g, 0, 22));         // kurzer Punch auf den Schnitt
-  const slow = 1 + 0.02 * lin(g, 0, 80);
+// ---------- Szene 4 (8,4–11,4 s): Mobile-Proof. Handy in der Hand, die mobile Ansicht wird gescrollt ----------
+const Mobile: React.FC<{ f: number }> = ({ f }) => {
+  const m = f - T.mob;
+  const e = k(m, 0, 30);
+  const t2 = lin(m, 108, 122);
   return (
     <AbsoluteFill style={{ background: COL.surface }}>
-      {cut === 0 && <div style={{ position: 'absolute', left: 60, top: 470, width: 960, height: 960, borderRadius: 36, overflow: 'hidden', transform: `scale(${hit * slow})`,
-        boxShadow: '0 2px 6px rgba(10,11,14,.10), 0 40px 90px -30px rgba(10,11,14,.38), 0 0 0 1px rgba(10,11,14,.08)' }}>
-        <OffthreadVideo src={staticFile('clips/desk_scroll.mp4')} muted style={{ position: 'absolute', left: -288, top: 0, width: 1536, height: 960 }} />
-      </div>}
-      {cut === 1 && <Clip src="clips/iphone_scroll.mp4" w={920} h={1392} style={{ left: 80, top: 370, transformOrigin: '50% 50%', transform: `scale(${hit * slow})` }} />}
-      {cut === 2 && <Clip src="clips/mac_load.mp4" w={1134} h={978} style={{ left: -27, top: 520, transformOrigin: '50% 55%', transform: `scale(${hit * slow})` }} />}
-      <Pill key={cut} g={g} text={['0 € Hosting im Monat', 'In 7 Tagen live', 'Festpreis vorab'][cut]} />
+      <OffthreadVideo src={staticFile('clips/hand_villa.mp4')} muted style={{ position: 'absolute', left: 0, top: 33, width: 1080, height: 1934, transformOrigin: `${PHONE.x}px ${PHONE.y - 33}px`,
+        transform: `scale(${1.5 - 0.5 * e + 0.02 * lin(m, 0, 180)})`, filter: e < 1 ? `blur(${((1 - e) * 16).toFixed(2)}px)` : undefined }} />
+      <AbsoluteFill style={{ background: 'linear-gradient(to bottom, rgba(243,243,245,.94) 0, rgba(243,243,245,.9) 420px, rgba(243,243,245,0) 560px)' }} />
+      <div style={{ position: 'absolute', left: SZ.l, width: SZ.r - SZ.l, top: 306 }}>
+        <Line f={m} at={36} text="In 7 Tagen live." size={84} color={interpolateColors(t2, [0, 1], [COL.obsidian, COL.muted])} />
+        <div style={{ marginTop: 14 }}><Line f={m} at={108} text="Ohne monatliches Hosting-Abo." size={47} weight={600} color={COL.obsidian} step={1} /></div>
+      </div>
     </AbsoluteFill>
   );
 };
 
-// ---------- Szene 4: CTA. Logo und ein einziger Button ----------
-const Cursor: React.FC<{ x: number; y: number; o: number; press: number }> = ({ x, y, o, press }) => o <= 0 ? null : (
-  <svg width={45} height={66} viewBox="0 0 30 44" style={{ position: 'absolute', left: x, top: y, opacity: o, transform: `scale(${1 - 0.14 * press})`, transformOrigin: '2px 2px', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.5))' }}>
-    <path d="M2 2 L2 33 L9.5 26 L14.5 38 L19 36 L14 24.5 L24.5 24.5 Z" fill="#F4F5F7" stroke="#0A0B0E" strokeWidth="1.6" strokeLinejoin="round" />
-  </svg>
+// ---------- Szene 5 (11,4–14,7 s): Die Rechnung. Karte auf Obsidian ----------
+const Strike: React.FC<{ p: number; children: React.ReactNode }> = ({ p, children }) => (
+  <span style={{ position: 'relative', display: 'inline-block' }}>{children}
+    <i style={{ position: 'absolute', left: '-2%', top: '54%', height: '0.06em', minHeight: 3, width: `${104 * p}%`, background: COL.muted, borderRadius: 2 }} />
+  </span>
 );
-const CLICK = 100;                                   // Bild des Klicks innerhalb der Szene (11,17 s)
-const Cta: React.FC<{ f: number }> = ({ f }) => {
-  const g = f - T.cta;
-  const logo = k(g, 0, 26), btn = sp(g, 30, 14, 170);
-  const press = Math.sin(Math.PI * lin(g, CLICK, CLICK + 12));
-  const cp = k(g, CLICK - 46, CLICK - 4);
-  const push = 1 + 0.035 * lin(g, 0, 180);
+const Bill: React.FC<{ f: number }> = ({ f }) => {
+  const b = f - T.bill;
+  const card = k(b, 0, 34), price = k(b, 90, 112), host = k(b, 126, 150);
+  const lab: React.CSSProperties = { fontSize: 30, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' };
   return (
     <AbsoluteFill style={{ background: COL.obsidian }}>
-      <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: '50% 40%' }}>
-        <Img src={staticFile('foav-logo.svg')} style={{ position: 'absolute', left: 540, top: 600, width: 400, transform: `translate(-50%,-50%) scale(${1.08 - 0.08 * logo})`, opacity: cl(g / 2), filter: `blur(${((1 - logo) * 8).toFixed(2)}px)` }} />
-        <div style={{ position: 'absolute', left: 540, top: 800, transform: `translate(-50%,-50%) scale(${(0.8 + 0.2 * btn) * (1 - 0.05 * press)})`, opacity: cl((g - 30) / 4),
-          padding: '26px 68px', borderRadius: 999, background: COL.studio, color: COL.obsidian, fontFamily: FONT, fontWeight: 600, fontSize: 54, letterSpacing: '-0.03em', whiteSpace: 'nowrap',
-          boxShadow: `0 0 0 ${10 * press}px rgba(244,245,247,${0.16 * press})` }}>foav.de</div>
-        <Cursor x={640 - 60 * cp} y={1010 - 190 * cp} o={cl((g - (CLICK - 50)) / 8)} press={press} />
+      <div style={{ position: 'absolute', left: SZ.l, width: SZ.r - SZ.l, top: 420, padding: '50px 54px 54px', boxSizing: 'border-box', borderRadius: 40, background: COL.graphite,
+        boxShadow: 'inset 0 0 0 2px rgba(255,255,255,.10), 0 60px 120px -40px rgba(0,0,0,.8)', fontFamily: FONT, letterSpacing: '-0.04em',
+        opacity: lin(b, 0, 10), transform: `translateY(${(1 - card) * 70}px) scale(${1 + 0.025 * lin(b, 0, 198)})`, transformOrigin: '50% 50%' }}>
+        <div style={{ color: COL.muted, opacity: 1 - 0.22 * lin(b, 60, 80) }}>
+          <div style={lab}>Agentur</div>
+          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.08, marginTop: 14 }}><Strike p={k(b, 42, 64)}>bis zu 15.000&nbsp;€</Strike></div>
+          <div style={{ fontSize: 40, fontWeight: 500, lineHeight: 1.2, marginTop: 6 }}><Strike p={k(b, 50, 70)}>+ Monatsgebühr</Strike></div>
+        </div>
+        <div style={{ height: 2, background: 'rgba(255,255,255,.10)', margin: '44px 0 42px' }} />
+        <div style={{ color: COL.onDark }}>
+          <div style={{ ...lab, opacity: lin(b, 72, 80) }}>FOAV</div>
+          <div style={{ fontSize: 118, fontWeight: 700, lineHeight: 1.04, marginTop: 12, opacity: lin(b, 90, 94), transform: `translateY(${(1 - price) * 34}px)` }}>ab 399&nbsp;€</div>
+          <div style={{ fontSize: 46, fontWeight: 600, lineHeight: 1.2, marginTop: 12, opacity: lin(b, 126, 134), transform: `translateY(${(1 - host) * 20}px)` }}>0&nbsp;€ Hosting/Monat</div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- Szene 6 (14,7–18 s): CTA auf Studio-White. Logo, ein Button, eine Zeile ----------
+const Cta: React.FC<{ f: number }> = ({ f }) => {
+  const c = f - T.cta;
+  const logo = k(c, 0, 30), btn = k(c, 36, 62), ring = lin(c, 90, 126);
+  return (
+    <AbsoluteFill style={{ background: COL.studio }}>
+      <AbsoluteFill style={{ transform: `scale(${1 + 0.03 * lin(c, 0, 198)})`, transformOrigin: '50% 42%' }}>
+        <Img src={staticFile('foav-logo-dark.svg')} style={{ position: 'absolute', left: 540, top: 640, width: 430, transform: `translate(-50%,-50%) scale(${1.05 - 0.05 * logo})`, filter: logo < 1 ? `blur(${((1 - logo) * 7).toFixed(2)}px)` : undefined }} />
+        <div style={{ position: 'absolute', left: 540, top: 816, transform: `translate(-50%,-50%) translateY(${(1 - btn) * 30}px)`, opacity: lin(c, 36, 44),
+          padding: '26px 74px', borderRadius: 999, background: COL.obsidian, color: COL.onDark, fontFamily: FONT, fontWeight: 600, fontSize: 56, letterSpacing: '-0.04em', whiteSpace: 'nowrap',
+          boxShadow: `0 0 0 ${26 * ring}px rgba(10,11,14,${0.10 * (1 - ring)}), 0 24px 44px -22px rgba(10,11,14,.5)` }}>foav.de</div>
+        <div style={{ position: 'absolute', left: SZ.l, width: SZ.r - SZ.l, top: 912 }}><Line f={c} at={72} text="Festpreis vorab. | Antwort in 24 h." size={44} weight={500} color={COL.muted} step={1} /></div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
-const Grain: React.FC<{ frame: number }> = ({ frame }) => (
-  <AbsoluteFill style={{ opacity: 0.04, mixBlendMode: 'overlay', pointerEvents: 'none' }}>
+const Grain: React.FC<{ frame: number; opacity?: number }> = ({ frame, opacity = 0.04 }) => (
+  <AbsoluteFill style={{ opacity, mixBlendMode: 'overlay', pointerEvents: 'none' }}>
     <svg width="1080" height="1920">
-      <filter id={`g${frame % 24}`}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={frame % 24} stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
-      <rect width="1080" height="1920" filter={`url(#g${frame % 24})`} />
+      <filter id={`g${frame % 24}${opacity > 0.1 ? 'h' : ''}`}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={frame % 24} stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+      <rect width="1080" height="1920" filter={`url(#g${frame % 24}${opacity > 0.1 ? 'h' : ''})`} />
     </svg>
   </AbsoluteFill>
 );
@@ -203,12 +244,12 @@ export const Reel: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: COL.obsidian, overflow: 'hidden' }}>
       <FontFace />
-      {/* Sequenzen, damit jedes Video bei seinem Schnitt mit Bild 0 beginnt */}
-      <Sequence from={0} durationInFrames={T.reveal}><Hook f={f} /></Sequence>
-      <Sequence from={T.reveal} durationInFrames={T.proof - T.reveal}><Reveal f={f} /></Sequence>
-      <Sequence from={T.proof} durationInFrames={T.cut2 - T.proof}><Proof f={f} /></Sequence>
-      <Sequence from={T.cut2} durationInFrames={T.cut3 - T.cut2}><Proof f={f} /></Sequence>
-      <Sequence from={T.cut3} durationInFrames={T.cta - T.cut3}><Proof f={f} /></Sequence>
+      {/* Sequenzen, damit jedes Video bei seinem Schnitt mit Bild 0 beginnt. Der Hero liegt 6 Bilder über dem Handy (Match-Cut). */}
+      <Sequence from={0} durationInFrames={T.loop}><Hook f={f} /></Sequence>
+      <Sequence from={T.loop} durationInFrames={T.hero - T.loop}><Loop f={f} /></Sequence>
+      <Sequence from={T.mob} durationInFrames={T.bill - T.mob}><Mobile f={f} /></Sequence>
+      <Sequence from={T.hero} durationInFrames={T.mob - T.hero + 6}><Hero f={f} /></Sequence>
+      <Sequence from={T.bill} durationInFrames={T.cta - T.bill}><Bill f={f} /></Sequence>
       <Sequence from={T.cta}><Cta f={f} /></Sequence>
       <Grain frame={f} />
       <Audio src={staticFile('audio.mp3')} />
@@ -217,12 +258,15 @@ export const Reel: React.FC = () => {
   );
 };
 
-// Titelbild: Hero-Motiv + die Zeile aus dem Brief, alles im 3:4-Raster (y 240–1680) und im 1:1-Kern (y 420–1500)
+// Titelbild: Hook-Zeile + Hero-Motiv, alles im 3:4-Raster (y 240–1680) und im 1:1-Kern (y 420–1500)
 export const Cover: React.FC = () => (
   <AbsoluteFill style={{ background: COL.studio, overflow: 'hidden' }}>
     <FontFace />
-    <div style={{ position: 'absolute', left: 90, right: 90, top: 470, fontFamily: FONT, fontWeight: 700, fontSize: 128, lineHeight: 1.02, letterSpacing: '-0.03em', color: COL.obsidian, textAlign: 'center' }}>Wir machen’s<br />besser.</div>
-    <Img src={staticFile('cover-mac.jpg')} style={{ position: 'absolute', left: -27, top: 760, width: 1134 }} />
+    <div style={{ position: 'absolute', left: 90, right: 90, top: 440, fontFamily: FONT, fontWeight: 700, letterSpacing: '-0.04em', color: COL.obsidian, textAlign: 'center' }}>
+      <div style={{ fontSize: 76, lineHeight: 1.1 }}>Eine Website für bis zu</div>
+      <div style={{ fontSize: 172, lineHeight: 1.04 }}>15.000&nbsp;€.</div>
+    </div>
+    <Img src={staticFile('cover-mac.jpg')} style={{ position: 'absolute', left: -27, top: 790, width: 1134 }} />
     <Img src={staticFile('foav-logo-dark.svg')} style={{ position: 'absolute', left: 540, top: 1590, width: 220, transform: 'translateX(-50%)' }} />
   </AbsoluteFill>
 );

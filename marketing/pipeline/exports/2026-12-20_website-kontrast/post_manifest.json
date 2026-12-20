@@ -2,44 +2,50 @@
   "id": "2026-12-20_website-kontrast",
   "date": "2026-12-20",
   "pillar": "Webseiten",
+  "title": "Video 01 „Der 15.000-€-Reality-Check“",
   "format": "A (Kinetic-Typo-Statement, ohne Stimme) mit Geräte-Plates",
   "creative_mode": "EXTERNAL_BRIEF",
-  "brief": "BRIEF_INPUT.md (Video 01, Gründer 20.12.)",
-  "status": "BLOCKED",
-  "block_reasons": [
-    "Freigabe von SPIRULI für die Nutzung ihrer (noch nicht veröffentlichten) Website und Marke in FOAV-Werbung auf Instagram/TikTok ist nicht bestätigt (no-go.md: Kundenmaterial nie öffentlich ohne schriftliches OK). Sobald die Gründer das bestätigen: READY_FOR_REVIEW."
-  ],
+  "brief": "BRIEF_INPUT.md („Der 15.000-€-Reality-Check“, Gründer 20.12. spät abends). Ersetzt BRIEF_INPUT_v1_verworfen.md.",
+  "status": "READY_FOR_REVIEW",
+  "block_reasons": [],
   "abweichungen_vom_brief": [
     {
-      "brief": "„Agenturen verlangen 15.000 €.“",
-      "umgesetzt": "„Agenturen verlangen ab 1.000 €.“",
-      "grund": "Entscheidung der Gründer: an die Aussage auf foav.de angeglichen (keine unbelegte Zahl)."
+      "brief": "„Eine Website für 15.000 €.“",
+      "umgesetzt": "„Eine Website für bis zu 15.000 €.“",
+      "grund": "Entscheidung der Gründer (Zahl ohne Beleg nur mit „bis zu“)."
     },
     {
-      "brief": "Pill „Festpreis ab 399 €“",
-      "umgesetzt": "„Festpreis vorab“",
-      "grund": "Entscheidung der Gründer: kein Paketpreis im Video."
+      "brief": "„Agentur: 15.000 € + 89 €/Monat“",
+      "umgesetzt": "„Agentur · bis zu 15.000 € · + Monatsgebühr“",
+      "grund": "Entscheidung der Gründer: „bis zu“, die 89 € entfallen."
     },
     {
-      "brief": "Villa-Scogliera-Website",
-      "umgesetzt": "SPIRULI-Website",
-      "grund": "Entscheidung der Gründer („dann nimm spiruli“): echte Seite, dadurch echte Bildschirmaufnahmen und echter Ladevorgang."
+      "brief": "Schnitte bei 8,5 / 11,5 / 14,8 s",
+      "umgesetzt": "8,4 / 11,4 / 14,7 s",
+      "grund": "Schnitte liegen auf dem Beat (100 BPM). Je 0,1 s früher, Gesamtlänge bleibt 18,0 s."
     },
     {
-      "brief": "Prompt 2 als Higgsfield-Video",
-      "umgesetzt": "Startbild C mit Kamerafahrt in Remotion",
-      "grund": "Entscheidung der Gründer (0 Credits)."
+      "brief": "„echte, flüssige Aufnahme“ der Villa-Scogliera-Website, „60 fps Screen-Capture“",
+      "umgesetzt": "ganzseitige Bildschirmfotos der Beispielseite, im Display gescrollt (60 Bilder/s, in Bruchteilen eines Pixels)",
+      "grund": "Die Seite gibt es im Repo nur als Bildschirmfotos (public/media/ref-villa-desk.webp, ref-villa-mob.webp)."
     },
     {
-      "brief": "iPhone ohne Prompt",
-      "umgesetzt": "Higgsfield-Startbild D",
-      "grund": "Entscheidung der Gründer."
+      "brief": "Higgsfield-Plates mit „60fps smooth slow dolly-in“",
+      "umgesetzt": "Standbilder (Startbild B und F), Bewegung in Remotion",
+      "grund": "Regel der Gründer: keine KI-Videos für Bildschirme/UI; 0 Credits für Video."
+    },
+    {
+      "brief": "„FOAV: ab 399 € · 0 € Hosting/Monat“ in einer Zeile",
+      "umgesetzt": "zwei Zeilen („ab 399 €“ groß, darunter „0 € Hosting/Monat“)",
+      "grund": "Lesbarkeit in der Safe Zone; Wortlaut unverändert."
     }
   ],
   "open_notes": [
-    "„0 € Hosting im Monat“ steht wie im Brief im Video. Das ist kein Paketpreis, aber ein Euro-Betrag; bitte bewusst freigeben.",
-    "Im Handy-Cut ist kurz der Shop-Knopf der SPIRULI-Seite mit deren Dosenpreis zu sehen (Inhalt der gezeigten Website).",
-    "Lade-Cut: echter Ladevorgang der SPIRULI-Seite (ihr Lade-Intro mit Zähler), ohne Messzahl. Die Frage dazu blieb offen; so ist nichts erfunden.",
+    "„In 7 Tagen live.“ steht wie im Brief im Video. Auf foav.de steht „erster Entwurf in höchstens 7 Tagen“. Bitte bewusst freigeben oder Text ändern lassen.",
+    "„bis zu 15.000 €“ bleibt eine Zahl ohne Quelle (no-go.md: keine erfundenen Zahlen). Von den Gründern so entschieden.",
+    "Preis im Video („ab 399 €“): Ausnahme von „kein Preis in Videos“, weil der Brief ihn als Auflösung vorgibt.",
+    "Villa Scogliera ist eine erfundene Beispielseite von FOAV. Der Master-Prompt (7.1) sieht dafür einen dezenten Hinweis „Beispiel“ vor. Im Video steht keiner (nicht im Brief); in der Caption steht „unsere Beispielseite“.",
+    "Der Daumen im Handy-Bild bewegt sich beim Scrollen nicht (Standbild).",
     "Higgsfield: gewerbliche Nutzung der Bilder laut Tarif bitte bestätigen (offen seit 14.11.)."
   ],
   "files": {
@@ -50,11 +56,10 @@
     "models": [],
     "broll": [
       "marketing/pipeline/public/broll/macbook-studio_higgsfield-e5fce3b9.jpg (Startbild B, freigegeben; Geisterbild retuschiert)",
-      "marketing/pipeline/public/broll/iphone-studio_higgsfield-290b8e23.jpg (Startbild D, freigegeben)",
-      "startframes/C_dunkle-flaeche.jpg (Higgsfield c0205376, Hintergrund Hook)"
+      "startframes/F_iphone-hand-1.jpg (Higgsfield bf023835, von den Gründern gewählt)"
     ],
-    "screen_recordings": "echte Aufnahmen der SPIRULI-Seite aus dem Repo (spiruli/), Bild für Bild mit gesteuerter Uhr: capture.cjs → composite.py",
-    "source": "marketing/website-kontrast-video/ (Remotion)"
+    "screen_recordings": "Bildschirmfotos der FOAV-Beispielseite Villa Scogliera (public/media/ref-villa-desk.webp, ref-villa-mob.webp), per composite.py perspektivisch in die Displays gesetzt",
+    "source": "marketing/website-kontrast-video/ (Remotion: src/Reel.tsx, composite.py, gen_audio.py)"
   },
   "video": {
     "width": 1080,
@@ -62,9 +67,35 @@
     "fps": 60,
     "codec": "h264",
     "pix_fmt": "yuv420p",
-    "duration_s": 12.5,
-    "frames": 750,
-    "debug_safe_zones": false
+    "duration_s": 18.0,
+    "frames": 1080,
+    "debug_safe_zones": false,
+    "szenen_s": {
+      "hook": [
+        0,
+        1.8
+      ],
+      "open_loop": [
+        1.8,
+        4.2
+      ],
+      "hero_reveal": [
+        4.2,
+        8.4
+      ],
+      "mobile_proof": [
+        8.4,
+        11.4
+      ],
+      "rechnung": [
+        11.4,
+        14.7
+      ],
+      "cta": [
+        14.7,
+        18.0
+      ]
+    }
   },
   "palette_used": {
     "dark": "#0A0B0E",
@@ -72,6 +103,7 @@
     "light": "#FAFAFA",
     "surface": "#F3F3F5",
     "muted": "#6E6E73",
+    "text_on_dark": "#F4F5F7",
     "accent": null,
     "hinweis": "FOAV Monochrom laut Brief (ersetzt für dieses Video Studio-Cream und Cobalt aus config.json)",
     "wrapper_used": false
@@ -82,18 +114,18 @@
   "objects": [
     {
       "objekt": "MacBook Pro",
-      "quelle": "Higgsfield-Plate (Startbild B), Bildschirm per Homographie mit echter Aufnahme, Glasspiegelung der Plate erhalten"
+      "quelle": "Higgsfield-Plate (Startbild B), Bildschirm per Homographie eingesetzt, Glasspiegelung der Plate erhalten"
     },
     {
-      "objekt": "iPhone",
-      "quelle": "Higgsfield-Plate (Startbild D), gleiches Verfahren"
+      "objekt": "iPhone in der Hand",
+      "quelle": "Higgsfield-Plate (Startbild F), gleiches Verfahren; Finger und Notch liegen vor dem Bildschirm"
     },
     {
       "objekt": "überladene Standard-Website im Hook",
       "quelle": "in Code gebaute, erfundene Website (kein echter Betrieb), eigene Bilder entsättigt"
     },
     {
-      "objekt": "Pills, Button, Mauszeiger, Logo",
+      "objekt": "Pill, Karte, Button, Logo, Linie",
       "quelle": "UI-Ebene in Remotion"
     }
   ],
@@ -101,43 +133,53 @@
     "has_voiceover": false,
     "voiceover_phonetic_verified": null,
     "lufs": -13.9,
-    "true_peak_db": -2.2,
+    "true_peak_db": -2.5,
     "music_mode": "EINGEBRANNT_EIGENE_MUSIK",
-    "music_source": "selbst synthetisiert (marketing/website-kontrast-video/gen_audio.py)",
-    "commercial_license_verified": true
+    "music_source": "selbst synthetisiert (marketing/website-kontrast-video/gen_audio.py), 100 BPM",
+    "commercial_license_verified": true,
+    "cues_s": {
+      "whoosh": 1.6,
+      "bass_drop": 1.8,
+      "stille": [
+        12.6,
+        12.9
+      ],
+      "thump_ab_399": 12.9,
+      "schlussakkord": 16.2
+    }
   },
   "compliance": {
     "werbekennzeichnung": "nicht_erforderlich_eigenwerbung",
-    "werbekennzeichnung_grund": "FOAV wirbt auf dem eigenen Profil für die eigene Leistung; SPIRULI ist eine Arbeitsprobe, es fließt keine Gegenleistung. Der Master-Prompt (7.1) nennt „Kundenprojekt“ allerdings unter pflicht_werbung: bitte von den Gründern entscheiden lassen.",
+    "werbekennzeichnung_grund": "FOAV wirbt auf dem eigenen Profil für die eigene Leistung. Gezeigt wird die eigene Beispielseite, kein Kundenprojekt.",
     "paid_partnership_toggle": false,
     "ki_kennzeichnung": "relevant_kennzeichnen",
-    "ki_kennzeichnung_grund": "MacBook und iPhone sind fotorealistische Higgsfield-Bilder. Keine KI-Stimme.",
+    "ki_kennzeichnung_grund": "MacBook und Hand mit iPhone sind fotorealistische Higgsfield-Bilder; die Bilder der Beispielseite sind KI-Renderings. Keine KI-Stimme.",
     "ki_kennzeichnung_umsetzung": "Nur über die Schalter der Plattformen (Regel der Gründer: kein KI-Hinweis im Video, auf dem Titelbild oder in der Caption).",
     "ai_components": {
       "voice": false,
       "higgsfield_broll": true,
-      "render": false,
+      "render": true,
       "ad_video": false,
       "motion_graphics_only": false
     },
     "in_video_label": null,
     "caption_disclosure_line": null,
-    "rights_verified": false,
-    "rights_note": "Offen: Zustimmung von SPIRULI. Sonst keine fremden Marken sichtbar (Geräte ohne Logo), Musik und Hook-Website selbst erstellt.",
-    "legal_note": "Keine Rechtsberatung. Vergleichende Aussage über Agenturpreise: an foav.de angeglichen; bei Zweifeln prüfen lassen."
+    "rights_verified": true,
+    "rights_note": "Keine fremden Marken sichtbar (Geräte ohne Logo). Beispielseite, Musik und Hook-Website selbst erstellt.",
+    "legal_note": "Keine Rechtsberatung. Der Preisvergleich mit „Agentur: bis zu 15.000 € + Monatsgebühr“ ist vergleichende Werbung ohne Quelle; bei Zweifeln prüfen lassen."
   },
   "tracking": {
     "utm_links": {
-      "instagram": "https://www.foav.de/websites?utm_source=instagram&utm_medium=reel&utm_campaign=website-kontrast",
-      "tiktok": "https://www.foav.de/websites?utm_source=tiktok&utm_medium=video&utm_campaign=website-kontrast",
-      "youtube_shorts": "https://www.foav.de/websites?utm_source=youtube&utm_medium=shorts&utm_campaign=website-kontrast",
-      "linkedin": "https://www.foav.de/websites?utm_source=linkedin&utm_medium=post&utm_campaign=website-kontrast"
+      "instagram": "https://www.foav.de/websites?utm_source=instagram&utm_medium=reel&utm_campaign=website-reality-check",
+      "tiktok": "https://www.foav.de/websites?utm_source=tiktok&utm_medium=video&utm_campaign=website-reality-check",
+      "youtube_shorts": "https://www.foav.de/websites?utm_source=youtube&utm_medium=shorts&utm_campaign=website-reality-check",
+      "linkedin": "https://www.foav.de/websites?utm_source=linkedin&utm_medium=post&utm_campaign=website-reality-check"
     }
   },
   "platforms": {
     "instagram": {
-      "caption": "Eine Website muss kein Vermögen kosten.\n\nBei uns steht der Preis fest, bevor wir anfangen. Kein Abo, Hosting inklusive, in 7 Tagen live.\n\nWas nervt dich an deiner jetzigen Website? Schreib es in die Kommentare.\n\nWebsite anfragen: Link im Profil.",
-      "alt_text": "Eine überladene Website verschwindet im Dunkeln, darüber steht „Agenturen verlangen ab 1.000 €“. Dann ein MacBook und ein iPhone mit einer klaren, modernen Website. Text: „Wir machen’s besser. Festpreis. Kein Abo.“ Am Ende das Logo foav und der Knopf foav.de.",
+      "caption": "Bis zu 15.000 € für eine Website? Muss nicht sein.\n\nBei uns: Festpreis ab 399 €, Hosting inklusive, kein Abo. Der Preis steht fest, bevor wir anfangen.\n\nIm Video: unsere Beispielseite „Villa Scogliera“.\n\nWas hat deine Website gekostet? Schreib es in die Kommentare.\n\nWebsite anfragen: Link im Profil.",
+      "alt_text": "Eine überladene Website, darüber der Text „Eine Website für bis zu 15.000 €“. Dann ein MacBook und ein Handy mit einer ruhigen, modernen Website einer Ferienvilla. Texte: „Kein Baukasten“, „In 7 Tagen live“, „Ohne monatliches Hosting-Abo“. Eine Karte vergleicht: Agentur bis zu 15.000 € plus Monatsgebühr, FOAV ab 399 € und 0 € Hosting im Monat. Am Ende das Logo foav und der Knopf foav.de.",
       "hashtags": [
         "#webdesign",
         "#website",
@@ -148,23 +190,23 @@
       "location_tag": "München",
       "cover_file": "cover_9x16.png",
       "show_in_grid": true,
-      "trial_reel_alt_hook": "Wir machen’s besser.",
+      "trial_reel_alt_hook": null,
       "ai_info_toggle": true,
       "paid_partnership_toggle": false,
       "comment_keyword": "WEBSITE",
-      "pinned_first_comment": "Was nervt dich an deiner jetzigen Website? Schreib WEBSITE, dann schicken wir dir den Link zu den Paketen.",
+      "pinned_first_comment": "Was hat deine Website gekostet? Schreib WEBSITE, dann schicken wir dir den Link zu den Paketen.",
       "story_repack_poll": {
-        "frage": "Deine Website: zufrieden oder nervt sie?",
+        "frage": "Was hat deine Website gekostet?",
         "antworten": [
-          "Zufrieden",
-          "Nervt"
+          "Unter 1.000 €",
+          "Mehr"
         ]
       },
       "suggested_slot_cet": "Di 29.12.2026, 18:13"
     },
     "tiktok": {
-      "title": "Website zum Festpreis statt Agenturpreis",
-      "caption": "Website für dein Unternehmen zum Festpreis statt Agenturpreis: Preis steht vorher fest, kein Abo, Hosting inklusive, in 7 Tagen live. Was nervt dich an deiner jetzigen Website?",
+      "title": "Website: bis zu 15.000 € oder ab 399 €?",
+      "caption": "Website erstellen lassen ohne Agenturpreis: Festpreis ab 399 €, Hosting inklusive, kein Abo. Im Video unsere Beispielseite. Was hat deine Website gekostet?",
       "hashtags": [
         "#webdesign",
         "#website",
@@ -175,14 +217,14 @@
       "aigc_toggle": true,
       "commercial_content_toggle": true,
       "commercial_content_own_brand": true,
-      "cover_timestamp_or_file": "cover_9x16.png (sonst Zeitpunkt 3,6 s)",
-      "comment_question": "Was nervt dich an deiner jetzigen Website?",
+      "cover_timestamp_or_file": "cover_9x16.png (sonst Zeitpunkt 0,9 s)",
+      "comment_question": "Was hat deine Website gekostet?",
       "suggested_slot_cet": "Di 29.12.2026, 18:13"
     },
     "youtube_shorts": {
       "hinweis": "Kein YouTube-Kanal in Metricool verbunden.",
-      "title": "Website zum Festpreis: kein Abo, in 7 Tagen live",
-      "description": "Website für dein Unternehmen zum Festpreis. Kein Abo, Hosting inklusive.\nhttps://www.foav.de/websites?utm_source=youtube&utm_medium=shorts&utm_campaign=website-kontrast",
+      "title": "Website: bis zu 15.000 € oder ab 399 €?",
+      "description": "Website zum Festpreis ab 399 €, Hosting inklusive, kein Abo.\nhttps://www.foav.de/websites?utm_source=youtube&utm_medium=shorts&utm_campaign=website-reality-check",
       "altered_or_synthetic_toggle": true,
       "made_for_kids": false,
       "related_video_note": "keins",
@@ -194,19 +236,14 @@
     },
     "linkedin": {
       "hinweis": "Kein LinkedIn-Profil in Metricool verbunden.",
-      "post_text": "Viele kleine Betriebe schieben ihre Website vor sich her, weil Angebote von Agenturen schnell vierstellig werden und danach ein Abo läuft.\n\nWir machen es einfacher: Der Preis steht fest, bevor wir anfangen. Kein Abo, Hosting inklusive, in 7 Tagen live.",
-      "link_strategy": "Link in den ersten Kommentar: https://www.foav.de/websites?utm_source=linkedin&utm_medium=post&utm_campaign=website-kontrast",
+      "post_text": "Viele kleine Betriebe schieben ihre Website vor sich her, weil Angebote schnell teuer werden und danach eine Monatsgebühr läuft.\n\nBei uns steht der Preis fest, bevor wir anfangen: ab 399 €, Hosting inklusive, kein Abo.",
+      "link_strategy": "Link in den ersten Kommentar: https://www.foav.de/websites?utm_source=linkedin&utm_medium=post&utm_campaign=website-reality-check",
       "disclosure_included": false
     }
   },
-  "outreach": {
-    "target_business_types": [
-      "Cafés und Restaurants",
-      "Läden und Handwerk",
-      "Praxen",
-      "Makler im Raum München"
-    ],
-    "dm_template_on_keyword": "Hi, danke für deinen Kommentar! Hier siehst du unsere Website-Pakete: https://www.foav.de/websites?utm_source=instagram&utm_medium=dm&utm_campaign=website-kontrast\nSchreib uns gern kurz, was dein Betrieb macht. Wir melden uns innerhalb von 24 Stunden.",
-    "cold_icebreaker_note": "Keine Kalt-Mails und keine Kalt-DMs (§ 7 UWG)."
+  "review": {
+    "gate": "REVIEW_GATE: nicht geplant, nicht gepostet. Wartet auf Freigabe der Gründer.",
+    "approved_by": null,
+    "approved_at": null
   }
 }
