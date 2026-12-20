@@ -11,7 +11,8 @@
     "Higgsfield: Ob euer Tarif die gewerbliche Nutzung der Bilder und der Stimme abdeckt, steht seit 14.11. als offener Punkt in CLAUDE.md. Bitte einmal bestätigen.",
     "Grundriss und blaue 3D-Linien sind bewusst eine Strichzeichnung (Schema), kein nachgebautes echtes Objekt.",
     "Frame 0 zeigt den Konflikt („Du entscheidest blind.“) über dem alten Bad; ein eigenes Schlagwort wie „Bad sanieren“ steht nicht im Bild, weil ich im Modus EXTERNAL_BRIEF keinen Text dazuerfinde.",
-    "Reihenfolge: Der letzte Log-Eintrag (Lena) ist auch ein Renderings-Video. Mit dem Termin nach dem Webseiten-Reel (23.12.) liegt eine andere Leistung dazwischen."
+    "Reihenfolge: Der letzte Log-Eintrag (Lena) ist auch ein Renderings-Video. Mit dem Termin nach dem Webseiten-Reel (23.12.) liegt eine andere Leistung dazwischen.",
+    "KI-Kennzeichnung läuft auf Wunsch der Gründer nur über die Plattform-Schalter. Der Master-Prompt (7.2) sieht zusätzlich einen Hinweis im Video vor; ob der Schalter allein für Art. 50 EU-KI-Verordnung reicht, ist keine von mir geprüfte Rechtsfrage."
   ],
   "files": {
     "video_master_9x16": "video_master_9x16.mp4",
@@ -84,11 +85,12 @@
       "ad_video": false,
       "motion_graphics_only": false
     },
-    "in_video_label": "KI-Visualisierung (unten links, 19 px, 60 % Deckkraft, durchgehend)",
-    "caption_disclosure_line": "Hinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+    "in_video_label": null,
+    "caption_disclosure_line": null,
     "rights_verified": true,
     "rights_note": "Keine fremden Marken, Betriebe, Personen oder Wasserzeichen. Kein Preis im Video und in den Texten.",
-    "legal_note": "Keine Rechtsberatung. Bei Sonderfällen kurz prüfen lassen."
+    "legal_note": "Keine Rechtsberatung. Bei Sonderfällen kurz prüfen lassen.",
+    "ki_kennzeichnung_umsetzung": "Nur über die Schalter der Plattformen (Entscheidung der Gründer vom 20.12.: kein KI-Hinweis im Video, auf dem Titelbild oder in der Caption)."
   },
   "tracking": {
     "utm_links": {
@@ -101,7 +103,7 @@
   },
   "platforms": {
     "instagram": {
-      "caption": "Sanieren, ohne blind zu entscheiden.\n\nAus deinem Grundriss wird ein fotorealistisches Rendering: Fliesen, Licht, Material. Du siehst dein Bad, deine Wohnung oder dein Haus, bevor die erste Fliese klebt.\n\nHell oder Schiefer: Was würdest du nehmen?\n\nRendering anfragen: Link im Profil.\n\nHinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+      "caption": "Sanieren, ohne blind zu entscheiden.\n\nAus deinem Grundriss wird ein fotorealistisches Rendering: Fliesen, Licht, Material. Du siehst dein Bad, deine Wohnung oder dein Haus, bevor die erste Fliese klebt.\n\nHell oder Schiefer: Was würdest du nehmen?\n\nRendering anfragen: Link im Profil.",
       "alt_text": "Ein altes Badezimmer mit beigen Fliesen wird zum Grundriss, dann zum 3D-Modell und zum fertig sanierten Bad. Material und Licht werden umgeschaltet: heller Stein, dunkler Schiefer, Abendlicht. Am Ende Logo foav und der Knopf „Rendering anfragen“.",
       "hashtags": [
         "#badsanierung",
@@ -129,7 +131,7 @@
     },
     "tiktok": {
       "title": "Dein Bad, bevor die erste Fliese klebt",
-      "caption": "Bad sanieren und vorher sehen, wie es wird: 3D-Rendering aus deinem Grundriss. Fliesen, Licht und Material vergleichen, bevor die Handwerker kommen. Hell oder Schiefer, was nimmst du?\n\nHinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+      "caption": "Bad sanieren und vorher sehen, wie es wird: 3D-Rendering aus deinem Grundriss. Fliesen, Licht und Material vergleichen, bevor die Handwerker kommen. Hell oder Schiefer, was nimmst du?",
       "hashtags": [
         "#badsanierung",
         "#rendering",
@@ -147,7 +149,7 @@
     "youtube_shorts": {
       "hinweis": "Kein YouTube-Kanal in Metricool verbunden. Nur nutzen, wenn ihr dort selbst postet.",
       "title": "Bad sanieren: vorher sehen, wie es wird",
-      "description": "Aus deinem Grundriss wird ein fotorealistisches 3D-Rendering. Fliesen, Licht und Material vergleichen, bevor die Handwerker kommen.\nhttps://www.foav.de/renderings?utm_source=youtube&utm_medium=shorts&utm_campaign=renderings-sanierung\nHinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+      "description": "Aus deinem Grundriss wird ein fotorealistisches 3D-Rendering. Fliesen, Licht und Material vergleichen, bevor die Handwerker kommen.\nhttps://www.foav.de/renderings?utm_source=youtube&utm_medium=shorts&utm_campaign=renderings-sanierung",
       "altered_or_synthetic_toggle": true,
       "made_for_kids": false,
       "related_video_note": "keins",
@@ -161,9 +163,9 @@
     },
     "linkedin": {
       "hinweis": "Kein LinkedIn-Profil in Metricool verbunden. Nur nutzen, wenn ihr dort selbst postet.",
-      "post_text": "Wer saniert, entscheidet oft nach einem flachen Grundriss und ein paar Musterfliesen. Wie der Raum wirkt, zeigt sich erst beim Einzug.\n\nWir drehen die Reihenfolge um: Aus dem Grundriss entsteht ein fotorealistisches Rendering. Material und Licht lassen sich vergleichen, bevor ein Handwerker anfängt. Das Bild dient danach als Vorlage für alle Gewerke.\n\nHinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+      "post_text": "Wer saniert, entscheidet oft nach einem flachen Grundriss und ein paar Musterfliesen. Wie der Raum wirkt, zeigt sich erst beim Einzug.\n\nWir drehen die Reihenfolge um: Aus dem Grundriss entsteht ein fotorealistisches Rendering. Material und Licht lassen sich vergleichen, bevor ein Handwerker anfängt. Das Bild dient danach als Vorlage für alle Gewerke.",
       "link_strategy": "Link in den ersten Kommentar: https://www.foav.de/renderings?utm_source=linkedin&utm_medium=post&utm_campaign=renderings-sanierung",
-      "disclosure_included": true
+      "disclosure_included": false
     }
   },
   "outreach": {

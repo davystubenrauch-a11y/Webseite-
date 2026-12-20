@@ -473,15 +473,7 @@ const Act5: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   );
 };
 
-// ---------- KI-Kennzeichnung (EU AI Act Art. 50): dezentes Eck-Label in der Safe Zone ----------
-const KiLabel: React.FC<{ t: number }> = ({ t }) => {
-  const light = ks(t, C.wipe, C.wipe + 0.55) * (1 - k(t, C.snap - 0.3, C.snap + 0.05));
-  const c = Math.round(244 - (244 - 10) * light);
-  return (
-    <div style={{ position: 'absolute', left: SZ.l, top: 1210, fontFamily: FONT, fontSize: 19, fontWeight: 500, letterSpacing: '0.01em', color: `rgb(${c},${c + 1},${c + 3})`, opacity: 0.6,
-      textShadow: light > 0.5 ? 'none' : '0 1px 6px rgba(0,0,0,.6)' }}>KI-Visualisierung</div>
-  );
-};
+// Kein KI-Hinweis im Bild (Gründer 20.12.): gekennzeichnet wird nur über die Schalter der Plattformen.
 
 // ---------- Debug: Safe-Zone-Overlay (im Final-Render aus) ----------
 export const SafeZoneOverlay: React.FC<{ visible: boolean }> = ({ visible }) => !visible ? null : (
@@ -535,7 +527,6 @@ export const Reel: React.FC = () => {
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 48%, transparent 55%, rgba(0,0,0,.45) 100%)', pointerEvents: 'none' }} />
       <Dock t={t} />
       <AbsoluteFill>{BEATS.map((b, i) => <KT key={i} t={t} b={b} />)}</AbsoluteFill>
-      <KiLabel t={t} />
       <Grain frame={frame} />
       <SafeZoneOverlay visible={DEBUG_SAFE_ZONES || getInputProps().debug === true} />
       <Sound />

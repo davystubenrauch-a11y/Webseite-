@@ -9,7 +9,7 @@
 
 **Marke / Gründer-Regeln**
 - **Kein Preis in Videos** (Stimme, Untertitel, Endkarte) und nicht in Captions → „Link im Profil“.
-- **Keine Einblendung „mit KI erstellt / Beispiel“ im Video** (Gründer 19.12.). Kennzeichnung nur über die Häkchen.
+- **Kein KI-Hinweis im Video, auf dem Titelbild oder in der Caption** (Gründer 19.12. und noch einmal 20.12.): kein „mit KI erstellt“, kein „Beispiel“, kein „KI-Visualisierung“, auch kein kleines Eck-Label. Kennzeichnung nur über die Häkchen der Plattformen. Das gilt auch gegen den Master-Prompt (Abschnitt 7.2).
 - Nie Essen oder Produkte von Kunden per KI erfinden oder verändern.
 - Keine Roblox-Optik, keine fremden Marken/Logos/Figuren.
 - Higgsfield: nie KI-Videos für Websites, Apps, Handy-Displays, Texte, UI (immer Code/Screenrecording). Clips 3–5 s, Batch 1. Keine Videogenerierung ohne Freigabe der Referenzbilder. Kein Kino-Hochglanz, natürlicher Handy-Look.

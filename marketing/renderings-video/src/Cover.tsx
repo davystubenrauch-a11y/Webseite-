@@ -14,6 +14,5 @@ export const Cover: React.FC = () => (
       <span style={{ opacity: 0.6 }}>Dein Bad,</span><br /><span style={{ opacity: 0.6 }}>bevor es</span> entsteht.
     </div>
     <Img src={staticFile('foav-logo.svg')} style={{ position: 'absolute', left: 90, top: 1392, width: 230 }} />
-    <div style={{ position: 'absolute', right: 90, top: 1414, fontFamily: FONT, fontSize: 19, fontWeight: 500, color: '#F4F5F7', opacity: 0.6 }}>KI-Visualisierung</div>
   </AbsoluteFill>
 );

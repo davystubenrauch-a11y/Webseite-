@@ -66,5 +66,12 @@
     "modelle": "public/models/",
     "broll": "public/broll/",
     "exporte": "exports/YYYY-MM-DD_[SLUG]/"
+  },
+  "ki_kennzeichnung": {
+    "im_video": "nie",
+    "auf_titelbild": "nie",
+    "in_caption": "nie",
+    "nur_ueber": "Plattform-Schalter (Instagram KI-Label, TikTok „KI-generierter Inhalt“, YouTube „verändert oder synthetisch“)",
+    "hinweis": "Gründer 20.12.2026: „Das darf niemals im Video stehen, allgemein nirgends. Das Video wird nur gekennzeichnet.“ Geht MASTER-PROMPT Abschnitt 7.2 vor."
   }
 }

@@ -14,9 +14,9 @@ Keine Rechtsberatung. Bei Sonderfällen kurz prüfen lassen.
 | Punkt | Entscheidung | Warum |
 |---|---|---|
 | Werbung | nicht nötig (Eigenwerbung) | FOAV wirbt auf dem eigenen Profil für die eigene Leistung. Schalter „Bezahlte Partnerschaft“ bleibt **aus**. |
-| KI | kennzeichnen | KI-Stimme und fotorealistische KI-Bilder der Räume. |
-| Im Video | „KI-Visualisierung“ unten links, klein, durchgehend | bleibt auch beim Teilen erhalten |
-| Caption | letzte Zeile: „Hinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.“ | steht schon in den Texten unten |
+| KI | nur über die Plattform-Schalter kennzeichnen | KI-Stimme und fotorealistische KI-Bilder der Räume. |
+| Im Video und auf dem Titelbild | **kein KI-Hinweis** | Entscheidung der Gründer vom 20.12. |
+| Caption | **kein KI-Hinweis** | gekennzeichnet wird nur über die Schalter unten |
 
 ## 3. Instagram (Reel)
 1. Video hochladen, Titelbild `cover_9x16.png` wählen, „Auch im Feed zeigen“ **an**.
@@ -31,8 +31,6 @@ Aus deinem Grundriss wird ein fotorealistisches Rendering: Fliesen, Licht, Mater
 Hell oder Schiefer: Was würdest du nehmen?
 
 Rendering anfragen: Link im Profil.
-
-Hinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.
 
 #badsanierung #rendering #renovierung #münchen #innenarchitektur
 ```
@@ -51,8 +49,6 @@ Hinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine K
 
 ```
 Bad sanieren und vorher sehen, wie es wird: 3D-Rendering aus deinem Grundriss. Fliesen, Licht und Material vergleichen, bevor die Handwerker kommen. Hell oder Schiefer, was nimmst du?
-
-Hinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.
 
 #badsanierung #rendering #renovierung #badezimmer #münchen
 ```

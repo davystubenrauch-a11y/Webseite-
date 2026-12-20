@@ -1,6 +1,6 @@
 # Renderings-Reel (Sanierung, Renovierung, Immobilien)
 
-Remotion 4, 60 fps, 1080×1920, nach `marketing/pipeline/MASTER-PROMPT.md` (Stand 20.12. abends): Obsidian #0A0B0E, Studio-Cream #F4F1EA, ein Akzent #2563EB, nur Geist, alle Texte in den STRICT-Safe-Zones (Konstante `SZ` in `src/Reel.tsx`), Eck-Label „KI-Visualisierung“. Die erste Fassung (Espresso/Messing, Papierblatt „Vorlage“) steht nur noch in der Git-Historie.
+Remotion 4, 60 fps, 1080×1920, nach `marketing/pipeline/MASTER-PROMPT.md` (Stand 20.12. abends): Obsidian #0A0B0E, Studio-Cream #F4F1EA, ein Akzent #2563EB, nur Geist, alle Texte in den STRICT-Safe-Zones (Konstante `SZ` in `src/Reel.tsx`). Kein KI-Hinweis im Bild (Kennzeichnung nur über die Plattform-Schalter). Die erste Fassung (Espresso/Messing, Papierblatt „Vorlage“) steht nur noch in der Git-Historie.
 
 - Stimme: `public/voiceover_renderings.mp3` (Higgsfield elevenlabs_v4, Stimme 86f70a7a…, stability 0.7, similarity 0.85; Ende „Auf Forf Punkt de.“). Test: `aussprache-test.mp3`.
 - Zeiten: `src/timing.json` (Satzgrenzen per silencedetect). Ton/Musik: `python3 gen_audio.py` (Musik selbst synthetisiert, 95 BPM; übrige Sounds aus `../webseiten-video/public/sfx`).
