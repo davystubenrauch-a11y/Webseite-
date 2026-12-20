@@ -1,16 +1,16 @@
+/* Farben: ausschließlich die FOAV-Tokens (monochrom). Quelle: design/tokens.css */
+@import "../design/tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --paper: #f9f8f6;
-  --ink: #1c1b19;
-  --sage: #4a5d52;
   color-scheme: light;
 }
 
 html {
-  background: var(--paper);
+  background: var(--studio);
   overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
@@ -18,8 +18,8 @@ html {
 
 body {
   min-height: 100vh;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--obsidian);
+  background: var(--studio);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -31,7 +31,7 @@ body {
 }
 
 ::selection {
-  background: rgba(74, 93, 82, 0.18);
+  background: rgba(10, 11, 14, 0.14);
 }
 
 @layer components {
@@ -48,72 +48,81 @@ body {
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-sage;
+    @apply inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-muted;
   }
   .eyebrow::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-sage;
+    @apply h-1.5 w-1.5 rounded-full bg-obsidian;
   }
 
   .section-title {
-    @apply font-heading text-[2rem] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[2.6rem];
+    @apply font-heading text-[2rem] font-extrabold leading-[1.1] tracking-tight text-obsidian sm:text-[2.6rem];
   }
 
   /* Surfaces */
   .card {
-    @apply relative rounded-[1.75rem] border border-line bg-white/70 shadow-soft;
+    @apply relative rounded-[1.75rem] border border-line bg-surface shadow-soft;
   }
   .card-hover {
     @apply transition duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lift;
   }
   .glass {
-    @apply border border-white/60 bg-white/55 backdrop-blur-xl;
+    @apply border border-line backdrop-blur-xl;
+    background: rgba(var(--studio-rgb), 0.75);
   }
 
-  /* Buttons: calm, no shouting. */
+  /* Buttons: primary Obsidian, secondary Studio-White with a fine border. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper transition duration-300 hover:bg-sage-dark;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-obsidian px-6 py-3.5 text-sm font-semibold text-ondark transition duration-300 hover:bg-graphite;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-ink/15 px-6 py-3.5 text-sm font-semibold text-ink transition duration-300 hover:border-ink/40;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-line bg-studio px-6 py-3.5 text-sm font-semibold text-obsidian transition duration-300 hover:bg-surface;
   }
   .link-arrow {
-    @apply inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-taupe/60 decoration-1 underline-offset-[6px] transition hover:decoration-ink;
+    @apply inline-flex items-center gap-2 text-sm font-medium text-obsidian underline decoration-1 underline-offset-[6px] transition;
+    text-decoration-color: var(--border-strong);
+  }
+  .link-arrow:hover {
+    text-decoration-color: var(--obsidian);
   }
 
   /* Form controls */
   .input {
-    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder-ink-faint outline-none transition focus:border-sage focus:ring-4 focus:ring-sage/10;
+    @apply w-full rounded-xl border border-line bg-studio px-4 py-3 text-sm text-obsidian outline-none transition focus:border-obsidian;
+  }
+  .input::placeholder {
+    color: var(--muted);
   }
   .select {
     @apply appearance-none pr-10;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b665e' stroke-width='2.5'><path d='m6 9 6 6 6-6'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E6E73' stroke-width='2.5'><path d='m6 9 6 6 6-6'/></svg>");
     background-repeat: no-repeat;
     background-position: right 1rem center;
   }
   .checkbox {
-    @apply h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-md border border-ink/25 bg-white transition checked:border-sage checked:bg-sage;
+    @apply h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-md border bg-studio transition checked:border-obsidian checked:bg-obsidian;
+    border-color: var(--border-strong);
   }
   .checkbox:checked {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='m5 12.5 4.5 4.5L19 7.5'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4F5F7' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='m5 12.5 4.5 4.5L19 7.5'/></svg>");
     background-size: 75%;
     background-position: center;
     background-repeat: no-repeat;
   }
 
   .footer-link {
-    @apply text-sm text-ink-muted transition hover:text-ink;
+    @apply text-sm text-muted transition hover:text-obsidian;
   }
 }
 
-/* Range input: sage rail */
+/* Range input: Obsidian rail */
 input[type="range"].range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--sage) 0%, var(--sage) var(--fill, 50%), #e4ded5 var(--fill, 50%));
+  background: linear-gradient(90deg, var(--obsidian) 0%, var(--obsidian) var(--fill, 50%), var(--border-solid) var(--fill, 50%));
   outline: none;
 }
 input[type="range"].range::-webkit-slider-thumb {
@@ -121,31 +130,29 @@ input[type="range"].range::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
-  border: 1.5px solid var(--sage);
-  box-shadow: 0 2px 8px rgba(28, 27, 25, 0.18);
+  background: var(--studio);
+  border: 1.5px solid var(--obsidian);
+  box-shadow: 0 2px 8px rgba(10, 11, 14, 0.18);
   cursor: pointer;
 }
 input[type="range"].range::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
-  border: 1.5px solid var(--sage);
-  box-shadow: 0 2px 8px rgba(28, 27, 25, 0.18);
+  background: var(--studio);
+  border: 1.5px solid var(--obsidian);
+  box-shadow: 0 2px 8px rgba(10, 11, 14, 0.18);
   cursor: pointer;
 }
 
-/* Soft mesh gradient for the hero: layered radial washes in sage, taupe and warm white. */
+/* Calm background wash (monochrome). */
 .mesh {
   background:
-    radial-gradient(40% 50% at 78% 22%, rgba(74, 93, 82, 0.2), transparent 70%),
-    radial-gradient(35% 45% at 92% 70%, rgba(163, 147, 130, 0.26), transparent 70%),
-    radial-gradient(45% 55% at 12% 88%, rgba(231, 236, 230, 0.9), transparent 70%),
-    radial-gradient(30% 40% at 40% 10%, rgba(236, 230, 222, 0.8), transparent 70%);
+    radial-gradient(40% 50% at 78% 22%, var(--surface), transparent 70%),
+    radial-gradient(45% 55% at 12% 88%, var(--surface), transparent 70%);
 }
 
-/* Four-colour ring of the review disc (product depiction only). */
+/* Four-colour ring of the review disc (product depiction only: the Google colours belong to the plate itself). */
 .nfc-ring {
   background: conic-gradient(from -90deg, #ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0 100%);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
@@ -154,17 +161,17 @@ input[type="range"].range::-moz-range-thumb {
 
 /* Legal pages typography. */
 .legal h2 {
-  @apply mt-12 font-heading text-xl font-bold text-ink;
+  @apply mt-12 font-heading text-xl font-bold text-obsidian;
 }
 .legal p {
-  @apply mt-3 leading-relaxed text-ink-muted;
+  @apply mt-3 leading-relaxed text-muted;
 }
 /* Links inside running text must be recognisable without colour (WCAG 1.4.1). */
 .legal p a {
-  @apply text-ink underline underline-offset-2;
+  @apply text-obsidian underline underline-offset-2;
 }
 .legal .note {
-  @apply mt-14 text-xs text-ink-faint;
+  @apply mt-14 text-xs text-muted;
 }
 
 @media (prefers-reduced-motion: reduce) {

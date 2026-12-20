@@ -1,43 +1,38 @@
 import type { Config } from "tailwindcss";
 
 /**
- * F&D Solutions palette (three main colours + one accent):
- *  - paper  #F9F8F6  warm off-white background
- *  - ink    #1C1B19  warm near-black for text and the dark band
- *  - sage   #4A5D52  deep sage green, the single accent for actions and highlights
- *  - taupe  #A39382  quiet secondary note (dividers, small details)
- * Google colours appear only on the NFC product itself.
+ * FOAV design system: 100 % monochrome.
+ * The colour values live in design/tokens.css (CSS variables, imported by app/globals.css and
+ * inlined into the static pages by design/build.py). Tailwind only points at those variables,
+ * so there is exactly one place to change a colour.
+ *
+ *  studio    #FAFAFA  page background, header, floating pills
+ *  surface   #F3F3F5  cards, showcase areas, pills on the page
+ *  muted     #6E6E73  secondary text, nav links, meta
+ *  graphite  #141416  raised dark cards, hover of primary buttons
+ *  obsidian  #0A0B0E  headlines, text, logo, primary buttons
+ *  ondark    #F4F5F7  text on dark
+ *  line      #E5E5E7  fine border on light
+ *
+ * No colour accents in the interface. Colour comes only from photos, videos, renderings,
+ * device mockups and the Google logo on the NFC plate (`google.*` below is for that plate only).
  */
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.ts"],
   theme: {
     extend: {
       colors: {
-        paper: "#F9F8F6",
-        sand: "#F2EFEA",
-        line: "#E4DED5",
-        ink: {
-          DEFAULT: "#1C1B19",
-          soft: "#3A3833",
-          muted: "#6B665E",
-          faint: "#9C968C",
-        },
-        obsidian: "#121212",
-        sage: {
-          DEFAULT: "#4A5D52",
-          dark: "#3A4A41",
-          light: "#E7ECE6",
-          pale: "#F1F4F0",
-        },
-        taupe: {
-          DEFAULT: "#A39382",
-          light: "#ECE6DE",
-        },
-        // `brand` is the accent alias used by shared components (wizard, legal pages).
-        brand: {
-          DEFAULT: "#4A5D52",
-          dark: "#3A4A41",
-          light: "#E7ECE6",
+        studio: "var(--studio)",
+        surface: "var(--surface)",
+        muted: "var(--muted)",
+        graphite: "var(--graphite)",
+        obsidian: "var(--obsidian)",
+        ondark: "var(--on-dark)",
+        line: {
+          DEFAULT: "var(--border-solid)",
+          soft: "var(--border)",
+          strong: "var(--border-strong)",
+          dark: "var(--border-dark)",
         },
         google: {
           blue: "#4285F4",
@@ -53,9 +48,9 @@ const config: Config = {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(28,27,25,0.04), 0 24px 48px -32px rgba(28,27,25,0.18)",
-        lift: "0 1px 2px rgba(28,27,25,0.05), 0 32px 64px -36px rgba(28,27,25,0.28)",
-        ring: "0 0 0 4px rgba(74,93,82,0.14)",
+        soft: "0 1px 2px rgba(10,11,14,0.04), 0 24px 48px -32px rgba(10,11,14,0.18)",
+        lift: "0 1px 2px rgba(10,11,14,0.05), 0 32px 64px -36px rgba(10,11,14,0.28)",
+        ring: "0 0 0 4px rgba(10,11,14,0.14)",
       },
       maxWidth: {
         site: "78rem",

@@ -1,7 +1,8 @@
 """Build the static site from a design template.
 
 Usage: python3 design/build.py v20
-The template's <!--LOGO-->, <!--DEFS--> and <!--LD--> markers are filled from design/parts/.
+The template's <!--LOGO-->, <!--DEFS--> and <!--LD--> markers are filled from design/parts/,
+the /*TOKENS*/ marker from design/tokens.css (the monochrome FOAV design tokens).
 Blocks inside <main> start with <!--@home websites ...--> and are copied to the pages listed
 there, so one template yields the home page and one page per service. FAQ entries carry
 data-on="..." with the same page names. Links to sections that are not on a page point to /#id.
@@ -13,6 +14,9 @@ name = sys.argv[1] if len(sys.argv) > 1 else 'v20'
 t = open(os.path.join(d, name + '-template.html')).read()
 part = lambda f: open(os.path.join(d, 'parts', f)).read()
 t = t.replace('<!--LOGO-->', part('logo.svg')).replace('<!--DEFS-->', part('disc-symbol.svg')).replace('<!--LD-->', part('schema.html'))
+# colour tokens: one source for the static pages and the Next pages (app/globals.css imports the same file)
+if '/*TOKENS*/' in t:
+    t = t.replace('/*TOKENS*/', open(os.path.join(d, 'tokens.css')).read().strip())
 out = os.path.join(root, 'public', 'site')
 
 if '<!--@' not in t:  # older single-page templates

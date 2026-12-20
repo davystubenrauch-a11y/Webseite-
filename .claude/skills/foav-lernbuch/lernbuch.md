@@ -213,3 +213,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Technik: Remotion schreibt `yuvj420p`; für `yuv420p` mit ffmpeg `scale=in_range=full:out_range=tv,format=yuv420p` neu kodieren. Lautheit in zwei Durchgängen (`loudnorm … linear=true`), sonst trifft man −14 LUFS nicht genau. Safe-Zone-Prüfung per `DEBUG=1 node stills.mjs` und `marketing/pipeline/tools/qa_sheet.py`.
 - Frame 0 muss ohne Ton lesbar sein: ersten Text-Beat 0,7 s vor Bild 0 starten lassen, dann steht er im ersten Bild schon.
 - **Fehler von mir:** Ich hatte ein Eck-Label „KI-Visualisierung“ ins Video gebaut, weil es im Master-Prompt steht, obwohl `no-go.md` seit 19.12. sagt: kein KI-Hinweis im Video. Gründer 20.12.: „Das darf niemals im Video stehen, allgemein nirgends. Das Video wird nur gekennzeichnet.“ → Nie wieder KI-Text in Video, Titelbild oder Caption; nur Plattform-Schalter. Wenn eine neue Vorgabe einer älteren Regel der Gründer widerspricht: die Regel der Gründer gilt, und vorher nachfragen statt die neue Vorgabe still umzusetzen.
+
+## 20.12. foav.de auf monochrome Design-Tokens
+- Farben stehen nur noch in `design/tokens.css`; neue Komponenten nutzen `var(--studio|surface|muted|graphite|obsidian|on-dark|border…)`, nie eigene Hex-Werte. Nach Änderungen am Template immer `python3 design/build.py v20`.
+- Vorgehen, das funktioniert hat: (1) alle Farbwerte zählen und nach Zweck sortieren, (2) Vorher-Screenshots aller Seiten (Computer + Handy, bildschirmweise), (3) automatischer Ersetzungslauf nach festen Regeln **mit Schutzliste für Geräte-Mockups** (Selektoren wie `.gr`, `.mac__`, `.iphone`, `.disc`, `.kf__cam`, `.lp__plate`), (4) Einzelfälle von Hand, (5) Nachher-Screenshots: gleiche Seitenhöhen = Layout unverändert, (6) Kontrast-Skript über alle Texte.
+- Falle: Ein alter Variablenname kann das Gegenteil bedeuten (`--on-dark` war „Text auf dem hellen Band“). Vor dem Wiederverwenden eines Namens alle alten Verwendungen umbenennen.
+- Falle: Muted-Gray #6E6E73 reicht auf dunklen Flächen nicht (3,6:1). Sekundärtext auf Dunkel = `--on-dark-muted` (72 %, ca. 9:1).
+- Cards in Surface-Gray verschwinden in grauen Bändern. Lösung: `--card` als Variable, im Band auf Studio-White gestellt.
+- Ohne Farbe müssen Zustände anders erkennbar sein: Fehler fett + kräftiger Rahmen, Auswahl gefüllt in Obsidian, Fokus-Ring Obsidian.

@@ -2,27 +2,28 @@ import { site } from "@/lib/site";
 
 // Same look as the main site (public/site): porcelain page, ink text, Sora headings, FOAV wordmark.
 const css = `
+/* Farben: nur die FOAV-Tokens aus design/tokens.css (über app/globals.css geladen) */
 @font-face { font-family: "Inter"; font-weight: 400 700; font-display: swap; src: url(/site/fonts/inter-latin.woff2) format("woff2"); }
-.lp { min-height: 100vh; background: #fbfbfd; color: #45433e; font: 400 17px/1.65 "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-.lp a { color: #111114; }
+.lp { min-height: 100vh; background: var(--studio); color: var(--obsidian); font: 400 17px/1.65 "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.lp a { color: var(--obsidian); }
 .lp-wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
-.lp-head { border-bottom: 1px solid rgba(17,17,20,.12); }
+.lp-head { border-bottom: 1px solid var(--border); }
 .lp-head .lp-wrap { height: 80px; display: flex; align-items: center; justify-content: space-between; }
 .lp-head img { height: 27px; width: auto; display: block; }
-.lp-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(17,17,20,.14); font-weight: 600; text-decoration: none; }
-.lp-back:hover { box-shadow: inset 0 0 0 1.5px #111114; }
+.lp-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--studio); box-shadow: inset 0 0 0 1px var(--border-solid); font-weight: 600; text-decoration: none; }
+.lp-back:hover { background: var(--surface); }
 .lp-main { padding: clamp(64px, 9vw, 120px) 0; }
-.lp h1 { font: 500 clamp(30px, 7.6vw, 64px)/1.04 "Inter", sans-serif; letter-spacing: -.035em; color: #1d1d1f; hyphens: auto; overflow-wrap: break-word; }
+.lp h1 { font: 500 clamp(30px, 7.6vw, 64px)/1.04 "Inter", sans-serif; letter-spacing: -.035em; color: var(--obsidian); hyphens: auto; overflow-wrap: break-word; }
 .lp-body { max-width: 68ch; margin-top: 48px; }
-.lp-body h2 { margin-top: 40px; font: 600 1.25rem/1.3 "Inter", sans-serif; letter-spacing: -.02em; color: #111114; }
+.lp-body h2 { margin-top: 40px; font: 600 1.25rem/1.3 "Inter", sans-serif; letter-spacing: -.02em; color: var(--obsidian); }
 .lp-body p, .lp-body ul { margin-top: 12px; }
 .lp-body .block { display: block; }
 .lp-body p a, .lp-body li a { text-decoration: underline; text-underline-offset: 2px; }
-.lp-body .note { margin-top: 40px; font-size: .9375rem; color: #66625a; }
-.lp-foot { padding: 32px 0 40px; border-top: 1px solid rgba(17,17,20,.12); font-size: .9375rem; color: #66625a; }
+.lp-body .note { margin-top: 40px; font-size: .9375rem; color: var(--muted); }
+.lp-foot { padding: 32px 0 40px; border-top: 1px solid var(--border); font-size: .9375rem; color: var(--muted); }
 .lp-foot .lp-wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-.lp-foot nav { display: flex; gap: 22px; } .lp-foot a { color: #66625a; } .lp-foot a:hover { color: #111114; }
-.lp :focus-visible { outline: 3px solid #74572c; outline-offset: 3px; border-radius: 6px; }
+.lp-foot nav { display: flex; gap: 22px; } .lp-foot a { color: var(--muted); } .lp-foot a:hover { color: var(--obsidian); }
+.lp :focus-visible { outline: 3px solid var(--obsidian); outline-offset: 3px; border-radius: 6px; }
 `;
 
 /** Shared shell for Impressum and Datenschutz. */

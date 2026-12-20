@@ -27,26 +27,26 @@ const presets = [...products.map((p) => ({ t: p.name, p: p.price })), { t: shipp
 const blankMe: Me = { tax: "", owner: "", iban: "", bic: "", bank: "", prefix: "", next: 1 };
 
 const css = `
-.rv{--ink:#1d1d1f;--mut:#6e6e73;--line:#e5e5ea;background:#f5f5f7;min-height:100vh;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;padding:24px max(4vw,16px) 64px}
+.rv{--ink:var(--obsidian);--mut:var(--muted);--line:var(--border-solid);background:var(--surface);min-height:100vh;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;padding:24px max(4vw,16px) 64px}
 .rv *{box-sizing:border-box;min-width:0}
 .rv-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;max-width:1320px;margin:0 auto;align-items:start}
 .rv-panel{display:grid;gap:18px}
-.rv-box{background:#fff;border-radius:20px;padding:20px;box-shadow:0 0 0 1px var(--line)}
+.rv-box{background:var(--studio);border-radius:20px;padding:20px;box-shadow:0 0 0 1px var(--line)}
 .rv-box h2{margin:0 0 12px;font:600 17px/1.2 Inter,sans-serif}
 .rv-box p{margin:0 0 12px;color:var(--mut);font-size:13.5px}
 .rv label{display:block;font-size:13px;font-weight:500;margin:10px 0 4px}
-.rv input,.rv textarea,.rv select{width:100%;font:16px/1.3 Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fafafa;color:var(--ink)}
+.rv input,.rv textarea,.rv select{width:100%;font:16px/1.3 Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .rv textarea{min-height:84px}
 .rv-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .rv-line{display:grid;grid-template-columns:minmax(0,1fr) 64px 96px 36px;gap:6px;align-items:center;margin-bottom:6px}
 .rv-line input{padding:8px 10px}
-.rv-x{width:36px;height:36px;border-radius:10px;border:0;background:#f0f0f2;cursor:pointer;font-size:18px}
-.rv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:#1d1d1f;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
-.rv-btn--l{background:#fff;color:#1d1d1f;box-shadow:inset 0 0 0 1px #c7c7cc}
+.rv-x{width:36px;height:36px;border-radius:10px;border:0;background:var(--surface);cursor:pointer;font-size:18px}
+.rv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--obsidian);color:var(--on-dark);font:600 15px Inter,sans-serif;cursor:pointer}
+.rv-btn--l{background:var(--studio);color:var(--obsidian);box-shadow:inset 0 0 0 1px var(--border-solid)}
 .rv-acts{display:flex;flex-wrap:wrap;gap:10px}
-.rv-ok{font-size:13px;color:#067647;margin-top:8px}
-.rv-warn{background:#fff4e5;color:#8a4b00;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
-.sheet{background:#fff;width:100%;max-width:794px;aspect-ratio:210/297;margin:0 auto;padding:7% 8%;box-shadow:0 20px 60px -30px rgba(0,0,0,.35);font:10.5pt/1.45 Inter,Arial,sans-serif;color:#111;display:flex;flex-direction:column;overflow:hidden}
+.rv-ok{font-size:13px;font-weight:600;color:var(--obsidian);margin-top:8px}
+.rv-warn{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--obsidian);color:var(--obsidian);font-weight:500;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.sheet{background:#fff;width:100%;max-width:794px;aspect-ratio:210/297;margin:0 auto;padding:7% 8%;box-shadow:0 20px 60px -30px rgba(10,11,14,.35);font:10.5pt/1.45 Inter,Arial,sans-serif;color:#111;display:flex;flex-direction:column;overflow:hidden}
 .sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .sh-top img{width:120px}
 .sh-from{font-size:8pt;color:#555;text-align:right;line-height:1.5}
