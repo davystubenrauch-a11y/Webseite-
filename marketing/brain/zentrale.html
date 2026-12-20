@@ -1,0 +1,177 @@
+<title>FOAV Marketing-Zentrale</title>
+<meta name="claude:search" content="Steuerzentrale für das Marketing-System einer kleinen Agentur: eine Systemkarte mit acht Abteilungen, eine Liste mit Freigaben zum Abhaken (OK oder Nein), der aktuelle Wochenbrief mit Zahlen und geplanten Beiträgen. Schwarz-weißes, ruhiges Design wie ein Kontrollraum auf Papier. Auch Marketing-Dashboard, Redaktionsplan, Freigabe-Board.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#0b0b0c);--card:light-dark(#fff,#161618);--soft:light-dark(#f0f0f3,#1d1d20);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#636366,#a1a1a6);--line:light-dark(#e3e3e8,#2a2a2e);--inv:light-dark(#0b0b0c,#f5f5f7);--invink:light-dark(#f5f5f7,#0b0b0c);--ok:light-dark(#1d1d1f,#f5f5f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:62ch;margin:0}
+.stat{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:var(--mute);font-size:14px}
+.stat b{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:6px;vertical-align:1px}
+.map{margin-top:28px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);align-items:stretch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.box h3{margin:0 0 6px;font-size:17px}
+.box p{margin:0;color:var(--mute);font-size:14px}
+.you{border:2px solid var(--ink)}
+.core{background:var(--inv);color:var(--invink);border:0;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.core h3{font-size:clamp(22px,2.6vw,30px);margin:0}
+.core p{color:inherit;opacity:.7}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.files span{background:var(--soft);border-radius:8px;padding:3px 8px;font-size:13px}
+.sched{list-style:none;padding:0;margin:6px 0 0;font-size:14px}
+.sched li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border:0}
+.deps{margin-top:14px;display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dep{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.dep h4{margin:0 0 4px;font-size:16px}
+.dep ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.dep li{padding:2px 0}
+.dep li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--line);margin-right:8px;vertical-align:2px}
+.dep.loop{border:2px solid var(--ink)}
+.loopline{margin-top:10px;text-align:center;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:22px}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.list{display:grid;gap:10px;margin-top:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.item .t{font-weight:600}
+.item .w{color:var(--mute);font-size:14px}
+.item .meta{font-size:13px;color:var(--mute)}
+.item a{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.badge{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--soft)}
+.empty{background:var(--soft);border-radius:16px;padding:22px;color:var(--mute)}
+.brief{background:var(--inv);color:var(--invink);border-radius:20px;padding:20px 22px;margin-top:16px}
+.brief .k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.brief .k div{font-size:13px;opacity:.75}
+.brief .k b{display:block;font-size:clamp(24px,3vw,34px);opacity:1;line-height:1.1;font-weight:800}
+.brief h5{margin:14px 0 4px;font-size:14px;opacity:.7;font-weight:500}
+.brief ul{margin:0;padding-left:18px}
+.plan{width:100%;border-collapse:collapse;font-size:14px}
+.plan td{padding:6px 8px 6px 0;border-top:1px solid color-mix(in srgb,var(--invink) 20%,transparent)}
+.pull{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin-top:14px;padding:0;list-style:none}
+.pull li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+textarea{width:100%;font:16px/1.4 Geist,system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);min-height:44px}
+@media(max-width:900px){.map,.two{grid-template-columns:minmax(0,1fr)}.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.deps,.pull{grid-template-columns:minmax(0,1fr)}.brief .k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="band"><div class="in">
+  <h1>Marketing-<em>Zentrale</em></h1>
+  <p class="lead">Ein System, acht Abteilungen, zwei Runden pro Woche. Claude macht die Arbeit, ihr gebt frei. Hier seht ihr, was diese Woche passiert ist und was euer OK braucht.</p>
+  <div class="stat" id="stat"><span><span class="dot"></span>Lädt Status …</span></div>
+
+  <div class="map">
+    <div class="box you"><h3>Ihr: <em style="font-family:'Instrument Serif',serif;font-weight:400">letztes Wort</em></h3><p>Davy und Florian geben frei, beantworten Kommentare und Anfragen, verschicken Briefe und gehen zu Betrieben.</p><p style="margin-top:8px"><b id="okcount" style="color:var(--ink)">–</b> warten auf euer OK</p></div>
+    <div class="box core"><h3>Claude Code</h3><p>führt alle Abteilungen nacheinander aus, mit Skill foav-marketing</p></div>
+    <div class="box"><h3>Termine</h3><ul class="sched"><li><span>Mo 07:13</span><span>Lernschleife, Wochenbrief, Recherche, 1 Reel</span></li><li><span>Do 07:13</span><span>Reel, Karussell, Google-Beitrag</span></li><li><span>10:13 · 18:13</span><span>Posts gehen raus</span></li></ul></div>
+    <div class="box"><h3>Marken-Gehirn</h3><p>marketing/brain/</p><div class="files"><span>ton</span><span>hooks</span><span>no-go</span><span>leitfaden</span><span>versprechen</span><span>kunden</span><span>belege</span><span>zahlen</span><span>antworten</span></div></div>
+    <div class="box"><h3>Schutzregeln</h3><ul class="sched"><li><span>Credits</span><span>max. 150 pro Runde</span></li><li><span>Marke</span><span>no-go.md vor jedem Post</span></li><li><span>Recht</span><span>keine Kalt-Mails, keine Fake-Zahlen</span></li><li><span>Freigabe</span><span>alles Heikle hier</span></li></ul></div>
+    <div class="box"><h3>Kanäle</h3><p>Instagram @foav.de · TikTok · Google-Profil über Metricool. Videos liegen auf foav.de/social.</p></div>
+  </div>
+
+  <div class="deps" id="deps"></div>
+  <div class="loopline">Die Gewinner der Woche füttern die nächste Woche.</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in two">
+  <div>
+    <h2>Braucht euer <em>OK</em></h2>
+    <p class="lead">Tippt OK oder Nein. Die nächste Runde arbeitet damit weiter.</p>
+    <div class="list" id="frei"><div class="empty">Lädt …</div></div>
+  </div>
+  <div>
+    <h2>Wochen<em>brief</em></h2>
+    <div id="brief"><div class="empty" style="margin-top:16px">Lädt …</div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Holt euch nur, <em>wenn</em></h2>
+  <ul class="pull">
+    <li>ein Kommentar unfreundlich oder rechtlich heikel ist</li>
+    <li>ein Post 3× besser läuft als üblich (nachlegen?)</li>
+    <li>eine echte Anfrage kommt</li>
+    <li>ein Higgsfield-Video Referenzbilder zur Freigabe braucht</li>
+    <li>Kunden- oder Maklermaterial gezeigt werden soll</li>
+    <li>eine Runde mehr als 150 Credits bräuchte</li>
+    <li>Musik oder Bildrechte unklar sind</li>
+    <li>foav.de mehr als einen Tippfehler geändert bekommen soll</li>
+  </ul>
+  <p class="note">Zahlen kommen nur aus Metricool. Was nicht gemessen ist, steht als „–“ da.</p>
+</div></section>
+
+<script>
+{
+const DEPS=[
+ ["Recherche",["Trend-Formate","Was Agenturen posten","Fragen aus Kommentaren"]],
+ ["Content-Studio",["Hook und Skript","Stimme (Forf)","Film bauen","Titelbild"]],
+ ["Veröffentlichen",["foav.de/social","Instagram Reels","TikTok","Google-Profil"]],
+ ["Community",["Antwort-Vorlagen","FAQ aus Kommentaren","Heikles melden"]],
+ ["Akquise",["5 Betriebe pro Woche","Aufgefallen → Lösung","Brief-Entwurf","Besuchsliste"]],
+ ["Website & SEO",["foav.de erreichbar","Google-Beitrag freitags","Textvorschläge"]],
+ ["Studio-Pflege",["Credits im Blick","Ideen-Speicher","Aufräumen"]],
+ ["Lernschleife",["Zahlen der Woche","Gewinner finden","Hooks bewerten","Lernbuch"]]
+];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("deps").innerHTML=DEPS.map(([n,l],i)=>`<div class="dep${i==7?" loop":""}"><h4>${n}</h4><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+const $=id=>document.getElementById(id);
+const link=u=>/^https:\/\//.test(u||"")?`<a href="${esc(u)}">ansehen</a>`:"";
+const day=s=>{if(!s)return"";const d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})};
+let db=null,canWrite=true;
+function renderFrei(docs){
+  const open=docs.filter(d=>(d.data().status||"offen")==="offen");
+  const done=docs.filter(d=>(d.data().status||"offen")!=="offen").slice(0,5);
+  $("okcount").textContent=open.length;
+  if(!docs.length){$("frei").innerHTML='<div class="empty">Gerade braucht nichts euer OK. Die Montagsrunde legt hier neue Punkte an.</div>';return}
+  $("frei").innerHTML=open.map(d=>{const x=d.data();return`<div class="item" data-id="${esc(d.id)}"><div class="row" style="justify-content:space-between"><span class="t">${esc(x.titel)}</span><span class="badge">${esc(x.abteilung)}</span></div><div class="w">${esc(x.warum)} ${link(x.link)}</div><textarea id="n-${esc(d.id)}" placeholder="Notiz für Claude (optional)"></textarea><div class="row"><button class="p" data-s="ok">OK</button><button data-s="nein">Nein</button><span class="meta">${day(x.erstellt)}</span></div></div>`}).join("")
+   +(done.length?`<p class="note">Zuletzt entschieden: ${done.map(d=>`${esc(d.data().titel)} (${d.data().status==="ok"?"OK":"Nein"})`).join(" · ")}</p>`:"")
+   +(open.length?"":'<div class="empty">Alles entschieden. Danke.</div>');
+  if(!canWrite)document.querySelectorAll("#frei button").forEach(b=>b.disabled=true);
+}
+$("frei").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-s]");if(!b||!db)return;
+  const it=b.closest(".item"),id=it.dataset.id,note=$("n-"+id)?.value||"";
+  it.querySelectorAll("button").forEach(x=>x.disabled=true);
+  try{await db.doc("freigaben/"+id).update({status:b.dataset.s,notiz:note,entschieden:new Date().toISOString()})}
+  catch(err){it.querySelectorAll("button").forEach(x=>x.disabled=false);it.querySelector(".meta").textContent="Konnte nicht speichern ("+(err?.code||"Fehler")+")"}
+});
+function renderBrief(docs){
+  if(!docs.length){$("brief").innerHTML='<div class="empty" style="margin-top:16px">Der erste Wochenbrief kommt am Montag nach der Runde um 07:13.</div>';return}
+  const x=docs[0].data(),z=x.zahlen||{},n=v=>v==null?"–":Number(v).toLocaleString("de-DE");
+  const L=a=>Array.isArray(a)&&a.length?`<ul>${a.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:"<p style='margin:0;opacity:.7'>–</p>";
+  const P=Array.isArray(x.geplant)&&x.geplant.length?`<table class="plan">${x.geplant.map(p=>`<tr><td>${esc(p.tag)}</td><td>${esc(p.was)}</td><td>${esc(p.kanal)}</td></tr>`).join("")}</table>`:"<p style='margin:0;opacity:.7'>–</p>";
+  $("brief").innerHTML=`<div class="brief"><div class="row" style="justify-content:space-between"><b style="font-size:20px">${esc(x.woche)}</b><span style="opacity:.7;font-size:14px">${esc(x.datum)}</span></div>
+  <div class="k"><div><b>${n(z.aufrufe)}</b>Aufrufe</div><div><b>${n(z.follower_ig)}</b>Follower IG</div><div><b>${n(z.follower_tt)}</b>Follower TikTok</div><div><b>${n(z.posts)}</b>Posts</div></div>
+  <h5>Gewinner</h5><p style="margin:0">${esc(x.gewinner)||"–"}</p>
+  <h5>Gelernt</h5>${L(x.gelernt)}<h5>Erledigt</h5>${L(x.erledigt)}<h5>Eingeplant</h5>${P}<h5>Ideen für nächste Woche</h5>${L(x.ideen)}</div>`
+  +(docs.length>1?`<p class="note">Ältere Briefe: ${docs.slice(1,6).map(d=>esc(d.data().woche)).join(" · ")}</p>`:"");
+}
+function renderStatus(s){
+  if(!s){$("stat").innerHTML='<span><span class="dot"></span>System eingerichtet, erste Runde Mo 07:13</span>';return}
+  $("stat").innerHTML=`<span><span class="dot"></span>Letzte Runde: <b>${esc(s.runde)}</b> ${day(s.zeit)}</span><span>Nächste: <b>${esc(s.naechste)}</b></span><span>Higgsfield-Credits: <b>${esc(s.credits??"–")}</b></span>${s.hinweis?`<span>${esc(s.hinweis)}</span>`:""}`;
+}
+const fail=w=>{$(w).innerHTML='<div class="empty">Nur in claude.ai mit eurem Konto sichtbar.</div>'};
+const t=setTimeout(()=>{if(!db){fail("frei");fail("brief")}},10000);
+(async()=>{
+  db=await claude.use("db");clearTimeout(t);
+  if(!db){fail("frei");fail("brief");return}
+  try{const u=await claude.use("user");const c=u?await u.can("data.write"):null;if(c===false)canWrite=false}catch(e){}
+  db.collection("freigaben").orderBy("erstellt","desc").limit(60).onSnapshot(s=>renderFrei(s.docs),()=>fail("frei"));
+  db.collection("briefe").orderBy("datum","desc").limit(8).onSnapshot(s=>renderBrief(s.docs),()=>fail("brief"));
+  db.doc("status/aktuell").onSnapshot(s=>renderStatus(s.exists?s.data():null),()=>{});
+})();
+}
+</script>
