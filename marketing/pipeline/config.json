@@ -1,0 +1,33 @@
+{
+  "_info": "Basis-Konfiguration der Video-Pipeline (MASTER-PROMPT.md, Abschnitt 0). Gesperrt für alle Läufe; ändern nur auf Anweisung der Gründer.",
+  "agentur": "FOAV (foav.de, München)",
+  "logo_variante": "Icon + \"foav\" klein (Datei: marketing/webseiten-video/public/foav-logo.svg) – vorläufig, Gründer-Bestätigung offen",
+  "schrift": { "familie": "Geist", "datei": "public/v24/fonts/geist-latin.woff2", "tracking": "-0.03em" },
+  "palette": {
+    "dunkel_obsidian": "#0A0B0E",
+    "hell_studio_cream": "#F4F1EA",
+    "hell_wrapper": "#F7F6F3",
+    "text_auf_dunkel": "#F4F5F7",
+    "akzent": "#2563EB",
+    "akzent_text_auf_dunkel": "#3B82F6",
+    "akzent_rimlight": "#60A5FA"
+  },
+  "phonetik_foav": "Forf Punkt de",
+  "phonetik_hinweis": "Von den Gründern am 20.12.2026 bestätigt (brain/ton.md). Der Master-Prompt nennt „forf Punkt de“ als zu vermeiden – Klärung offen.",
+  "creative_mode": "EXTERNAL_BRIEF",
+  "publishing_mode": "REVIEW_GATE",
+  "safe_zone_mode": "STRICT",
+  "safe_zones": {
+    "STRICT": { "top_free_below": 288, "bottom_free_above": 1248, "left_free_below": 120, "right_free_above": 888, "tiktok_buttons": { "x": [780, 960], "y": [840, 1260] } },
+    "ORGANIC": { "top_free_below": 180, "bottom_free_above": 1520, "left_free_below": 65, "right_free_above": 930 }
+  },
+  "cover_grid": { "3_4": [240, 1680], "1_1": [420, 1500] },
+  "audio": { "lufs": -14, "true_peak_max_db": -1.0, "music_under_voice": "15–18 %" },
+  "ordner": {
+    "log": "history/published_log.json",
+    "gewinner": "history/winners/",
+    "modelle": "public/models/",
+    "broll": "public/broll/",
+    "exporte": "exports/YYYY-MM-DD_[SLUG]/"
+  }
+}

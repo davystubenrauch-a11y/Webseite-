@@ -7,7 +7,7 @@ description: Das FOAV-Marketing-System (8 Abteilungen, Marken-Gehirn, Wochenbrie
 
 Ein Claude führt alle Abteilungen nacheinander aus. Die Gründer (Davy, Florian) haben das letzte Wort: Sie geben Dinge auf der **Marketing-Zentrale** frei und werden nur geholt, wenn es nötig ist (Liste unten).
 
-**Gründer-Entscheidung 20.12.: Reels, Karussells und Google-Beiträge gehen automatisch in Metricool (kein OK nötig).** Freigaben nur für die Fälle in „Gründer holen“ (z. B. Stimmen-Test, Higgsfield-Video, Kundenmaterial, Akquise-Liste).
+**Ab 20.12. abends gilt für jedes Video `marketing/pipeline/MASTER-PROMPT.md` (Gründer-Vorgabe, geht `brain/render-standard.md` vor): `CREATIVE_MODE: EXTERNAL_BRIEF` (keine eigenen Hooks/Skripte/Higgsfield-Prompts; ohne Brief Status `AWAITING_BRIEF`) und `REVIEW_GATE` (nichts unbestätigt einplanen oder posten).** Jedes Video wird als Paket in `marketing/pipeline/exports/YYYY-MM-DD_[SLUG]/` gebaut (Video, Cover, qa_sheet, post_manifest.json, UPLOAD_GUIDE.md) und als Freigabe in der Zentrale vorgelegt; erst nach OK in Metricool einplanen. Die frühere Regel „Posts gehen automatisch raus“ (20.12. mittags) ist damit aufgehoben. Karussells und Google-Beiträge ebenso nur nach OK.
 
 **Immer zuerst lesen:** `marketing/brain/*.md` (besonders `no-go.md` und **`render-standard.md`** – Pflicht für jedes Video) und im Lernbuch `.claude/skills/foav-lernbuch/lernbuch.md` die Abschnitte ab 18.12. Was dort steht, schlägt alles hier.
 

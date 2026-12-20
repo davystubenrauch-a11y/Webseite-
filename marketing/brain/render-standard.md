@@ -1,5 +1,7 @@
 # Globaler Render-Standard (Gründer, 20.12.) – gilt für JEDES Video
 
+> **Ab 20.12. abends geht `marketing/pipeline/MASTER-PROMPT.md` vor**, wo sich beide widersprechen (u. a. Palette Obsidian/Studio-Cream/Cobalt, keine Kursiv-Serif, Safe Zones STRIKT, dezentes KI-Label im Video, echte 3D-Modelle/Plates statt CSS-Objekte, REVIEW_GATE).
+
 Niveau: SaaS-/Design-Launch-Film (Apple, Linear, evy.io). Remotion, **60 fps**, 1080×1920 (Reels/TikTok), optional 1920×1080 (Hero). Keine animierten Präsentationsfolien.
 Vorlage im Code: `marketing/webseiten-video/` (Remotion 4, Audio-first über `timing.json`).
 
