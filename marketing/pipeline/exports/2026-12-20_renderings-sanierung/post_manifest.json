@@ -1,0 +1,178 @@
+{
+  "id": "2026-12-20_renderings-sanierung",
+  "date": "2026-12-20",
+  "pillar": "3D-Renderings & virtuelles Einrichten",
+  "format": "F (Hybrid ohne Wrapper: Bild-Plates + Motion Design, mit Stimme)",
+  "creative_mode": "EXTERNAL_BRIEF",
+  "brief": "Video-Vorgabe der Gründer vom 20.12. („VIDEO: 3D-Renderings für Sanierung, Renovierung & Immobilien“), danach auf Wunsch der Gründer an den Master-Prompt angepasst (Palette, Schrift, Safe Zones, Papierblatt entfernt, KI-Label).",
+  "status": "READY_FOR_REVIEW",
+  "block_reasons": [],
+  "open_notes": [
+    "Higgsfield: Ob euer Tarif die gewerbliche Nutzung der Bilder und der Stimme abdeckt, steht seit 14.11. als offener Punkt in CLAUDE.md. Bitte einmal bestätigen.",
+    "Grundriss und blaue 3D-Linien sind bewusst eine Strichzeichnung (Schema), kein nachgebautes echtes Objekt.",
+    "Frame 0 zeigt den Konflikt („Du entscheidest blind.“) über dem alten Bad; ein eigenes Schlagwort wie „Bad sanieren“ steht nicht im Bild, weil ich im Modus EXTERNAL_BRIEF keinen Text dazuerfinde.",
+    "Reihenfolge: Der letzte Log-Eintrag (Lena) ist auch ein Renderings-Video. Mit dem Termin nach dem Webseiten-Reel (23.12.) liegt eine andere Leistung dazwischen."
+  ],
+  "files": {
+    "video_master_9x16": "video_master_9x16.mp4",
+    "cover": "cover_9x16.png",
+    "qa_sheet": "qa_sheet.png",
+    "upload_guide": "UPLOAD_GUIDE.md",
+    "models": [],
+    "broll": [
+      "marketing/renderings-video/public/bad-vorher.jpg (Website-Bild)",
+      "bad-nachher.jpg, bad-schiefer-tag.jpg, bad-schiefer-abend.jpg (Higgsfield, deckungsgleich zum Vorher-Bild, von den Gründern am 20.12. geprüft: Hänge-WC, Position)",
+      "wohnung.jpg, haus-abend.jpg (Renderings von foav.de)"
+    ],
+    "source": "marketing/renderings-video/ (Remotion, src/Reel.tsx, src/Cover.tsx)"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "duration_s": 33.6,
+    "frames": 2016,
+    "debug_safe_zones": false
+  },
+  "palette_used": {
+    "dark": "#0A0B0E",
+    "light": "#F4F1EA",
+    "text": "#F4F5F7",
+    "accent": "#2563EB (Text #3B82F6, Rimlight #60A5FA)",
+    "wrapper_used": false
+  },
+  "font": "Geist",
+  "logo": "Icon + foav klein",
+  "object_realism_verified": true,
+  "objects": [
+    {
+      "objekt": "Badezimmer vorher/nachher, Wohnung, Haus",
+      "quelle": "Bild-Plates (Website-Bilder und geprüfte Higgsfield-Bilder), keine nachgebauten Objekte"
+    },
+    {
+      "objekt": "Grundriss, 3D-Wände, Drahtgitter",
+      "quelle": "dünne Linien (Schema/UI-Ebene)"
+    },
+    {
+      "objekt": "Material-/Licht-Schalter, Knopf „Rendering anfragen“, Mauszeiger",
+      "quelle": "Glas-UI in Remotion (erlaubte UI-Ebene)"
+    }
+  ],
+  "audio": {
+    "has_voiceover": true,
+    "voiceover_phonetic_verified": true,
+    "phonetik": "Forf Punkt de (Hörprobe von den Gründern am 20.12. freigegeben: „Stimme passt“)",
+    "lufs": -14.0,
+    "true_peak_db": -1.5,
+    "music_mode": "EINGEBRANNT_EIGENE_MUSIK",
+    "music_source": "selbst synthetisiert (marketing/renderings-video/gen_audio.py), keine fremden Rechte",
+    "sfx_source": "selbst synthetisiert (marketing/webseiten-video/gen_audio.py)",
+    "commercial_license_verified": true
+  },
+  "compliance": {
+    "werbekennzeichnung": "nicht_erforderlich_eigenwerbung",
+    "werbekennzeichnung_grund": "FOAV wirbt auf dem eigenen Profil für die eigene Leistung, Absender und foav.de sind im Video erkennbar. Das gezeigte Bad ist ein Beispiel, das steht in der Caption.",
+    "paid_partnership_toggle": false,
+    "ki_kennzeichnung": "relevant_kennzeichnen",
+    "ki_kennzeichnung_grund": "KI-Stimme und fotorealistische KI-Bilder der Räume.",
+    "ai_components": {
+      "voice": true,
+      "higgsfield_broll": true,
+      "render": true,
+      "ad_video": false,
+      "motion_graphics_only": false
+    },
+    "in_video_label": "KI-Visualisierung (unten links, 19 px, 60 % Deckkraft, durchgehend)",
+    "caption_disclosure_line": "Hinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+    "rights_verified": true,
+    "rights_note": "Keine fremden Marken, Betriebe, Personen oder Wasserzeichen. Kein Preis im Video und in den Texten.",
+    "legal_note": "Keine Rechtsberatung. Bei Sonderfällen kurz prüfen lassen."
+  },
+  "tracking": {
+    "utm_links": {
+      "instagram": "https://www.foav.de/renderings?utm_source=instagram&utm_medium=reel&utm_campaign=renderings-sanierung",
+      "tiktok": "https://www.foav.de/renderings?utm_source=tiktok&utm_medium=video&utm_campaign=renderings-sanierung",
+      "youtube_shorts": "https://www.foav.de/renderings?utm_source=youtube&utm_medium=shorts&utm_campaign=renderings-sanierung",
+      "linkedin": "https://www.foav.de/renderings?utm_source=linkedin&utm_medium=post&utm_campaign=renderings-sanierung",
+      "bio_hinweis": "Instagram und TikTok erlauben keine klickbaren Links in der Caption. In der Bio steht foav.de/links; dort führt „Renderings“ zum Angebot."
+    }
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "Sanieren, ohne blind zu entscheiden.\n\nAus deinem Grundriss wird ein fotorealistisches Rendering: Fliesen, Licht, Material. Du siehst dein Bad, deine Wohnung oder dein Haus, bevor die erste Fliese klebt.\n\nHell oder Schiefer: Was würdest du nehmen?\n\nRendering anfragen: Link im Profil.\n\nHinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+      "alt_text": "Ein altes Badezimmer mit beigen Fliesen wird zum Grundriss, dann zum 3D-Modell und zum fertig sanierten Bad. Material und Licht werden umgeschaltet: heller Stein, dunkler Schiefer, Abendlicht. Am Ende Logo foav und der Knopf „Rendering anfragen“.",
+      "hashtags": [
+        "#badsanierung",
+        "#rendering",
+        "#renovierung",
+        "#münchen",
+        "#innenarchitektur"
+      ],
+      "location_tag": "München",
+      "cover_file": "cover_9x16.png",
+      "show_in_grid": true,
+      "trial_reel_alt_hook": "Welche Fliese? Sieh es vorher.",
+      "ai_info_toggle": true,
+      "paid_partnership_toggle": false,
+      "comment_keyword": "RENDERING",
+      "pinned_first_comment": "Hell oder Schiefer: Was würdest du in deinem Bad nehmen? Schreib RENDERING, dann schicken wir dir den Link.",
+      "story_repack_poll": {
+        "frage": "Bad neu: hell oder Schiefer?",
+        "antworten": [
+          "Hell",
+          "Schiefer"
+        ]
+      },
+      "suggested_slot_cet": "So 27.12.2026, 18:13"
+    },
+    "tiktok": {
+      "title": "Dein Bad, bevor die erste Fliese klebt",
+      "caption": "Bad sanieren und vorher sehen, wie es wird: 3D-Rendering aus deinem Grundriss. Fliesen, Licht und Material vergleichen, bevor die Handwerker kommen. Hell oder Schiefer, was nimmst du?\n\nHinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+      "hashtags": [
+        "#badsanierung",
+        "#rendering",
+        "#renovierung",
+        "#badezimmer",
+        "#münchen"
+      ],
+      "aigc_toggle": true,
+      "commercial_content_toggle": true,
+      "commercial_content_own_brand": true,
+      "cover_timestamp_or_file": "cover_9x16.png (sonst Zeitpunkt 13,4 s: Lichtkante mitten im Bad)",
+      "comment_question": "Hell oder Schiefer, was nimmst du?",
+      "suggested_slot_cet": "So 27.12.2026, 18:13"
+    },
+    "youtube_shorts": {
+      "hinweis": "Kein YouTube-Kanal in Metricool verbunden. Nur nutzen, wenn ihr dort selbst postet.",
+      "title": "Bad sanieren: vorher sehen, wie es wird",
+      "description": "Aus deinem Grundriss wird ein fotorealistisches 3D-Rendering. Fliesen, Licht und Material vergleichen, bevor die Handwerker kommen.\nhttps://www.foav.de/renderings?utm_source=youtube&utm_medium=shorts&utm_campaign=renderings-sanierung\nHinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+      "altered_or_synthetic_toggle": true,
+      "made_for_kids": false,
+      "related_video_note": "keins",
+      "tags": [
+        "Bad sanieren",
+        "3D Rendering",
+        "Renovierung",
+        "Badezimmer planen",
+        "München"
+      ]
+    },
+    "linkedin": {
+      "hinweis": "Kein LinkedIn-Profil in Metricool verbunden. Nur nutzen, wenn ihr dort selbst postet.",
+      "post_text": "Wer saniert, entscheidet oft nach einem flachen Grundriss und ein paar Musterfliesen. Wie der Raum wirkt, zeigt sich erst beim Einzug.\n\nWir drehen die Reihenfolge um: Aus dem Grundriss entsteht ein fotorealistisches Rendering. Material und Licht lassen sich vergleichen, bevor ein Handwerker anfängt. Das Bild dient danach als Vorlage für alle Gewerke.\n\nHinweis: Beispiel. Die Bilder sind KI-Visualisierungen, das Voiceover ist eine KI-Stimme.",
+      "link_strategy": "Link in den ersten Kommentar: https://www.foav.de/renderings?utm_source=linkedin&utm_medium=post&utm_campaign=renderings-sanierung",
+      "disclosure_included": true
+    }
+  },
+  "outreach": {
+    "target_business_types": [
+      "Privatleute vor einer Bad- oder Wohnungssanierung",
+      "Sanitär- und Fliesenbetriebe",
+      "Makler und Bauträger im Raum München"
+    ],
+    "dm_template_on_keyword": "Hi, danke für deinen Kommentar! Hier findest du alles zu unseren Renderings: https://www.foav.de/renderings?utm_source=instagram&utm_medium=dm&utm_campaign=renderings-sanierung\nWenn du magst, schick uns einfach deinen Grundriss oder ein paar Fotos vom Raum. Wir melden uns innerhalb von 24 Stunden.",
+    "cold_icebreaker_note": "Keine Kalt-Mails und keine Kalt-DMs (§ 7 UWG). Das Video nur bei Betrieben zeigen, mit denen schon Kontakt besteht, oder persönlich vor Ort."
+  }
+}

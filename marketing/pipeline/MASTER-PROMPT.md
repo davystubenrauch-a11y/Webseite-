@@ -6,7 +6,7 @@ Stack: Kreativ-Briefing + Higgsfield (B-Roll + TTS) + echtes 3D + Remotion (60 f
 > **Gilt für jedes Video ab 20.12.2026 und geht `marketing/brain/render-standard.md` vor**, wo sich beide widersprechen.
 > Die festen Werte der Basis-Konfiguration stehen in `config.json` (hier im Ordner). Pfade in diesem Text beziehen sich auf `marketing/pipeline/`
 > (nicht auf `public/` der Website: dort wäre alles öffentlich auf foav.de, auch lizenzierte 3D-Modelle).
-> Unten unter „Offene Punkte“ steht, was beim Einrichten noch nicht entschieden war.
+> Unten unter „Entscheidungen beim Einrichten“ steht, was die Gründer am 20.12. festgelegt haben.
 
 ================================================================================
 ## 0. BASIS-KONFIGURATION (einmal festlegen — für alle Läufe gesperrt!)
@@ -255,9 +255,10 @@ Solange `Publishing-Modus = REVIEW_GATE`, stoppe nach Erstellen des Export-Ordne
 Schreibe in `history/published_log.json` (und ggf. `history/winners/`) erst nach meiner expliziten Freigabe (`APPROVED`) bzw. nach dem Upload!
 
 ================================================================================
-## Offene Punkte beim Einrichten (20.12.2026)
+## Entscheidungen beim Einrichten (20.12.2026, Gründer)
 
-1. **Phonetik:** Am 20.12. haben die Gründer „Forf Punkt de“ bestätigt (`brain/ton.md`). Dieser Prompt schreibt „um ‚forf Punkt de‘ auszuschließen“. Bis zur Klärung gilt in `config.json` die bestätigte Fassung; jede neue Stimme bekommt ohnehin zuerst die Pflicht-Hörprobe.
-2. **Logo-Variante:** vorläufig das bisherige Logo (Icon + „foav“ klein, `brain/`- und Website-Logo).
-3. **Akzent:** Standard #2563EB Electric Cobalt (so im Prompt vorgegeben).
-4. **3D-Modelle und B-Roll:** `public/models/` und `public/broll/` sind leer. Jedes Video mit realen Geräten/Objekten braucht vorher lizenzierte `.glb`-Dateien oder freigegebene Plates (Stopp-Regel 4.6).
+1. **Phonetik:** „Forf Punkt de“ gilt (bestätigt am 20.12. mittags und erneut nach Übergabe dieses Prompts). Der Satz oben „um ‚forf Punkt de‘ auszuschließen“ ist damit überholt.
+2. **Logo-Variante:** Icon + „foav“ klein (bisheriges Logo).
+3. **Akzent:** #2563EB Electric Cobalt.
+4. **Schon geplante Posts** (vor diesem Prompt entstanden: Max, Neubau, Karussell, Webseiten-Reel, 21.–23.12.) laufen wie geplant; der Prompt gilt für neue Videos.
+5. **3D-Modelle und B-Roll:** `public/models/` und `public/broll/` sind leer. Jedes Video mit realen Geräten/Objekten braucht vorher lizenzierte `.glb`-Dateien oder freigegebene Plates (Stopp-Regel 4.6).

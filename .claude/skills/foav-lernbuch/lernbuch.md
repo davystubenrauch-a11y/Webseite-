@@ -201,3 +201,14 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Weißer Text auf weißer Website war unlesbar → solche Beats als Fokus markieren (Bühne abgedunkelt) und starker weicher Textschatten.
 - Karten, die die Kamera anfliegt, müssen ihren Inhalt **vorher** geladen haben (t0 vor dem Anflug), sonst sieht man leere Flächen.
 - 20 min Rendern für 46 s; Fehler in 3 s per `--frames=a-b --muted` neu rendern und mit ffmpeg `trim/concat` einsetzen.
+
+
+## 20.12. Renderings-Reel + Master-Prompt (Video-Pipeline)
+- Gründer-Kritik an den Bad-Bildern: „hängende Toilette, keine komische alte“ und „WC an derselben Stelle wie im Vorher-Bild, Proportionen müssen stimmen“. Bei Vorher/Nachher immer ein Vergleichsbild nebeneinander legen (Fenster, Decke, WC-Mitte prüfen) und den Gründern zeigen. Folgebilder (anderes Material, Abendlicht) aus dem neuen Nachher-Bild erzeugen, nicht aus dem alten.
+- Seit 20.12. abends gilt `marketing/pipeline/MASTER-PROMPT.md`: Briefing kommt von außen (ohne Brief stoppen), nichts unbestätigt posten, Paket in `marketing/pipeline/exports/<datum>_<slug>/`.
+- Safe Zone STRICT ist viel enger als gedacht: Text nur y 288–1248, x 120–888, rechts unten (x ab 780, y ab 840) TikTok-Knöpfe. Folgen: Schrift höchstens ~100 px bei zwei Wörtern pro Zeile, Mittelachse x 504 statt 540, alles Wichtige der Endkarte in der oberen Bildhälfte. Damit die untere Hälfte nicht leer ist: Ergebnisbild unten stehen lassen und nach oben weich in Obsidian auslaufen lassen.
+- Bedienelemente (Schalter, Knöpfe) auf der Bildschirm-Ebene bauen, nicht in der 3D-Bühne: sonst wandern sie mit der Kamera aus der Safe Zone.
+- Betonung ohne zweite Schrift: Fokus-Wort 100 %, Rest 58 % Deckkraft (Geist 700).
+- Statt nachgebautem Papierblatt („Vorlage“): Beschriftungen mit dünner Linie und Punkt direkt am Bild (Messing, Schiefer, Eiche), Bild dabei 30 % abdunkeln.
+- Technik: Remotion schreibt `yuvj420p`; für `yuv420p` mit ffmpeg `scale=in_range=full:out_range=tv,format=yuv420p` neu kodieren. Lautheit in zwei Durchgängen (`loudnorm … linear=true`), sonst trifft man −14 LUFS nicht genau. Safe-Zone-Prüfung per `DEBUG=1 node stills.mjs` und `marketing/pipeline/tools/qa_sheet.py`.
+- Frame 0 muss ohne Ton lesbar sein: ersten Text-Beat 0,7 s vor Bild 0 starten lassen, dann steht er im ersten Bild schon.
