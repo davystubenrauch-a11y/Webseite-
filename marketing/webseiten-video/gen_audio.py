@@ -107,18 +107,37 @@ save('music_tmp.wav', st, stereo=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(here, 'music_tmp.wav'), '-b:a', '192k', os.path.join(here, 'public/music_webseiten.mp3')], check=True)
 os.remove(os.path.join(here, 'music_tmp.wav'))
 
+# --- v2: tiefere Whooshes, 1,5-s-Riser, Sub-Bass-Impact (Render-Standard 20.12.) ---
+t = tt(1.0); env = np.sin(np.pi * np.clip(t / 1.0, 0, 1)) ** 1.6
+lo = bandnoise(1.0, 120, 2600); sw = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.sin(np.pi * t / 1.0)) / SR)
+save('public/sfx/whoosh_low.wav', (lo * 0.75 + 0.35 * sw + 0.25 * bandnoise(1.0, 2500, 7000)) * env * 0.6)
+t = tt(1.5); g = (t / 1.5) ** 2.2
+rz15 = bandnoise(1.5, 700, 9000) * g * 0.5 + np.sin(2 * np.pi * np.cumsum(180 + 1500 * (t / 1.5) ** 2) / SR) * g * 0.25 + np.sin(2 * np.pi * np.cumsum(55 + 40 * t / 1.5) / SR) * g * 0.25
+save('public/sfx/riser15.wav', rz15)
+t = tt(2.2); imp = (np.sin(2 * np.pi * np.cumsum(38 + 50 * np.exp(-t * 9)) / SR) * np.exp(-t * 2.4) * 0.95 + np.sin(2 * np.pi * 110 * t) * np.exp(-t * 5) * 0.3
+       + bandnoise(2.2, 1500, 9000) * np.exp(-t * 22) * 0.35) * np.minimum(1, t / 0.004)
+save('public/sfx/impact.wav', imp)
+t = tt(0.05); tap = bandnoise(0.05, 2500, 9000) * np.exp(-t * 160) * 0.5 + np.sin(2 * np.pi * 1600 * t) * np.exp(-t * 200) * 0.25
+save('public/sfx/tap.wav', tap)
+
 # --- Sound-Plan (Videozeit) für Remotion ---
 v = lambda k: round(C[k] + AO, 3)
+W = lambda x: round(x + AO - 0.12, 3)  # Whoosh leicht vor dem Kamerazug
 plan = [
-    ['whoosh', 0.05, 0.8], ['freeze', v('click1'), 1.0], ['whoosh', v('f1') - 0.15, 0.6], ['scan', v('scan'), 0.8], ['pop', v('slogan'), 0.7], ['pop', v('badge1'), 0.8],
-    ['whoosh', v('f2') - 0.15, 0.6], ['click', v('w1'), 0.7], ['click', v('w2'), 0.7], ['click', v('w3'), 0.7], ['click', v('infoClick'), 1.0],
-] + [['tick', round(v('infoClick') + 0.3 + i * 0.11, 3), 0.8] for i in range(9)] + [
-    ['pop', v('cookie'), 0.8], ['warn', v('pin1'), 0.9], ['click', v('pdf'), 0.6], ['warn', v('pin2'), 0.9],
-    ['slide', v('handy'), 0.9], ['warn', v('stall') + 0.6, 0.5], ['slide', v('drift'), 0.5],
-    ['riser', v('flash') - 1.6, 0.8], ['snap', v('flash'), 1.0],
-    ['chime1', v('fix1'), 0.9], ['chime2', v('fix2'), 0.9], ['chime3', v('fix3'), 0.9], ['pop', v('trust'), 0.6],
-    ['whoosh', v('refs'), 0.6], ['whoosh', v('studio') - 0.1, 0.45], ['whoosh', v('dienst') - 0.1, 0.45],
-    ['resolve', v('final'), 0.9], ['click', v('finalClick'), 1.0],
+    ['whoosh_low', 0.1, 0.7], ['tap', v('click1'), 0.9], ['freeze', v('click1'), 0.6], ['whoosh_low', W(C['kosten']), 0.55],
+    ['whoosh_low', W(C['f1']), 0.8], ['scan', v('scan'), 0.6], ['whoosh_low', W(C['slogan']), 0.4], ['whoosh_low', W(C['wo']), 0.5],
+    ['whoosh_low', W(C['f2']), 0.8], ['tap', v('w1'), 0.8], ['tap', v('w2'), 0.8], ['tap', v('w3'), 0.8], ['tap', v('infoClick'), 1.0], ['whoosh_low', W(C['infoClick']), 0.6],
+] + [['tick', round(v('infoClick') + 0.3 + i * 0.11, 3), 0.6] for i in range(7)] + [
+    ['slide', v('cookie'), 0.6], ['whoosh_low', W(C['pdf']), 0.6], ['tap', v('pdf'), 0.8],
+    ['whoosh_low', W(C['handy']), 0.8], ['whoosh_low', W(C['unleserlich']), 0.5], ['whoosh_low', W(C['traege']), 0.5], ['slide', v('drift') + 0.1, 0.7],
+    ['riser15', round(26.2 + AO - 1.5, 3), 0.95], ['whoosh_low', W(26.2), 1.0], ['impact', v('umdrehen'), 1.0], ['whoosh_low', W(C['umdrehen']), 0.7],
+    ['whoosh_low', W(C['fix1']), 0.6], ['tap', v('fix1'), 1.0], ['chime1', v('fix1') + 0.05, 0.6],
+    ['whoosh_low', W(C['fix2']), 0.7], ['chime2', v('fix2') + 0.3, 0.6], ['whoosh_low', W(C['fix3']), 0.8], ['chime3', v('fix3') + 0.1, 0.6],
+    ['whoosh_low', W(C['trust']), 0.6], ['tap', v('trust'), 0.8],
+    ['riser15', round(36.0 + AO - 1.5, 3), 0.8], ['whoosh_low', W(35.75), 0.9], ['impact', v('gastro'), 0.6],
+    ['whoosh_low', W(C['studio']), 0.6], ['whoosh_low', W(C['dienst']), 0.6], ['whoosh_low', W(C['anfragen']), 0.6],
+    ['riser15', round(C['final'] + AO - 1.5, 3), 0.95], ['whoosh_low', W(41.05), 0.9], ['impact', v('final'), 1.0], ['resolve', v('final') + 0.05, 0.5],
+    ['whoosh_low', W(C['foav']), 0.4], ['tap', v('finalClick'), 1.0], ['chime3', v('finalClick') + 0.02, 0.5],
 ]
 json.dump(plan, open(os.path.join(here, 'src/sfx.json'), 'w'))
 print('ok', len(plan), 'sounds')
