@@ -1,0 +1,13 @@
+{
+  "_info": "Zeiten in Sekunden der Sprachspur (voiceover_renderings.mp3, 32,24 s), Satzgrenzen per ffmpeg silencedetect, Wörter geschätzt. AO = Vorlauf vor der Stimme.",
+  "AO": 0.4,
+  "DUR": 34.0,
+  "lines": [[0.0, 4.13], [4.43, 6.61], [7.01, 11.25], [11.64, 17.1], [17.45, 21.14], [21.36, 24.44], [24.78, 28.8], [29.11, 32.04]],
+  "cue": {
+    "blind": 3.75, "einzug": 5.4, "passt": 6.0, "wipe": 6.95, "grund": 7.95, "kaum": 9.0, "raum": 9.9,
+    "snap": 11.7, "scan0": 12.25, "scan1": 13.95, "ergebnis": 14.2, "macro": 15.35,
+    "mat": 17.45, "matClick": 17.95, "licht": 18.9, "sl0": 19.05, "sl1": 19.95, "fehler": 20.17, "vorlage": 21.36, "handw": 22.7,
+    "ob": 24.6, "bad": 25.0, "wohn": 25.38, "haus": 26.3, "sicher": 26.96,
+    "end": 29.05, "foav": 30.9, "click": 31.5
+  }
+}
