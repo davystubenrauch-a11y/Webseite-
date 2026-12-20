@@ -7,6 +7,8 @@ description: Das FOAV-Marketing-System (8 Abteilungen, Marken-Gehirn, Wochenbrie
 
 Ein Claude führt alle Abteilungen nacheinander aus. Die Gründer (Davy, Florian) haben das letzte Wort: Sie geben Dinge auf der **Marketing-Zentrale** frei und werden nur geholt, wenn es nötig ist (Liste unten).
 
+**Gründer-Entscheidung 20.12.: Reels, Karussells und Google-Beiträge gehen automatisch in Metricool (kein OK nötig).** Freigaben nur für die Fälle in „Gründer holen“ (z. B. Stimmen-Test, Higgsfield-Video, Kundenmaterial, Akquise-Liste).
+
 **Immer zuerst lesen:** `marketing/brain/*.md` (besonders `no-go.md` und **`render-standard.md`** – Pflicht für jedes Video) und im Lernbuch `.claude/skills/foav-lernbuch/lernbuch.md` die Abschnitte ab 18.12. Was dort steht, schlägt alles hier.
 
 ## Die Zentrale (Freigaben und Wochenbrief)
