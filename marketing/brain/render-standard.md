@@ -24,6 +24,6 @@ Vorlage im Code: `marketing/webseiten-video/` (Remotion 4, Audio-first über `ti
 
 ## Audio
 - Higgsfield **nur für die deutsche Stimme** (TTS). Keine KI-Videos, keine KI-Bilder für UI, Logos oder Texte. (Renderings/Räume, die selbst das Produkt sind, bleiben erlaubt.)
-- **Pflicht-Test zuerst:** nur erster + letzter Satz (mit FOAV und foav.de) generieren, Markenname phonetisch geschrieben (Schreibweise: siehe `ton.md`), nie „foav.de“ als Fließtext schicken. Volles Voiceover erst nach Freigabe (in automatischen Runden: Test als Freigabe in der Zentrale, Bau in der nächsten Runde).
+- **Pflicht-Test zuerst:** nur erster + letzter Satz (mit FOAV und foav.de) generieren, Markenname phonetisch geschrieben: **„Forf“** bzw. **„Forf Punkt de“** (Gründer bestätigt 20.12.), nie „foav.de“ als Fließtext schicken. Volles Voiceover erst nach Freigabe (in automatischen Runden: Test als Freigabe in der Zentrale, Bau in der nächsten Runde).
 - **Audio-first**: Länge und Satz-Zeitpunkte aus der fertigen MP3 (silencedetect) → alle Kamerabewegungen, Klicks, Schnitte, Texte darauf.
 - **Sounddesign**: tiefere Whooshes bei jedem 3D-Schwenk, Riser ~1,5 s vor jedem Haupt-Übergang, satter Sub-Bass-Impact beim Reveal, feine UI-/Taktil-Klicks, Musikbett geduckt auf **15–18 %** unter der Stimme. Ende −14 LUFS.
