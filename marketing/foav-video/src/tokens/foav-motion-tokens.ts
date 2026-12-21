@@ -550,7 +550,7 @@ export const EFFEKT = {
   /** Schlusskarte: Kippung in Grad und leichte Vergrößerung. */
   karte: {y: 7, x: 2},
   /** Aussetzer der alten Röhren: Start nach dem Schild, Länge, Stärke. */
-  flicker: [[2, 3, 0.42], [8, 2, 0.3], [13, 5, 0.5], [22, 2, 0.35]],
+  flicker: [[2, 3, 0.4], [15, 5, 0.5]],
 } as const;
 
 /* ─────────────────────────────────────────────────────────────
@@ -811,7 +811,7 @@ export const HANDYFOTO = {
   t: {hook: 6, focus: 24, alive: 60, hookOut: 126, full: 150, words: [186, 272, 358], wordsOut: [262, 348, 434], makro: 450, slowIn: 490, slowOut: 560, noShoot: 470, noShootOut: 588, milch: 600, noStudio: 620, noStudioOut: 706, back: 720, same: 730, credit: 760, print: 800, end: 804},
   /** Der Abzug: 8 % Rand auf jeder Seite, leicht schief. */
   print: {scale: 0.84, tilt: -1.5, drift: 0.015, radius: 18, border: 10, swing: 15, grow: 26, back: 60},
-  src: {fahrt: 299, makroFrom: 70, zeitlupe: 110, makroTo: 131, milchFrom: 60, milchRate: 1.7},
+  src: {fahrt: 299, makroFrom: 100, makroTo: 161, milchFrom: 60, milchRate: 1.7},
   /** Punkt, auf den die Kamera am Ende der Fahrt stürzt (Croissant), und die Kraft des Einschlags. */
   dive: {from: 428, scale: 0.9, x: 500, y: 960, blur: 26},
   impact: {scale: 0.3, frames: 34, shake: 16},

@@ -180,4 +180,6 @@ Alle Videos 1080×1920, ohne Ton. Neben jedem liegt die Fassung `-60.mp4` (60 fp
 - **Neues Raum-Video:** Werteblock wie `CAFE` in den Tokens, dann `baueRaum(Werte, Texte, Linien)`. Kamera, Schilder, Nahaufnahmen, Duell und Schluss kommen mit. Vorher `videoFit` messen.
 - `src/videos/raum/Effekte.tsx`: `Farblicht`, `Lichtleck`, `Staub`, `Blitz`. Farbe immer aus `public/photos/glow/*.png`; `abend` macht die Lecks türkis, `cafe` und `foto` warm. Stärken in `EFFEKT`.
 - **`<Video>` mit Tempo über 1 nie mit `durationInFrames`:** Der Player zählt die Länge in Quellbildern und hört zu früh auf (Milch-Clip war kurz vor dem Schnitt schwarz). Clip stattdessen durch die Bedingung im Code ein- und ausblenden.
-- Zeitlupe nie mit kleinem `playbackRate` (ruckelt), sondern vorher mit ffmpeg `minterpolate` berechnen.
+- Zeitlupe nie mit kleinem `playbackRate` (ruckelt), sondern vorher mit `python3 scripts/zeitlupe.py <quelle> <ziel> <start s> <bilder> <tempo>` berechnen (ffmpeg `minterpolate` macht gezackte Kanten).
+- **Alle Hook-Varianten rendern:** `scripts/varianten.sh FoavCafe 120 979 "" -These -Erst` rechnet den gleichen Teil nur einmal und hängt die Hooks davor. Das Skript löscht danach die Remotion-Kopien in `/tmp` (jeder Lauf lässt rund 500 MB liegen; am 21.12. war davon die Platte voll).
+- Blitzen und Flackern: höchstens zwei Aussetzer pro halbe Sekunde, sonst unangenehm für empfindliche Zuschauer.

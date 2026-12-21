@@ -312,3 +312,8 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - **„Sehr nah an der Referenz“ heißt:** Dichte, Kamera, Unschärfe, Farblicht und Tempo übernehmen. Die Farbe holen wir aus eigenen, stark weichgezeichneten Fotos, damit die Marke monochrom bleibt.
 - **Kleine Probe vor dem großen Render** (ein Viertel der Größe) und Bildunterschiede messen: findet Sprünge und Stillstand, die Standbilder nicht zeigen.
 - **Vorher/Nachher-Reel mit Wucht:** Linien, die sich in den Raum zeichnen (Bodenraster, Maß, Fensterrahmen), machen die Aussage der Schilder sichtbar. Kamera folgt jedem Möbelstück. Zum Schluss wird das Bild zur Karte, dann hat der Satz Platz auf Weiß und verdeckt nichts.
+
+## 21.12. nachts: Raum-Videos Fassung 3, FoavCafe, FoavHandyfoto
+- Gründer zur Wohnung Fassung 2: „sah schon sehr gut aus, etwas länger, noch mehr Motion, ein paar mehr Effekte, damit es viral gehen kann“. Allgemein: Prompts immer im Stil der Referenzvideos umsetzen, mehr Farbe und Effekte, „als ob ein Millionenunternehmen dahintersteckt“.
+- **„Beispiel“ steht in keinem Video mehr** (Gründer), auch wenn ein Auftrag es noch nennt.
+- Länger heißt neue Szenen, nicht strecken: schnelle Nahaufnahmen (dieselbe Ecke vorher → nachher, ein Wort) und ein 3D-Duell mit einer Frage an den Zuschauer.
