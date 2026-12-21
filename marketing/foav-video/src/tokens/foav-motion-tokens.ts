@@ -262,3 +262,40 @@ export const withAlpha = (hex: string, alpha: number) => {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 };
+
+/* ─────────────────────────────────────────────────────────────
+ * Ergänzt für Video 1 "Stakkato" (21.12.). Werte wörtlich aus
+ * prompts/1-stakkato.md.
+ * ───────────────────────────────────────────────────────────── */
+
+/** Stakkato: Hervorhebung, Drift und Ton. */
+export const STAKKATO = {
+  /** Scale-Drift pro Wort (1.00 → 1.015). */
+  wordDrift: 0.015,
+  /** Wort 5: größere Schrift und Punch-in der ganzen Stage (1.00 → 1.03, SPRING.micro). */
+  accentFontSize: 300,
+  punch: 0.03,
+  /** Leere Stage am Ende: Der Lichtfleck läuft dieses Stück seines Wegs zurück zum Startpunkt. */
+  loopSpotShare: 0.04,
+  /**
+   * Alle Wörter sitzen so viele Pixel über der Mitte von TYPE_SAFE. Grund: Das große "flyer." und
+   * "erster eindruck" reichen sonst unten rechts in den Bereich der TikTok-Knöpfe (x 780–960, ab y 840).
+   */
+  lift: 72,
+  /** Leere Stage zwischen Abgang und Loop (Frame 580–600). */
+  emptyFrames: 20,
+  volume: {riserFrom: 0.35, riserTo: 1, hit: 1, tick: 0.5, voice: 1},
+  /** Die Stimme der Hook-Zeile startet auf diesem Frame. */
+  voiceStart: 4,
+} as const;
+
+/** Getippter Text mit Cursor-Strich. */
+export const TYPING = {
+  framesPerChar: 4,
+  blinkOn: 10,
+  blinkOff: 10,
+  blinks: 2,
+  cursorWidth: 0.05, // em
+  cursorHeight: 0.78, // em
+  cursorGap: 0.04, // em
+} as const;

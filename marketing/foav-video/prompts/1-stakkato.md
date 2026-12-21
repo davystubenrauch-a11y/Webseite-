@@ -32,7 +32,9 @@ TON (Dateien in public/audio/stakkato/)
 - Fehlt eine Datei: stumm bauen und mir sagen, welche fehlt.
 
 STIMME (optional, empfohlen)
-- Wenn public/audio/stakkato/vo.wav existiert (ich spreche den Satz ruhig, die Listenwörter ohne Pause), richte die Schnitte nach der Stimme aus: Miss die Wortanfänge in der Aufnahme und setze jeden Wortwechsel auf den Wortanfang. Die Mindestdauer von 12 Frames bleibt. Der Riser läuft dann leiser darunter (0.2 auf 0.6).
+- Die Stimme spricht nur den ersten Satz, eine Datei pro Hook-Variante: public/audio/stakkato/vo-hook-these.wav, vo-hook-neugier.wav, vo-hook-ehrlich.wav. Start auf Frame 4. Miss die Wortanfänge in der Aufnahme und lege die Wechsel von Wort 1 bis 5 darauf. Die Summe der ersten fünf Dauern bleibt 200 Frames: Ist die Aufnahme kürzer, steht "flyer." entsprechend länger.
+- Ab Wort 6 spricht niemand mehr. Dort gilt das Dauer-Array, und der Riser trägt das Tempo. So öffnet die Stimme die Frage, und der Rhythmus beantwortet sie.
+- Fehlt die Datei einer Variante, läuft diese Variante ohne Stimme.
 
 HOOK-VARIANTEN (Prop hookVariant, ändert nur Wort 1–5, Dauern bleiben)
 - "these": deine · website · ist · kein · flyer.

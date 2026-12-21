@@ -46,6 +46,10 @@ ABLAUF, MODUS "raum"
 - E: Die Linie fährt einmal zurück auf die Mitte und bleibt stehen: links vorher, rechts nachher. Text: "Gleiche <ort>." / "Nur eingerichtet."
 - F: Linie fährt ganz nach rechts, vorher.jpg ist wieder Vollbild wie in Frame 0.
 
+STIMME (fester Bestandteil dieser Serie)
+- Sprachdateien in public/audio/gleicher-ort/: vo-hook-neugier.wav, vo-hook-these.wav, vo-hook-ehrlich.wav (je nach Variante, Start Frame 8), vo-frage.wav (Start Frame 292), vo-aufloesung.wav (Start Frame 622). Die Stimme spricht genau die Zeilen, die im Bild stehen.
+- Solange eine Stimme läuft, Atmosphäre und Musik um 8 dB absenken. Fehlt eine Datei, sag es mir, statt stumm zu rendern.
+
 HOOK-VARIANTEN (nur Abschnitt A, Rest identisch)
 - "neugier": Gleiches <ort>. Zwei Websites.
 - "these": Das <ort> ist gut. Die Website nicht.

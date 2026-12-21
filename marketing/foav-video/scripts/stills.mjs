@@ -1,13 +1,13 @@
 // npm run stills -- <CompositionId> [zusätzliche Frames …] [--guides] [--only] [--scale=0.5]
 // Standbilder bei Frame 0, 6, 12, 30, 60, 90 und danach alle 10 % der Länge
 // nach out/stills/<CompositionId>/. --guides blendet die Safe-Zonen ein,
-// --only rendert nur die angegebenen Frames.
+// --only rendert nur die angegebenen Frames, --nograin lässt das Korn weg (zum Messen).
 import {renderStill} from '@remotion/renderer';
 import path from 'node:path';
 import {ROOT, browserExecutable, chromiumOptions, ensureDir, pad, parseArgs, prepare} from './lib.mjs';
 
 const {id, numbers, flags} = parseArgs('npm run stills -- <CompositionId> [Frames …] [--guides] [--only] [--scale=0.5]');
-const inputProps = flags.guides ? {showGuides: true} : {};
+const inputProps = {...(flags.guides ? {showGuides: true} : {}), ...(flags.nograin ? {grain: false} : {})};
 const {serveUrl, browser, composition, close} = await prepare(id, inputProps);
 
 const last = composition.durationInFrames - 1;

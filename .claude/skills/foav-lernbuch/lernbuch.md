@@ -259,3 +259,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - **Match-Cut „zurück ins Handy“:** Handy-Clip startet bei 250 % (Bildschirm füllt das Bild) und fährt auf 118 % zurück; am Schnitt zeigt der Bildschirm dasselbe Motiv wie das Vollbild davor.
 - **Ton:** zu hohe Spitzen nicht mit einem harten Begrenzer lösen, sondern die Schläge leiser und den Puls lauter mischen, dann auf −14 LUFS skalieren (Spitze höchstens −1 dB). Pegel je Abschnitt mit numpy ausgeben. `ffmpeg … ebur128` nur mit `-nostats … | tail` lesen, sonst kommen hunderte Zeilen. Den Klang selbst kann ich nicht hören: im Paket ausdrücklich als „nicht geprüft“ melden.
 - **Technik:** Den neuen Ton nicht neu rendern, sondern unter das fertige Bild legen (`-map 0:v -map 1:a -c:v copy`). Suche im ganzen Repo (`grep -r`) läuft wegen der Videos über 2 Minuten; nur in den nötigen Ordnern suchen.
+
+## 21.12. Video-System `marketing/foav-video` (Remotion) und Stakkato „Ein Satz.“
+- Paket der Gründer kam dreimal hintereinander als ZIP, jedes Mal leicht geändert (zuletzt: KI-Stimme mit festen Sprechtexten je Video). Immer das neueste entpacken, mit `diff -rq` gegen das vorige vergleichen und nur die geänderten Dateien übernehmen.
+- Remotion in der Cloud-Sitzung: eigener Browser-Download ist gesperrt → vorhandene `chrome-headless-shell` + `gl: swangle` (steht in `remotion.config.ts` und `scripts/lib.mjs`).
+- Ein Wort, das die volle Breite nutzt und dann wächst (Ankunft 1,04, Drift, Punch-in), ragt aus der Safe-Zone. Auf `Breite / größter Scale` einpassen und mit Pixel-Messung prüfen (Standbilder ohne Korn, Begrenzungsrahmen je Wort), nicht nur ansehen.
+- Loop: Letztes Bild = leere Bühne, erstes Bild = Wort 1 kommt schon an. Der Loop-Check misst deshalb außerhalb des Wort-Rechtecks (`--ignore`).
+- Fehlende Tondateien nicht im Code abfragen lassen, sondern vor dem Render prüfen (`calculateMetadata`): Datei in den Ordner legen genügt. Verdrahtung mit Wegwerf-Tönen testen (Riser-Ende auf dem Schlag, Stille danach per `silencedetect`), dann die Töne wieder löschen.
+- Das Paket widerspricht an mehreren Stellen früheren Vorgaben der Gründer. Nicht still entscheiden: als nummerierte Fragen in die `CLAUDE.md` des Ordners und im Chat nennen.

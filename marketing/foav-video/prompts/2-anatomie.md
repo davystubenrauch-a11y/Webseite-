@@ -47,7 +47,8 @@ F) 1920–2000 · Schluss (kein Feld aktiv, bewusst kurz: 80 Frames)
 - Letzte 20 Frames: Abspielstrich erreicht das Ende, Musik klingt aus.
 
 STIMME (optional)
-- Wenn public/audio/anatomie/vo.wav existiert (ich spreche die Hook-Zeile und die drei Zwischenfragen), lege sie synchron zu den Textzeilen und senke die Musik währenddessen um 8 dB ab.
+- Fünf Sprachdateien in public/audio/anatomie/, jede startet 2 Frames nach ihrer Textzeile: vo-hook.wav (Frame 10), vo-frage1.wav (Frame 602), vo-frage2.wav (Frame 1082), vo-frage3.wav (Frame 1562), vo-antwort.wav (Frame 1766). Die Stimme spricht genau die Zeile, die im Bild steht.
+- Solange eine Stimme läuft, Musik um 8 dB absenken (Übergang je 8 Frames). Fehlt eine Datei, bleibt diese Zeile stumm.
 
 REGELN FÜR DIESES VIDEO
 - Schleifen-Kette: Jeder Abschnitt beantwortet die Frage des vorigen und endet mit der nächsten Frage. Keine Frage bleibt länger als einen Abschnitt offen, außer der vom Anfang.

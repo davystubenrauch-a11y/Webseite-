@@ -58,6 +58,16 @@ Offene Fragen an die Gründer (Stand 21.12., bis zur Antwort nachfragen und nich
 2. **Safe-Zone.** Dieses Paket erlaubt Schrift bis x 940. Der Master-Prompt vom 20.12. hält rechts mehr frei (Schrift nur x 120–888, TikTok-Knöpfe bei x 780–960, y 840–1260). Bis zur Antwort: unterhalb von y 840 keine Schrift rechts von x 780.
 3. **Wortmarke.** Hier ist sie der Text „FOAV“. Am 20.12. bestätigt war „Icon + foav klein“.
 4. **Caption.** Hier: kein „Link im Profil“. In `marketing/brain/no-go.md` steht „→ Link im Profil“ als Ersatz für Preise.
+5. **KI-Stimme.** `prompts/stimme-sprechtexte.md` verlangt in jeder Caption mit KI-Stimme den Satz „Stimme mit KI erstellt.“ Am 20.12. hieß es: kein KI-Hinweis in der Caption, nur die Schalter der Plattformen. Bis zur Antwort steht der Satz nicht in den Captions; vor dem Posten klären.
+6. **„Ehrlich“-Hook im Stakkato** („unsere erste website war ein flyer.“): nur verwenden, wenn die Gründer bestätigen, dass der Satz stimmt.
+
+## Stand der Videos
+
+| Video | Kompositionen | Stand 21.12. |
+| --- | --- | --- |
+| Stakkato „Ein Satz.“ | `Stakkato-These`, `Stakkato-Neugier`, `Stakkato-Ehrlich` (+ `-Cover`) | gebaut, stumm. Standbilder gezeigt, wartet auf OK. Es fehlen `public/audio/stakkato/riser.wav`, `hit.wav`, `tick.wav` und die Stimme `vo-hook-<variante>.wav`. |
+
+Stimme für alle Videos: die geklonte Hausstimme „FOAV Sprecher“ (Higgsfield, siehe Lernbuch im Hauptprojekt). Vor jeder Erzeugung Modell, Dauer und Kosten nennen und auf OK warten. Im Sprechtext „Forf“ schreiben, wenn FOAV gesprochen wird.
 
 ## Technik in diesem Ordner
 
@@ -75,8 +85,8 @@ Offene Fragen an die Gründer (Stand 21.12., bis zur Antwort nachfragen und nich
 Skripte:
 
 - `npm run dev` öffnet Remotion Studio.
-- `npm run stills -- <Id>` rendert Standbilder bei Frame 0, 6, 12, 30, 60, 90 und danach alle 10 % nach `out/stills/<Id>/`. Weitere Frames als Zahlen anhängen. `--guides` blendet die Safe-Zonen ein, `--only` rendert nur die angehängten Frames.
-- `npm run loopcheck -- <Id>` vergleicht ersten und letzten Frame (ohne Korn) und gibt die mittlere Pixelabweichung aus.
+- `npm run stills -- <Id>` rendert Standbilder bei Frame 0, 6, 12, 30, 60, 90 und danach alle 10 % nach `out/stills/<Id>/`. Weitere Frames als Zahlen anhängen. `--guides` blendet die Safe-Zonen ein, `--only` rendert nur die angehängten Frames, `--nograin` lässt das Korn weg (zum Messen).
+- `npm run loopcheck -- <Id>` vergleicht ersten und letzten Frame (ohne Korn) und gibt die mittlere Pixelabweichung aus. Kommt in Frame 0 schon das erste Wort an, das Rechteck des Wortes auslassen: `--ignore=x0,y0,x1,y1` (Stakkato: `--ignore=250,580,760,800`).
 - `npm run cover -- <Id>` rendert das Titelbild nach `out/final/<Id>-cover.png`.
 - `npm run final -- <Id>` rendert nach `out/final/<Id>.mp4`. Erst nach OK der Gründer. `--range=0-119` rendert einen Ausschnitt zum Testen.
 - `python3 scripts/sheet.py out/stills/<Id> out/stills/<Id>-sheet.jpg` baut einen Kontaktbogen.
@@ -86,5 +96,7 @@ Hinweise:
 - Schrift: Geist (dieselbe wie auf foav.de) aus `public/fonts/geist-latin.woff2`. Alles, was Text misst (`fitText`), wartet mit `useFontReady()` auf die Schrift.
 - Ein Wort, das die volle Breite nutzt und dann noch wächst (Drift), ragt aus TYPE_SAFE. Deshalb auf `BEAT.maxWidth / größter Scale` einpassen.
 - `WordBeat` zählt die Ankunft ab dem Frame vor `start`, damit Bild 0 nie leer ist.
+- Ton: `audioFrames()` (`src/components/audio.ts`) schaut in `calculateMetadata` nach, ob eine Tondatei da ist und wie lang sie ist. Fehlt sie, bleibt die Stelle stumm; nichts im Code ändern, Datei einfach in den Ordner legen.
+- Stakkato: Die Wörter sitzen 72 px über der Mitte von TYPE_SAFE (`STAKKATO.lift`), damit „flyer.“ und „erster eindruck“ unten rechts nicht in den Bereich der TikTok-Knöpfe reichen. Liegt eine Stimme vor, die Wortanfänge messen und in `src/videos/stakkato-voice.ts` eintragen.
 - In der Claude-Cloud-Sitzung kann Remotion seinen eigenen Browser nicht laden. `remotion.config.ts` und `scripts/lib.mjs` nehmen dort den vorhandenen Browser; auf dem eigenen Rechner lädt Remotion ihn selbst.
 - `Grain` und `SafeGuides` lesen `grain` und `showGuides` auch aus den Input-Props. So wirken `--guides` und der Loop-Check bei jeder Komposition, ohne dass jedes Video die Props durchreichen muss.

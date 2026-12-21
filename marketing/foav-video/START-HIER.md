@@ -26,8 +26,8 @@ Dieser Ordner ist alles, was Claude Code für die FOAV-Reels braucht.
 | Schritt | Datei | Du lieferst vorher |
 | --- | --- | --- |
 | 0 | `prompts/0-setup.md` | nichts |
-| 1 | `prompts/1-stakkato.md` | drei Tondateien in `public/audio/stakkato/`, optional deine Stimme als `vo.wav` |
-| 2 | `prompts/5-gleicher-ort.md` | siehe `prompts/5-gleicher-ort-material.md` |
+| 1 | `prompts/1-stakkato.md` | drei Tondateien in `public/audio/stakkato/` und die Sprachdateien aus `prompts/stimme-sprechtexte.md` |
+| 2 | `prompts/5-gleicher-ort.md` | siehe `prompts/5-gleicher-ort-material.md`, dazu die Sprachdateien |
 | 3 | `prompts/3a-bildschirmfilm.md` | Ganzseiten-Screenshot, Musik |
 | 4 | `prompts/3b-dreh-anleitung.md` | das ist dein Dreh mit dem iPhone |
 | 5 | `prompts/3c-gefilmter-bildschirm.md` | die Aufnahme in `public/footage/` |

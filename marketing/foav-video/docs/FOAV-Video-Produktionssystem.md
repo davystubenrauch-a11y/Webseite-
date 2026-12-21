@@ -885,7 +885,9 @@ TON (Dateien in public/audio/stakkato/)
 - Fehlt eine Datei: stumm bauen und mir sagen, welche fehlt.
 
 STIMME (optional, empfohlen)
-- Wenn public/audio/stakkato/vo.wav existiert (ich spreche den Satz ruhig, die Listenwörter ohne Pause), richte die Schnitte nach der Stimme aus: Miss die Wortanfänge in der Aufnahme und setze jeden Wortwechsel auf den Wortanfang. Die Mindestdauer von 12 Frames bleibt. Der Riser läuft dann leiser darunter (0.2 auf 0.6).
+- Die Stimme spricht nur den ersten Satz, eine Datei pro Hook-Variante: public/audio/stakkato/vo-hook-these.wav, vo-hook-neugier.wav, vo-hook-ehrlich.wav. Start auf Frame 4. Miss die Wortanfänge in der Aufnahme und lege die Wechsel von Wort 1 bis 5 darauf. Die Summe der ersten fünf Dauern bleibt 200 Frames: Ist die Aufnahme kürzer, steht "flyer." entsprechend länger.
+- Ab Wort 6 spricht niemand mehr. Dort gilt das Dauer-Array, und der Riser trägt das Tempo. So öffnet die Stimme die Frage, und der Rhythmus beantwortet sie.
+- Fehlt die Datei einer Variante, läuft diese Variante ohne Stimme.
 
 HOOK-VARIANTEN (Prop hookVariant, ändert nur Wort 1–5, Dauern bleiben)
 - "these": deine · website · ist · kein · flyer.
@@ -981,7 +983,8 @@ F) 1920–2000 · Schluss (kein Feld aktiv, bewusst kurz: 80 Frames)
 - Letzte 20 Frames: Abspielstrich erreicht das Ende, Musik klingt aus.
 
 STIMME (optional)
-- Wenn public/audio/anatomie/vo.wav existiert (ich spreche die Hook-Zeile und die drei Zwischenfragen), lege sie synchron zu den Textzeilen und senke die Musik währenddessen um 8 dB ab.
+- Fünf Sprachdateien in public/audio/anatomie/, jede startet 2 Frames nach ihrer Textzeile: vo-hook.wav (Frame 10), vo-frage1.wav (Frame 602), vo-frage2.wav (Frame 1082), vo-frage3.wav (Frame 1562), vo-antwort.wav (Frame 1766). Die Stimme spricht genau die Zeile, die im Bild steht.
+- Solange eine Stimme läuft, Musik um 8 dB absenken (Übergang je 8 Frames). Fehlt eine Datei, bleibt diese Zeile stumm.
 
 REGELN FÜR DIESES VIDEO
 - Schleifen-Kette: Jeder Abschnitt beantwortet die Frage des vorigen und endet mit der nächsten Frage. Keine Frage bleibt länger als einen Abschnitt offen, außer der vom Anfang.
@@ -1160,6 +1163,10 @@ ABLAUF, MODUS "raum"
 - D: nachher.jpg liegt deckungsgleich darüber und wird von links nach rechts aufgedeckt (clipPath inset, 40 Frames, EASE.inOut), an der Kante eine 2-px-Linie in #F4F5F7. Danach docken die drei Lösungen an denselben Positionen an.
 - E: Die Linie fährt einmal zurück auf die Mitte und bleibt stehen: links vorher, rechts nachher. Text: "Gleiche <ort>." / "Nur eingerichtet."
 - F: Linie fährt ganz nach rechts, vorher.jpg ist wieder Vollbild wie in Frame 0.
+
+STIMME (fester Bestandteil dieser Serie)
+- Sprachdateien in public/audio/gleicher-ort/: vo-hook-neugier.wav, vo-hook-these.wav, vo-hook-ehrlich.wav (je nach Variante, Start Frame 8), vo-frage.wav (Start Frame 292), vo-aufloesung.wav (Start Frame 622). Die Stimme spricht genau die Zeilen, die im Bild stehen.
+- Solange eine Stimme läuft, Atmosphäre und Musik um 8 dB absenken. Fehlt eine Datei, sag es mir, statt stumm zu rendern.
 
 HOOK-VARIANTEN (nur Abschnitt A, Rest identisch)
 - "neugier": Gleiches <ort>. Zwei Websites.
