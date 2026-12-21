@@ -1,7 +1,7 @@
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CANVAS, FILMED, MOTIONFILM, SCREENFILM, WOHNUNG} from './tokens/foav-motion-tokens';
+import {CANVAS, FILM2, FILMED, MOTIONFILM, SCREENFILM, WOHNUNG} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -9,6 +9,7 @@ import {GefilmterBildschirm, GefilmterBildschirmCover} from './videos/GefilmterB
 import {STAKKATO_FRAMES, Stakkato, calculateStakkatoMetadata} from './videos/Stakkato';
 import type {HookVariant} from './videos/Stakkato';
 import {FoavMotionFilm} from './videos/FoavMotionFilm';
+import {FoavMotionFilm2} from './videos/FoavMotionFilm2';
 import {FoavWohnung, calculateWohnungMetadata} from './videos/FoavWohnung';
 import type {WohnungHook} from './videos/FoavWohnung';
 import {BAUSTEINE_FRAMES, Bausteine} from './videos/motionfilm/Bausteine';
@@ -130,6 +131,7 @@ export const RemotionRoot: React.FC = () => {
         />
       </Folder>
       <Folder name="Motion-Film">
+        <Composition id="FoavMotionFilm2" component={FoavMotionFilm2} durationInFrames={FILM2.frames} fps={CANVAS.fps} width={FILM2.width} height={FILM2.height} />
         <Composition id="FoavMotionFilm" component={FoavMotionFilm} durationInFrames={MOTIONFILM.frames} fps={CANVAS.fps} width={MOTIONFILM.width} height={MOTIONFILM.height} />
         <Composition
           id="FoavMotionFilm-Bausteine"

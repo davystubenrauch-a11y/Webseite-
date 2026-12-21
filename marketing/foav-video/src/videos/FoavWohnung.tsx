@@ -6,11 +6,10 @@ import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remot
 import {audioFrames} from '../components/audio';
 import {useFontReady} from '../components/font';
 import {Grain} from '../components/Grain';
-import {Label} from '../components/Label';
-import {LineReveal} from '../components/LineReveal';
 import {SafeGuides} from '../components/SafeGuides';
 import {Watermark} from '../components/Watermark';
-import {CANVAS, COLOR, DUR, EASE, TYPE, TYPE_SAFE, WOHNUNG, withAlpha} from '../tokens/foav-motion-tokens';
+import {CANVAS, COLOR, DUR, EASE, LABEL, TYPE, TYPE_SAFE, WOHNUNG, springIn, withAlpha} from '../tokens/foav-motion-tokens';
+import {Letters, Smear} from './film2/basis';
 
 /**
  * Serie "Gleicher Ort.", Modus Raum: dieselbe Wohnung leer und eingerichtet.
@@ -62,34 +61,121 @@ export const calculateWohnungMetadata: CalculateMetadataFunction<WohnungProps> =
 
 /* ───────────── Kamera ───────────── */
 
-const drift = (frame: number, from: number, to: number, a: number, b: number) =>
-  interpolate(frame, [from, to], [a, b], {easing: EASE.drift, ...clamp});
+type Stop = {readonly s: number; readonly x: number; readonly y: number};
+/** Bildlage: Punkt p des Fotos liegt bei t + p · s. */
+type View = {readonly s: number; readonly tx: number; readonly ty: number};
+const view = ({s, x, y}: Stop): View => ({s, tx: x * (1 - s), ty: y * (1 - s)});
+const mixView = (a: View, b: View, p: number): View => ({s: a.s + (b.s - a.s) * p, tx: a.tx + (b.tx - a.tx) * p, ty: a.ty + (b.ty - a.ty) * p});
+const ramp = (frame: number, from: number, to: number, a: number, b: number, easing: (t: number) => number) => interpolate(frame, [from, to], [a, b], {easing, ...clamp});
 
-/** Scale des Raums um die Bildmitte. Auf Frame 779 steht wieder der Wert von Frame 0. */
-const scaleAt = (frame: number) => {
-  if (frame < T.push) return drift(frame, 0, T.push, C.start, C.hookEnd);
-  if (frame < T.white) return drift(frame, T.push, T.white, C.hookEnd, C.pushEnd);
-  if (frame < T.after) return drift(frame, T.video, T.after, C.videoFrom, C.videoTo);
-  if (frame < T.loop) return drift(frame, T.after, T.loop, C.videoTo, C.videoTo + C.afterPush);
-  return drift(frame, T.loop, END, C.videoTo + C.afterPush, C.start);
+/** Von Station zu Station, jede Fahrt gefedert ohne Wippen. */
+const follow = (frame: number, start: View, stops: readonly (Stop & {readonly at: number})[]): View => {
+  let current = start;
+  let previous = start;
+  for (const stop of stops) {
+    const next = view(stop);
+    const p = springIn(frame, stop.at, 'camera');
+    current = {s: current.s + (next.s - previous.s) * p, tx: current.tx + (next.tx - previous.tx) * p, ty: current.ty + (next.ty - previous.ty) * p};
+    previous = next;
+  }
+  return current;
+};
+
+const HOOK_FROM = view(C.hook.from);
+const CARD_VIEW: View = {s: C.card.s, tx: (CANVAS.width / 2) * (1 - C.card.s), ty: C.card.ty};
+
+/** Wie weit das Bild zur Karte geschrumpft ist (0…1). Auf Frame 779 ist es wieder randlos. */
+const cardAt = (frame: number) => ramp(frame, C.card.from, C.card.to, 0, 1, EASE.inOut) * (1 - ramp(frame, T.loop, T.loop + C.card.back, 0, 1, EASE.inOut));
+
+/** Lage des Raums in jedem Frame. Auf Frame 779 steht wieder der Wert von Frame 0. */
+const viewAt = (frame: number): View => {
+  if (frame < T.white) {
+    const hook = mixView(HOOK_FROM, view(C.hook.to), ramp(frame, 0, T.push, 0, 1, EASE.out));
+    const at = follow(frame, hook, C.before);
+    const dive = ramp(frame, C.dive.from, T.white, 0, C.dive.s, EASE.in);
+    const s = at.s * (1 + dive);
+    // Der Sturz geht auf das Fenster zu.
+    const px = at.tx + 545 * at.s;
+    const py = at.ty + 860 * at.s;
+    return {s, tx: px - 545 * s, ty: py - 860 * s};
+  }
+  if (frame < T.after) {
+    return follow(frame, view(C.start), C.during);
+  }
+  const last = view(C.during[C.during.length - 1]);
+  const small = mixView(last, CARD_VIEW, ramp(frame, C.card.from, C.card.to, 0, 1, EASE.inOut));
+  const push = 1 + ramp(frame, C.card.to, T.loop, 0, C.card.push, EASE.drift);
+  const pushed = {s: small.s * push, tx: small.tx - (CANVAS.width / 2) * small.s * (push - 1), ty: small.ty - 1100 * small.s * (push - 1)};
+  return mixView(pushed, HOOK_FROM, ramp(frame, T.loop, T.loop + C.card.back, 0, 1, EASE.inOut));
 };
 
 type Point = {readonly x: number; readonly y: number};
-const CENTER = {x: CANVAS.width / 2, y: CANVAS.height / 2};
 
 /** Stelle im Foto → Stelle im Bild bei der Kamera dieses Frames. */
-const project = (p: Point, scale: number): Point => ({
-  x: CENTER.x + (p.x - CENTER.x) * scale,
-  y: CENTER.y + (p.y - CENTER.y) * scale,
-});
+const project = (p: Point, v: View): Point => ({x: v.tx + p.x * v.s, y: v.ty + p.y * v.s});
 
+/** Der Raum mit Kamera. Schnelle Fahrten verwischen in Fahrtrichtung. */
 const Shot: React.FC<{readonly children: React.ReactNode}> = ({children}) => {
   const frame = useCurrentFrame();
-  return <AbsoluteFill style={{scale: scaleAt(frame), transformOrigin: '50% 50%'}}>{children}</AbsoluteFill>;
+  const v = viewAt(frame);
+  return (
+    <AbsoluteFill style={{transformOrigin: '0 0', transform: `translate(${v.tx}px, ${v.ty}px) scale(${v.s})`}}>
+      {children}
+    </AbsoluteFill>
+  );
 };
 
 /** Beide Fotos füllen das Bild ohne Beschnitt: So liegen sie deckungsgleich. */
 const photo: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: CANVAS.width, height: CANVAS.height, objectFit: 'fill'};
+
+/* ───────────── Linien im Raum ───────────── */
+
+const LINE = WOHNUNG.lines;
+
+/** Zu jedem Schild zeichnet sich eine Linienfigur in den Raum: Bodenraster, Maß an der Wand, Fensterrahmen. */
+const RaumLinien: React.FC = () => {
+  const frame = useCurrentFrame();
+  const draw = (at: number, extra = 0) => ramp(frame, at + extra, at + extra + LINE.draw, 0, 1, EASE.out);
+  const gone = ramp(frame, T.labelsOut, T.labelsOut + DUR.textOut, 0, 1, EASE.in);
+  const [floorAt, wallAt, windowAt] = T.labels;
+  const F = LINE.floor;
+  const rays = Array.from({length: 9}, (_, i) => {
+    const x = 240 + i * 75.6;
+    const k = (F.front - F.vanish.y) / (F.back - F.vanish.y);
+    return {x1: x, x2: F.vanish.x + (x - F.vanish.x) * k};
+  });
+  const rows = [F.back, 1212, 1280, 1378, 1520, 1720];
+  const W = LINE.wall;
+  const ticks = 14;
+  const dim = (from: number) => 1 - 0.65 * ramp(frame, from, from + 20, 0, 1, EASE.inOut);
+  const stroke = {stroke: COLOR.studioWhite, strokeWidth: LINE.width, fill: 'none', pathLength: 1, strokeDasharray: 1} as const;
+  return (
+    <svg width={CANVAS.width} height={CANVAS.height} style={{position: 'absolute', left: 0, top: 0, opacity: 1 - gone, filter: `drop-shadow(0 0 10px ${withAlpha(COLOR.studioWhite, 0.55)})`}}>
+      <clipPath id="boden">
+        <path d="M240 1165H848L1012 1305L1040 1900H52L62 1312Z" />
+      </clipPath>
+      <g clipPath="url(#boden)" opacity={0.85 * dim(wallAt)}>
+        {rays.map((ray, i) => (
+          <line key={i} x1={ray.x1} y1={F.back} x2={ray.x2} y2={F.front} {...stroke} strokeDashoffset={1 - draw(floorAt, i)} />
+        ))}
+        {rows.map((y, i) => (
+          <line key={y} x1={40} y1={y} x2={1050} y2={y} {...stroke} strokeDashoffset={1 - draw(floorAt, 3 + i * 2)} />
+        ))}
+      </g>
+      <g opacity={dim(windowAt)}>
+        <line x1={W.x} y1={W.bottom} x2={W.x} y2={W.top} {...stroke} stroke={COLOR.obsidian} strokeDashoffset={1 - draw(wallAt)} />
+        {Array.from({length: ticks + 1}, (_, i) => {
+          const y = W.bottom + ((W.top - W.bottom) * i) / ticks;
+          const l = (i % 7 === 0 ? 46 : 22) * draw(wallAt, 2 + i);
+          return <line key={i} x1={W.x - l / 2} x2={W.x + l / 2} y1={y} y2={y} stroke={COLOR.obsidian} strokeWidth={LINE.width} />;
+        })}
+      </g>
+      {LINE.windows.map((w, i) => (
+        <rect key={w.x} x={w.x - 9} y={w.y - 9} width={w.w + 18} height={w.h + 18} rx={8} {...stroke} strokeWidth={LINE.width + 1} strokeDashoffset={1 - draw(windowAt, i * 5)} />
+      ))}
+    </svg>
+  );
+};
 
 /* ───────────── Raum ───────────── */
 
@@ -128,79 +214,143 @@ const Room: React.FC<{readonly videoFrames?: number}> = ({videoFrames}) => {
   const span = T.after - T.video;
   const wipe = interpolate(frame, [T.loop, T.loop + T.wipeFrames], [0, 1], {easing: EASE.inOut, ...clamp});
   const beforeVisible = frame < T.white || frame >= T.loop;
+  const card = cardAt(frame);
+  const K = C.card;
+  const near = (f: number) => viewAt(Math.max(0, Math.min(END, f)));
+  // Wie schnell sich Mitte und Rand bewegen (nicht über die Schnitte auf 250, 262 und 622 hinweg messen).
+  const cut = [T.white, T.video, T.after].some((c) => frame === c || frame === c - 1);
+  const mid = project({x: 540, y: 960}, near(frame + 0.5));
+  const was = project({x: 540, y: 960}, near(frame - 0.5));
+  const zoom = Math.abs(near(frame + 0.5).s - near(frame - 0.5).s) * 320;
+  const moveX = cut || frame === 0 || frame === END ? 0 : Math.abs(mid.x - was.x) + zoom;
+  const moveY = cut || frame === 0 || frame === END ? 0 : Math.abs(mid.y - was.y) + zoom;
+  const dive = ramp(frame, C.dive.from, T.white, 0, C.dive.blur, EASE.in) * (frame < T.white ? 1 : 0);
+  const edgeX = CANVAS.width * (1 - wipe);
 
   return (
-    <>
+    <AbsoluteFill style={{clipPath: card > 0 ? `inset(${K.top * card}px ${K.side * card}px 0px ${K.side * card}px round ${K.radius * card}px ${K.radius * card}px 0px 0px)` : undefined}}>
       {beforeVisible ? (
         <>
-          <Shot>
-            <Img src={staticFile(WOHNUNG.photos.before)} style={photo} />
-          </Shot>
+          <Smear x={moveX + dive * 3} y={moveY + dive * 3} style={{inset: 0}}>
+            <Shot>
+              <Img src={staticFile(WOHNUNG.photos.before)} style={photo} />
+            </Shot>
+          </Smear>
           <Gradient />
+          {frame >= T.labels[0] && frame < T.labelsOut + DUR.textOut ? (
+            <Shot>
+              <RaumLinien />
+            </Shot>
+          ) : null}
           {frame < T.white ? <Scrim /> : null}
         </>
       ) : null}
 
       {frame >= T.video && frame < T.after ? (
-        <Shot>
-          <Video
-            name="Verwandlung"
-            src={staticFile(WOHNUNG.video)}
-            from={T.video}
-            durationInFrames={span}
-            // Die letzten Bilder der Datei liefert der Decoder nicht (Frame 621 bliebe leer). Sie sind ohnehin
-            // Wiederholungen des Endbilds, deshalb endet die Einstellung ein paar Bilder vor dem Dateiende.
-            playbackRate={((videoFrames ?? span) - WOHNUNG.videoTail) / span}
-            muted
-            style={{...photo, transformOrigin: '0 0', transform: `matrix(${WOHNUNG.videoFit.join(', ')})`}}
-          />
-        </Shot>
+        <Smear x={moveX} y={moveY} style={{inset: 0}}>
+          <Shot>
+            <Video
+              name="Verwandlung"
+              src={staticFile(WOHNUNG.video)}
+              from={T.video}
+              durationInFrames={span}
+              // Die letzten Bilder der Datei liefert der Decoder nicht (Frame 621 bliebe leer). Sie sind ohnehin
+              // Wiederholungen des Endbilds, deshalb endet die Einstellung ein paar Bilder vor dem Dateiende.
+              playbackRate={((videoFrames ?? span) - WOHNUNG.videoTail) / span}
+              muted
+              style={{...photo, transformOrigin: '0 0', transform: `matrix(${WOHNUNG.videoFit.join(', ')})`}}
+            />
+          </Shot>
+        </Smear>
       ) : null}
 
-      {frame >= T.after ? (
+      {frame >= T.after && wipe < 1 ? (
         // Nachher wird von rechts nach links wieder zu Vorher: Der rechte Rand des Ausschnitts wandert nach links.
         <AbsoluteFill style={{clipPath: `inset(0 ${wipe * 100}% 0 0)`}}>
-          <Shot>
-            <Img src={staticFile(WOHNUNG.photos.after)} style={photo} />
-          </Shot>
+          <Smear x={moveX} y={moveY} style={{inset: 0}}>
+            <Shot>
+              <Img src={staticFile(WOHNUNG.photos.after)} style={photo} />
+            </Shot>
+          </Smear>
         </AbsoluteFill>
       ) : null}
       {wipe > 0 && wipe < 1 ? (
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: CANVAS.width * (1 - wipe) - WOHNUNG.edge / 2,
-            width: WOHNUNG.edge,
-            height: CANVAS.height,
-            backgroundColor: COLOR.textOnDark,
-          }}
-        />
+        <>
+          <div style={{position: 'absolute', top: 0, bottom: 0, left: edgeX, width: 260, backgroundImage: `linear-gradient(to left, transparent, ${withAlpha(COLOR.studioWhite, 0.4)})`, opacity: Math.sin(Math.PI * wipe)}} />
+          <div style={{position: 'absolute', top: 0, bottom: 0, left: edgeX - WOHNUNG.edge, width: WOHNUNG.edge * 2, backgroundColor: COLOR.studioWhite, boxShadow: `0 0 34px 8px ${withAlpha(COLOR.studioWhite, 0.75)}`}} />
+        </>
       ) : null}
-    </>
+      {/* Der Schlag auf 262: Das Weiß reißt auf. */}
+      {frame >= T.video && frame < T.video + 26 ? <AbsoluteFill style={{backgroundColor: COLOR.studioWhite, opacity: ramp(frame, T.video - 1, T.video + 25, 0.9, 0, EASE.out)}} /> : null}
+    </AbsoluteFill>
   );
 };
 
 /* ───────────── Beschriftungen ───────────── */
 
+/** Schild mit 1-px-Linie und Punkt an der gemeinten Stelle; von dort läuft beim Ankommen ein Ring aus. */
+const Schild: React.FC<{readonly text: string; readonly at: Point; readonly target: Point; readonly start: number; readonly out: number; readonly side: 'left' | 'right'; readonly line: string}> = ({text, at, target, start, out, side, line}) => {
+  const frame = useCurrentFrame();
+  const gone = ramp(frame, out, out + DUR.textOut, 0, 1, EASE.in);
+  const p = springIn(frame, start, 'card');
+  const ring = ramp(frame, start, start + 34, 0, 1, EASE.out);
+  const q = Math.min(1, p) * (1 - gone);
+  const K = WOHNUNG.callout;
+  if (frame < start) {
+    return null;
+  }
+  return (
+    <>
+      <svg width={CANVAS.width} height={CANVAS.height} style={{position: 'absolute', left: 0, top: 0}}>
+        <line x1={target.x} y1={target.y} x2={target.x + (at.x - target.x) * q} y2={target.y + (at.y - target.y) * q} stroke={line} strokeWidth={LABEL.line} />
+        <circle cx={target.x} cy={target.y} r={9 * q} fill={line} />
+        <circle cx={target.x} cy={target.y} r={12 + 64 * ring} fill="none" stroke={line} strokeWidth={4 * (1 - ring)} opacity={(1 - ring) * (1 - gone)} />
+      </svg>
+      <div
+        style={{
+          position: 'absolute',
+          left: at.x,
+          top: at.y,
+          transformOrigin: side === 'right' ? '100% 50%' : '0% 50%',
+          transform: `translate(${side === 'right' ? '-100%' : '0%'}, -50%) translateY(${(1 - p) * 46}px) scale(${0.7 + 0.3 * p - gone * 0.2})`,
+          opacity: Math.min(1, p * 1.8) * (1 - gone),
+          filter: p < 0.97 || gone > 0 ? `blur(${(Math.max(0, 1 - p) + gone) * 12}px)` : undefined,
+          padding: `${K.padY}px ${K.padX}px`,
+          borderRadius: K.radius,
+          backgroundColor: COLOR.graphiteCard,
+          boxShadow: `0 24px 50px ${withAlpha(COLOR.obsidian, 0.35)}`,
+          color: COLOR.textOnDark,
+          fontFamily: TYPE.family,
+          fontSize: K.fontSize,
+          lineHeight: TYPE.label.lineHeight,
+          letterSpacing: '-0.02em',
+          fontWeight: 600,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </div>
+    </>
+  );
+};
+
 const Callouts: React.FC<{readonly phase: 'before' | 'after'}> = ({phase}) => {
   const frame = useCurrentFrame();
-  const scale = scaleAt(frame);
+  const v = viewAt(phase === 'after' ? Math.min(frame, T.after - 1) : frame);
   const starts = phase === 'before' ? T.labels : T.labelsAfter;
   const out = phase === 'before' ? T.labelsOut : T.labelsAfterOut;
-
   return (
     <>
       {WOHNUNG.labels.map((label, i) => (
-        <Label
+        <Schild
           key={label.before}
           text={label[phase]}
           at={label.card}
-          target={project(label.target, scale)}
+          target={project(label.target, v)}
           start={starts[i]}
           out={out}
           side={label.side}
-          lineColor={label.on[phase] === 'dark' ? COLOR.textOnDark : COLOR.obsidian}
+          line={label.on[phase] === 'dark' ? COLOR.textOnDark : COLOR.obsidian}
         />
       ))}
     </>
@@ -244,37 +394,51 @@ const Hook: React.FC<{readonly lines: readonly [string, string]}> = ({lines}) =>
 
   return (
     <div style={{position: 'absolute', left: TYPE_SAFE.x, bottom: safeBottom + labelHeight + WOHNUNG.hook.gap}}>
-      <LineReveal lines={[lines[0]]} start={T.hookLine1} out={T.hookOut} type={type} />
-      <LineReveal lines={[lines[1]]} start={T.hookLine2} out={T.hookOut + DUR.lineStagger} type={type} />
+      <Letters text={lines[0]} start={T.hookLine1} out={T.hookOut} type={type} color={COLOR.textOnDark} />
+      <Letters text={lines[1]} start={T.hookLine2} out={T.hookOut + 4} type={type} color={COLOR.textOnDark} />
     </div>
   );
 };
 
 /** Frage 2, mittig in TYPE_SAFE, auf dem abgedunkelten Raum. Der Schnitt auf Weiß nimmt sie mit. */
-const Question: React.FC = () => (
-  <div
-    style={{
-      position: 'absolute',
-      left: TYPE_SAFE.x,
-      top: TYPE_SAFE.y,
-      width: TYPE_SAFE.width,
-      height: TYPE_SAFE.height,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-    }}
-  >
-    <LineReveal lines={QUESTION} start={T.question} type={TYPE.hook} align="center" />
-  </div>
-);
+const Question: React.FC = () => {
+  const frame = useCurrentFrame();
+  const type = {...TYPE.hook, fontSize: WOHNUNG.question.fontSize};
+  const grow = 1 + ramp(frame, T.question, T.white, 0, 0.06, EASE.drift);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: TYPE_SAFE.x,
+        top: TYPE_SAFE.y,
+        width: TYPE_SAFE.width,
+        height: TYPE_SAFE.height,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        scale: grow,
+      }}
+    >
+      <Letters text={QUESTION[0]} start={T.question - 6} type={type} color={COLOR.textOnDark} />
+      <Letters text={QUESTION[1]} start={T.question + 2} type={type} color={COLOR.textOnDark} />
+    </div>
+  );
+};
 
-/** Auflösung oben auf der hellen Decke, damit der eingerichtete Raum frei bleibt. */
+/** Auflösung: Das Bild ist zur Karte geworden, darüber steht der Satz groß auf Weiß. */
 const Answer: React.FC = () => {
   const frame = useCurrentFrame();
+  const ready = useFontReady();
+  const A = WOHNUNG.answer;
+  const fontSize = ready
+    ? Math.min(A.maxSize, ...ANSWER.map((text) => fitText({text, withinWidth: A.maxWidth, fontFamily: TYPE.family, fontWeight: TYPE.hook.fontWeight, letterSpacing: TYPE.hook.letterSpacing, validateFontIsLoaded: true}).fontSize))
+    : A.maxSize;
+  const type = {...TYPE.hook, fontSize};
   return (
-    <div style={{position: 'absolute', left: TYPE_SAFE.x, top: WOHNUNG.end.top}}>
-      <LineReveal lines={[ANSWER[0]]} start={T.endLine1} out={T.loop} type={TYPE.hook} color={COLOR.obsidian} />
-      <LineReveal lines={[ANSWER[1]]} start={T.endLine2} out={T.loop + DUR.lineStagger} type={TYPE.hook} color={COLOR.obsidian} />
+    <div style={{position: 'absolute', left: TYPE_SAFE.x, top: A.top}}>
+      <Letters text={ANSWER[0]} start={T.endLine1} out={T.loop - 4} type={type} color={COLOR.obsidian} />
+      <Letters text={ANSWER[1]} start={T.endLine2} out={T.loop} type={type} color={COLOR.obsidian} />
       <div style={{overflow: 'hidden', marginTop: WOHNUNG.end.creditGap}}>
         <div
           style={{
@@ -282,7 +446,7 @@ const Answer: React.FC = () => {
             color: COLOR.obsidian,
             translate: interpolate(
               frame,
-              [T.credit, T.credit + DUR.textIn, T.loop + DUR.lineStagger, T.loop + DUR.lineStagger + DUR.textOut],
+              [T.credit, T.credit + DUR.textIn, T.loop, T.loop + DUR.textOut],
               ['0% 110%', '0% 0%', '0% 0%', '0% -125%'],
               {easing: [EASE.out, EASE.inOut, EASE.in], ...clamp},
             ),

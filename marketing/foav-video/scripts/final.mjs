@@ -1,4 +1,5 @@
-// npm run final -- <CompositionId> [--range=0-119]
+// npm run final -- <CompositionId> [--range=0-119] [--scale=4/3] [--name=probe]
+// --scale rendert größer (oder für Proben kleiner), --name legt die Datei unter anderem Namen ab.
 // Rendert nach out/final/<CompositionId>.mp4: H.264, CRF 16, yuv420p, AAC 320 kbit/s.
 // Erst ausführen, wenn die Standbilder freigegeben sind.
 import {renderMedia} from '@remotion/renderer';
@@ -8,7 +9,7 @@ import {RENDER, ROOT, browserExecutable, chromiumOptions, ensureDir, parseArgs, 
 const {id, flags} = parseArgs('npm run final -- <CompositionId> [--range=0-119]');
 const {serveUrl, browser, composition, close} = await prepare(id);
 const range = typeof flags.range === 'string' ? flags.range.split('-').map(Number) : null;
-const name = range ? `${id}-test-${range[0]}-${range[1]}` : id;
+const name = typeof flags.name === 'string' ? flags.name : range ? `${id}-test-${range[0]}-${range[1]}` : id;
 const outputLocation = path.join(ensureDir(path.join(ROOT, 'out/final')), `${name}.mp4`);
 
 let shown = -1;
@@ -18,6 +19,7 @@ await renderMedia({
   outputLocation,
   ...RENDER,
   frameRange: range,
+  scale: flags.scale === '4/3' ? 4 / 3 : flags.scale ? Number(flags.scale) : 1, // 4/3 = 2560×1600 beim Film im Querformat
   puppeteerInstance: browser,
   browserExecutable,
   chromiumOptions,

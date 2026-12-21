@@ -571,14 +571,44 @@ export const WOHNUNG = {
     labelsAfter: [500, 535, 570],
     labelsAfterOut: 610,
     after: 622,
-    endLine1: 628,
-    endLine2: 642,
+    endLine1: 638,
+    endLine2: 648,
     credit: 660,
     loop: 720,
     wipeFrames: 40,
   },
-  /** Kamera = Scale um die Bildmitte. Eine Bewegung je Einstellung. */
-  camera: {start: 1.08, hookEnd: 1.04, pushEnd: 1.085, videoFrom: 1.02, videoTo: 1.05, afterPush: 0.02},
+  /**
+   * Kamera (Fassung 2, "richtig viel Motion"): Jede Station ist ein Scale um einen Punkt des Fotos (x, y).
+   * Damit bleibt das Bild immer randlos. `at` = Frame, auf dem die Fahrt zur Station beginnt.
+   */
+  camera: {
+    hook: {from: {s: 1.2, x: 540, y: 1180}, to: {s: 1.04, x: 540, y: 960}},
+    before: [
+      {at: 92, s: 1.17, x: 540, y: 1760},
+      {at: 127, s: 1.24, x: 60, y: 980},
+      {at: 162, s: 1.32, x: 580, y: 840},
+      {at: 194, s: 1.12, x: 550, y: 900},
+    ],
+    /** Sturz auf das Weiß zu (Frame 212–250). */
+    dive: {from: 212, s: 1.0, blur: 16},
+    start: {s: 1.34, x: 540, y: 1300},
+    /** Folgt den Möbeln: Teppich, Sofa, Tisch, Sessel, Vorhang, dann ganz auf. */
+    during: [
+      {at: 264, s: 1.2, x: 540, y: 1380},
+      {at: 330, s: 1.27, x: 90, y: 1290},
+      {at: 370, s: 1.27, x: 560, y: 1290},
+      {at: 404, s: 1.3, x: 980, y: 1180},
+      {at: 438, s: 1.24, x: 540, y: 760},
+      {at: 474, s: 1.05, x: 540, y: 960},
+    ],
+    /** Auflösung: Das Bild wird zur Karte (Ausschnitt in Bildpunkten), darüber steht der Text auf Weiß. */
+    card: {s: 0.92, ty: 162, top: 640, side: 65, radius: 48, from: 622, to: 652, back: 52, push: 0.02},
+  },
+  /** Linien im Raum (Bildpunkte des Fotos): Bodenraster, Maß an der Wand, Fensterrahmen. */
+  lines: {width: 3, draw: 26, floor: {vanish: {x: 545, y: 800}, back: 1165, front: 1860}, wall: {x: 150, top: 610, bottom: 1215}, windows: [{x: 318, y: 700, w: 188, h: 328}, {x: 571, y: 700, w: 188, h: 328}]},
+  callout: {fontSize: 40, radius: 14, padX: 24, padY: 13},
+  question: {fontSize: 132},
+  answer: {top: 326, maxWidth: 850, maxSize: 112},
   /** Verlauf unten: transparent bei `from`, volle Stärke ab `to` (Anteil der Bildhöhe). */
   gradient: {from: 0.33, to: 0.53, alpha: 0.55, rest: 0.45, settleFrames: 30},
   /** Abdunkeln für die Frage in der Mitte. */
@@ -592,9 +622,81 @@ export const WOHNUNG = {
   labels: [
     {before: 'Wirkt klein.', after: 'Wirkt groß.', card: {x: 664, y: 1136}, side: 'right', target: {x: 652, y: 1470}, on: {before: 'dark', after: 'light'}},
     {before: 'Kein Maßstab.', after: 'Hat Maßstab.', card: {x: 65, y: 752}, side: 'left', target: {x: 132, y: 946}, on: {before: 'light', after: 'light'}},
-    {before: 'Kalt.', after: 'Warm.', card: {x: 800, y: 792}, side: 'left', target: {x: 648, y: 884}, on: {before: 'light', after: 'light'}},
+    {before: 'Kalt.', after: 'Warm.', card: {x: 752, y: 792}, side: 'left', target: {x: 648, y: 884}, on: {before: 'light', after: 'light'}},
   ],
   audio: {riser: 'audio/gleicher-ort/riser.wav', hit: 'audio/gleicher-ort/hit.wav', tick: 'audio/gleicher-ort/tick.wav'},
   volume: {riserFrom: 0.35, riserTo: 1, hit: 1, tick: 0.5},
+  labelText: 'Beispiel',
+} as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * Motion-Film, zweite Fassung (21.12. nachts). Die erste war den
+ * Gründern "zu schlicht, zu wenig Motion, zu wenig Inhalt, nicht
+ * klar, was beschrieben wird". Jetzt: ein Café, vier Kapitel
+ * (Website, Werbevideo, Rendering, NFC-Platte), großes Gerät,
+ * echte Clips, Farblicht aus den Fotos, Leiste mit dem Kapitel.
+ * Takt wie bisher: 90 BPM, ein Schlag = 40 Frames.
+ * ───────────────────────────────────────────────────────────── */
+export const FILM2 = {
+  width: 1920,
+  height: 1200,
+  frames: 1200,
+  margin: 96,
+  perspective: 1900,
+  drift: 0.035,
+  /** Teil 1, dunkel. */
+  t: {
+    hook: 20,
+    search: 24,
+    typing: 32,
+    typingPerChar: 3,
+    hookOut: 90,
+    morph: {from: 104, to: 128},
+    oldText: 128,
+    rows: [148, 172, 196, 220, 244],
+    oldOut: 284,
+    question: 300,
+    stack: {from: 332, to: 348},
+    question2: 342,
+    iris: {from: 382, to: 412},
+    /** Teil 2, hell: vier Kapitel je vier Schläge (160 Frames). */
+    chapters: [400, 560, 720, 880],
+    wall: 1040,
+    wallIn: 34,
+    collapse: {from: 1092, to: 1114},
+    logo: 1110,
+    word: 1122,
+    services: 1134,
+    servicesStagger: 6,
+  },
+  /** Frames ab Kapitelstart. */
+  web: {start: -14, land: 44, typing: 4, typingPerChar: 2, button: 62, cursor: {from: 58, to: 84}, click: 86, note: 90, noteOut: 124, scroll: {from: 118, to: 150}},
+  video: {grow: 30, cuts: [40, 60, 80, 100], timeline: 34, out: 150},
+  render: {grow: 26, wipe1: {from: 38, to: 74}, wipe2: {from: 88, to: 126}},
+  nfc: {shrink: 26, swap: 12, phone: 14, tap: 54, pulseStep: 9, pulses: 3, lift: {from: 64, to: 98}, stars: 100, starStep: 9},
+  type: {
+    hero: {fontSize: 140, lineHeight: 1.04, letterSpacing: '-0.04em', fontWeight: 600},
+    above: {scale: 0.46, lift: 124, opacity: 0.62},
+    title: {fontSize: 124, lineHeight: 1.0, letterSpacing: '-0.045em', fontWeight: 600},
+    sub: {fontSize: 46, lineHeight: 1.16, letterSpacing: '-0.025em', fontWeight: 500},
+    row: {fontSize: 52, lineHeight: 1, letterSpacing: '-0.03em', fontWeight: 600},
+    chip: {fontSize: 25, lineHeight: 1.2, letterSpacing: '-0.005em', fontWeight: 500},
+    bar: {fontSize: 23, lineHeight: 1, letterSpacing: '0em', fontWeight: 500},
+    services: {fontSize: 40, lineHeight: 1.2, letterSpacing: '-0.02em', fontWeight: 500},
+  },
+  letter: {stagger: 1.1, frames: 20, rise: 0.62, blur: 16, rotate: 38},
+  /** Anteil des Wegs pro Frame, der als Bewegungsunschärfe verwischt. */
+  shutter: 0.3,
+  glow: {blur: 70, light: 1, dark: 0.75, saturate: 1.7, lift: 1.5},
+  search: {width: 1080, height: 128, y: 690},
+  phone: {width: 470, x: 1372, y: 543},
+  bar: {left: 430, top: 1080, height: 52, gap: 12, radius: 14, rulerGap: 15, rulerHeight: 9, tick: 13},
+  text: {top: 400, width: 760},
+  panel: {
+    video: {x: 884, y: 84, w: 940, h: 914, r: 34},
+    full: {x: 0, y: 0, w: 1920, h: 1200, r: 0},
+    nfc: {x: 884, y: 70, w: 940, h: 934, r: 34},
+  },
+  wall: {gap: 90, scale: 0.34, rotateX: 34, rotateZ: -16, drift: 150},
   labelText: 'Beispiel',
 } as const;
