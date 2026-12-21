@@ -1,0 +1,35 @@
+// npm run final -- <CompositionId> [--range=0-119]
+// Rendert nach out/final/<CompositionId>.mp4: H.264, CRF 16, yuv420p, AAC 320 kbit/s.
+// Erst ausführen, wenn die Standbilder freigegeben sind.
+import {renderMedia} from '@remotion/renderer';
+import path from 'node:path';
+import {RENDER, ROOT, browserExecutable, chromiumOptions, ensureDir, parseArgs, prepare} from './lib.mjs';
+
+const {id, flags} = parseArgs('npm run final -- <CompositionId> [--range=0-119]');
+const {serveUrl, browser, composition, close} = await prepare(id);
+const range = typeof flags.range === 'string' ? flags.range.split('-').map(Number) : null;
+const name = range ? `${id}-test-${range[0]}-${range[1]}` : id;
+const outputLocation = path.join(ensureDir(path.join(ROOT, 'out/final')), `${name}.mp4`);
+
+let shown = -1;
+await renderMedia({
+  composition,
+  serveUrl,
+  outputLocation,
+  ...RENDER,
+  frameRange: range,
+  puppeteerInstance: browser,
+  browserExecutable,
+  chromiumOptions,
+  overwrite: true,
+  logLevel: 'error',
+  onProgress: ({progress}) => {
+    const step = Math.floor(progress * 10);
+    if (step > shown) {
+      shown = step;
+      console.log(`${step * 10} %`);
+    }
+  },
+});
+await close();
+console.log(path.relative(ROOT, outputLocation));

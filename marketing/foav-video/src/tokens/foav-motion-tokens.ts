@@ -1,0 +1,264 @@
+/**
+ * FOAV Motion Tokens – Remotion (1080×1920, 60 fps)
+ * Einmal importieren, nirgends Werte hart codieren.
+ *   import {CANVAS, SAFE, COLOR, EASE, SPRING, DUR, TYPE, TRANSITIONS, CAMERA} from './foav-motion-tokens';
+ */
+import {Easing, interpolate, spring} from 'remotion';
+import type {SpringConfig} from 'remotion';
+
+/* ───────────── Canvas ───────────── */
+export const CANVAS = {width: 1080, height: 1920, fps: 60} as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * Safe-Zones (Schnittmenge Instagram Reels + TikTok, jeweils die
+ * strengere Kante). Typo und Logos NUR in TYPE_SAFE.
+ * Bildmotive dürfen bis GRAPHIC_SAFE gehen, Plates immer full-bleed.
+ * ───────────────────────────────────────────────────────────── */
+export const SAFE = {
+  // Abstand von der Kante in px
+  top: 270, // Reels-Header / TikTok-Tabs
+  bottom: 672, // Caption, Handle, Audio-Zeile (IG ist hier am strengsten)
+  left: 65,
+  right: 140, // Like/Kommentar/Share/Save-Leiste
+  // Grafik (keine Schrift) darf tiefer gehen:
+  graphicBottom: 420,
+  // Profilraster-Crop (Cover 3:4 → schneidet oben/unten je 240 px ab)
+  coverCrop: 240,
+} as const;
+
+export const TYPE_SAFE = {
+  x: SAFE.left,
+  y: SAFE.top,
+  width: CANVAS.width - SAFE.left - SAFE.right, // 875
+  height: CANVAS.height - SAFE.top - SAFE.bottom, // 978
+} as const;
+
+export const GRAPHIC_SAFE = {
+  x: SAFE.left,
+  y: SAFE.top,
+  width: CANVAS.width - SAFE.left - SAFE.right,
+  height: CANVAS.height - SAFE.top - SAFE.graphicBottom, // 1230
+} as const;
+
+/* ───────────── Farben (100 % monochrom, fest) ───────────── */
+export const COLOR = {
+  studioWhite: '#FAFAFA',
+  surfaceGray: '#F3F3F5',
+  mutedGray: '#6E6E73',
+  graphiteCard: '#141416',
+  obsidian: '#0A0B0E',
+  textOnDark: '#F4F5F7',
+} as const;
+
+/* ───────────── Easing (cubic-bezier) ───────────── */
+export const EASE = {
+  /** Ankunft: Expo-Out. Standard für ALLES, was ins Bild kommt. */
+  out: Easing.bezier(0.16, 1, 0.3, 1),
+  /** Abgang: kurzes, entschlossenes Ease-In. */
+  in: Easing.bezier(0.7, 0, 0.84, 0),
+  /** Kamera / Übergänge zwischen zwei Ruhezuständen. */
+  inOut: Easing.bezier(0.65, 0, 0.35, 1),
+  /** Sehr weicher Drift (Plates, Hintergrund-Parallax). */
+  drift: Easing.bezier(0.33, 0, 0.67, 1),
+  /** Speed-Ramp-Kurve (für Zeitremapping). */
+  ramp: Easing.bezier(0.83, 0, 0.17, 1),
+} as const;
+
+/** CSS-Pendants (für Web/Figma-Abgleich) */
+export const EASE_CSS = {
+  out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+  in: 'cubic-bezier(0.7, 0, 0.84, 0)',
+  inOut: 'cubic-bezier(0.65, 0, 0.35, 1)',
+  drift: 'cubic-bezier(0.33, 0, 0.67, 1)',
+  ramp: 'cubic-bezier(0.83, 0, 0.17, 1)',
+} as const;
+
+/* ───────────── Springs ─────────────
+ * Hohe Dämpfung = kein Wippen. Bounce ist verboten.
+ * overshootClamping: true bei Typo, damit nichts über das Ziel schießt.
+ */
+export const SPRING: Record<'text' | 'card' | 'camera' | 'device' | 'micro', Partial<SpringConfig>> = {
+  /** Wörter/Zeilen: schnell, präzise, null Überschwingen (~18 Frames). */
+  text: {damping: 200, stiffness: 220, mass: 0.6, overshootClamping: true},
+  /** Karten, Screens, Fotos: physisch, minimales Settling (~30 Frames). */
+  card: {damping: 28, stiffness: 140, mass: 1, overshootClamping: false},
+  /** Virtuelle Kamera: schwer und ruhig (~50 Frames). */
+  camera: {damping: 40, stiffness: 60, mass: 1.6, overshootClamping: true},
+  /** Device-Mock-Ankunft mit Rotation (~40 Frames). */
+  device: {damping: 32, stiffness: 90, mass: 1.2, overshootClamping: false},
+  /** Mikro-Feedback (Tap, Haptik-Puls), ~10 Frames. */
+  micro: {damping: 18, stiffness: 400, mass: 0.4, overshootClamping: true},
+};
+
+/* ───────────── Dauern (Frames @ 60 fps) ───────────── */
+export const DUR = {
+  textIn: 18,
+  textOut: 12,
+  wordStagger: 6,
+  lineStagger: 8,
+  maskReveal: 24,
+  wipe: 14,
+  cutHook: 24, // 0,4 s
+  shotShort: 48, // 0,8 s
+  shotBreath: 120, // 2 s
+  shotHero: 210, // 3,5 s
+  maxStill: 12, // nie länger komplett stillstehen
+  silence: 8, // Mindest-Stille-Pause
+} as const;
+
+/* ───────────── Typografie ───────────── */
+export const TYPE = {
+  // FOAV-Hausschrift Geist (public/fonts/geist-latin.woff2, dieselbe Schrift wie auf foav.de).
+  family: 'Geist, "Inter Tight", system-ui, sans-serif',
+  hook: {fontSize: 88, lineHeight: 1.02, letterSpacing: '-0.035em', fontWeight: 600},
+  line: {fontSize: 64, lineHeight: 1.08, letterSpacing: '-0.025em', fontWeight: 500},
+  label: {fontSize: 30, lineHeight: 1.2, letterSpacing: '0.02em', fontWeight: 500},
+  /** Tracking-Animation: von +0.04em auf Zielwert */
+  trackingFrom: 0.04,
+  maxWordsHook: 6,
+} as const;
+
+/* ───────────── Helfer ───────────── */
+
+/** Zeilen-Masken-Reveal: Container overflow:hidden, Kind translateY 110% → 0 */
+export const maskReveal = (frame: number, start: number, dur = DUR.textIn) =>
+  interpolate(frame, [start, start + dur], [110, 0], {
+    easing: EASE.out,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  }); // → `transform: translateY(${v}%)`
+
+/** Tracking von +0.04em auf 0 */
+export const trackIn = (frame: number, start: number, dur = DUR.textIn + 12) =>
+  interpolate(frame, [start, start + dur], [TYPE.trackingFrom, 0], {
+    easing: EASE.out,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  }); // → `letter-spacing: ${v}em`
+
+/** Spring-Fortschritt 0→1 mit Token */
+export const springIn = (frame: number, start: number, kind: keyof typeof SPRING) =>
+  spring({frame: frame - start, fps: CANVAS.fps, config: SPRING[kind]});
+
+/* ───────────── Übergänge (technisch) ───────────── */
+export const TRANSITIONS = {
+  /** Mittellinien-Reveal: clipPath inset von 50 % oben/unten auf 0. */
+  centerSplit: (p: number) => `inset(${50 * (1 - p)}% 0 ${50 * (1 - p)}% 0)`,
+
+  /** Diagonaler Polygon-Wipe (links unten → rechts oben), p = 0…1. */
+  diagonalWipe: (p: number) => {
+    const x = -40 + p * 180; // Kante wandert über das Bild hinaus
+    return `polygon(0% 0%, ${x}% 0%, ${x - 40}% 100%, 0% 100%)`;
+  },
+
+  /** Iris aus einem Punkt (z. B. NFC-Tap-Punkt), Koordinaten in %. */
+  iris: (p: number, cx = 50, cy = 50) => `circle(${p * 150}% at ${cx}% ${cy}%)`,
+
+  /** Vertikaler Vorhang (Bild wird von unten aufgedeckt). */
+  curtainUp: (p: number) => `inset(${100 * (1 - p)}% 0 0 0)`,
+} as const;
+
+/* ───────────── Virtuelle Kamera / Parallax ───────────── */
+export const CAMERA = {
+  /** perspective auf dem Eltern-Container */
+  perspective: 1400, // px
+  /** Z-Ebenen für 2,5D-Parallax (translateZ in px) */
+  layers: {background: -400, mid: -120, subject: 0, foreground: 160},
+  /** Mindest-Scale-Änderung pro Shot gegen "Standbild-Look" */
+  minDrift: 0.03,
+  /** Motion Blur (@remotion/motion-blur <CameraMotionBlur>) */
+  blur: {samples: 10, shutterAngle: 180},
+} as const;
+
+/** Push-in über einen Shot, nie unter CAMERA.minDrift */
+export const pushIn = (frame: number, start: number, end: number, amount = 0.04) =>
+  interpolate(frame, [start, end], [1, 1 + Math.max(amount, CAMERA.minDrift)], {
+    easing: EASE.drift,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+/* ───────────── Textur ───────────── */
+export const TEXTURE = {
+  grainOpacity: 0.03, // 2–3 %, animiertes Korn (Seed pro Frame wechseln)
+  vignette: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18) 100%)',
+} as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * Ergänzt beim Setup (21.12.). Die Werte stehen wörtlich in
+ * prompts/0-setup.md und prompts/1-stakkato.md; hier liegen sie,
+ * damit keine Zahl im Komponenten-Code steht. Die Werte oberhalb
+ * dieser Linie sind unverändert.
+ * ───────────────────────────────────────────────────────────── */
+
+/** Hausschrift (variabel, Gewichte 100–900). */
+export const FONT = {
+  family: 'Geist',
+  file: 'fonts/geist-latin.woff2',
+  weightRange: '100 900',
+} as const;
+
+/** WordBeat: ein Wort pro Bild. */
+export const BEAT = {
+  arriveFrames: 5,
+  blurFrom: 14, // px
+  scaleFrom: 1.04,
+  maxFontSize: 168,
+  maxWidth: 875, // = TYPE_SAFE.width
+  fontWeight: 700,
+  letterSpacing: '-0.035em',
+  lineHeight: 0.98,
+  /** Schutz vor Flackern: kein Wort kürzer als 12 Frames. */
+  minFrames: 12,
+} as const;
+
+/** Watermark "foav.de". */
+export const WATERMARK = {text: 'foav.de', opacity: 0.6} as const;
+
+/** Wortmarke im Schlussbild. */
+export const WORDMARK = {text: 'FOAV', fontSize: 148, fontWeight: 700, letterSpacing: '-0.035em', maxFrames: 90} as const;
+
+/** Handy-Rahmen (DeviceMock). Maße in px bei scale 1. */
+export const DEVICE = {
+  width: 470,
+  aspect: 2532 / 1170, // Bildschirm-Seitenverhältnis (Höhe / Breite)
+  bezel: 13,
+  radius: 74,
+  screenRadius: 62,
+  edgeOpacity: 0.1, // feine helle Kante, damit der Rahmen auf Obsidian sichtbar bleibt
+  island: {width: 0.29, height: 30, top: 14},
+} as const;
+
+/** Stage: Lichtfleck. Positionen in % der Fläche. */
+export const STAGE = {
+  spotFrom: {x: 28, y: 20},
+  spotTo: {x: 72, y: 74},
+  spotRadius: 78, // % der längeren Kante
+} as const;
+
+/** Korn: feTurbulence. */
+export const GRAIN = {baseFrequency: 0.85, octaves: 2, contrast: 2.6} as const;
+
+/** SafeGuides: Deckkraft der gesperrten Zonen. */
+export const GUIDES = {opacity: 0.5, line: 2} as const;
+
+/** Render-Vorgabe für npm run final. */
+export const RENDER = {
+  codec: 'h264',
+  crf: 16,
+  pixelFormat: 'yuv420p',
+  audioCodec: 'aac',
+  audioBitrate: '320k',
+} as const;
+
+/** Label: kurze Beschriftung mit 1-px-Linie zu einem Zielpunkt. */
+export const LABEL = {radius: 10, paddingX: 18, paddingY: 9, line: 1, dot: 7, scaleFrom: 0.9} as const;
+
+/** Titelbild: Der Titel steht immer in diesem Bereich (Profilraster schneidet sonst ab). */
+export const COVER = {titleTop: 480, titleBottom: 1440, titleSize: 128, lineSize: 46} as const;
+
+/** Hex-Farbe mit Deckkraft (für Linien und Verläufe in Markenfarben). */
+export const withAlpha = (hex: string, alpha: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+};
