@@ -383,6 +383,6 @@ export const FILMED = {
   darkTo: 0.35,
   wordmarkStart: 1110,
   wordmarkY: 367,
-  /** Titelbild: dieses Bild des Films, die Textzeile sitzt in der Titelzone. */
-  coverFrame: 330,
+  /** Titelbild: dieses Bild des Films (Startansicht der Seite, ohne den Preis-Knopf des Kunden), die Textzeile sitzt in der Titelzone. */
+  coverFrame: 150,
 } as const;

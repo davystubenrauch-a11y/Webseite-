@@ -85,9 +85,12 @@ export const RemotionRoot: React.FC = () => {
           height={CANVAS.height}
           defaultProps={{hookVariant: 'neugier' as const}}
         />
-        <Still
+        {/* Kein <Still>: Dort endet die Zeitleiste bei Bild 0, und <Freeze> im Titelbild käme nie bei seinem Bild an. */}
+        <Composition
           id="GefilmterBildschirm-Neugier-Cover"
           component={GefilmterBildschirmCover}
+          durationInFrames={FILMED.frames}
+          fps={CANVAS.fps}
           width={CANVAS.width}
           height={CANVAS.height}
           defaultProps={{hookVariant: 'neugier' as const}}
