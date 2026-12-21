@@ -43,8 +43,8 @@
   "open_notes": [
     "„In 7 Tagen live.“ steht wie im Brief im Video. Auf foav.de steht „erster Entwurf in höchstens 7 Tagen“. Bitte bewusst freigeben oder Text ändern lassen.",
     "„bis zu 15.000 €“ bleibt eine Zahl ohne Quelle (no-go.md: keine erfundenen Zahlen). Von den Gründern so entschieden.",
-    "Preis im Video („ab 399 €“): Ausnahme von „kein Preis in Videos“, weil der Brief ihn als Auflösung vorgibt.",
-    "Villa Scogliera ist eine erfundene Beispielseite von FOAV. Der Master-Prompt (7.1) sieht dafür einen dezenten Hinweis „Beispiel“ vor. Im Video steht keiner (nicht im Brief); in der Caption steht „unsere Beispielseite“.",
+    "Preis im Video („ab 399 €“): Ausnahme von „kein Preis in Videos“, weil der Brief ihn als Auflösung vorgibt. In Captions und Titeln steht seit 21.12. kein Preis mehr (no-go.md).",
+    "Villa Scogliera ist eine erfundene Seite von FOAV. Der Master-Prompt (7.1) sieht dafür einen dezenten Hinweis „Beispiel“ vor; no-go.md (Gründer 19./20.12.) verbietet das Wort in Video, Titelbild und Caption und geht vor. Seit 21.12. steht deshalb nirgends ein Hinweis.",
     "Der Daumen im Handy-Bild bewegt sich beim Scrollen nicht (Standbild).",
     "Higgsfield: gewerbliche Nutzung der Bilder laut Tarif bitte bestätigen (offen seit 14.11.)."
   ],
@@ -178,7 +178,7 @@
   },
   "platforms": {
     "instagram": {
-      "caption": "Bis zu 15.000 € für eine Website? Muss nicht sein.\n\nBei uns: Festpreis ab 399 €, Hosting inklusive, kein Abo. Der Preis steht fest, bevor wir anfangen.\n\nIm Video: unsere Beispielseite „Villa Scogliera“.\n\nWas hat deine Website gekostet? Schreib es in die Kommentare.\n\nWebsite anfragen: Link im Profil.",
+      "caption": "Bis zu 15.000 € für eine Website? Muss nicht sein.\n\nBei uns steht der Preis fest, bevor wir anfangen. Hosting inklusive, kein Abo.\n\nWas hat deine Website gekostet? Schreib es in die Kommentare.\n\nWebsite anfragen: Link im Profil.",
       "alt_text": "Eine überladene Website, darüber der Text „Eine Website für bis zu 15.000 €“. Dann ein MacBook und ein Handy mit einer ruhigen, modernen Website einer Ferienvilla. Texte: „Kein Baukasten“, „In 7 Tagen live“, „Ohne monatliches Hosting-Abo“. Eine Karte vergleicht: Agentur bis zu 15.000 € plus Monatsgebühr, FOAV ab 399 € und 0 € Hosting im Monat. Am Ende das Logo foav und der Knopf foav.de.",
       "hashtags": [
         "#webdesign",
@@ -205,8 +205,8 @@
       "suggested_slot_cet": "Di 29.12.2026, 18:13"
     },
     "tiktok": {
-      "title": "Website: bis zu 15.000 € oder ab 399 €?",
-      "caption": "Website erstellen lassen ohne Agenturpreis: Festpreis ab 399 €, Hosting inklusive, kein Abo. Im Video unsere Beispielseite. Was hat deine Website gekostet?",
+      "title": "Bis zu 15.000 € für eine Website?",
+      "caption": "Website erstellen lassen ohne Agenturpreis: Festpreis vorab, Hosting inklusive, kein Abo. Was hat deine Website gekostet?",
       "hashtags": [
         "#webdesign",
         "#website",
@@ -223,8 +223,8 @@
     },
     "youtube_shorts": {
       "hinweis": "Kein YouTube-Kanal in Metricool verbunden.",
-      "title": "Website: bis zu 15.000 € oder ab 399 €?",
-      "description": "Website zum Festpreis ab 399 €, Hosting inklusive, kein Abo.\nhttps://www.foav.de/websites?utm_source=youtube&utm_medium=shorts&utm_campaign=website-reality-check",
+      "title": "Bis zu 15.000 € für eine Website?",
+      "description": "Website zum Festpreis, Hosting inklusive, kein Abo.\nhttps://www.foav.de/websites?utm_source=youtube&utm_medium=shorts&utm_campaign=website-reality-check",
       "altered_or_synthetic_toggle": true,
       "made_for_kids": false,
       "related_video_note": "keins",
@@ -236,7 +236,7 @@
     },
     "linkedin": {
       "hinweis": "Kein LinkedIn-Profil in Metricool verbunden.",
-      "post_text": "Viele kleine Betriebe schieben ihre Website vor sich her, weil Angebote schnell teuer werden und danach eine Monatsgebühr läuft.\n\nBei uns steht der Preis fest, bevor wir anfangen: ab 399 €, Hosting inklusive, kein Abo.",
+      "post_text": "Viele kleine Betriebe schieben ihre Website vor sich her, weil Angebote schnell teuer werden und danach eine Monatsgebühr läuft.\n\nBei uns steht der Preis fest, bevor wir anfangen. Hosting inklusive, kein Abo.",
       "link_strategy": "Link in den ersten Kommentar: https://www.foav.de/websites?utm_source=linkedin&utm_medium=post&utm_campaign=website-reality-check",
       "disclosure_included": false
     }

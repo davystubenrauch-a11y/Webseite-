@@ -13,7 +13,7 @@ Der erste Brief und der daraus gebaute Film (12,5 s) sind verworfen: Gründer �
 - **MacBook**: freigegebenes Startbild B; Hereingleiten, Zoom und Match-Cut macht Remotion. Kein Higgsfield-Video.
 - **Schnitte auf dem Beat** (100 BPM): 1,8 / 4,2 / 8,4 / 11,4 / 14,7 s statt 1,8 / 4,2 / 8,5 / 11,5 / 14,8 s.
 - **Karte**: „ab 399 €“ groß, „0 € Hosting/Monat“ als zweite Zeile darunter (Safe Zone).
-- **Offen zur Freigabe:** „In 7 Tagen live.“ (foav.de: „erster Entwurf in höchstens 7 Tagen“); kein Hinweis „Beispiel“ im Video (Master-Prompt 7.1), nur in der Caption.
+- **Offen zur Freigabe:** „In 7 Tagen live.“ (foav.de: „erster Entwurf in höchstens 7 Tagen“); kein Hinweis „Beispiel“ im Video und seit 21.12. auch nicht mehr in der Caption (`no-go.md` geht Master-Prompt 7.1 vor); Captions und Titel seit 21.12. ohne Preis.
 
 ## Geprüft
 - 1080×1920, 60 Bilder/s, 1080 Bilder = 18,0 s, yuv420p, −13,9 LUFS, Spitze −2,5 dBFS.

@@ -25,9 +25,7 @@ Keine Rechtsberatung. Bei Sonderfällen kurz prüfen lassen.
 ```
 Bis zu 15.000 € für eine Website? Muss nicht sein.
 
-Bei uns: Festpreis ab 399 €, Hosting inklusive, kein Abo. Der Preis steht fest, bevor wir anfangen.
-
-Im Video: unsere Beispielseite „Villa Scogliera“.
+Bei uns steht der Preis fest, bevor wir anfangen. Hosting inklusive, kein Abo.
 
 Was hat deine Website gekostet? Schreib es in die Kommentare.
 
@@ -41,12 +39,12 @@ Website anfragen: Link im Profil.
 
 ## 4. TikTok
 1. Video hochladen, Titelbild `cover_9x16.png` (sonst Zeitpunkt 0,9 s).
-2. Titel: „Website: bis zu 15.000 € oder ab 399 €?“
+2. Titel: „Bis zu 15.000 € für eine Website?“
 3. Schalter **„KI-generierter Inhalt“ an**. „Inhalte offenlegen“ **an** → **„Deine Marke“**.
 4. Caption:
 
 ```
-Website erstellen lassen ohne Agenturpreis: Festpreis ab 399 €, Hosting inklusive, kein Abo. Im Video unsere Beispielseite. Was hat deine Website gekostet?
+Website erstellen lassen ohne Agenturpreis: Festpreis vorab, Hosting inklusive, kein Abo. Was hat deine Website gekostet?
 
 #webdesign #website #kleinunternehmen #selbstständig #münchen
 ```
