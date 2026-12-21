@@ -1,0 +1,175 @@
+{
+  "id": "2026-12-21_0-3-sekunden",
+  "date": "2026-12-21",
+  "pillar": "Marke / Webseiten",
+  "title": "Film 01 „0,3 Sekunden“",
+  "format": "A (Kinetic-Typo-Statement, ohne Stimme) mit Geräte-Plates und Architektur-Bild",
+  "creative_mode": "EXTERNAL_BRIEF",
+  "brief": "BRIEF_INPUT.md („0,3 Sekunden“, Gründer 21.12.).",
+  "status": "READY_FOR_REVIEW",
+  "block_reasons": [],
+  "abweichungen_vom_brief": [
+    {
+      "brief": "„randlose, cinematische Architektur-Fahrt“",
+      "umgesetzt": "ein Standbild der Villa im Hochformat (Higgsfield-Bild aus dem Titelbild der Beispielseite, ohne Schrift), die Kamera fährt in Remotion hinein; die Pool-Ebene streckt sich etwas schneller (Tiefe)",
+      "grund": "Regel der Gründer: kein Higgsfield-Video ohne freigegebenes Startbild. Das Standbild ist zugleich das Startbild für einen echten 3–5-s-Clip, falls gewünscht."
+    },
+    {
+      "brief": "Stoppuhr in „extrem feiner Monospace-Schrift“",
+      "umgesetzt": "JetBrains Mono Thin, nur für die Ziffern und die Skala. Alle Texte in Geist.",
+      "grund": "config.json sieht eine einzige Schrift (Geist) vor; Geist hat keine Monospace-Variante im Repo. JetBrains Mono ist frei (OFL)."
+    },
+    {
+      "brief": "Farbsystem FOAV Monochrom",
+      "umgesetzt": "wie im Brief (Tokens der Website)",
+      "grund": "config.json nennt noch Studio-Cream und Blau als Akzent; der Brief geht für dieses Video vor."
+    },
+    {
+      "brief": "„Stille verkauft.“ als einziger Text im ganzen Abschnitt 4,2–9,0 s",
+      "umgesetzt": "steht beim MacBook und wieder beim Handy, nicht über der Villa",
+      "grund": "Grau #6E6E73 ist auf dem blauen Himmel nicht lesbar."
+    },
+    {
+      "brief": "„Die Villa-Website läuft in einem schmalen Rahmen weiter“",
+      "umgesetzt": "der Rahmen zeigt die Galerie der Seite (weiter unten als im Handy), etwas langsamer gescrollt",
+      "grund": "Direkt nach dem Seitenanfang kommt Fließtext; der hätte mit der Aussage im Bild konkurriert."
+    },
+    {
+      "brief": "MacBook und iPhone",
+      "umgesetzt": "die beiden am 20.12. freigegebenen Startbilder (B und F) mit eingesetzter Seite",
+      "grund": "Keine neuen Geräte-Bilder nötig, 0 Credits."
+    }
+  ],
+  "open_notes": [
+    "„0,3 Sekunden“: Dafür habe ich keine Quelle gefunden. Die bekannte Studie nennt 0,05 Sekunden (50 Millisekunden) und misst, wie ansprechend eine Seite wirkt, nicht Vertrauen: Lindgaard, Fernandes, Dudek, Brown (2006), „Attention web designers: You have 50 milliseconds to make a good first impression!“, Behaviour & Information Technology 25(2), 115–126. no-go.md: keine erfundenen Zahlen. Die Zahl steht im Film an einer Stelle (CLAIM in src/Reel.tsx) und lässt sich auf 0,05 Sekunden umstellen; Stoppuhr, Zeile und Titelbild ändern sich dann mit.",
+    "Villa Scogliera ist eine erfundene Beispielseite von FOAV. Nach no-go.md steht kein Hinweis „Beispiel“ im Video, auf dem Titelbild oder in der Caption.",
+    "Der Daumen im Handy-Bild bewegt sich beim Scrollen nicht (Standbild).",
+    "Auf dem Handy-Bildschirm steht im Buchungsfeld „mm/dd/yyyy“ (so im Bildschirmfoto der Beispielseite).",
+    "Ton ohne Abhören gebaut: Pegel und Spitzen sind gemessen, der Klang selbst ist nicht gehört. Bitte einmal mit Ton am Handy prüfen.",
+    "Higgsfield: gewerbliche Nutzung der Bilder laut Tarif bitte bestätigen (offen seit 14.11.)."
+  ],
+  "files": {
+    "video_master_9x16": "video_master_9x16.mp4",
+    "cover": "cover_9x16.png",
+    "qa_sheet": "qa_sheet.png",
+    "upload_guide": "UPLOAD_GUIDE.md",
+    "models": [],
+    "broll": [
+      "marketing/film-03-sekunden/public/macbook.jpg (Startbild B, am 20.12. freigegeben)",
+      "marketing/film-03-sekunden/public/hand.jpg (Startbild F, am 20.12. von den Gründern gewählt)",
+      "marketing/film-03-sekunden/public/villa.jpg (Higgsfield 81c2fd8f, 21.12., 1536×2752, aus dem Titelbild der Beispielseite)"
+    ],
+    "screen_recordings": "Bildschirmfotos der FOAV-Beispielseite Villa Scogliera (public/media/ref-villa-desk.webp, ref-villa-mob.webp), per composite.py perspektivisch in die Displays gesetzt",
+    "source": "marketing/film-03-sekunden/ (Remotion: src/Reel.tsx, composite.py, gen_audio.py)"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "duration_s": 13.0,
+    "frames": 780,
+    "debug_safe_zones": false,
+    "szenen_s": {
+      "hook": [0, 2.2],
+      "wahrheit": [2.2, 4.2],
+      "beweis": [4.2, 9.0],
+      "statement": [9.0, 11.2],
+      "signatur": [11.2, 13.0]
+    },
+    "match_cuts_s": [5.8, 7.4]
+  },
+  "palette_used": {
+    "dark": "#0A0B0E",
+    "graphite": "#141416",
+    "light": "#FAFAFA",
+    "surface": "#F3F3F5",
+    "muted": "#6E6E73",
+    "text_on_dark": "#F4F5F7",
+    "accent": null,
+    "hinweis": "FOAV Monochrom laut Brief",
+    "wrapper_used": false
+  },
+  "font": "Geist (Texte), JetBrains Mono Thin (nur Stoppuhr und Skala)",
+  "logo": "Icon + foav klein",
+  "object_realism_verified": true,
+  "objects": [
+    { "objekt": "MacBook Pro", "quelle": "Higgsfield-Plate (Startbild B), Bildschirm per Homographie eingesetzt, Glasspiegelung der Plate erhalten" },
+    { "objekt": "iPhone in der Hand", "quelle": "Higgsfield-Plate (Startbild F), gleiches Verfahren; Finger und Notch liegen vor dem Bildschirm" },
+    { "objekt": "Villa (randlos)", "quelle": "Higgsfield-Bild aus dem Titelbild der Beispielseite, mit der Seite verglichen (gleiches Haus, gleiche Kamera, ohne Schrift)" },
+    { "objekt": "Stoppuhr, Skala, Rahmen, Logo", "quelle": "UI-Ebene in Remotion" }
+  ],
+  "audio": {
+    "has_voiceover": false,
+    "voiceover_phonetic_verified": null,
+    "lufs": -14.0,
+    "true_peak_db": -1.2,
+    "music_mode": "EINGEBRANNT_EIGENE_MUSIK",
+    "music_source": "selbst synthetisiert (marketing/film-03-sekunden/gen_audio.py)",
+    "commercial_license_verified": true,
+    "cues_s": {
+      "tick": 0.23,
+      "harter_stopp": 0.53,
+      "sub_bass": 2.2,
+      "wisch": 4.2,
+      "puls": [4.2, 5.0, 5.8, 6.6, 7.4, 8.2],
+      "schlag": 9.0,
+      "abbruch_und_tiefer_ton": 11.2
+    }
+  },
+  "compliance": {
+    "werbekennzeichnung": "nicht_erforderlich_eigenwerbung",
+    "werbekennzeichnung_grund": "FOAV zeigt auf dem eigenen Profil die eigene Beispielseite, kein Kundenprojekt. Kein Preis, kein Aufruf.",
+    "paid_partnership_toggle": false,
+    "ki_kennzeichnung": "relevant_kennzeichnen",
+    "ki_kennzeichnung_grund": "MacBook, Hand mit iPhone und das Villa-Bild sind fotorealistische Higgsfield-Bilder. Keine KI-Stimme.",
+    "ki_kennzeichnung_umsetzung": "Nur über die Schalter der Plattformen (Regel der Gründer: kein KI-Hinweis im Video, auf dem Titelbild oder in der Caption).",
+    "ai_components": { "voice": false, "higgsfield_broll": true, "render": true, "ad_video": false, "motion_graphics_only": false },
+    "in_video_label": null,
+    "caption_disclosure_line": null,
+    "rights_verified": true,
+    "rights_note": "Keine fremden Marken sichtbar (Geräte ohne Logo). Beispielseite und Musik selbst erstellt. JetBrains Mono: SIL Open Font License.",
+    "legal_note": "Keine Rechtsberatung. „0,3 Sekunden“ ist eine Tatsachenbehauptung ohne Quelle (siehe open_notes)."
+  },
+  "tracking": {
+    "utm_links": {
+      "instagram": "https://www.foav.de/websites?utm_source=instagram&utm_medium=reel&utm_campaign=film-0-3-sekunden",
+      "tiktok": "https://www.foav.de/websites?utm_source=tiktok&utm_medium=video&utm_campaign=film-0-3-sekunden"
+    }
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "Der erste Eindruck entsteht, bevor jemand ein Wort gelesen hat.\n\nWie schnell klickst du eine Website wieder weg?",
+      "alt_text": "Auf dunklem Grund läuft eine Stoppuhr von 0,00 auf 0,30 Sekunden und bleibt stehen. Text: „0,3 Sekunden. So schnell entscheidet jemand, ob dein Unternehmen vertrauenswürdig wirkt.“ Dann ein MacBook mit der Website einer Ferienvilla, die Kamera fährt in den Bildschirm zur Villa mit Pool und zurück in ein Handy in der Hand. Text: „Dein Produkt ist stark. Dein Auftritt sollte es auch sein.“ Am Ende das Logo foav und foav.de.",
+      "hashtags": ["#webdesign", "#markenauftritt", "#ersteindruck", "#münchen", "#selbstständig"],
+      "location_tag": "München",
+      "cover_file": "cover_9x16.png",
+      "show_in_grid": true,
+      "trial_reel_alt_hook": null,
+      "ai_info_toggle": true,
+      "paid_partnership_toggle": false,
+      "comment_keyword": null,
+      "pinned_first_comment": null,
+      "suggested_slot_cet": "Di 29.12.2026, 18:13"
+    },
+    "tiktok": {
+      "title": "Der erste Eindruck deiner Website",
+      "caption": "Der erste Eindruck entsteht, bevor jemand ein Wort gelesen hat. Wie schnell klickst du eine Website wieder weg?",
+      "hashtags": ["#webdesign", "#ersteindruck", "#website", "#selbstständig", "#münchen"],
+      "aigc_toggle": true,
+      "commercial_content_toggle": true,
+      "commercial_content_own_brand": true,
+      "cover_timestamp_or_file": "cover_9x16.png (sonst Zeitpunkt 1,6 s)",
+      "comment_question": "Wie schnell klickst du eine Website wieder weg?",
+      "suggested_slot_cet": "Di 29.12.2026, 18:13"
+    },
+    "youtube_shorts": { "hinweis": "Kein YouTube-Kanal in Metricool verbunden." },
+    "linkedin": { "hinweis": "Kein LinkedIn-Profil in Metricool verbunden." }
+  },
+  "review": {
+    "gate": "REVIEW_GATE: nicht geplant, nicht gepostet. Wartet auf Freigabe der Gründer.",
+    "approved_by": null,
+    "approved_at": null
+  }
+}

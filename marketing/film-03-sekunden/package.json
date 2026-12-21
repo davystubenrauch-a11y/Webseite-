@@ -1,0 +1,17 @@
+{
+  "name": "foav-film-03-sekunden",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Film03Sekunden out/master_raw.mp4 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@types/react": "^18.3.12",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^5.6.3"
+  }
+}
