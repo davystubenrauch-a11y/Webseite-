@@ -274,3 +274,9 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - **Kein „foav.de“ oben rechts** im Stakkato (Gründer 21.12.). Bei neuen Videos nachfragen, ob das Watermark überall wegfällt.
 - **Website im Video zeigen:** Die Beispielseite Villa Scogliera fiel durch („Seite nicht klar, super schlechte Auflösung, man sieht, dass die Fotos KI sind“). Nie einen alten, kleinen Screenshot hochziehen. Echte Kunden-Website nehmen (SPIRULI) und sie **Bild für Bild im Browser aufnehmen**: `marketing/foav-video/scripts/capture-site.mjs` (Playwright, 1,5-fache Auflösung, `page.clock` hält die Zeit der Seite an und stellt sie je Film-Frame um 1/60 s weiter; CSS-Animationen über `document.getAnimations()` pausieren und von Hand weiterstellen). So laufen Scroll-Animationen und klebende Abschnitte der Seite echt im Film. Ein Ganzseiten-Screenshot kann das nicht.
 - SPIRULI: Die Zutaten-Bilder weiter unten (fliegende Früchte) sehen nach KI aus, dort nicht anhalten. Der Film bleibt im oberen Teil (Start, Getränk, „Alles drin“ 0/5 → 5/5).
+
+## 21.12. Bildschirmfilm: Website auf einem Laptop statt im Vollbild
+
+- Gründer zur zweiten Fassung (SPIRULI im Vollbild, Querformat): „soll nicht Vollbildschirm die Website zeigen, sondern auf einem MacBook“. Der Plan aus dem Paket (Film läuft im Vollbild auf einem Laptop und wird abgefilmt) war ihnen beim Ansehen nicht klar: Sie beurteilen jede Vorschau als fertiges Video.
+- Regel: Eine Website im Video immer in einem Gerät zeigen (Laptop oder Handy), nie nackt im Vollbild. Videos für die Gründer immer gleich im Hochformat 1080×1920 bauen.
+- Umsetzung: Baustein `LaptopMock` in `marketing/foav-video/src/components/` (CSS, Markenfarben, ohne Logo; Deckel frontal = Website bleibt scharf, Handauflage mit Tastatur im Raum gekippt, Deckel klappt auf). Kein KI-Bild für das Gerät (Higgsfield-Regel: nie für Displays).

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Composition, Folder, Still} from 'remotion';
 import {Cover} from './components/Cover';
-import {CANVAS, SCREENFILM} from './tokens/foav-motion-tokens';
+import {CANVAS} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -70,8 +70,8 @@ export const RemotionRoot: React.FC = () => {
           component={BildschirmFilm}
           durationInFrames={BILDSCHIRMFILM_FRAMES}
           fps={CANVAS.fps}
-          width={SCREENFILM.width}
-          height={SCREENFILM.height}
+          width={CANVAS.width}
+          height={CANVAS.height}
           defaultProps={{}}
           calculateMetadata={calculateBildschirmFilmMetadata}
         />
