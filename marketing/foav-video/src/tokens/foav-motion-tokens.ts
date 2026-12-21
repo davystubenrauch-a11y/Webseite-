@@ -386,3 +386,156 @@ export const FILMED = {
   /** Titelbild: dieses Bild des Films (Startansicht der Seite, ohne den Preis-Knopf des Kunden), die Textzeile sitzt in der Titelzone. */
   coverFrame: 150,
 } as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * Motion-Film "FoavMotionFilm" (21.12.): Querformat 1920×1200,
+ * läuft später im Vollbild auf einem Laptop und wird abgefilmt.
+ * Zeiten wörtlich aus dem Auftrag der Gründer. Takt: 90 BPM,
+ * ein Schlag = 40 Frames, jeder Szenenwechsel liegt auf einem Schlag.
+ * ───────────────────────────────────────────────────────────── */
+
+/** Handy mit Tiefe (Phone3D). Maße in px bei DEVICE.width, Bildschirminhalt in logischen px. */
+export const PHONE3D = {
+  width: 400,
+  /** Der Inhalt wird in dieser Größe gebaut (wie ein echtes Handy) und in den Bildschirm skaliert. */
+  logical: {width: 390, height: 844},
+  /** Dicke des Gehäuses und Zahl der Schichten, aus denen die runden Ecken der Kante bestehen. */
+  depth: 22,
+  layers: 8,
+  /** Helle Linie an der Kante, Schimmer auf dem Glas. */
+  rim: 0.28,
+  sheen: 0.06,
+  /** Schatten: unscharfe dunkle Ellipse unter dem Gerät. Anteile der Gerätebreite. */
+  shadow: {width: 0.9, height: 0.12, gap: 0.045, blur: 34, light: 0.26, dark: 0.55},
+} as const;
+
+/** Motion-Film: Format, Takt und alle Zeiten (Frames). */
+export const MOTIONFILM = {
+  width: 1920,
+  height: 1200,
+  frames: 1200,
+  /** Sicherheitsabstand rundum (TYPE_SAFE gilt im Querformat nicht). */
+  margin: 96,
+  /** 90 BPM bei 60 fps. */
+  beat: 40,
+  /** Wörter kommen einzeln: Unschärfe → scharf, Deckkraft 0 → 1, Abstand zwischen den Wörtern. */
+  word: {arrive: 5, blur: 14, stagger: 6},
+  /** Langsamer Drift jeder Einstellung (kein Bild steht still). */
+  drift: 0.03,
+  type: {
+    /** Große Zeile in der Bildmitte. */
+    line: {fontSize: 132, lineHeight: 1.04, letterSpacing: '-0.035em', fontWeight: 600},
+    /** Kleine Zeile über der großen (erste Hälfte der Frage). */
+    above: {scale: 0.46, lift: 118, opacity: 0.62},
+    wordGap: 0.26, // em
+  },
+  t: {
+    /** Teil 1, dunkel. */
+    empty: 20,
+    guest: 20,
+    searches: 60,
+    openingOut: 92,
+    phoneIn: 100,
+    zoomIn: 160,
+    scrim: {from: 150, to: 172},
+    listStart: 160,
+    listStep: 24,
+    tiltAway: 280,
+    question: 320,
+    stack: {from: 362, to: 380},
+    question2: 380,
+    questionOut: 430,
+    logoDark: 440,
+    wordDark: 452,
+    /** Teil 2, hell: harter Schnitt. */
+    cut: 480,
+    typing: 500,
+    typingPerChar: 3,
+    button: 596,
+    hours: 606,
+    flight: 640,
+    flightDown: 680,
+    sink: 720,
+    sinkDone: 772,
+    card: 762,
+    cardZoom: 776,
+    mark: 840,
+    flip: 900,
+    flipMid: 930,
+    flipDone: 960,
+    stars: 970,
+    starStep: 20,
+    cards: 944,
+    cardStep: 15,
+    cardTravel: 82,
+    leave: 1100,
+    end: 1130,
+    wordEnd: 1142,
+    servicesEnd: 1152,
+    servicesStagger: 4,
+  },
+  /** Teil 1: Handy steigt auf, Kamera fährt in den Bildschirm, Handy kippt weg. */
+  rise: {fromY: 0.7, toY: 0.08, fromRotateX: 28, toRotateX: 10, driftRotateY: -6},
+  zoom: {scale: 1.9, focusLogicalY: 500, atY: 0.47},
+  away: {rotateY: 25, blur: 12, shiftX: 140},
+  /** Diagnose-Liste im Bildschirm. */
+  list: {rowHeight: 58, gap: 8, bottom: 664, side: 18, radius: 14, scrim: 0.56, fromY: 36},
+  /** Teil 2. */
+  arrive: {scale: 0.7, rotateX: 8, rotateY: -14},
+  flight: {rotateX: 74, cameraScale: 3.3, glide: 150, rotateZ: -5, shift: 0.5, atY: 0.56, tiltBlur: 10, tiltBand: 0.34},
+  sink: {y: 0.4, rotateX: 22, rotateXTo: 17},
+  infoCard: {width: 312, radius: 20, behind: -8, slot: 14, cameraScale: 2.2, atY: 0.47, titleHeight: 66, rowHeight: 58, padX: 22, shadow: 0.1, retract: 20},
+  review: {scale: 1.55, y: 0.165, rotateXDrift: -3},
+  leaveY: 1.25,
+  /** Vorbeifliegende Karten auf zwei Tiefenebenen. */
+  cards: {
+    width: 300,
+    photoAspect: 1.18,
+    radius: 20,
+    back: {z: -300, x: 0.19, blur: 0},
+    front: {z: 120, x: 0.115, blur: 8},
+    fromY: 1.32,
+    toY: -0.42,
+    tilt: 5,
+  },
+  /** Logo: Ring mit Punkt (Maße wie das echte FOAV-Zeichen, viewBox 64) plus "foav". */
+  logo: {
+    size: 150,
+    viewBox: 64,
+    ring: 19,
+    stroke: 7.5,
+    dot: 6,
+    wordSize: 1.06, // × size
+    wordWeight: 600,
+    wordSpacing: '-0.045em',
+    gap: 0.11, // × size
+    /** Versatz-Flackern: alle 2 Frames ein Schritt (Versatz in px, Deckkraft). */
+    flickerStep: 2,
+    flicker: [
+      {x: -14, opacity: 0.45},
+      {x: 10, opacity: 1},
+      {x: -6, opacity: 0.55},
+      {x: 3, opacity: 1},
+    ],
+    blur: 12,
+    servicesGap: 44,
+  },
+  labelText: 'Beispiel',
+} as const;
+
+/** Maße der drei Handy-Bildschirme (logische px, Bildschirm 390×844). */
+export const SCREENS = {
+  top: 58, // unter der Kamera-Insel
+  side: 24,
+  old: {fontSize: 9, lineHeight: 1.14, navSize: 8, titleSize: 13, bannerTop: 318, bannerFont: 8.6, photo: {width: 132, height: 96}},
+  fresh: {
+    photoHeight: 440,
+    eyebrow: 14,
+    headline: {fontSize: 43, lineHeight: 1.08, letterSpacing: '-0.035em', fontWeight: 600},
+    /** Mitte der Überschrift: Drehpunkt für den Flug über das Handy. */
+    headlineCenter: 536,
+    button: {height: 54, padX: 28, fontSize: 16, fontWeight: 600},
+    hours: 15,
+  },
+  review: {titleTop: 150, title: 33, star: 54, starGap: 9, stroke: 1.7, starsTop: 236, scaleFrom: 0.72},
+} as const;

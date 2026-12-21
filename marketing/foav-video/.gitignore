@@ -11,3 +11,6 @@ refs/*.mp4
 
 # Aufnahme der Website für den Bildschirmfilm (über tausend Bilder): mit `npm run capture` neu erzeugen.
 public/screens/spiruli/
+
+# Rohdateien aus Higgsfield (Kopien liegen umbenannt in public/photos und public/plates).
+eingang/

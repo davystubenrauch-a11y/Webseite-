@@ -289,3 +289,10 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - KI-Foto nie stark vergrößern: Die Tastenbeschriftung ist Buchstabensalat (bei Scale 1,3 nicht zu erkennen).
 - Hook: Wenn die Frage lautet „Was wäre, wenn deine Website so aussähe?“, muss die Website nach einer Sekunde zu sehen sein, nicht erst nach fünf. Zusätzliche Textzeilen auf dem kleinen Bildschirm gestrichen (zwei Fragen gleichzeitig, zu klein zum Lesen).
 - Bei „Script“ meinen die Gründer die Prompts aus ihrem Paket: Hook-Zeile aus dem Prompt wörtlich nehmen, Ablauf einhalten, Abweichungen nennen.
+
+## 21.12. Motion-Film mit Handy in 3D (Remotion) und Higgsfield-Material einsortieren
+
+- Dateien, die die Gründer „im Ordner eingang/“ nennen, liegen auf ihrem Rechner, nicht in der Cloud-Sitzung. Tragen die Namen eine Higgsfield-ID, lassen sie sich direkt aus dem Konto laden: `show_generations` listet ID, Adresse und Dateiname; `find_assets_by_id` braucht 12 Zeichen, 8 reichen nicht.
+- 24/25 → 60 Bilder pro Sekunde: `minterpolate` (mci, aobmc, bidir) gibt saubere Zwischenbilder, verliert aber die letzten Bilder. Vorher `tpad=stop_mode=clone` und mit `-frames:v` auf die genaue Länge schneiden (`npm run fps60`). Rund 2 Minuten je 5 s bei 1080×1920.
+- Handy in CSS-3D: Dicke aus vier Seitenflächen plus gestapelten Ebenen für die runden Ecken. `scale` mit drei Werten. `backdrop-filter` taugt nicht für Tiefenunschärfe (Spiegelungen am Rand).
+- Übergänge prüft man ohne Video mit dichten kleinen Standbildern (`--scale=0.25`, alle 8 bis 12 Frames): So fiel der Fehler im Flug auf, der in den Einzelbildern der Abnahme nicht zu sehen war.

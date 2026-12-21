@@ -1,13 +1,15 @@
 import React from 'react';
 import {Composition, Folder, Still} from 'remotion';
 import {Cover} from './components/Cover';
-import {CANVAS, FILMED, SCREENFILM} from './tokens/foav-motion-tokens';
+import {CANVAS, FILMED, MOTIONFILM, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
 import {GefilmterBildschirm, GefilmterBildschirmCover} from './videos/GefilmterBildschirm';
 import {STAKKATO_FRAMES, Stakkato, calculateStakkatoMetadata} from './videos/Stakkato';
 import type {HookVariant} from './videos/Stakkato';
+import {FoavMotionFilm} from './videos/FoavMotionFilm';
+import {BAUSTEINE_FRAMES, Bausteine} from './videos/motionfilm/Bausteine';
 
 const BILDSCHIRMFILM_FRAMES = BILDSCHIRMFILM_T.end;
 
@@ -94,6 +96,17 @@ export const RemotionRoot: React.FC = () => {
           width={CANVAS.width}
           height={CANVAS.height}
           defaultProps={{hookVariant: 'neugier' as const}}
+        />
+      </Folder>
+      <Folder name="Motion-Film">
+        <Composition id="FoavMotionFilm" component={FoavMotionFilm} durationInFrames={MOTIONFILM.frames} fps={CANVAS.fps} width={MOTIONFILM.width} height={MOTIONFILM.height} />
+        <Composition
+          id="FoavMotionFilm-Bausteine"
+          component={Bausteine}
+          durationInFrames={BAUSTEINE_FRAMES}
+          fps={CANVAS.fps}
+          width={MOTIONFILM.width}
+          height={MOTIONFILM.height}
         />
       </Folder>
     </>

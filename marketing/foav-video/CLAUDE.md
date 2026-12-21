@@ -81,6 +81,7 @@ Regel daraus: Der Takt des Referenzvideos bleibt (ein Wort pro Bild, immer schne
 | Gleicher Ort. | noch nicht gebaut | Es fehlt das Material aus `prompts/5-gleicher-ort-material.md` (Foto des Ortes, Vorher/Nachher als Bildschirmaufnahme oder Hochformat-Fotos, drei Mängel und drei Lösungen von den Gründern). Das Wohnungs-Paar von foav.de ist mit 1280×716 zu klein für Vollbild im Hochformat. |
 | Gefilmter Bildschirm (3c, Serie „Was wäre, wenn“) | `GefilmterBildschirm-Neugier` (+ `-Cover`), 1080×1920, 1170 Frames (19,5 s) | **vierte Fassung des Laptop-Videos (21.12.)**: Foto eines echten Laptops statt Dreh (`public/plates/laptop-front.jpg`, Higgsfield Nano Banana 3 in 4K, von den Gründern gewählt), der Bildschirmfilm sitzt scharf auf der Anzeige. Textfeld „Was wäre, wenn deine Website so aussähe?“ ab Bild 0, Bildschirm geht bei Frame 60 an, eine langsame Kamerafahrt, Schluss: Bild dunkelt ab, „FOAV“ steht an der Stelle der Frage. Der gezeichnete Laptop (`LaptopMock`) wurde abgelehnt („kein komischer 3D-gerenderter Laptop, premium wie Apple-Werbung“) und ist gelöscht. Stumm; stumme Vorschau gezeigt, wartet auf OK. Es fehlen `public/audio/gefilmter-bildschirm/music.wav` und ein Raumton. Nur der Hook „neugier“ passt zur gezeigten Seite („these“ nennt eine Bäckerei, „ehrlich“ sagt, niemand habe die Seite bestellt). |
 | Anatomie | noch nicht gebaut | braucht echtes Kundenmaterial (`prompts/2-anatomie-material.md`). |
+| Motion-Film (Auftrag 21.12. nachmittags) | `FoavMotionFilm` (1920×1200, 1200 Frames), `FoavMotionFilm-Bausteine` (4 Frames: die drei Bildschirme und das Handy von der Seite) | Querformat, läuft später im Vollbild auf einem Laptop und wird abgefilmt. Vorbild für Aufbau und Tempo: `refs/ref2-gefilmter-bildschirm.mp4` (der Film auf dem Laptop). Teil 1 dunkel (0–480): „Dein Gast sucht dich.“, Handy mit der alten Seite, Diagnose-Liste, Frage „Was wäre, wenn / der erste Blick stimmt?“, Logo. Harter Schnitt. Teil 2 hell (480–1200): neue Seite tippt sich, Flug flach über das Handy, Karte aus der Oberkante („Reserviert · 1 Tipp“), Drehung über die Kante, Bewertungs-Bildschirm mit fünf Sternen, vorbeifliegende Karten, Schluss mit Logo und Leistungen. Erfundenes „Café Morgenduft“, unten links durchgehend „Beispiel“. Standbilder aller Abnahme-Schritte gezeigt, **wartet auf OK; erst danach rendern** nach `out/final/FoavMotionFilm.mp4`, auf Wunsch danach Hochformat 1080×1920. Stumm (90 BPM, ein Schlag = 40 Frames, Szenenwechsel liegen auf Schlägen). |
 
 Stimme für alle Videos: die geklonte Hausstimme „FOAV Sprecher“ (Higgsfield, siehe Lernbuch im Hauptprojekt). Vor jeder Erzeugung Modell, Dauer und Kosten nennen und auf OK warten. Im Sprechtext „Forf“ schreiben, wenn FOAV gesprochen wird.
 
@@ -89,10 +90,11 @@ Stimme für alle Videos: die geklonte Hausstimme „FOAV Sprecher“ (Higgsfield
 | Wo | Was |
 | --- | --- |
 | `src/tokens/foav-motion-tokens.ts` | Farben, Safe-Zones, Easing, Springs, Dauern. Der untere Block „Ergänzt beim Setup“ hält die Werte der Bausteine. |
-| `src/components/` | SafeGuides, Grain, Stage, LineReveal, WordBeat, DeviceMock (Handy), Label, Watermark, Wordmark, Cover, `font.ts` |
+| `src/components/` | SafeGuides, Grain, Stage, LineReveal, WordBeat, DeviceMock (Handy), Phone3D (Handy mit Dicke, Inhalt als React-Kind), Label, Watermark, Wordmark, Cover, `font.ts` |
 | `src/videos/` | eine Datei pro Video |
 | `src/Root.tsx` | alle Kompositionen. Titelbilder heißen `<Id>-Cover`. |
 | `public/` | `fonts/` (Hausschrift Geist), `screens/`, `photos/`, `plates/`, `footage/`, `audio/` |
+| `src/videos/motionfilm/` | Bausteine des Motion-Films: `screens.tsx` (AlteSeite, NeueSeite, BewertungsScreen), `parts.tsx` (Wörter, Logo, Diagnose-Liste, Info-Karte, fliegende Karten), `Bausteine.tsx` |
 | `captions/` | `<Id>.md` je Video |
 | `out/` | Standbilder und Render (nicht im Repository) |
 | `refs/` | `NOTES.md` zu den drei Referenzvideos. Die Videos selbst liegen nicht im Repository. |
@@ -106,6 +108,7 @@ Skripte:
 - `npm run cover -- <Id>` rendert das Titelbild nach `out/final/<Id>-cover.png`.
 - `npm run final -- <Id>` rendert nach `out/final/<Id>.mp4`. Erst nach OK der Gründer. `--range=0-119` rendert einen Ausschnitt zum Testen.
 - `python3 scripts/sheet.py out/stills/<Id> out/stills/<Id>-sheet.jpg` baut einen Kontaktbogen.
+- `npm run fps60 -- public/plates/<name>.mp4` rechnet ein Video auf 60 Bilder pro Sekunde um und legt `<name>-60.mp4` daneben (Zwischenbilder aus der Bewegung berechnet, Länge bleibt gleich, überschreibt nichts).
 
 Hinweise:
 
@@ -121,3 +124,31 @@ Hinweise:
 - Bildschirmfilm: Im Halt auf dem Getränk steht klein der Knopf „Jetzt kaufen · ab 35,40 €“ (Preis des Kunden, kein FOAV-Preis). SPIRULI ist noch nicht veröffentlicht: vor dem Posten das OK des Kunden einholen.
 - In der Claude-Cloud-Sitzung kann Remotion seinen eigenen Browser nicht laden. `remotion.config.ts` und `scripts/lib.mjs` nehmen dort den vorhandenen Browser; auf dem eigenen Rechner lädt Remotion ihn selbst.
 - `Grain` und `SafeGuides` lesen `grain` und `showGuides` auch aus den Input-Props. So wirken `--guides` und der Loop-Check bei jeder Komposition, ohne dass jedes Video die Props durchreichen muss.
+
+## Material aus Higgsfield (21.12., von den Gründern erstellt)
+
+Die Gründer haben am 21.12. selbst Bilder und Clips in Higgsfield erzeugt und erlaubt, sie zu nutzen. Der Ordner `eingang/` (Rohdateien mit ID im Namen, nicht im Repository) lag in der Cloud-Sitzung nicht vor; die Dateien wurden anhand der ID direkt aus dem Higgsfield-Konto geladen.
+
+| ID-Anfang | Datei | Was |
+| --- | --- | --- |
+| 8ce13eea | `public/photos/wohnung-vorher.png` | leere Altbauwohnung, 1530×2720 |
+| 2a9f9333 | `public/photos/wohnung-nachher.png` | dieselbe Wohnung eingerichtet, 1536×2720 |
+| e312465a | `public/plates/wohnung-verwandlung.mp4` | leer → eingerichtet, 24 fps, 6,04 s |
+| dd7a5569 | `public/photos/cafe-vorher.png` | altes Café, 1530×2720 |
+| f5763e9a | `public/photos/cafe-nachher.png` | dasselbe Café neu, 1536×2720 (Foto der NeueSeite im Motion-Film) |
+| f3b27219 | `public/plates/cafe-verwandlung.mp4` | alt → neu, 24 fps, 5,04 s |
+| ccbac898 | `public/photos/handyfoto.png` | Croissant und Cappuccino als Handyfoto, 1536×2720 |
+| 1cf171b3 | `public/plates/foto-lebt.mp4` | das Handyfoto bewegt sich (Dampf), 25 fps, 5,2 s |
+| 3cb14412 | `public/plates/foto-fahrt.mp4` | Kamerafahrt auf das Croissant, 24 fps, 5,04 s |
+| 054cd129 | `public/plates/foto-makro.mp4` | Makro Croissant, 25 fps, 5,2 s |
+| 4618cdf8 | `public/plates/foto-milch.mp4` | Milch läuft in den Espresso, 25 fps, 6,16 s |
+
+Alle Videos 1080×1920, ohne Ton. Neben jedem liegt die Fassung `-60.mp4` (60 fps, H.264, yuv420p). Die zwei Verwandlungen sind im Original HEVC 10 Bit; die 60er-Fassungen laufen in jedem Browser. Alles KI-Material: gekennzeichnet wird über die Schalter der Plattformen, Essen nie als das echte Essen eines Kunden ausgeben.
+
+## Hinweise zum Motion-Film
+
+- Phone3D: Das Eltern-Element trägt `perspective`; Scale steht mit drei Werten (`scale: s s s`), sonst wächst die Tiefe nicht mit und ein gekipptes Gerät wirkt flacher. Mit Unschärfe oder Deckkraft wird das Gerät flach gerechnet (die Kante entfällt).
+- Kamera ist eine 2D-Fahrt über das fertige Bild (`cameraStyle`: Punkt `focus` landet bei `at`, alles wächst um `scale`). Handy-Drehung und Kamera sind getrennt.
+- Kein `backdrop-filter` für Unschärfe-Verläufe: Chrome spiegelt dabei Bildteile von außerhalb des Streifens herein (dunkle Flecken am Rand). Stattdessen eine unscharfe Kopie der Szene unter einer Maske.
+- Abweichung vom Auftrag, den Gründern gesagt: `CameraMotionBlur` (wie im Auftrag und im Token `CAMERA.blur`) statt `HtmlInCanvasMotionBlur`, das der Remotion-Skill empfiehlt (braucht eine Chrome-Funktion, die im Cloud-Browser nicht sicher da ist). Die Frage steht gestapelt (erste Hälfte klein oben, zweite groß darunter), damit der ganze Satz lesbar bleibt. Die Drehung über die Kante läuft in eine Richtung weiter (0° → 90°, dann von −90° → 0°).
+- Fotos der vorbeifliegenden Karten: FOAV-eigene Beispielbilder (Website SPIRULI, Renderings, NFC-Platte „Morgenduft“) und das Higgsfield-Material der Gründer. Keine echten Kundenfotos außer der SPIRULI-Seite: vor dem Posten das OK des Kunden einholen.
