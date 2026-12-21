@@ -172,8 +172,8 @@ export const FoavHandyfoto: React.FC<HandyfotoProps> = ({hookVariant, audio}) =>
   return (
     <AbsoluteFill style={{backgroundColor: COLOR.obsidian}}>
       {/* Farblicht hinter dem Abzug: das Foto selbst, stark weichgezeichnet. Bei Frame 0 und 839 gleich stark. */}
-      <AbsoluteFill style={{opacity: k * 0.8, maskImage: H.halo, WebkitMaskImage: H.halo}}>
-        <Img src={staticFile('photos/glow/foto.png')} style={{...fill, scale: 1.5, filter: 'blur(70px) saturate(1.9) brightness(0.75)'}} />
+      <AbsoluteFill style={{opacity: k * 0.5, maskImage: H.halo, WebkitMaskImage: H.halo}}>
+        <Img src={staticFile('photos/glow/weich/foto.jpg')} style={{...fill, scale: 1.5}} />
       </AbsoluteFill>
       <Rahmen />
       <Milch />

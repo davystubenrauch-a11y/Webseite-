@@ -541,8 +541,7 @@ export const SCREENS = {
 
 /* Effekte der Raum-Videos und des Handyfoto-Videos. Die Farbe kommt immer aus eigenen, weichgezeichneten Fotos. */
 export const EFFEKT = {
-  glow: {blur: 60, saturate: 1.9, lift: 1.35},
-  leak: {frames: 34, angle: 112, saturate: 1.5, lift: 1.25},
+  leak: {frames: 34, angle: 112},
   dust: {count: 46, size: 30},
   flash: 20,
   headline: {top: 326, width: 850, max: 128},

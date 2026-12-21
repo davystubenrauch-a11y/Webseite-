@@ -5,7 +5,7 @@ import type {GlowName} from '../film2/basis';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-/** Farblicht im Hochformat: ein stark weichgezeichnetes eigenes Foto, das langsam wandert. `x`, `y`, `size` in Prozent. */
+/** Farblicht im Hochformat: ein stark weichgezeichnetes eigenes Foto (vorab berechnet, photos/glow/weich), das langsam wandert. `x`, `y`, `size` in Prozent. */
 export const Farblicht: React.FC<{readonly name: GlowName; readonly opacity: number; readonly x?: number; readonly y?: number; readonly size?: number; readonly blend?: 'normal' | 'screen'}> = ({
   name,
   opacity,
@@ -18,19 +18,17 @@ export const Farblicht: React.FC<{readonly name: GlowName; readonly opacity: num
   if (opacity <= 0.002) {
     return null;
   }
-  const G = EFFEKT.glow;
   const mask = `radial-gradient(ellipse ${size}% ${size * 0.72}% at ${x + Math.sin(frame / 60) * 6}% ${y + Math.cos(frame / 71) * 4}%, black 0%, rgba(0,0,0,0.6) 42%, transparent 100%)`;
   return (
     <AbsoluteFill style={{opacity, mixBlendMode: blend, maskImage: mask, WebkitMaskImage: mask}}>
       <Img
-        src={staticFile(`photos/glow/${name}.png`)}
+        src={staticFile(`photos/glow/weich/${name}.jpg`)}
         style={{
           position: 'absolute',
           left: '-30%',
           top: '-20%',
           width: '160%',
           height: '140%',
-          filter: `blur(${G.blur}px) saturate(${G.saturate}) brightness(${G.lift})`,
           transform: `rotate(${Math.sin(frame / 90) * 14}deg)`,
         }}
       />
@@ -50,7 +48,7 @@ export const Lichtleck: React.FC<{readonly name: GlowName; readonly start: numbe
   const mask = `linear-gradient(${L.angle}deg, transparent ${at * 150 - 60}%, black ${at * 150 - 28}%, transparent ${at * 150 + 6}%)`;
   return (
     <AbsoluteFill style={{mixBlendMode: 'screen', opacity: Math.sin(Math.PI * Math.min(1, p * 1.05)) * strength, maskImage: mask, WebkitMaskImage: mask}}>
-      <Img src={staticFile(`photos/glow/${name}.png`)} style={{width: '100%', height: '100%', filter: `blur(40px) saturate(${L.saturate}) brightness(${L.lift})`}} />
+      <Img src={staticFile(`photos/glow/weich/${name}-leck.jpg`)} style={{width: '100%', height: '100%'}} />
     </AbsoluteFill>
   );
 };
