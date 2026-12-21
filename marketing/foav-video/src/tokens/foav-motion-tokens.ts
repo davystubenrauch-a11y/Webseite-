@@ -210,6 +210,9 @@ export const BEAT = {
   lineHeight: 0.98,
   /** Schutz vor Flackern: kein Wort kürzer als 12 Frames. */
   minFrames: 12,
+  /** Kleine Zeile über dem Wort (gestapelter Satz, wie im Referenzvideo): Schriftgröße und Abstand in px. */
+  aboveFontSize: 84,
+  aboveGap: 10,
 } as const;
 
 /** Watermark "foav.de". */
@@ -281,7 +284,7 @@ export const STAKKATO = {
    * Alle Wörter sitzen so viele Pixel über der Mitte von TYPE_SAFE. Grund: Das große "flyer." und
    * "erster eindruck" reichen sonst unten rechts in den Bereich der TikTok-Knöpfe (x 780–960, ab y 840).
    */
-  lift: 72,
+  lift: 92,
   /** Leere Stage zwischen Abgang und Loop (Frame 580–600). */
   emptyFrames: 20,
   volume: {riserFrom: 0.35, riserTo: 1, hit: 1, tick: 0.5, voice: 1},
@@ -328,8 +331,6 @@ export const SCREENFILM = {
   deviceCenterX: 1610,
   /** Während des Schrumpfens fährt die Seite zurück zum Anfang. */
   rewindFrames: 72,
-  /** Bewegungsunschärfe beim Scrollen: Weichzeichner in px je px Weg pro Frame (≈ 180° Verschluss). */
-  blurPerPx: 0.25,
   deviceWidth: 330,
   deviceRise: 90, // px, von unten
   musicVolume: 0.8,

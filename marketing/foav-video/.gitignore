@@ -8,3 +8,6 @@ out
 
 # Referenzvideos fremder Kanäle: nur zum Studieren, nicht ins Repository (refs/NOTES.md bleibt).
 refs/*.mp4
+
+# Aufnahme der Website für den Bildschirmfilm (über tausend Bilder): mit `npm run capture` neu erzeugen.
+public/screens/spiruli/

@@ -46,7 +46,9 @@ export const WordBeat: React.FC<{
   readonly out?: number;
   /** Rückt das Wort um so viele Pixel über die Mitte von TYPE_SAFE. */
   readonly lift?: number;
-}> = ({word, start = 0, color = COLOR.obsidian, maxFontSize = BEAT.maxFontSize, maxWidth = BEAT.maxWidth, drift, typed, out, lift = 0}) => {
+  /** Kleine Zeile über dem Wort: was davor schon gesagt wurde (der Satz stapelt sich). Steht ohne Ankunft. */
+  readonly above?: string;
+}> = ({word, start = 0, color = COLOR.obsidian, maxFontSize = BEAT.maxFontSize, maxWidth = BEAT.maxWidth, drift, typed, out, lift = 0, above}) => {
   const frame = useCurrentFrame();
   const ready = useFontReady();
   const fontSize = ready ? fitWord(word, maxWidth, maxFontSize) : maxFontSize;
@@ -69,7 +71,27 @@ export const WordBeat: React.FC<{
       }}
     >
       {/* Maske für den Abgang. Etwas höher als die Zeile, damit Umlaut-Punkte und Unterlängen ganz bleiben. */}
-      <div style={out === undefined ? undefined : {overflow: 'hidden', paddingBlock: '0.14em', paddingInline: '0.08em'}}>
+      <div style={out === undefined ? {position: 'relative'} : {position: 'relative', overflow: 'hidden', paddingBlock: '0.14em', paddingInline: '0.08em'}}>
+        {above ? (
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              bottom: '100%',
+              translate: '-50% 0',
+              marginBottom: BEAT.aboveGap,
+              fontFamily: TYPE.family,
+              fontSize: BEAT.aboveFontSize,
+              fontWeight: BEAT.fontWeight,
+              letterSpacing: BEAT.letterSpacing,
+              lineHeight: 1,
+              color,
+              whiteSpace: 'pre',
+            }}
+          >
+            {above}
+          </div>
+        ) : null}
         <div
           style={{
             fontFamily: TYPE.family,

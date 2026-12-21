@@ -3,15 +3,17 @@ import {Composition, Folder, Still} from 'remotion';
 import {Cover} from './components/Cover';
 import {CANVAS, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
+import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
 import {STAKKATO_FRAMES, Stakkato, calculateStakkatoMetadata} from './videos/Stakkato';
 import type {HookVariant} from './videos/Stakkato';
 
+const BILDSCHIRMFILM_FRAMES = BILDSCHIRMFILM_T.end;
+
 /** Serie "Ein Satz.": drei Hook-Varianten, je mit Titelbild. */
 const STAKKATO_VARIANTS: readonly {readonly id: string; readonly hookVariant: HookVariant}[] = [
-  {id: 'Stakkato-These', hookVariant: 'these'},
   {id: 'Stakkato-Neugier', hookVariant: 'neugier'},
-  {id: 'Stakkato-Ehrlich', hookVariant: 'ehrlich'},
+  {id: 'Stakkato-These', hookVariant: 'these'},
 ];
 
 /**
@@ -57,7 +59,7 @@ export const RemotionRoot: React.FC = () => {
               component={Cover}
               width={CANVAS.width}
               height={CANVAS.height}
-              defaultProps={{serie: 'ein-satz', title: ['flyer.']}}
+              defaultProps={{serie: 'ein-satz', title: ['website?']}}
             />
           </React.Fragment>
         ))}
@@ -66,7 +68,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="BildschirmFilm"
           component={BildschirmFilm}
-          durationInFrames={1200}
+          durationInFrames={BILDSCHIRMFILM_FRAMES}
           fps={CANVAS.fps}
           width={SCREENFILM.width}
           height={SCREENFILM.height}

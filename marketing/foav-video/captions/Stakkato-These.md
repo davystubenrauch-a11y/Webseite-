@@ -2,15 +2,14 @@
 
 ## Caption
 
-Deine Website ist kein Flyer.
-Sie ist Empfang, Schaufenster und Verkäufer in einem.
-Und sie hat immer geöffnet.
+Eine gute Website bringt dir Anfragen, Termine und Stammkunden.
+Und deine?
 
 #website #webdesign #münchen
 
 ## Erster Kommentar
 
-Was sehen Gäste zuerst, wenn sie deinen Laden googeln?
+Woher kommen deine neuen Kunden gerade: Website, Google oder Empfehlung?
 
 ## Hinweise für die Veröffentlichung (stehen nicht im Beitrag)
 

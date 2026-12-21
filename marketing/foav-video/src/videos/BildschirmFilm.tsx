@@ -7,60 +7,16 @@ import {DeviceMock, deviceSize} from '../components/DeviceMock';
 import {useFontReady} from '../components/font';
 import {Grain} from '../components/Grain';
 import {CAMERA, COLOR, DEVICE, DUR, EASE, SCREENFILM, TRANSITIONS, TYPE, springIn, withAlpha} from '../tokens/foav-motion-tokens';
+import {LINE_STARTS, SITE, STOPS, T, plan, scrollAt} from './bildschirmfilm-plan';
 
 /* ───────────── Ablauf (prompts/3a-bildschirmfilm.md) ───────────── */
 
 /** Die drei Zeilen der Schleifen-Kette, alle an derselben Stelle. */
 const LINES = [
-  {text: 'Wie lange dauert ein erster Eindruck?', start: 30},
-  {text: 'Einen Blick.', start: 84},
-  {text: 'Und was sieht man darin?', start: 114},
+  {text: 'Wie lange dauert ein erster Eindruck?', start: LINE_STARTS[0]},
+  {text: 'Einen Blick.', start: LINE_STARTS[1]},
+  {text: 'Und was sieht man darin?', start: LINE_STARTS[2]},
 ] as const;
-
-const T = {textOut: 138, open: 150, openEnd: 210, shrink: 960, hold: 1080, end: 1200} as const;
-
-/** Dauer der vier Etappen. Mit fünf Halten zu je 60 Frames ergibt das 210 → 960. */
-const MOVES = [113, 112, 113, 112] as const;
-
-const SITE = {
-  desktop: 'screens/site-desktop-full.png',
-  mobile: 'screens/site-mobile.png',
-  /** Seitenverhältnis des Ganzseiten-Screenshots (Höhe / Breite). */
-  aspect: 4782 / 1600,
-} as const;
-
-type Box = {readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly dark: boolean};
-
-/**
- * Fünf Halte: Scroll-Position (px bei 1920 Breite) und das wichtigste Element in Seiten-Koordinaten.
- * Per Auge am Screenshot gesetzt. Bei einem neuen Screenshot hier anpassen.
- * dark = Element liegt auf dunklem Grund (Rahmen hell).
- */
-const STOPS: readonly {readonly scroll: number; readonly box: Box}[] = [
-  {scroll: 0, box: {x: 545, y: 135, w: 830, h: 255, dark: true}}, // Name und Zeile darunter
-  {scroll: 1130, box: {x: 178, y: 1130 + 572, w: 620, h: 126, dark: false}}, // Zahlen des Hauses
-  {scroll: 2330, box: {x: 176, y: 2330 + 822, w: 1568, h: 166, dark: false}}, // vier Vorteile
-  {scroll: 3530, box: {x: 184, y: 3530 + 316, w: 886, h: 626, dark: true}}, // Kalender
-  {scroll: 4400, box: {x: 178, y: 4400 + 898, w: 772, h: 196, dark: false}}, // Wege
-];
-
-const plan = (() => {
-  const halts: number[] = [];
-  const moves: {start: number; end: number}[] = [];
-  let t: number = T.openEnd;
-  STOPS.forEach((_, i) => {
-    halts.push(t);
-    t += SCREENFILM.haltFrames;
-    if (i < MOVES.length) {
-      moves.push({start: t, end: t + MOVES[i]});
-      t += MOVES[i];
-    }
-  });
-  if (t !== T.shrink) {
-    throw new Error(`BildschirmFilm: Etappen enden auf Frame ${t}, erwartet ${T.shrink}.`);
-  }
-  return {halts, moves};
-})();
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -118,31 +74,15 @@ const Lines: React.FC = () => {
   );
 };
 
-/** Scroll-Position der Seite zu einem Frame: vier Etappen nach unten, im Schlussteil zurück nach oben. */
-const scrollAt = (frame: number) => {
-  let scroll: number = STOPS[0].scroll;
-  STOPS.forEach((stop, i) => {
-    if (frame >= plan.halts[i]) {
-      scroll = stop.scroll;
-    }
-    const move = plan.moves[i];
-    if (move && frame >= move.start) {
-      scroll = stop.scroll + (STOPS[i + 1].scroll - stop.scroll) * interpolate(frame, [move.start, move.end], [0, 1], {easing: EASE.inOut, ...clamp});
-    }
-  });
-  if (frame >= T.shrink) {
-    // Während die Seite schrumpft, fährt sie zurück zum Anfang: Am Ende zeigen Laptop und Handy dieselbe Stelle.
-    scroll = interpolate(frame, [T.shrink, T.shrink + SCREENFILM.rewindFrames], [STOPS[STOPS.length - 1].scroll, STOPS[0].scroll], {easing: EASE.inOut, ...clamp});
-  }
-  return scroll;
-};
-
-/** Die Seite im Bildschirm: fährt in Etappen nach unten, im Halt zeichnet sich ein Rahmen. */
+/**
+ * Die Seite im Bildschirm: die Aufnahme aus dem Browser, ein Bild je Frame (scripts/capture-site.mjs).
+ * Scrollen und die Animationen der Seite stecken schon in den Bildern; hier kommen nur der Push-in
+ * im Halt und der Rahmen um das wichtigste Element dazu.
+ */
 const Page: React.FC = () => {
   const frame = useCurrentFrame();
   const scroll = scrollAt(frame);
-  // Bewegungsunschärfe nur in Fahrtrichtung, passend zur Geschwindigkeit.
-  const blur = Math.abs(scroll - scrollAt(frame - 1)) * SCREENFILM.blurPerPx;
+  const shot = Math.min(Math.max(frame, SITE.firstFrame), T.end - 1);
 
   let push = 1;
   STOPS.forEach((_, i) => {
@@ -163,23 +103,7 @@ const Page: React.FC = () => {
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: COLOR.studioWhite}}>
       <AbsoluteFill style={{scale: push}}>
-        <svg width={0} height={0} style={{position: 'absolute'}}>
-          <filter id="foav-scroll-blur" x="0" y="-5%" width="100%" height="110%">
-            <feGaussianBlur stdDeviation={`0 ${blur}`} />
-          </filter>
-        </svg>
-        <Img
-          src={staticFile(SITE.desktop)}
-          style={{
-            position: 'absolute',
-            left: 0,
-            top: 0,
-            width: SCREENFILM.width,
-            height: SCREENFILM.width * SITE.aspect,
-            translate: `0px ${-scroll}px`,
-            filter: blur > 0.2 ? 'url(#foav-scroll-blur)' : undefined,
-          }}
-        />
+        <Img src={staticFile(`${SITE.frames}/f${String(shot).padStart(4, '0')}.jpg`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
         <svg width={SCREENFILM.width} height={SCREENFILM.height} style={{position: 'absolute', inset: 0}}>
           {STOPS.map((stop, i) => {
             const from = plan.halts[i] + SCREENFILM.frameDelay;
@@ -190,7 +114,7 @@ const Page: React.FC = () => {
               <rect
                 key={stop.scroll}
                 x={stop.box.x}
-                y={stop.box.y - scroll}
+                y={stop.box.y + (stop.box.pinned ? 0 : stop.scroll - scroll)}
                 width={stop.box.w}
                 height={stop.box.h}
                 rx={SCREENFILM.frameRadius}

@@ -59,15 +59,25 @@ Offene Fragen an die Gründer (Stand 21.12., bis zur Antwort nachfragen und nich
 3. **Wortmarke.** Hier ist sie der Text „FOAV“. Am 20.12. bestätigt war „Icon + foav klein“.
 4. **Caption.** Hier: kein „Link im Profil“. In `marketing/brain/no-go.md` steht „→ Link im Profil“ als Ersatz für Preise.
 5. **KI-Stimme.** `prompts/stimme-sprechtexte.md` verlangt in jeder Caption mit KI-Stimme den Satz „Stimme mit KI erstellt.“ Am 20.12. hieß es: kein KI-Hinweis in der Caption, nur die Schalter der Plattformen. Bis zur Antwort steht der Satz nicht in den Captions; vor dem Posten klären.
-6. **„Ehrlich“-Hook im Stakkato** („unsere erste website war ein flyer.“): nur verwenden, wenn die Gründer bestätigen, dass der Satz stimmt.
+6. **„Ehrlich“-Variante im Stakkato.** Sie ist seit dem 21.12. nicht mehr gebaut (es gibt „Neugier“ und „These“). Für eine dritte Variante brauchen wir von den Gründern einen Satz, der stimmt.
+7. **Watermark.** Im Stakkato steht auf Wunsch der Gründer (21.12.) kein „foav.de“ mehr oben rechts. Das Paket sagt: „Das Watermark steht immer an derselben Stelle.“ Offen, ob das für alle Videos der Serie gilt. Bis zur Antwort: im Stakkato kein Watermark, bei neuen Videos nachfragen.
+
+## Rückmeldungen der Gründer zum Stakkato (21.12.)
+
+Drei Fassungen an einem Tag. Daraus gelernt, gilt für jedes Wort-Video:
+
+1. Fassung nach Prompt („deine website ist kein flyer. sie ist empfang schaufenster visitenkarte …“, 18 Wörter): **abgelehnt**, „der Satz macht keinen Sinn, das kann ich nicht lesen“. Eine Wortliste hinter „sie ist“ ergibt keinen Satz.
+2. Fassung in Sinn-Einheiten mit langen Standzeiten („dein schaufenster.“ / „dein bester verkäufer.“): **abgelehnt**, „in keinem Rhythmus, sagt zu viel, es muss Fragen aufwerfen wie das Referenzvideo“.
+3. Fassung nach dem Aufbau von ref3 (`refs/NOTES.md`): eine Zeile, die eine Frage aufwirft und sich stapelt (kleine Zeile über dem großen Wort), dann ein Wort pro Bild als Antwort, jedes kürzer als das vorige, am Ende ein getipptes Wort, das die Frage zurückgibt. Kein Watermark.
+
+Regel daraus: Der Takt des Referenzvideos bleibt (ein Wort pro Bild, immer schneller). Jedes einzelne Wort muss für sich eine Antwort auf die Frage vom Anfang sein. Nicht erklären, sondern eine Frage offen lassen.
 
 ## Stand der Videos
 
 | Video | Kompositionen | Stand 21.12. |
 | --- | --- | --- |
-| Stakkato „Ein Satz.“ | `Stakkato-These`, `Stakkato-Neugier`, `Stakkato-Ehrlich` (+ `-Cover`) | gebaut, stumm. Standbilder gezeigt, wartet auf OK. Es fehlen `public/audio/stakkato/riser.wav`, `hit.wav`, `tick.wav` und die Stimme `vo-hook-<variante>.wav`. |
-
-| Bildschirmfilm (3a, Serie „Was wäre, wenn“) | `BildschirmFilm` (1920×1200, 1200 Frames) | gebaut mit der eigenen Beispielseite „Villa Scogliera“ (`public/screens/site-desktop-full.png`, `site-mobile.png`), stumm. Standbilder gezeigt, wartet auf OK. Es fehlt `public/audio/bildschirmfilm/music.wav`. foav.de selbst geht nicht als Motiv: Auf jeder Ansicht stehen Preise. |
+| Stakkato „Ein Satz.“ | `Stakkato-Neugier`, `Stakkato-These` (+ `-Cover`) | dritte Fassung (siehe oben), stumm, 578 Frames. Neugier: „was bringt dir deine website? anfragen · termine · reservierungen · bestellungen · neukunden · stammkunden · empfehlungen · vertrauen · umsatz · oder · nichts?“ These: „eine gute website bringt dir … und deine?“ Stumme Vorschau gezeigt, wartet auf OK. Es fehlen `public/audio/stakkato/riser.wav`, `hit.wav`, `tick.wav` und die Stimme `vo-hook-<variante>.wav`. |
+| Bildschirmfilm (3a, Serie „Was wäre, wenn“) | `BildschirmFilm` (1920×1200, 1260 Frames) | zweite Fassung mit der echten Kunden-Website SPIRULI, Bild für Bild im Browser aufgenommen (`npm run capture`), stumm. Die erste Fassung mit der Beispielseite „Villa Scogliera“ haben die Gründer abgelehnt: Seite unklar, unscharf, Fotos sichtbar KI. Es fehlt `public/audio/bildschirmfilm/music.wav`. foav.de selbst geht nicht als Motiv: Auf jeder Ansicht stehen Preise. |
 | Gleicher Ort. | noch nicht gebaut | Es fehlt das Material aus `prompts/5-gleicher-ort-material.md` (Foto des Ortes, Vorher/Nachher als Bildschirmaufnahme oder Hochformat-Fotos, drei Mängel und drei Lösungen von den Gründern). Das Wohnungs-Paar von foav.de ist mit 1280×716 zu klein für Vollbild im Hochformat. |
 | Gefilmter Bildschirm (3c) | noch nicht gebaut | braucht den Dreh der Gründer (`prompts/3b-dreh-anleitung.md`) in `public/footage/`. |
 | Anatomie | noch nicht gebaut | braucht echtes Kundenmaterial (`prompts/2-anatomie-material.md`). |
@@ -91,7 +101,8 @@ Skripte:
 
 - `npm run dev` öffnet Remotion Studio.
 - `npm run stills -- <Id>` rendert Standbilder bei Frame 0, 6, 12, 30, 60, 90 und danach alle 10 % nach `out/stills/<Id>/`. Weitere Frames als Zahlen anhängen. `--guides` blendet die Safe-Zonen ein, `--only` rendert nur die angehängten Frames, `--nograin` lässt das Korn weg (zum Messen).
-- `npm run loopcheck -- <Id>` vergleicht ersten und letzten Frame (ohne Korn) und gibt die mittlere Pixelabweichung aus. Kommt in Frame 0 schon das erste Wort an, das Rechteck des Wortes auslassen: `--ignore=x0,y0,x1,y1` (Stakkato: `--ignore=250,580,760,800`).
+- `npm run loopcheck -- <Id>` vergleicht ersten und letzten Frame (ohne Korn) und gibt die mittlere Pixelabweichung aus. Kommt in Frame 0 schon das erste Wort an, das Rechteck des Wortes auslassen: `--ignore=x0,y0,x1,y1` (Stakkato: `--ignore=150,400,930,900`).
+- `npm run capture` fotografiert die Website des Bildschirmfilms Bild für Bild (1.050 Bilder, rund 8 Minuten) nach `public/screens/spiruli/` (nicht im Repository) und die Handy-Ansicht nach `public/screens/spiruli-mobile.png`. Vor dem ersten Render des Bildschirmfilms und nach jeder Änderung an `src/videos/bildschirmfilm-plan.ts` laufen lassen. Braucht Playwright (in der Claude-Cloud-Sitzung vorhanden).
 - `npm run cover -- <Id>` rendert das Titelbild nach `out/final/<Id>-cover.png`.
 - `npm run final -- <Id>` rendert nach `out/final/<Id>.mp4`. Erst nach OK der Gründer. `--range=0-119` rendert einen Ausschnitt zum Testen.
 - `python3 scripts/sheet.py out/stills/<Id> out/stills/<Id>-sheet.jpg` baut einen Kontaktbogen.
@@ -102,7 +113,8 @@ Hinweise:
 - Ein Wort, das die volle Breite nutzt und dann noch wächst (Drift), ragt aus TYPE_SAFE. Deshalb auf `BEAT.maxWidth / größter Scale` einpassen.
 - `WordBeat` zählt die Ankunft ab dem Frame vor `start`, damit Bild 0 nie leer ist.
 - Ton: `audioFrames()` (`src/components/audio.ts`) schaut in `calculateMetadata` nach, ob eine Tondatei da ist und wie lang sie ist. Fehlt sie, bleibt die Stelle stumm; nichts im Code ändern, Datei einfach in den Ordner legen.
-- Stakkato: Die Wörter sitzen 72 px über der Mitte von TYPE_SAFE (`STAKKATO.lift`), damit „flyer.“ und „erster eindruck“ unten rechts nicht in den Bereich der TikTok-Knöpfe reichen. Liegt eine Stimme vor, die Wortanfänge messen und in `src/videos/stakkato-voice.ts` eintragen.
-- Bildschirmfilm: Scroll-Halte und Rahmen stehen als Liste `STOPS` oben in `src/videos/BildschirmFilm.tsx` (per Auge am Screenshot gesetzt). Bei einem anderen Screenshot dort Positionen und `SITE.aspect` anpassen. Die drei Textzeilen stehen laut Prompt sehr kurz (die dritte ist nur rund 15 Frames ruhig lesbar).
+- Stakkato: Die Wörter sitzen 92 px über der Mitte von TYPE_SAFE (`STAKKATO.lift`), damit Unterlängen unten rechts nicht in den Bereich der TikTok-Knöpfe reichen. Liegt eine Stimme vor, die Wortanfänge messen und in `src/videos/stakkato-voice.ts` eintragen. Loop-Check: `npm run loopcheck -- Stakkato-Neugier --ignore=150,400,930,900`.
+- Bildschirmfilm: Zeiten, Halte, Rahmen und Scroll-Position stehen in `src/videos/bildschirmfilm-plan.ts`. Die Komposition und das Aufnahme-Skript lesen beide diese Datei. Das Skript lässt die Zeit der Seite in Film-Schritten laufen (1/60 s je Bild), damit ihre Animationen im Film richtig schnell sind. Der Textteil hat 60 Frames mehr als im Prompt (Zeilen ab 30, 96, 138), weil die dritte Zeile sonst nur rund 15 Frames ruhig stand; der Film ist deshalb 21 s lang, der letzte Ton der Musik gehört auf Frame 1140.
+- Bildschirmfilm: Im Halt auf dem Getränk steht klein der Knopf „Jetzt kaufen · ab 35,40 €“ (Preis des Kunden, kein FOAV-Preis). SPIRULI ist noch nicht veröffentlicht: vor dem Posten das OK des Kunden einholen.
 - In der Claude-Cloud-Sitzung kann Remotion seinen eigenen Browser nicht laden. `remotion.config.ts` und `scripts/lib.mjs` nehmen dort den vorhandenen Browser; auf dem eigenen Rechner lädt Remotion ihn selbst.
 - `Grain` und `SafeGuides` lesen `grain` und `showGuides` auch aus den Input-Props. So wirken `--guides` und der Loop-Check bei jeder Komposition, ohne dass jedes Video die Props durchreichen muss.

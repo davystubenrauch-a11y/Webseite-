@@ -36,7 +36,8 @@
     "cover": "node scripts/cover.mjs",
     "final": "node scripts/final.mjs",
     "lint": "eslint src && tsc",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "capture": "node scripts/capture-site.mjs"
   },
   "allowScripts": {
     "esbuild": false

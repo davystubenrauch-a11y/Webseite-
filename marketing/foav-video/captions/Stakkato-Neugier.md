@@ -2,15 +2,15 @@
 
 ## Caption
 
-Die meisten Websites sind nur Flyer.
-Eine gute ist Empfang, Schaufenster und Verkäufer in einem.
-Und sie hat immer geöffnet.
+Was bringt dir deine Website?
+Anfragen, Termine, Bestellungen.
+Oder nichts?
 
 #website #webdesign #münchen
 
 ## Erster Kommentar
 
-Wann hast du deine eigene Website zuletzt auf dem Handy geöffnet?
+Wann kam bei dir die letzte Anfrage über deine Website?
 
 ## Hinweise für die Veröffentlichung (stehen nicht im Beitrag)
 
