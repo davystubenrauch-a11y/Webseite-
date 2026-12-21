@@ -1,7 +1,7 @@
 import React from 'react';
-import {Composition, Folder, Still} from 'remotion';
+import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CANVAS, FILMED, MOTIONFILM, SCREENFILM} from './tokens/foav-motion-tokens';
+import {CANVAS, FILMED, MOTIONFILM, SCREENFILM, WOHNUNG} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -9,6 +9,8 @@ import {GefilmterBildschirm, GefilmterBildschirmCover} from './videos/GefilmterB
 import {STAKKATO_FRAMES, Stakkato, calculateStakkatoMetadata} from './videos/Stakkato';
 import type {HookVariant} from './videos/Stakkato';
 import {FoavMotionFilm} from './videos/FoavMotionFilm';
+import {FoavWohnung, calculateWohnungMetadata} from './videos/FoavWohnung';
+import type {WohnungHook} from './videos/FoavWohnung';
 import {BAUSTEINE_FRAMES, Bausteine} from './videos/motionfilm/Bausteine';
 
 const BILDSCHIRMFILM_FRAMES = BILDSCHIRMFILM_T.end;
@@ -17,6 +19,13 @@ const BILDSCHIRMFILM_FRAMES = BILDSCHIRMFILM_T.end;
 const STAKKATO_VARIANTS: readonly {readonly id: string; readonly hookVariant: HookVariant}[] = [
   {id: 'Stakkato-Neugier', hookVariant: 'neugier'},
   {id: 'Stakkato-These', hookVariant: 'these'},
+];
+
+/** Serie "Gleicher Ort.": die Wohnung, drei Hook-Varianten (Frame 6–90), ein Titelbild. */
+const WOHNUNG_VARIANTS: readonly {readonly id: string; readonly hookVariant: WohnungHook}[] = [
+  {id: 'FoavWohnung', hookVariant: 'neugier'},
+  {id: 'FoavWohnung-These', hookVariant: 'these'},
+  {id: 'FoavWohnung-Frage', hookVariant: 'frage'},
 ];
 
 /**
@@ -66,6 +75,28 @@ export const RemotionRoot: React.FC = () => {
             />
           </React.Fragment>
         ))}
+      </Folder>
+      <Folder name="Gleicher-Ort">
+        {WOHNUNG_VARIANTS.map(({id, hookVariant}) => (
+          <Composition
+            key={id}
+            id={id}
+            component={FoavWohnung}
+            durationInFrames={WOHNUNG.frames}
+            fps={CANVAS.fps}
+            width={CANVAS.width}
+            height={CANVAS.height}
+            defaultProps={{hookVariant}}
+            calculateMetadata={calculateWohnungMetadata}
+          />
+        ))}
+        <Still
+          id="FoavWohnung-Cover"
+          component={Cover}
+          width={CANVAS.width}
+          height={CANVAS.height}
+          defaultProps={{serie: 'gleicher-ort', title: ['Gleiche Wohnung.', 'Nichts umgebaut.'], photo: staticFile(WOHNUNG.photos.before)}}
+        />
       </Folder>
       <Folder name="Was-waere-wenn">
         <Composition

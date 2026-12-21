@@ -539,3 +539,62 @@ export const SCREENS = {
   },
   review: {titleTop: 150, title: 33, star: 54, starGap: 9, stroke: 1.7, starsTop: 236, scaleFrom: 0.72},
 } as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * "FoavWohnung" (Serie "Gleicher Ort.", Modus Raum, Auftrag 21.12. abends).
+ * Zeiten wörtlich aus dem Auftrag. Orte: `card` in Bildpunkten des Videos,
+ * `target` in Bildpunkten des Fotos (1080×1920), damit der Punkt an derselben
+ * Stelle des Raums bleibt, während die Kamera fährt.
+ * ───────────────────────────────────────────────────────────── */
+export const WOHNUNG = {
+  frames: 780,
+  photos: {before: 'photos/wohnung-vorher.png', after: 'photos/wohnung-nachher.png'},
+  video: 'plates/wohnung-verwandlung-60.mp4',
+  /**
+   * Das Video ist etwas weiter gefasst als die Fotos. Diese Matrix (CSS matrix(a, b, c, d, e, f),
+   * Ursprung oben links) legt es deckungsgleich auf wohnung-nachher.png: gemessen am letzten
+   * Videobild, damit der Schnitt auf Frame 622 nicht springt.
+   */
+  videoFit: [1.03157, -0.000353, -0.000286, 1.014466, -0.068, 4.069],
+  /** So viele Bilder vor dem Dateiende hört das Video auf (die letzten sind Wiederholungen des Endbilds). */
+  videoTail: 4,
+  t: {
+    hookLine1: 6,
+    hookLine2: 48,
+    hookOut: 76,
+    push: 90,
+    labels: [100, 135, 170],
+    labelsOut: 198,
+    question: 210,
+    white: 250,
+    video: 262,
+    labelsAfter: [500, 535, 570],
+    labelsAfterOut: 610,
+    after: 622,
+    endLine1: 628,
+    endLine2: 642,
+    credit: 660,
+    loop: 720,
+    wipeFrames: 40,
+  },
+  /** Kamera = Scale um die Bildmitte. Eine Bewegung je Einstellung. */
+  camera: {start: 1.08, hookEnd: 1.04, pushEnd: 1.085, videoFrom: 1.02, videoTo: 1.05, afterPush: 0.02},
+  /** Verlauf unten: transparent bei `from`, volle Stärke ab `to` (Anteil der Bildhöhe). */
+  gradient: {from: 0.33, to: 0.53, alpha: 0.55, rest: 0.45, settleFrames: 30},
+  /** Abdunkeln für die Frage in der Mitte. */
+  scrim: {alpha: 0.55, frames: 24},
+  /** Unterhalb von y 840 steht keine Schrift rechts von x 780 (offene Frage 2 in CLAUDE.md). */
+  hook: {maxWidth: 715, gap: 22},
+  /** Auflösung: oben auf der hellen Decke, Obsidian. */
+  end: {top: 344, creditGap: 26},
+  edge: 2,
+  /** `on`: Grund unter der Linie je Phase. Auf dunklem Grund ist die Linie hell, auf hellem Obsidian. */
+  labels: [
+    {before: 'Wirkt klein.', after: 'Wirkt groß.', card: {x: 664, y: 1136}, side: 'right', target: {x: 652, y: 1470}, on: {before: 'dark', after: 'light'}},
+    {before: 'Kein Maßstab.', after: 'Hat Maßstab.', card: {x: 65, y: 752}, side: 'left', target: {x: 132, y: 946}, on: {before: 'light', after: 'light'}},
+    {before: 'Kalt.', after: 'Warm.', card: {x: 800, y: 792}, side: 'left', target: {x: 648, y: 884}, on: {before: 'light', after: 'light'}},
+  ],
+  audio: {riser: 'audio/gleicher-ort/riser.wav', hit: 'audio/gleicher-ort/hit.wav', tick: 'audio/gleicher-ort/tick.wav'},
+  volume: {riserFrom: 0.35, riserTo: 1, hit: 1, tick: 0.5},
+  labelText: 'Beispiel',
+} as const;

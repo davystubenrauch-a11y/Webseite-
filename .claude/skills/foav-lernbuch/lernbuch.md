@@ -296,3 +296,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - 24/25 → 60 Bilder pro Sekunde: `minterpolate` (mci, aobmc, bidir) gibt saubere Zwischenbilder, verliert aber die letzten Bilder. Vorher `tpad=stop_mode=clone` und mit `-frames:v` auf die genaue Länge schneiden (`npm run fps60`). Rund 2 Minuten je 5 s bei 1080×1920.
 - Handy in CSS-3D: Dicke aus vier Seitenflächen plus gestapelten Ebenen für die runden Ecken. `scale` mit drei Werten. `backdrop-filter` taugt nicht für Tiefenunschärfe (Spiegelungen am Rand).
 - Übergänge prüft man ohne Video mit dichten kleinen Standbildern (`--scale=0.25`, alle 8 bis 12 Frames): So fiel der Fehler im Flug auf, der in den Einzelbildern der Abnahme nicht zu sehen war.
+
+## 21.12. abends: Vorher/Nachher-Reel „FoavWohnung“ (Remotion, Fotos + Higgsfield-Video)
+
+- **Erst messen, ob Fotos und Video deckungsgleich sind.** Fotos (1530 und 1536 px breit) passten erst mit `objectFit: fill` aufeinander. Das Video war 2 % weiter gefasst und in der Breite anders skaliert als in der Höhe. Eine reine Ähnlichkeits-Messung (SIFT) schwankte um ±0,4°; verlässlich war ECC mit affiner Abbildung (`cv2.findTransformECC`, halbe Auflösung). Ergebnis als CSS-`matrix` auf das Video, dann springt der Schnitt Video → Foto nicht.
+- **Immer das letzte Bild einer Video-Einstellung als Standbild ansehen.** `<Video>` aus `@remotion/media` lieferte die letzten zwei Bilder der Datei nicht: Frame 621 war weiß. In den neun verlangten Standbildern wäre das nie aufgefallen, nur im dichten Bogen um den Schnitt.
+- **Kleine graue Schrift auf einem Foto vorher auf dem echten Bild prüfen.** Muted-Gray war auf der grauen Altbau-Decke und auf dem Parkett kaum zu lesen. Watermark und Zusatzzeile deshalb in Obsidian; „Beispiel“ blieb wie verlangt grau und ist den Gründern als schwach lesbar gemeldet.
+- **Helle Schrift mittig auf einem hellen Raum braucht ein abgedunkeltes Bild**, kein Verlauf unten reicht dafür. Dunkle Schrift oben auf der Decke braucht gar nichts und lässt die Einrichtung frei.
+- Schilder: gleiche Kartenposition im Bild für Vorher und Nachher, Zielpunkt in Foto-Koordinaten (fährt mit der Kamera mit). Linienfarbe je Untergrund wählen: hell auf dunklem Parkett, Obsidian auf Teppich, Wand und Fenster.

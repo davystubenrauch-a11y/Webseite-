@@ -1,13 +1,14 @@
 import React from 'react';
-import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {COLOR, LABEL, TYPE, springIn} from '../tokens/foav-motion-tokens';
+import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {COLOR, DUR, EASE, LABEL, TYPE, springIn} from '../tokens/foav-motion-tokens';
 
 type Point = {readonly x: number; readonly y: number};
 
 /**
  * Kurze Beschriftung (Text #F4F5F7 auf Graphite-Card, Radius 10) mit 1-px-Linie
  * zu einem Zielpunkt. Ankunft mit SPRING.card. Koordinaten in Bildpunkten der
- * Komposition. `anchor` ist die Ecke/Seite des Schilds, an der die Linie ansetzt.
+ * Komposition. `side` ist die Seite des Schilds, an der die Linie ansetzt.
+ * Mit `out` geht das Schild wieder (EASE.in, DUR.textOut): Linie zieht sich zurück.
  */
 export const Label: React.FC<{
   readonly text: string;
@@ -16,14 +17,20 @@ export const Label: React.FC<{
   /** Stelle im Bild, die gemeint ist. */
   readonly target: Point;
   readonly start?: number;
+  /** Frame, ab dem das Schild wieder geht. */
+  readonly out?: number;
   /** Seite des Schilds, die zum Ziel zeigt. */
   readonly side?: 'left' | 'right';
   /** Linienfarbe: auf hellem Grund Obsidian, auf dunklem Text-auf-Dunkel. */
   readonly lineColor?: string;
-}> = ({text, at, target, start = 0, side = 'right', lineColor = COLOR.mutedGray}) => {
+}> = ({text, at, target, start = 0, out, side = 'right', lineColor = COLOR.mutedGray}) => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
-  const p = springIn(frame, start, 'card');
+  const leave =
+    out === undefined
+      ? 0
+      : interpolate(frame, [out, out + DUR.textOut], [0, 1], {easing: EASE.in, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const p = springIn(frame, start, 'card') * (1 - leave);
   const length = Math.hypot(target.x - at.x, target.y - at.y);
 
   return (
