@@ -55,9 +55,11 @@ export const Cover: React.FC<{
   readonly title: readonly string[];
   /** Foto oder Standbild aus public/ (gleicher-ort, was-waere-wenn, anatomie). */
   readonly photo?: string;
+  /** Ausschnitt des Fotos (gleicher-ort), damit der Titel nicht auf dem Motiv liegt. */
+  readonly crop?: {readonly scale: number; readonly origin: string};
   /** Felder der Strukturleiste (anatomie). */
   readonly fields?: readonly string[];
-}> = ({serie, title, photo, fields = []}) => {
+}> = ({serie, title, photo, crop, fields = []}) => {
   const ready = useFontReady();
   const fit = (max: number) =>
     ready
@@ -179,7 +181,7 @@ export const Cover: React.FC<{
   // gleicher-ort
   return (
     <AbsoluteFill style={{backgroundColor: COLOR.obsidian}}>
-      {photo ? <Img src={photo} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : <Stage variant="dark" />}
+      {photo ? <Img src={photo} style={{width: '100%', height: '100%', objectFit: 'cover', scale: crop?.scale ?? 1, transformOrigin: crop?.origin}} /> : <Stage variant="dark" />}
       <AbsoluteFill
         style={{
           backgroundImage: `linear-gradient(to bottom, ${withAlpha(COLOR.obsidian, 0)} ${(COVER.titleTop / CANVAS.height) * 100}%, ${withAlpha(COLOR.obsidian, 0.55)} ${(COVER.titleBottom / CANVAS.height) * 100}%)`,

@@ -794,6 +794,7 @@ export const FILM2 = {
 export const HANDYFOTO = {
   frames: 840,
   photo: 'photos/handyfoto.png',
+  coverCrop: {scale: 1.32, origin: '18% 100%'},
   clips: {
     lebt: 'plates/foto-lebt-60.mp4',
     fahrt: 'plates/foto-fahrt-60.mp4',

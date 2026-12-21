@@ -134,7 +134,7 @@ export const RemotionRoot: React.FC = () => {
           component={Cover}
           width={CANVAS.width}
           height={CANVAS.height}
-          defaultProps={{serie: 'gleicher-ort', title: ['Was wird aus', 'einem Handyfoto?'], photo: staticFile(HANDYFOTO.photo)}}
+          defaultProps={{serie: 'gleicher-ort', title: ['Was wird aus', 'einem Handyfoto?'], photo: staticFile(HANDYFOTO.photo), crop: HANDYFOTO.coverCrop}}
         />
         {CAFE_VARIANTS.map(({id, hookVariant}) => (
           <Composition
