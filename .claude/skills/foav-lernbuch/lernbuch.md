@@ -279,4 +279,13 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 - Gründer zur zweiten Fassung (SPIRULI im Vollbild, Querformat): „soll nicht Vollbildschirm die Website zeigen, sondern auf einem MacBook“. Der Plan aus dem Paket (Film läuft im Vollbild auf einem Laptop und wird abgefilmt) war ihnen beim Ansehen nicht klar: Sie beurteilen jede Vorschau als fertiges Video.
 - Regel: Eine Website im Video immer in einem Gerät zeigen (Laptop oder Handy), nie nackt im Vollbild. Videos für die Gründer immer gleich im Hochformat 1080×1920 bauen.
-- Umsetzung: Baustein `LaptopMock` in `marketing/foav-video/src/components/` (CSS, Markenfarben, ohne Logo; Deckel frontal = Website bleibt scharf, Handauflage mit Tastatur im Raum gekippt, Deckel klappt auf). Kein KI-Bild für das Gerät (Higgsfield-Regel: nie für Displays).
+- Erste Umsetzung (abgelehnt): Baustein `LaptopMock`, ein mit CSS gezeichneter Laptop. Gründer: „schon der richtige Laptop, nicht ein komischer 3D-gerenderter Laptop, es muss premium sein wie z. B. eine Apple-Werbung, auf dem Niveau eines Milliarden-Unternehmens“ und „mit allem, einer richtigen Message, Hook … du hast ein ganzes Script“.
+
+## 21.12. Laptop-Video: Foto statt Zeichnung, Ablauf nach Script
+
+- **Regel: Geräte (Laptop, Handy) im Video sind immer ein Foto oder eine echte Aufnahme. Nie mit CSS zeichnen, nie 3D rendern.** Das wirkt auf die Gründer billig, egal wie sauber es gebaut ist.
+- Was funktioniert: ein Foto des Laptops per Higgsfield (Nano Banana 3, 4K, 9:16, frontal, Bildschirm aus, schwarzer Tisch, dunkle Wand; 2 Credits je Bild, zwei Varianten zur Wahl), darauf in Remotion die echte Website als scharfes Rechteck. Das verletzt die Higgsfield-Regel nicht: Die KI erzeugt nur das Gerät mit schwarzem Bildschirm, nie den Bildschirminhalt. Frontales Foto wählen, dann braucht die Website keine Verzerrung und bleibt scharf.
+- Damit es echt wirkt: schwarze Fläche im Foto ausmessen und die Website mit etwas Rand hineinsetzen, ganz leises Überstrahlen, Licht des Bildschirms auf der Tastatur, Korn über allem. Ein heller Schein rund um den Deckel wirkt dagegen künstlich. Fehler unterwegs: Eine CSS-Maske schneidet den Weichzeichner am Rand des Elements hart ab; Maske auf ein größeres Eltern-Element legen.
+- KI-Foto nie stark vergrößern: Die Tastenbeschriftung ist Buchstabensalat (bei Scale 1,3 nicht zu erkennen).
+- Hook: Wenn die Frage lautet „Was wäre, wenn deine Website so aussähe?“, muss die Website nach einer Sekunde zu sehen sein, nicht erst nach fünf. Zusätzliche Textzeilen auf dem kleinen Bildschirm gestrichen (zwei Fragen gleichzeitig, zu klein zum Lesen).
+- Bei „Script“ meinen die Gründer die Prompts aus ihrem Paket: Hook-Zeile aus dem Prompt wörtlich nehmen, Ablauf einhalten, Abweichungen nennen.

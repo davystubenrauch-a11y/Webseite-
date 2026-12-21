@@ -1,10 +1,11 @@
 import React from 'react';
 import {Composition, Folder, Still} from 'remotion';
 import {Cover} from './components/Cover';
-import {CANVAS} from './tokens/foav-motion-tokens';
+import {CANVAS, FILMED, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
+import {GefilmterBildschirm, GefilmterBildschirmCover} from './videos/GefilmterBildschirm';
 import {STAKKATO_FRAMES, Stakkato, calculateStakkatoMetadata} from './videos/Stakkato';
 import type {HookVariant} from './videos/Stakkato';
 
@@ -70,10 +71,26 @@ export const RemotionRoot: React.FC = () => {
           component={BildschirmFilm}
           durationInFrames={BILDSCHIRMFILM_FRAMES}
           fps={CANVAS.fps}
-          width={CANVAS.width}
-          height={CANVAS.height}
+          width={SCREENFILM.width}
+          height={SCREENFILM.height}
           defaultProps={{}}
           calculateMetadata={calculateBildschirmFilmMetadata}
+        />
+        <Composition
+          id="GefilmterBildschirm-Neugier"
+          component={GefilmterBildschirm}
+          durationInFrames={FILMED.frames}
+          fps={CANVAS.fps}
+          width={CANVAS.width}
+          height={CANVAS.height}
+          defaultProps={{hookVariant: 'neugier' as const}}
+        />
+        <Still
+          id="GefilmterBildschirm-Neugier-Cover"
+          component={GefilmterBildschirmCover}
+          width={CANVAS.width}
+          height={CANVAS.height}
+          defaultProps={{hookVariant: 'neugier' as const}}
         />
       </Folder>
     </>

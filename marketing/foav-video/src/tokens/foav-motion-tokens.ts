@@ -303,83 +303,86 @@ export const TYPING = {
   cursorGap: 0.04, // em
 } as const;
 
-/** Laptop (LaptopMock): Deckel frontal, Handauflage im Raum gekippt. Maße bei Deckelbreite `width`. */
-export const LAPTOP = {
-  width: 920,
-  /** Bildschirm 16:10 (Höhe / Breite), passend zur Aufnahme 1920×1200. */
-  screenAspect: 1200 / 1920,
-  bezel: 11,
-  bezelTop: 15,
-  bezelBottom: 13,
-  lidRadius: 22,
-  lidRadiusBottom: 5,
-  screenRadius: 5,
-  rim: 1.5,
-  camera: 6,
-  cameraEdge: 0.14,
-  /** Schimmer auf dem Glas (Deckkraft von Text-auf-Dunkel). */
-  sheen: 0.05,
-  /** Handauflage: Tiefe als Anteil der Deckelhöhe, Neigung zum Betrachter in Grad. */
-  deckDepth: 1,
-  deckAngle: 74,
-  /** Zugeklappt liegt der Deckel so viele Grad über der Handauflage. */
-  closedGap: 2,
-  /** Blickpunkt: Abstand (px bei width) und Höhe als Anteil der Deckelhöhe. */
-  perspective: 6000,
-  eyeY: 0.4,
-  /** Metall: Anteil Muted-Gray in der Mischung mit Surface-Gray (hell) und Obsidian (Schatten). */
-  silver: 62,
-  silverDark: 74,
-  /** Vorderkante und Griffmulde. */
-  lip: 11,
-  scoop: 0.15,
-  scoopShade: 0.35,
-  /** Lichtschein des Bildschirms auf der Tastatur. */
-  glow: 0.22,
-  hinge: {x: 0.14, w: 0.72, h: 0.028},
-  keyboard: {x: 0.09, y: 0.075, w: 0.82, h: 0.5, rows: 6, cols: 14, gap: 0.006, keyRadius: 0.12, keyEdge: 0.07, spaceFrom: 4, spaceCols: 5},
-  trackpad: {x: 0.31, y: 0.63, w: 0.38, h: 0.33, radius: 0.012, fill: 0.05, edge: 0.22},
-} as const;
-
 /* ─────────────────────────────────────────────────────────────
- * Video 3a "Bildschirmfilm". Bis 21.12. Querformat 1920×1200 (Website im Vollbild, sollte auf einem
- * Laptop laufen und abgefilmt werden). Seit dem 21.12. auf Wunsch der Gründer Hochformat 1080×1920:
- * Die Website läuft im Bild auf einem Laptop. Ablauf weiter nach prompts/3a-bildschirmfilm.md.
+ * Ergänzt für Video 3a "Bildschirmfilm" (21.12.). Querformat
+ * 1920×1200, läuft später im Vollbild auf einem Laptop.
+ * Werte wörtlich aus prompts/3a-bildschirmfilm.md.
  * ───────────────────────────────────────────────────────────── */
 export const SCREENFILM = {
-  /** Größe der Website im Bildschirm des Laptops (px der Aufnahme, scripts/capture-site.mjs). */
   width: 1920,
   height: 1200,
-  /** Textzeilen über dem Laptop: Block mittig, Zeilen stehen unten im Block. */
-  text: {top: 352, width: 820, fontSize: 84, lineHeight: 1.1, lines: 2, letterSpacing: '-0.03em', fontWeight: 600},
-  /** Laptop: Breite des Deckels und Oberkante des Deckels, sobald die Seite offen ist. */
-  laptopWidth: 920,
-  laptopTop: 520,
-  /** Solange der Text steht, ist der Laptop kleiner und sitzt tiefer (SPRING.camera beim Öffnen der Seite). */
-  introScale: 0.94,
-  introDrop: 100,
-  /** Der Deckel klappt ab diesem Frame auf (EASE.inOut über lidFrames); negativ, damit Bild 0 schon in Bewegung ist. */
-  lidStart: -8,
-  lidFrames: 60,
-  /** Die erste Zeile kommt ab diesem Frame, damit die Frage in Bild 0 schon lesbar ist. */
-  firstLineStart: -8,
+  /** Sicherheitsabstand rundum (TYPE_SAFE gilt im Querformat nicht). */
+  margin: 96,
+  /** Seite öffnet sich: Scale 1.06 → 1 (SPRING.camera). */
+  openScale: 1.06,
   /** Halt zwischen den Etappen und Push-in im Halt. */
   haltFrames: 60,
   push: 0.02,
-  /** Rahmen um das wichtigste Element (Strich in px des fertigen Bildes). */
-  frameStroke: 3,
+  /** Rahmen um das wichtigste Element. */
+  frameStroke: 1.5,
   frameRadius: 14,
   frameDelay: 6,
-  /** Schluss: Der Laptop wird kleiner und rückt nach rechts oben (SPRING.device), davor das Handy. */
-  endScale: 0.84,
-  endShiftX: 46,
-  endShiftY: -30,
-  /** Währenddessen fährt die Seite zurück zum Anfang. */
+  /** Schluss: Seite schrumpft und kippt (SPRING.device), daneben das Handy. */
+  pageScale: 0.6,
+  tiltX: 10,
+  tiltY: -8,
+  pageRadius: 22,
+  pageCenterX: 690,
+  deviceCenterX: 1610,
+  /** Während des Schrumpfens fährt die Seite zurück zum Anfang. */
   rewindFrames: 72,
-  deviceWidth: 300,
-  deviceLeft: 64,
-  deviceTop: 850,
-  deviceTilt: -8,
+  deviceWidth: 330,
   deviceRise: 90, // px, von unten
   musicVolume: 0.8,
+} as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * Video 3c "Gefilmter Bildschirm" ohne Dreh (21.12.): Foto eines echten Laptops
+ * (public/plates/laptop-front.jpg), der Bildschirmfilm sitzt auf der Anzeige.
+ * Zeiten und Textfeld wörtlich aus prompts/3c-gefilmter-bildschirm.md.
+ * Alle Orte im Foto in px bei 1080 Breite.
+ * ───────────────────────────────────────────────────────────── */
+export const FILMED = {
+  /**
+   * 19,5 s. Die drei Textzeilen des Bildschirmfilms entfallen hier (die Frage steht schon im Feld oben),
+   * deshalb 270 Frames kürzer als im Prompt: Die Website ist nach einer Sekunde zu sehen.
+   */
+  frames: 1170,
+  /** Ab hier geht der Bildschirm an: Der Bildschirmfilm beginnt dort mit dem Öffnen der Seite. */
+  filmStart: 60,
+  plate: 'plates/laptop-front.jpg',
+  /** Anzeige im Foto (16:10). Der schwarze Rand darum ist der Rahmen des Laptops. */
+  screen: {x: 189.5, y: 721, width: 703, radius: 5},
+  /**
+   * Kamera: Der Punkt `focus` im Foto liegt im Bild auf `at`, das Foto ist um `scale` vergrößert.
+   * Eine einzige Fahrt auf den Bildschirm: erst zügig (der ganze Laptop ist in Bild 0 zu sehen),
+   * dann sehr langsam weiter bis zum Schluss.
+   * Nie größer als 1,4: Die Beschriftung der Tasten hält keiner Nahaufnahme stand.
+   */
+  camera: {
+    start: {focus: {x: 540, y: 1010}, at: {x: 540, y: 960}, scale: 1},
+    wide: {focus: {x: 540, y: 955}, at: {x: 540, y: 940}, scale: 1.1},
+    close: {focus: {x: 540, y: 955}, at: {x: 540, y: 940}, scale: 1.3},
+    arriveFrames: 78,
+  },
+  /** Textzeile oben: weißes Feld, steht ab Frame 0. */
+  hook: {top: 290, maxWidth: 875, radius: 18, padY: 22, padX: 30, fontSize: 46, lineHeight: 1.2, fontWeight: 600, letterSpacing: '-0.02em'},
+  /** Überstrahlen der hellen Anzeige in der Kamera: weichgezeichnete Kopie, sehr leise. */
+  bloom: {blur: 34, opacity: 0.16, grow: 1.02},
+  /**
+   * Licht des Bildschirms auf der Tastatur: gespiegelte, gestauchte, weiche Kopie direkt unter dem Scharnier.
+   * `top` = Oberkante der Tastaturfläche im Foto, `depth` = wie weit das Licht nach vorn reicht,
+   * `side` = wie weit es seitlich über die Anzeige hinaus ausläuft.
+   */
+  spill: {top: 1214, depth: 150, side: 70, blur: 22, opacity: 0.2},
+  /** Schimmer auf dem Glas. */
+  sheen: 0.05,
+  /** Schluss: Foto dunkelt ab, danach die Wortmarke an der Stelle, an der die Frage stand. */
+  darkenStart: 1080,
+  darkenEnd: 1110,
+  darkTo: 0.35,
+  wordmarkStart: 1110,
+  wordmarkY: 367,
+  /** Titelbild: dieses Bild des Films, die Textzeile sitzt in der Titelzone. */
+  coverFrame: 330,
 } as const;

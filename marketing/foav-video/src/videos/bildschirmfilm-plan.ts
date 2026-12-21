@@ -3,7 +3,6 @@ import {EASE, SCREENFILM} from '../tokens/foav-motion-tokens';
 
 /*
  * Ablauf des Bildschirmfilms (prompts/3a-bildschirmfilm.md) ohne Bild: Zeiten, Halte und Scroll-Position.
- * Die Halte-Rahmen (STOPS) sind in px der Website bei 1920×1200 angegeben, egal wie groß der Laptop im Bild ist.
  * Diese Datei lesen zwei Stellen: die Komposition (src/videos/BildschirmFilm.tsx) und das Aufnahme-Skript
  * (scripts/capture-site.mjs), das die Website Bild für Bild im Browser fotografiert. So passen Film und
  * Aufnahme immer zusammen. Nach jeder Änderung hier: `npm run capture` neu laufen lassen.
@@ -16,12 +15,8 @@ import {EASE, SCREENFILM} from '../tokens/foav-motion-tokens';
  */
 export const T = {textOut: 198, open: 210, openEnd: 270, shrink: 1020, hold: 1140, end: 1260} as const;
 
-/**
- * Start der drei Textzeilen. Seit der Film ein Reel im Hochformat ist (21.12.), steht die erste Zeile
- * schon in Bild 0 (Regel "Erste 3 Sekunden": Frage spätestens ab Frame 12 lesbar). Die Pause auf reinem
- * Obsidian aus dem Prompt (0–30) war für den Player auf dem Laptop gedacht und entfällt.
- */
-export const LINE_STARTS = [SCREENFILM.firstLineStart, 96, 138] as const;
+/** Start der drei Textzeilen. */
+export const LINE_STARTS = [30, 96, 138] as const;
 
 /** Dauer der vier Etappen. Mit fünf Halten zu je 60 Frames ergibt das 270 → 1020. */
 export const MOVES = [113, 112, 113, 112] as const;
