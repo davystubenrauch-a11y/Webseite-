@@ -304,3 +304,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - **Kleine graue Schrift auf einem Foto vorher auf dem echten Bild prüfen.** Muted-Gray war auf der grauen Altbau-Decke und auf dem Parkett kaum zu lesen. Watermark und Zusatzzeile deshalb in Obsidian; „Beispiel“ blieb wie verlangt grau und ist den Gründern als schwach lesbar gemeldet.
 - **Helle Schrift mittig auf einem hellen Raum braucht ein abgedunkeltes Bild**, kein Verlauf unten reicht dafür. Dunkle Schrift oben auf der Decke braucht gar nichts und lässt die Einrichtung frei.
 - Schilder: gleiche Kartenposition im Bild für Vorher und Nachher, Zielpunkt in Foto-Koordinaten (fährt mit der Kamera mit). Linienfarbe je Untergrund wählen: hell auf dunklem Parkett, Obsidian auf Teppich, Wand und Fenster.
+
+## 21.12. abends: Motion-Film abgelehnt und neu gebaut, Wohnung mit mehr Bewegung
+
+- **Kritik der Gründer an der ersten Fassung:** „zu schlicht, zu langweilig, Qualität nicht hoch genug, zu wenig Motion mit zu wenig Inhalt, es war nicht klar, was beschrieben wird“. Ursache: ein kleines Handy auf leerem Grund, lange Pausen, und kein Bild sagte, welche Leistung gerade gemeint ist.
+- **Regel:** In jeder Szene steht der Name der Leistung und in einem Satz der Nutzen. Das Gerät füllt das Bild. Immer bewegen sich mindestens zwei Ebenen. Jeder Szenenwechsel ist eine Verwandlung (ein Ding wird zum nächsten), kein Schnitt auf leeren Grund.
+- **„Sehr nah an der Referenz“ heißt:** Dichte, Kamera, Unschärfe, Farblicht und Tempo übernehmen. Die Farbe holen wir aus eigenen, stark weichgezeichneten Fotos, damit die Marke monochrom bleibt.
+- **Kleine Probe vor dem großen Render** (ein Viertel der Größe) und Bildunterschiede messen: findet Sprünge und Stillstand, die Standbilder nicht zeigen.
+- **Vorher/Nachher-Reel mit Wucht:** Linien, die sich in den Raum zeichnen (Bodenraster, Maß, Fensterrahmen), machen die Aussage der Schilder sichtbar. Kamera folgt jedem Möbelstück. Zum Schluss wird das Bild zur Karte, dann hat der Satz Platz auf Weiß und verdeckt nichts.
