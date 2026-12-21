@@ -10,6 +10,7 @@ Gründer: Florian Dressler (+49 155 66456417) und Davy Stubenrauch (+49 176 5661
 ## Stand: Video-System für Reels in Serie (21.12.)
 - Gründer haben ein Paket „FOAV Video-Projekt“ geschickt (Remotion, Reels in Serien „Ein Satz.“, „Gleicher Ort.“, „Anatomie“, „Was wäre, wenn“). Liegt in **`marketing/foav-video/`** mit eigener `CLAUDE.md` (Regeln des Pakets wörtlich, offene Fragen an die Gründer, Skripte `npm run stills | loopcheck | cover | final`). Bausteine in `src/components/`, alle Werte in `src/tokens/foav-motion-tokens.ts`, Schrift Geist.
 - Video 1 **Stakkato „Ein Satz.“** gebaut (`Stakkato-These`, `-Neugier`, `-Ehrlich`, je mit Titelbild und `captions/<Id>.md`), noch stumm: Tondateien und Stimme fehlen. **Fertig gerendert wird erst nach OK der Gründer zu den Standbildern; gepostet nur nach Freigabe (REVIEW_GATE).**
+- Video 3a **Bildschirmfilm** (Querformat 1920×1200, läuft später auf einem Laptop und wird abgefilmt) gebaut mit der Beispielseite Villa Scogliera, stumm. Gleicher Ort, Gefilmter Bildschirm und Anatomie warten auf Material der Gründer (Liste in `marketing/foav-video/CLAUDE.md`, Abschnitt „Stand der Videos“).
 - Widersprüche zwischen Paket und früheren Vorgaben (Wort „Beispiel“ im Bild, Safe-Zone, Wortmarke, „Link im Profil“, Satz „Stimme mit KI erstellt.“) stehen als offene Fragen in `marketing/foav-video/CLAUDE.md`; nicht selbst entscheiden.
 
 ## Stand: Monochromes Designsystem mit Tokens (20.12.)

@@ -1,7 +1,8 @@
 import React from 'react';
 import {Composition, Folder, Still} from 'remotion';
 import {Cover} from './components/Cover';
-import {CANVAS} from './tokens/foav-motion-tokens';
+import {CANVAS, SCREENFILM} from './tokens/foav-motion-tokens';
+import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {Demo} from './videos/Demo';
 import {STAKKATO_FRAMES, Stakkato, calculateStakkatoMetadata} from './videos/Stakkato';
 import type {HookVariant} from './videos/Stakkato';
@@ -60,6 +61,18 @@ export const RemotionRoot: React.FC = () => {
             />
           </React.Fragment>
         ))}
+      </Folder>
+      <Folder name="Was-waere-wenn">
+        <Composition
+          id="BildschirmFilm"
+          component={BildschirmFilm}
+          durationInFrames={1200}
+          fps={CANVAS.fps}
+          width={SCREENFILM.width}
+          height={SCREENFILM.height}
+          defaultProps={{}}
+          calculateMetadata={calculateBildschirmFilmMetadata}
+        />
       </Folder>
     </>
   );

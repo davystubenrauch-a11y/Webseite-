@@ -299,3 +299,38 @@ export const TYPING = {
   cursorHeight: 0.78, // em
   cursorGap: 0.04, // em
 } as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * Ergänzt für Video 3a "Bildschirmfilm" (21.12.). Querformat
+ * 1920×1200, läuft später im Vollbild auf einem Laptop.
+ * Werte wörtlich aus prompts/3a-bildschirmfilm.md.
+ * ───────────────────────────────────────────────────────────── */
+export const SCREENFILM = {
+  width: 1920,
+  height: 1200,
+  /** Sicherheitsabstand rundum (TYPE_SAFE gilt im Querformat nicht). */
+  margin: 96,
+  /** Seite öffnet sich: Scale 1.06 → 1 (SPRING.camera). */
+  openScale: 1.06,
+  /** Halt zwischen den Etappen und Push-in im Halt. */
+  haltFrames: 60,
+  push: 0.02,
+  /** Rahmen um das wichtigste Element. */
+  frameStroke: 1.5,
+  frameRadius: 14,
+  frameDelay: 6,
+  /** Schluss: Seite schrumpft und kippt (SPRING.device), daneben das Handy. */
+  pageScale: 0.6,
+  tiltX: 10,
+  tiltY: -8,
+  pageRadius: 22,
+  pageCenterX: 690,
+  deviceCenterX: 1610,
+  /** Während des Schrumpfens fährt die Seite zurück zum Anfang. */
+  rewindFrames: 72,
+  /** Bewegungsunschärfe beim Scrollen: Weichzeichner in px je px Weg pro Frame (≈ 180° Verschluss). */
+  blurPerPx: 0.25,
+  deviceWidth: 330,
+  deviceRise: 90, // px, von unten
+  musicVolume: 0.8,
+} as const;

@@ -67,6 +67,11 @@ Offene Fragen an die Gründer (Stand 21.12., bis zur Antwort nachfragen und nich
 | --- | --- | --- |
 | Stakkato „Ein Satz.“ | `Stakkato-These`, `Stakkato-Neugier`, `Stakkato-Ehrlich` (+ `-Cover`) | gebaut, stumm. Standbilder gezeigt, wartet auf OK. Es fehlen `public/audio/stakkato/riser.wav`, `hit.wav`, `tick.wav` und die Stimme `vo-hook-<variante>.wav`. |
 
+| Bildschirmfilm (3a, Serie „Was wäre, wenn“) | `BildschirmFilm` (1920×1200, 1200 Frames) | gebaut mit der eigenen Beispielseite „Villa Scogliera“ (`public/screens/site-desktop-full.png`, `site-mobile.png`), stumm. Standbilder gezeigt, wartet auf OK. Es fehlt `public/audio/bildschirmfilm/music.wav`. foav.de selbst geht nicht als Motiv: Auf jeder Ansicht stehen Preise. |
+| Gleicher Ort. | noch nicht gebaut | Es fehlt das Material aus `prompts/5-gleicher-ort-material.md` (Foto des Ortes, Vorher/Nachher als Bildschirmaufnahme oder Hochformat-Fotos, drei Mängel und drei Lösungen von den Gründern). Das Wohnungs-Paar von foav.de ist mit 1280×716 zu klein für Vollbild im Hochformat. |
+| Gefilmter Bildschirm (3c) | noch nicht gebaut | braucht den Dreh der Gründer (`prompts/3b-dreh-anleitung.md`) in `public/footage/`. |
+| Anatomie | noch nicht gebaut | braucht echtes Kundenmaterial (`prompts/2-anatomie-material.md`). |
+
 Stimme für alle Videos: die geklonte Hausstimme „FOAV Sprecher“ (Higgsfield, siehe Lernbuch im Hauptprojekt). Vor jeder Erzeugung Modell, Dauer und Kosten nennen und auf OK warten. Im Sprechtext „Forf“ schreiben, wenn FOAV gesprochen wird.
 
 ## Technik in diesem Ordner
@@ -98,5 +103,6 @@ Hinweise:
 - `WordBeat` zählt die Ankunft ab dem Frame vor `start`, damit Bild 0 nie leer ist.
 - Ton: `audioFrames()` (`src/components/audio.ts`) schaut in `calculateMetadata` nach, ob eine Tondatei da ist und wie lang sie ist. Fehlt sie, bleibt die Stelle stumm; nichts im Code ändern, Datei einfach in den Ordner legen.
 - Stakkato: Die Wörter sitzen 72 px über der Mitte von TYPE_SAFE (`STAKKATO.lift`), damit „flyer.“ und „erster eindruck“ unten rechts nicht in den Bereich der TikTok-Knöpfe reichen. Liegt eine Stimme vor, die Wortanfänge messen und in `src/videos/stakkato-voice.ts` eintragen.
+- Bildschirmfilm: Scroll-Halte und Rahmen stehen als Liste `STOPS` oben in `src/videos/BildschirmFilm.tsx` (per Auge am Screenshot gesetzt). Bei einem anderen Screenshot dort Positionen und `SITE.aspect` anpassen. Die drei Textzeilen stehen laut Prompt sehr kurz (die dritte ist nur rund 15 Frames ruhig lesbar).
 - In der Claude-Cloud-Sitzung kann Remotion seinen eigenen Browser nicht laden. `remotion.config.ts` und `scripts/lib.mjs` nehmen dort den vorhandenen Browser; auf dem eigenen Rechner lädt Remotion ihn selbst.
 - `Grain` und `SafeGuides` lesen `grain` und `showGuides` auch aus den Input-Props. So wirken `--guides` und der Loop-Check bei jeder Komposition, ohne dass jedes Video die Props durchreichen muss.
