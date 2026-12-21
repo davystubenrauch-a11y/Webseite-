@@ -19,5 +19,5 @@ Zeigst du deine leeren Wohnungen im Inserat leer oder eingerichtet?
 - Titelbild: `out/final/FoavWohnung-cover.png`
 - Kein Preis, kein „Link im Profil“, keine Aufforderung zu kommentieren.
 - Fotos und Video stammen aus Higgsfield: beim Hochladen die Schalter der Plattformen setzen (Instagram „KI-generiert“, TikTok „KI-generierter Inhalt“). Kein KI-Hinweis in der Caption.
-- Der Satz „Beispiel: Wohnung erfunden.“ folgt der Regel des Video-Pakets für erfundene Beispiele. Offene Frage 1 in `CLAUDE.md` (am 19./20.12. hieß es: kein „Beispiel“): vor dem Posten klären.
-- Im Bild steht ab Frame 660 „Virtuell eingerichtet von FOAV.“ (Vorgabe der Gründer vom 21.12.).
+- „Beispiel“ steht seit dem 21.12. in keinem Video mehr (Gründer). Der Satz in der Caption bleibt, bis die Gründer etwas anderes sagen.
+- Im Bild steht ab Frame 920 „Virtuell eingerichtet von FOAV.“ (Vorgabe der Gründer vom 21.12.).

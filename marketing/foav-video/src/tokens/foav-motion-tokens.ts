@@ -520,7 +520,6 @@ export const MOTIONFILM = {
     blur: 12,
     servicesGap: 44,
   },
-  labelText: 'Beispiel',
 } as const;
 
 /** Maße der drei Handy-Bildschirme (logische px, Bildschirm 390×844). */
@@ -540,6 +539,21 @@ export const SCREENS = {
   review: {titleTop: 150, title: 33, star: 54, starGap: 9, stroke: 1.7, starsTop: 236, scaleFrom: 0.72},
 } as const;
 
+/* Effekte der Raum-Videos und des Handyfoto-Videos. Die Farbe kommt immer aus eigenen, weichgezeichneten Fotos. */
+export const EFFEKT = {
+  glow: {blur: 60, saturate: 1.9, lift: 1.35},
+  leak: {frames: 34, angle: 112, saturate: 1.5, lift: 1.25},
+  dust: {count: 46, size: 30},
+  flash: 20,
+  headline: {top: 326, width: 850, max: 128},
+  detail: {whip: 16, push: 0.07, wipe: {from: 9, to: 26}, word: 158},
+  duell: {into: 26, grow: 22, left: 8, win: 66, text: 12, width: 492, height: 875, leftX: 272, right: 797, top: 636, radius: 40, perspective: 1500},
+  /** Schlusskarte: Kippung in Grad und leichte Vergrößerung. */
+  karte: {y: 7, x: 2},
+  /** Aussetzer der alten Röhren: Start nach dem Schild, Länge, Stärke. */
+  flicker: [[2, 3, 0.42], [8, 2, 0.3], [13, 5, 0.5], [22, 2, 0.35]],
+} as const;
+
 /* ─────────────────────────────────────────────────────────────
  * "FoavWohnung" (Serie "Gleicher Ort.", Modus Raum, Auftrag 21.12. abends).
  * Zeiten wörtlich aus dem Auftrag. Orte: `card` in Bildpunkten des Videos,
@@ -547,7 +561,7 @@ export const SCREENS = {
  * Stelle des Raums bleibt, während die Kamera fährt.
  * ───────────────────────────────────────────────────────────── */
 export const WOHNUNG = {
-  frames: 780,
+  frames: 1040,
   photos: {before: 'photos/wohnung-vorher.png', after: 'photos/wohnung-nachher.png'},
   video: 'plates/wohnung-verwandlung-60.mp4',
   /**
@@ -571,10 +585,17 @@ export const WOHNUNG = {
     labelsAfter: [500, 535, 570],
     labelsAfterOut: 610,
     after: 622,
-    endLine1: 638,
-    endLine2: 648,
-    credit: 660,
-    loop: 720,
+    /** Zusatz (Gründer: "etwas länger, mehr Motion, mehr Effekte"): drei Nahaufnahmen, dann das 3D-Duell. */
+    /** Farbige Lichtlecks während der Verwandlung. */
+    leaks: [268, 392, 482],
+    details: 622,
+    detailStep: 40,
+    duell: 742,
+    duellEnd: 882,
+    endLine1: 898,
+    endLine2: 908,
+    credit: 920,
+    loop: 980,
     wipeFrames: 40,
   },
   /**
@@ -590,7 +611,7 @@ export const WOHNUNG = {
       {at: 194, s: 1.12, x: 550, y: 900},
     ],
     /** Sturz auf das Weiß zu (Frame 212–250). */
-    dive: {from: 212, s: 1.0, blur: 16},
+    dive: {from: 212, s: 1.0, blur: 16, x: 545, y: 860},
     start: {s: 1.34, x: 540, y: 1300},
     /** Folgt den Möbeln: Teppich, Sofa, Tisch, Sessel, Vorhang, dann ganz auf. */
     during: [
@@ -602,7 +623,7 @@ export const WOHNUNG = {
       {at: 474, s: 1.05, x: 540, y: 960},
     ],
     /** Auflösung: Das Bild wird zur Karte (Ausschnitt in Bildpunkten), darüber steht der Text auf Weiß. */
-    card: {s: 0.92, ty: 162, top: 640, side: 65, radius: 48, from: 622, to: 652, back: 52, push: 0.02},
+    card: {s: 0.92, ty: 162, top: 640, side: 84, radius: 48, from: 882, to: 912, back: 52, push: 0.02, pushY: 1100},
   },
   /** Linien im Raum (Bildpunkte des Fotos): Bodenraster, Maß an der Wand, Fensterrahmen. */
   lines: {width: 3, draw: 26, floor: {vanish: {x: 545, y: 800}, back: 1165, front: 1860}, wall: {x: 150, top: 610, bottom: 1215}, windows: [{x: 318, y: 700, w: 188, h: 328}, {x: 571, y: 700, w: 188, h: 328}]},
@@ -616,7 +637,7 @@ export const WOHNUNG = {
   /** Unterhalb von y 840 steht keine Schrift rechts von x 780 (offene Frage 2 in CLAUDE.md). */
   hook: {maxWidth: 715, gap: 22},
   /** Auflösung: oben auf der hellen Decke, Obsidian. */
-  end: {top: 344, creditGap: 26},
+  end: {creditGap: 26},
   edge: 2,
   /** `on`: Grund unter der Linie je Phase. Auf dunklem Grund ist die Linie hell, auf hellem Obsidian. */
   labels: [
@@ -626,7 +647,74 @@ export const WOHNUNG = {
   ],
   audio: {riser: 'audio/gleicher-ort/riser.wav', hit: 'audio/gleicher-ort/hit.wav', tick: 'audio/gleicher-ort/tick.wav'},
   volume: {riserFrom: 0.35, riserTo: 1, hit: 1, tick: 0.5},
-  labelText: 'Beispiel',
+  /** Farblicht: `after` nach der Verwandlung, `before` davor. */
+  glow: {before: 'alt', after: 'wohnung', leak: 'cafe'},
+  flicker: false,
+  ecken: [
+    {word: 'Ankommen.', s: 1.95, x: 90, y: 1330},
+    {word: 'Lesen.', s: 2.0, x: 210, y: 960},
+    {word: 'Bleiben.', s: 1.9, x: 980, y: 1130},
+  ],
+} as const;
+
+/**
+ * Serie "Gleicher Ort.": das Café vor und nach dem Umbau (Auftrag 21.12. nachts). Gleicher Baustein wie die
+ * Wohnung, aber kürzere Verwandlung (300 Frames).
+ */
+export const CAFE = {
+  ...WOHNUNG,
+  frames: 980,
+  photos: {before: 'photos/cafe-vorher.png', after: 'photos/cafe-nachher.png'},
+  video: 'plates/cafe-verwandlung-60.mp4',
+  /** Gemessen am letzten Videobild gegen cafe-nachher.png (OpenCV, wie bei der Wohnung). */
+  videoFit: [1.031012, -0.000364, -0.000176, 1.013121, 0.434, 5.018],
+  t: {...WOHNUNG.t, labelsAfter: [440, 475, 510], labelsAfterOut: 550, after: 562, leaks: [268, 350, 424], details: 562, duell: 682, duellEnd: 822, endLine1: 838, endLine2: 848, credit: 860, loop: 920},
+  camera: {
+    hook: {from: {s: 1.2, x: 540, y: 1000}, to: {s: 1.04, x: 540, y: 960}},
+    before: [
+      {at: 92, s: 1.2, x: 420, y: 40},
+      {at: 127, s: 1.42, x: 640, y: 330},
+      {at: 162, s: 1.28, x: 180, y: 1180},
+      {at: 194, s: 1.1, x: 540, y: 900},
+    ],
+    dive: {from: 212, s: 1.0, blur: 16, x: 600, y: 800},
+    start: {s: 1.3, x: 540, y: 300},
+    /** Folgt dem Umbau: Decke, Lampen, Boden, Möbel, dann ganz auf. */
+    during: [
+      {at: 264, s: 1.24, x: 540, y: 120},
+      {at: 306, s: 1.3, x: 760, y: 560},
+      {at: 350, s: 1.28, x: 700, y: 1660},
+      {at: 392, s: 1.24, x: 180, y: 1300},
+      {at: 420, s: 1.05, x: 540, y: 960},
+    ],
+    card: {...WOHNUNG.camera.card, from: 822, to: 852},
+  },
+  /** Linien im Raum (Bildpunkte des Fotos): Raster der Decke, Umriss der Röhren, Umriss der Tische. */
+  lines: {
+    width: 3,
+    draw: 28,
+    figures: [
+      {
+        paths: ['M223 0L350 552', 'M594 5L472 573', 'M1008 0L626 584', 'M127 255L1080 340', 'M228 454L881 490', 'M281 545L743 568', 'M10 0L239 497L303 605H727L1080 382'],
+        light: true,
+      },
+      {paths: ['M698 204L740 222L862 0H772Z', 'M540 540L566 552L630 416H602Z', 'M402 586L639 593V612L402 605Z'], light: true},
+      {paths: ['M170 1109H419L424 1205L117 1212Z', 'M766 1125L1038 1115V1237L865 1240L766 1152Z', 'M637 998L934 995L924 1028L642 1032Z', 'M255 995H414V1030L246 1032Z'], light: true},
+    ],
+  },
+  labels: [
+    {before: 'Dunkel.', after: 'Hell.', card: {x: 65, y: 372}, side: 'left', target: {x: 380, y: 330}, targetAfter: {x: 420, y: 300}, on: {before: 'dark', after: 'light'}},
+    {before: 'Kaltes Licht.', after: 'Warmes Licht.', card: {x: 612, y: 640}, side: 'left', target: {x: 588, y: 478}, targetAfter: {x: 824, y: 722}, on: {before: 'dark', after: 'light'}},
+    {before: 'Abgewohnt.', after: 'Einladend.', card: {x: 420, y: 1010}, side: 'left', target: {x: 290, y: 1150}, targetAfter: {x: 250, y: 1200}, on: {before: 'dark', after: 'light'}},
+  ],
+  glow: {before: 'alt', after: 'cafe', leak: 'cafe'},
+  /** Die alten Röhren flackern beim Schild "Kaltes Licht.". */
+  flicker: true,
+  ecken: [
+    {word: 'Ankommen.', s: 1.9, x: 60, y: 1230},
+    {word: 'Bestellen.', s: 1.95, x: 440, y: 880},
+    {word: 'Bleiben.', s: 1.85, x: 1010, y: 1180},
+  ],
 } as const;
 
 /* ─────────────────────────────────────────────────────────────
@@ -698,5 +786,49 @@ export const FILM2 = {
     nfc: {x: 884, y: 70, w: 940, h: 934, r: 34},
   },
   wall: {gap: 90, scale: 0.34, rotateX: 34, rotateZ: -16, drift: 150},
-  labelText: 'Beispiel',
+} as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * FoavHandyfoto (Auftrag 21.12. nachts): Aus einem Handyfoto wird
+ * ein Werbevideo. 1080×1920, 840 Frames, Loop.
+ * ───────────────────────────────────────────────────────────── */
+export const HANDYFOTO = {
+  frames: 840,
+  photo: 'photos/handyfoto.png',
+  clips: {
+    lebt: 'plates/foto-lebt-60.mp4',
+    fahrt: 'plates/foto-fahrt-60.mp4',
+    makro: 'plates/foto-makro-60.mp4',
+    zeitlupe: 'plates/foto-makro-zeitlupe-60.mp4',
+    milch: 'plates/foto-milch-60.mp4',
+    /** foto-fahrt rückwärts gespeichert, weil der Player nicht rückwärts abspielt. */
+    rueck: 'plates/foto-fahrt-rueck-60.mp4',
+  },
+  /** Gemessen gegen handyfoto.png, damit die Schnitte zwischen Foto und Clip nicht springen. */
+  fit: {
+    lebt: [0.993027, -0.000134, -0.000047, 1.000139, 3.813, 0.043],
+    fahrt: [1.007836, -0.000327, -0.000024, 1.00146, -2.962, -1.379],
+  },
+  t: {hook: 6, focus: 24, alive: 60, hookOut: 126, full: 150, words: [186, 272, 358], wordsOut: [262, 348, 434], makro: 450, slowIn: 490, slowOut: 560, noShoot: 470, noShootOut: 588, milch: 600, noStudio: 620, noStudioOut: 706, back: 720, same: 730, credit: 760, print: 800, end: 804},
+  /** Der Abzug: 8 % Rand auf jeder Seite, leicht schief. */
+  print: {scale: 0.84, tilt: -1.5, drift: 0.015, radius: 18, border: 10, swing: 15, grow: 26, back: 60},
+  src: {fahrt: 299, makroFrom: 70, zeitlupe: 110, makroTo: 131, milchFrom: 60, milchRate: 1.7},
+  /** Punkt, auf den die Kamera am Ende der Fahrt stürzt (Croissant), und die Kraft des Einschlags. */
+  dive: {from: 428, scale: 0.9, x: 500, y: 960, blur: 26},
+  impact: {scale: 0.3, frames: 34, shake: 16},
+  push: 0.12,
+  whip: {from: 592, to: 614},
+  zoomOut: {from: 706, scale: 0.6, blur: 22},
+  /** Autofokus-Rahmen um Croissant und Tasse (Bildpunkte des Fotos). */
+  focus: [
+    {x: 40, y: 780, w: 660, h: 570, at: 24},
+    {x: 570, y: 480, w: 470, h: 420, at: 40},
+  ],
+  scrim: 0.62,
+  /** Schrift auf dem Abzug: mit Abstand zum Rand des Fotos. */
+  onPrint: {x: 136, width: 740},
+  /** Das Farblicht läuft zum Rand hin in Obsidian aus. */
+  halo: 'radial-gradient(ellipse 96% 84% at 50% 54%, black 40%, transparent 100%)',
+  size: {hook: 124, word: 172, end: 132},
+  audio: {riser: 'audio/handyfoto/riser.wav', hit: 'audio/handyfoto/hit.wav'},
 } as const;

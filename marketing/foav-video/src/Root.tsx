@@ -1,7 +1,7 @@
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CANVAS, FILM2, FILMED, MOTIONFILM, SCREENFILM, WOHNUNG} from './tokens/foav-motion-tokens';
+import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, MOTIONFILM, SCREENFILM, WOHNUNG} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -10,7 +10,11 @@ import {STAKKATO_FRAMES, Stakkato, calculateStakkatoMetadata} from './videos/Sta
 import type {HookVariant} from './videos/Stakkato';
 import {FoavMotionFilm} from './videos/FoavMotionFilm';
 import {FoavMotionFilm2} from './videos/FoavMotionFilm2';
-import {FoavWohnung, calculateWohnungMetadata} from './videos/FoavWohnung';
+import {Cafe} from './videos/FoavCafe';
+import type {CafeHook} from './videos/FoavCafe';
+import {FoavHandyfoto, calculateHandyfotoMetadata} from './videos/FoavHandyfoto';
+import type {HandyfotoHook} from './videos/FoavHandyfoto';
+import {Wohnung} from './videos/FoavWohnung';
 import type {WohnungHook} from './videos/FoavWohnung';
 import {BAUSTEINE_FRAMES, Bausteine} from './videos/motionfilm/Bausteine';
 
@@ -27,6 +31,20 @@ const WOHNUNG_VARIANTS: readonly {readonly id: string; readonly hookVariant: Woh
   {id: 'FoavWohnung', hookVariant: 'neugier'},
   {id: 'FoavWohnung-These', hookVariant: 'these'},
   {id: 'FoavWohnung-Frage', hookVariant: 'frage'},
+];
+
+/** Aus einem Handyfoto wird ein Werbevideo. */
+const HANDYFOTO_VARIANTS: readonly {readonly id: string; readonly hookVariant: HandyfotoHook}[] = [
+  {id: 'FoavHandyfoto', hookVariant: 'neugier'},
+  {id: 'FoavHandyfoto-These', hookVariant: 'these'},
+  {id: 'FoavHandyfoto-Ehrlich', hookVariant: 'ehrlich'},
+];
+
+/** Serie "Gleicher Ort.": das Café vor und nach dem Umbau. */
+const CAFE_VARIANTS: readonly {readonly id: string; readonly hookVariant: CafeHook}[] = [
+  {id: 'FoavCafe', hookVariant: 'neugier'},
+  {id: 'FoavCafe-These', hookVariant: 'these'},
+  {id: 'FoavCafe-Erst', hookVariant: 'erst'},
 ];
 
 /**
@@ -82,13 +100,13 @@ export const RemotionRoot: React.FC = () => {
           <Composition
             key={id}
             id={id}
-            component={FoavWohnung}
+            component={Wohnung.Komposition}
             durationInFrames={WOHNUNG.frames}
             fps={CANVAS.fps}
             width={CANVAS.width}
             height={CANVAS.height}
             defaultProps={{hookVariant}}
-            calculateMetadata={calculateWohnungMetadata}
+            calculateMetadata={Wohnung.calculateMetadata}
           />
         ))}
         <Still
@@ -97,6 +115,46 @@ export const RemotionRoot: React.FC = () => {
           width={CANVAS.width}
           height={CANVAS.height}
           defaultProps={{serie: 'gleicher-ort', title: ['Gleiche Wohnung.', 'Nichts umgebaut.'], photo: staticFile(WOHNUNG.photos.before)}}
+        />
+        {HANDYFOTO_VARIANTS.map(({id, hookVariant}) => (
+          <Composition
+            key={id}
+            id={id}
+            component={FoavHandyfoto}
+            durationInFrames={HANDYFOTO.frames}
+            fps={CANVAS.fps}
+            width={CANVAS.width}
+            height={CANVAS.height}
+            defaultProps={{hookVariant}}
+            calculateMetadata={calculateHandyfotoMetadata}
+          />
+        ))}
+        <Still
+          id="FoavHandyfoto-Cover"
+          component={Cover}
+          width={CANVAS.width}
+          height={CANVAS.height}
+          defaultProps={{serie: 'gleicher-ort', title: ['Was wird aus', 'einem Handyfoto?'], photo: staticFile(HANDYFOTO.photo)}}
+        />
+        {CAFE_VARIANTS.map(({id, hookVariant}) => (
+          <Composition
+            key={id}
+            id={id}
+            component={Cafe.Komposition}
+            durationInFrames={CAFE.frames}
+            fps={CANVAS.fps}
+            width={CANVAS.width}
+            height={CANVAS.height}
+            defaultProps={{hookVariant}}
+            calculateMetadata={Cafe.calculateMetadata}
+          />
+        ))}
+        <Still
+          id="FoavCafe-Cover"
+          component={Cover}
+          width={CANVAS.width}
+          height={CANVAS.height}
+          defaultProps={{serie: 'gleicher-ort', title: ['Gleiches Café.', 'Neu gedacht.'], photo: staticFile(CAFE.photos.before)}}
         />
       </Folder>
       <Folder name="Was-waere-wenn">

@@ -286,9 +286,6 @@ export const FoavMotionFilm: React.FC = () => {
           {frame >= T.logoDark && frame < T.cut ? <LogoDunkel /> : null}
           {frame >= T.cut && frame < T.end ? <HellerTeil /> : null}
           {frame >= T.end ? <Schluss /> : null}
-          {frame >= T.empty ? (
-            <div style={{position: 'absolute', left: M.margin, bottom: M.margin, fontFamily: TYPE.family, ...TYPE.label, color: COLOR.mutedGray}}>{M.labelText}</div>
-          ) : null}
         </>
       ) : null}
       <Grain />

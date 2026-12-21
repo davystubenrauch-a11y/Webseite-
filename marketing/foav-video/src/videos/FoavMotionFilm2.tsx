@@ -3,7 +3,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Grain} from '../components/Grain';
 import {Stage} from '../components/Stage';
 import {useFontReady} from '../components/font';
-import {COLOR, EASE, FILM2, TYPE} from '../tokens/foav-motion-tokens';
+import {COLOR, EASE, FILM2} from '../tokens/foav-motion-tokens';
 import {Bar, Letters} from './film2/basis';
 import {AltesHandy, Frage, LichtDunkel, Suche} from './film2/dunkel';
 import {KapitelWebsite, LichtHell, WanderndesBild} from './film2/hell';
@@ -41,7 +41,6 @@ export const FoavMotionFilm2: React.FC = () => {
   const iris = ramp(frame, T.iris.from, T.iris.to, 0, 1, EASE.inOut);
   const dark = frame < T.iris.to;
   const light = frame >= T.iris.from;
-  const labelDark = frame >= T.iris.to && !(frame >= T.chapters[2] + 14 && frame < T.chapters[2] + F.render.wipe2.from + 8);
   if (!ready) {
     return <AbsoluteFill style={{backgroundColor: COLOR.obsidian}} />;
   }
@@ -64,9 +63,6 @@ export const FoavMotionFilm2: React.FC = () => {
           {frame < T.wall + 16 ? <Bar /> : null}
           {frame >= T.logo ? <Schluss /> : null}
         </AbsoluteFill>
-      ) : null}
-      {frame >= T.hook ? (
-        <div style={{position: 'absolute', left: F.margin, bottom: F.margin, fontFamily: TYPE.family, ...TYPE.label, fontSize: 24, color: labelDark ? COLOR.mutedGray : COLOR.textOnDark, opacity: labelDark ? 1 : 0.6}}>{F.labelText}</div>
       ) : null}
       <Grain />
     </AbsoluteFill>
