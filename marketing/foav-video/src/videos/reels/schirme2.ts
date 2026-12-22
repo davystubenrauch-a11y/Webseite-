@@ -42,6 +42,30 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu]) => {
       text(c, 'Dienstag, 22. Dezember', W / 2, 150, 20, 500, 'rgba(244,241,234,0.8)', 'center');
       text(c, '14:32', W / 2, 250, 98, 600, '#F4F1EA', 'center');
       griff(c, '#F4F1EA');
+      // „Woanders“: Die Zusage eines anderen Lokals kommt als Mitteilung.
+      const n = ramp(frame, WT.meldung, WT.meldung + 26, 0, 1, EASE.out);
+      if (n > 0) {
+        const nh = 84;
+        c.save();
+        c.globalAlpha = Math.min(1, n * 2);
+        c.translate(W / 2, 330 + nh / 2 + (1 - n) * 70);
+        c.scale(0.86 + 0.14 * n, 0.86 + 0.14 * n);
+        kasten(c, -W / 2 + 14, -nh / 2, W - 28, nh, 24, 'rgba(244,241,234,0.95)');
+        kasten(c, -W / 2 + 28, -21, 42, 42, 11, COLOR.obsidian);
+        c.strokeStyle = COLOR.studioWhite;
+        c.lineWidth = 3.4;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(-W / 2 + 40, 0);
+        c.lineTo(-W / 2 + 46.5, 7);
+        c.lineTo(-W / 2 + 58, -7);
+        c.stroke();
+        text(c, 'Dein Tisch ist reserviert', -W / 2 + 84, -5, 17.5, 600, COLOR.obsidian);
+        text(c, 'Café nebenan · Heute, 19:00', -W / 2 + 84, 18, 15, 400, COLOR.mutedGray);
+        text(c, 'jetzt', W / 2 - 28, -5, 13, 400, COLOR.mutedGray, 'right');
+        c.restore();
+      }
       if (frame < WT.weg) {
         const k = 1 - 0.14 * p;
         c.save();

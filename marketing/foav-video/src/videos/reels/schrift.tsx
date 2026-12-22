@@ -36,7 +36,7 @@ const tempo = (f: (t: number) => number, t: number) => Math.min(B.unschaerfeMax,
 
 type Basis = {readonly zeit: number; readonly out: number; readonly size: number; readonly y: number; readonly farbe: string; readonly weight?: number};
 
-/** Zeilen, deren Wörter abwechselnd von links und rechts hereinfahren. Beim Abgang ziehen die Zeilen in Gegenrichtung davon. */
+/** Zeilen, deren Wörter nacheinander von rechts hereinfahren (nie durch schon stehende Wörter hindurch). Beim Abgang ziehen die Zeilen in Gegenrichtung davon. */
 export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly farben?: readonly string[]; readonly max?: number; readonly glanz?: number; readonly akzent?: string}> = ({zeilen, starts, zeit, out, size: wunsch, y, farbe, farben, weight = 600, max = 800, glanz, akzent}) => {
   if (!useFontReady() || zeit < starts[0] || zeit > out + B.abgang) {
     return null;
@@ -59,7 +59,7 @@ export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readon
               n++;
               const links = x;
               x += wortbreite(`${wort} `, size, weight);
-              const rein = (t: number) => (1 - ramp(t, s, s + B.ankunft, 0, 1, EASE.out)) * -seite * size * B.anlauf;
+              const rein = (t: number) => (1 - ramp(t, s, s + B.ankunft, 0, 1, EASE.out)) * size * B.anlauf;
               const lage = (t: number) => rein(t) + raus(t);
               const g = glanz === undefined ? 0 : ramp(zeit, glanz + k * 7 + i * 14, glanz + k * 7 + i * 14 + 10, 0, 1, EASE.inOut) * (1 - ramp(zeit, glanz + k * 7 + i * 14 + 14, glanz + k * 7 + i * 14 + 34, 0, 1, EASE.inOut));
               const f = farben?.[i] ?? farbe;

@@ -198,8 +198,8 @@ def website():
     m = Mischung(840)
     m.mus(flaeche([40, 47, 52], 200 / FPS, 500, .15, .2), 0, .3); m.fx(schlag(.9), 0, .4, raum=.4)
     for k in range(5): m.mus(kick(), k * 40, .32, raum=.3)
-    m.fx(tipp(), 62, .5); m.wisch(80, 34, .35, .8); m.wisch(106, 40, .6, 1.2, pan=.4); m.text(100, .14, 6)
-    m.fx(schlag(1.6), 124, .8, raum=.5); m.anstieg(150, 200, .45)
+    m.fx(tipp(), 46, .5); m.wisch(64, 34, .35, .8); m.wisch(90, 40, .6, 1.2, pan=.4); m.text(84, .14, 6)
+    m.fx(schlag(1.6), 108, .8, raum=.5); m.fx(brummen(.16), 128, .3); m.fx(glocke(79, 1.2), 130, .34, raum=.5); m.fx(glocke(84, 1.4), 138, .3, raum=.5); m.anstieg(150, 200, .45)
     m.beat(200, 344, [DUNKEL[0], DUNKEL[1]], g=.95, melodie=False)
     for i, f in enumerate((200, 240, 280)): m.fx(schlag(.8), f, .8, raum=.25); m.fx(klick(), f, .7, pan=(-.3, .3, 0)[i]); m.wisch(f + 5, 26, .3, 1 + .15 * i)
     for i in range(5): f = 290 + 9 * i; m.fx(plopp(67 + 2 * i), f + 4, .5, pan=(-.5, .5, -.5, .5, 0)[i]); m.fx(klick(), f + 6, .4, pan=(-.5, .5, -.5, .5, 0)[i])
@@ -217,8 +217,8 @@ def website():
 def wohnung():
     """Stil Tageslicht (840 Frames): warm; die Lamellen klacken wie eine Anzeigetafel, der Ring rauscht, das Foto fliegt heim."""
     m = Mischung(840)
-    m.mus(flaeche([55, 62, 67, 71], 200 / FPS, 1300, .2, .4), 0, .28); m.fx(schlag(.8), 0, .3, raum=.5); m.anstieg(20, 64, .3)
-    for i in range(9): f = 62 + 5 * i; m.wisch(f + 17, 22, .16, 1.4, pan=-.6 + .15 * i); m.fx(klick(), f + 17, .55, pan=-.6 + .15 * i, raum=.3); m.fx(plopp(52 + i), f + 30, .22, pan=-.6 + .15 * i)
+    m.mus(flaeche([55, 62, 67, 71], 200 / FPS, 1300, .2, .4), 0, .28); m.fx(schlag(.8), 0, .3, raum=.5); m.anstieg(6, 44, .3)
+    for i in range(9): f = 40 + 6 * i; m.wisch(f + 17, 22, .16, 1.4, pan=-.6 + .15 * i); m.fx(klick(), f + 17, .55, pan=-.6 + .15 * i, raum=.3); m.fx(plopp(52 + i), f + 30, .22, pan=-.6 + .15 * i)
     m.wisch(150, 60, .5, .6); m.fx(schlag(1.8), 134, .7, raum=.6); m.text(172, .12, 6); m.text(188, .12, 6)
     m.beat(200, 336, [HELL[0]], hats=False, g=.75); m.anstieg(232, 252, .35); m.wisch(276, 50, .5, .6)
     for i, n in enumerate((67, 72, 76, 79, 84)): m.fx(glocke(n, 1.6), 258 + 10 * i, .22, pan=-.5 + .25 * i, raum=.8)
