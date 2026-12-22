@@ -111,7 +111,7 @@ export const DUR = {
  * Farbspiel der Reels (Gründer 22.12.: „basic, ohne konkrete Farbe für alles, aber in Effekten immer wieder Farben einbauen, wie bei der Referenz“).
  * Räume und Schrift sind neutral. Diese Farben laufen nur durch Licht, Wörter in Bewegung und Buchungen und gehen dann wieder.
  */
-export const SPIEL = ['#3D7BFF', '#8B5CFF', '#FF5FB4', '#FF8E5E'] as const;
+export const SPIEL = ['#1FA79B', '#3F74D9', '#86A9E6', '#F29A66'] as const;
 
 export const TYPE = {
   // FOAV-Hausschrift Geist (public/fonts/geist-latin.woff2, dieselbe Schrift wie auf foav.de).
@@ -977,7 +977,7 @@ export const REEL = {
       ],
     },
     /** Farbiges Kantenlicht an den Geräten: links, rechts. */
-    kante: {neutral: ['#B9CCFF', '#C9B4FF', '#4A4A52'], hell: ['#D9C9FF', '#FFC9AE', '#E6E6EA'], flut: ['#A98BFF', '#FF9A78', '#E8E4F2']},
+    kante: {neutral: ['#A9DAD5', '#B4C6F2', '#4A4A52'], hell: ['#BFE3DF', '#FFCDB0', '#E6E6EA'], flut: ['#7FA0E8', '#F5A67C', '#EBE8EA']},
     /** Zweitfarbe der Schrift und Farbwelle auf Wörtern. */
     schrift: {linie: SPIEL[1], leise: '#9A9AA2', blass: '#77777F'},
   },
