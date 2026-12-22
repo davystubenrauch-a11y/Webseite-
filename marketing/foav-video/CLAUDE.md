@@ -245,3 +245,5 @@ Vorbild: Raylight-Vorlagen „Revolut App“, „Crystal“, „Fast, secure & r
   - *Getönte Glasplatten fächern auf* („Liquid Glass“): mehrere Scheiben hintereinander, die sich drehen und überlagern. → Rendering-Reel: drei Scheiben, in jeder derselbe Raum anders eingerichtet.
   - *Zeichen aus Glas* („Glass Texture“): Makro über Glaskanten, erst am Ende erkennt man das Zeichen. → Schluss mit „FOAV“, ruhig, nicht wackelnd.
   - Nicht übernehmen: schwebende Glaskugeln und Scheiben nur als Deko, Lichtstreifen, Lila, Neonrand.
+  - *Raum in den Buchstaben* (Vorbild „VYRA“, mSEeSbHD): Das Wort ist ein Fenster, dahinter läuft das Bild; dann wächst es zum Vollbild. → Rendering-Reel, Ersatz für die Glasscheiben, falls die zu voll wirken.
+  - Alle 39 Hochformat-Vorlagen sind durchgesehen; der Rest wiederholt diese Muster (Handy dreht sich ein, Nahfahrt, Kartenwand).
