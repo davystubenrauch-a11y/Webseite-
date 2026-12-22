@@ -838,11 +838,14 @@ export const HANDYFOTO = {
  * (ein Schlag = 40 Frames), Stille 308–320, Einschlag auf 320, Loop.
  * ───────────────────────────────────────────────────────────── */
 export const REEL = {
-  /** Signalfarben für Reels (Gründer 22.12.: „passende Farben, die Aufmerksamkeit erzielen“). Rot = Problem, Gelb = Lösung, Blau = eigenes Logo. */
+  /**
+   * Farbräume für Reels: dunkler Grund, die Farbe ist Licht (nie eine knallige Fläche; Gelb am 22.12. abgelehnt: „muss professioneller und hochwertiger sein“).
+   * Rot = Problem, Blau = Lösung, Licht = heller Studio-Moment für das eigene Logo.
+   */
   farbe: {
-    rot: {hell: '#FF5A2B', mitte: '#F0260F', tief: '#5C0410'},
-    gelb: {hell: '#FFE45C', mitte: '#FFC800', tief: '#FF9A00'},
-    blau: {hell: '#4F7DFF', mitte: '#1F49FF', tief: '#0A1C9E'},
+    rot: {grund: '#0E0406', kern: '#FF4A2E', mitte: '#B3120F', zweit: '#5A0A2A'},
+    blau: {grund: '#03071C', kern: '#5B9BFF', mitte: '#1746E8', zweit: '#4A2BD9'},
+    licht: {grund: '#F1F3F8', kern: '#FFFFFF', mitte: '#C5D4FF', zweit: '#D9CCFF'},
   },
   /** Kreisblende zurück zum ersten Bild. */
   iris: 40,

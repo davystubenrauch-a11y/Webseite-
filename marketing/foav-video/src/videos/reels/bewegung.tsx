@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, random, useCurrentFrame} from 'remotion';
-import {EASE, REEL, TYPE, TYPE_SAFE} from '../../tokens/foav-motion-tokens';
+import {EASE, REEL, TYPE, TYPE_SAFE, withAlpha} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 
 /** Bausteine für Videos ohne Stillstand: Schrift, Lichtstreifen und Splitter bewegen sich in jedem Frame. */
@@ -127,16 +127,22 @@ export const stoss = (frame: number, at: number, kraft: number) => {
 
 export type Signal = keyof typeof REEL.farbe;
 
-/** Farbgrund, der nie steht: Lichtkern und zwei Farbwolken wandern. */
-export const Grund: React.FC<{readonly farbe: Signal; readonly cy?: number}> = ({farbe, cy = 60}) => {
+/** Lichtraum, der nie steht: heller Kern hinter dem Motiv, zwei farbige Lichter wandern, der Rand fällt in den Grund ab. */
+export const Grund: React.FC<{readonly farbe: Signal; readonly cy?: number; readonly kraft?: number}> = ({farbe, cy = 61, kraft = 1}) => {
   const frame = useCurrentFrame();
   const f = REEL.farbe[farbe];
   const a = frame / 23;
+  const licht = (x: number, y: number, w: number, h: number, farbton: string, k: number) =>
+    `radial-gradient(ellipse ${w}% ${h}% at ${x}% ${y}%, ${withAlpha(farbton, k * kraft)} 0%, ${withAlpha(farbton, k * kraft * 0.62)} 28%, ${withAlpha(farbton, k * kraft * 0.2)} 62%, ${withAlpha(farbton, 0)} 100%)`;
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: f.mitte,
-        backgroundImage: `radial-gradient(ellipse 58% 34% at ${50 + Math.sin(a) * 20}% ${cy + Math.cos(a * 1.2) * 7}%, ${f.hell} 0%, transparent 100%), radial-gradient(ellipse 80% 46% at ${50 - Math.sin(a * 0.8) * 46}% ${100 + Math.cos(a) * 10}%, ${f.tief} 0%, transparent 100%), radial-gradient(ellipse 70% 34% at ${50 + Math.cos(a * 0.9) * 50}% ${-4 + Math.sin(a) * 6}%, ${f.tief} 0%, transparent 100%)`,
+        backgroundColor: f.grund,
+        backgroundImage: [
+          licht(50 + Math.sin(a) * 9, cy + Math.cos(a * 1.2) * 4, 46, 20, f.kern, farbe === 'licht' ? 1 : 0.62),
+          licht(50 + Math.sin(a * 0.9) * 22, cy + 3 + Math.cos(a) * 6, 92, 44, f.mitte, 0.95),
+          licht(50 - Math.sin(a * 0.8) * 58, cy + 20 + Math.cos(a * 0.7) * 12, 70, 34, f.zweit, 0.85),
+        ].join(', '),
       }}
     />
   );

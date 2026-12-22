@@ -37,12 +37,12 @@ export const Oberlicht: React.FC<{readonly opacity?: number}> = ({opacity = 1}) 
 );
 
 /** Kleine Zeile unter der Auflösung. */
-export const Kleinzeile: React.FC<{readonly text: string; readonly start: number; readonly out: number; readonly top: number}> = ({text, start, out, top}) => {
+export const Kleinzeile: React.FC<{readonly text: string; readonly start: number; readonly out: number; readonly top: number; readonly color?: string}> = ({text, start, out, top, color = COLOR.obsidian}) => {
   const frame = useCurrentFrame();
   const y = 115 * (1 - ramp(frame, start, start + DUR.textIn, 0, 1, EASE.out)) - 125 * ramp(frame, out, out + DUR.textOut, 0, 1, EASE.in);
   return (
     <div style={{position: 'absolute', left: TYPE_SAFE.x + 4, top, overflow: 'hidden'}}>
-      <div style={{...TYPE.label, fontFamily: TYPE.family, fontSize: 36, color: COLOR.obsidian, translate: `0% ${y}%`}}>{text}</div>
+      <div style={{...TYPE.label, fontFamily: TYPE.family, fontSize: 36, color, translate: `0% ${y}%`}}>{text}</div>
     </div>
   );
 };
