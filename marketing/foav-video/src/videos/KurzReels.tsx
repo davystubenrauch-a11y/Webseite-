@@ -41,16 +41,19 @@ export const Wortfenster: React.FC<{readonly wort: keyof typeof WORTPFAD; readon
   const zy = py + (CANVAS.height / 2 - py) * zoom;
   const id = `fenster-${wort}`;
   return (
-    <svg width={CANVAS.width} height={CANVAS.height} style={{position: 'absolute'}}>
-      <defs>
-        <clipPath id={id}>
-          <path d={d} transform={`translate(${zx} ${zy}) scale(${s}) translate(${links - px} ${KURZ.text.mitte + size * 0.36 - py}) scale(${size / 1000})`} />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${id})`}>
-        <image href={staticFile(src)} x={0} y={0} width={CANVAS.width} height={CANVAS.height} preserveAspectRatio="xMidYMid slice" transform={`translate(${CANVAS.width / 2} ${CANVAS.height / 2}) scale(${1.02 + 0.1 * drift}) translate(${-CANVAS.width / 2} ${-CANVAS.height / 2})`} />
-      </g>
-    </svg>
+    <>
+      <svg width={CANVAS.width} height={CANVAS.height} style={{position: 'absolute'}}>
+        <defs>
+          <clipPath id={id} clipPathUnits="userSpaceOnUse">
+            <path d={d} transform={`translate(${zx} ${zy}) scale(${s}) translate(${links - px} ${KURZ.text.mitte + size * 0.36 - py}) scale(${size / 1000})`} />
+          </clipPath>
+        </defs>
+      </svg>
+      {/* Img statt <image>: Remotion wartet, bis das Foto geladen ist, sonst fehlt das Wort in einzelnen Bildern. */}
+      <AbsoluteFill style={{clipPath: `url(#${id})`}}>
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.02 + 0.1 * drift})`}} />
+      </AbsoluteFill>
+    </>
   );
 };
 export const KurzFenster: React.FC = () => {

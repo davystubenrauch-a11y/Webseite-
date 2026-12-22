@@ -184,7 +184,7 @@ const Website: React.FC<{readonly f: number}> = ({f}) => {
       {f < T.tor[1] ? <Laufschrift f={f} wort="Website" von={T.von + 20} tor={T.tor} grund={SPIEL[1]} /> : null}
       {/* Die Buchung aus dem Kalender wächst zur Farbfläche. */}
       {f >= T.karte[0] ? (
-        <div style={{position: 'absolute', left: mix(360, -40, karte), top: mix(1575, -40, karte), width: mix(465, W + 80, karte), height: mix(155, H + 80, karte), borderRadius: 40, background: `linear-gradient(100deg, ${SPIEL[0]}, ${SPIEL[1]} 45%, ${SPIEL[2]} 70%, ${SPIEL[3]})`}} />
+        <div style={{position: 'absolute', left: mix(360, -40, karte), top: mix(1575, -40, karte), width: mix(465, W + 80, karte), height: mix(155, H + 220, karte), borderRadius: 40, background: `linear-gradient(100deg, ${SPIEL[0]}, ${SPIEL[1]} 45%, ${SPIEL[2]} 70%, ${SPIEL[3]})`}} />
       ) : null}
     </AbsoluteFill>
   );
@@ -200,7 +200,7 @@ const Raeume: React.FC<{readonly f: number}> = ({f}) => {
   return (
     <AbsoluteFill style={{backgroundColor: COLOR.obsidian}}>
       {f < T.klip[0] ? (
-        <Wortfenster wort="LEER." src={klip('wohnung', 0, 181)} ziel={0.155} zoom={Math.max(flug, 0.12 * (1 - an(f, T.wort, 40)))} drift={0} />
+        <Wortfenster wort="LEER." src={klip('wohnung', 0, 181)} ziel={0.155} zoom={0.12 * (1 - an(f, T.wort, 40)) + 0.02 * ramp(f, T.wort, T.flug[1], 0, 1, EASE.drift) + 0.98 * flug} drift={0} />
       ) : f < T.weg[0] ? (
         <>
           <Foto src={klip('wohnung', klipBild, 181)} s={1.02 + 0.1 * ramp(f, T.klip[0], T.klip[1] + 20, 0, 1, EASE.drift)} />
@@ -396,7 +396,7 @@ const Buehne: React.FC = () => {
         const p = an(f, s, 38);
         const z = ab(f, T.weg[0] - 4 + i * 2, 18);
         return p > 0 && z < 1 && !erste ? (
-          <group key={i} position={[mix(0, (i - 2) * 0.47 - 0.09, p), mix(-1.4, 0.72 - Math.abs(i - 2) * 0.06, p) + Math.sin(p * Math.PI) * 0.5 + 0.04 * Math.sin((f + i * 9) / 11), 1.1 * (1 - z)]} rotation={[0.1 * Math.sin((f + i * 7) / 13), (1 - p) * 7 + 0.25 * Math.sin((f + i * 11) / 17), 0]} scale={0.19 * p * (1 - z)}>
+          <group key={i} position={[mix(0, (i - 2) * 0.395 - 0.09, p), mix(-1.4, 0.72 - Math.abs(i - 2) * 0.06, p) + Math.sin(p * Math.PI) * 0.5 + 0.04 * Math.sin((f + i * 9) / 11), 1.1 * (1 - z)]} rotation={[0.1 * Math.sin((f + i * 7) / 13), (1 - p) * 7 + 0.25 * Math.sin((f + i * 11) / 17), 0]} scale={0.168 * p * (1 - z)}>
             <Stern3D />
           </group>
         ) : null;
@@ -448,11 +448,11 @@ const Ende: React.FC<{readonly f: number}> = ({f}) => {
       </AbsoluteFill>
       {f >= T.marke ? (
         <AbsoluteFill style={{backgroundColor: COLOR.obsidian, filter: `brightness(${1.5 - 0.5 * flug})`}}>
-          <Wortfenster wort="FOAV" src={FOTOS[0]} ziel={0.155} zoom={Math.max(flug, 0.1 * (1 - an(f, T.marke, 30)))} drift={0.4} hoehe={0.1} />
+          <Wortfenster wort="FOAV" src={FOTOS[0]} ziel={0.155} zoom={0.1 * (1 - an(f, T.marke, 30)) + 0.018 * ramp(f, T.marke, T.flug[1], 0, 1, EASE.drift) + 0.982 * flug} drift={0.4} hoehe={0.1} />
         </AbsoluteFill>
       ) : null}
       <Versatz>
-        <Schub zeilen={['Damit man', 'dich sieht.']} starts={[T.satz, T.satz + 5, T.satz + 16, T.satz + 21]} zeit={f} out={T.marke - 13} size={168} y={KURZ.text.mitte} farbe={COLOR.textOnDark} weight={700} aufFoto glanz={T.satz + 26} />
+        <Schub zeilen={['Damit man', 'dich sieht.']} starts={[T.satz, T.satz + 5, T.satz + 16, T.satz + 21]} zeit={f} out={T.marke - 24} size={168} y={KURZ.text.mitte} farbe={COLOR.textOnDark} weight={700} aufFoto glanz={T.satz + 26} />
       </Versatz>
     </AbsoluteFill>
   );
