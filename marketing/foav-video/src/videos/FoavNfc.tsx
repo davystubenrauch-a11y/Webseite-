@@ -7,9 +7,9 @@ import {Watermark} from '../components/Watermark';
 import {COLOR, EASE, REEL, TYPE, springIn, withAlpha} from '../tokens/foav-motion-tokens';
 import {Smear} from './film2/basis';
 import {BewertungsScreen} from './motionfilm/screens';
-import {Blitz, Farblicht, Lichtleck, Staub} from './raum/Effekte';
+import {Blitz, Staub} from './raum/Effekte';
 import {ramp} from './raum/rampe';
-import {Splitter, Stern, Streifen, Welle, Wort, stoss} from './reels/bewegung';
+import {Flut, Grund, Splitter, Stern, Streifen, Welle, Wort, stoss} from './reels/bewegung';
 import {Kleinzeile, Kreisblende, Oberlicht, Platte, Titel} from './reels/teile';
 
 /**
@@ -19,6 +19,8 @@ import {Kleinzeile, Kreisblende, Oberlicht, Platte, Titel} from './reels/teile';
  */
 
 const T = REEL.nfc.t;
+const F = REEL.farbe;
+const BUNT = [COLOR.obsidian, F.rot.mitte, COLOR.studioWhite, F.blau.mitte];
 const MITTE = {x: 540, y: 1180};
 
 export type NfcHook = 'neugier' | 'these' | 'frage';
@@ -107,7 +109,9 @@ const Gang: React.FC = () => {
   const winkel = (frame - T.ring) * 5.4 + zu * 260;
   return (
     <AbsoluteFill style={{backgroundColor: COLOR.obsidian}}>
-      <Farblicht name="foto" opacity={0.95 * ramp(frame, T.kachel + 20, T.steps[0], 0, 1, EASE.inOut) * (1 - zu)} x={50 + c.x / 40} y={58} size={104} />
+      <AbsoluteFill style={{opacity: ramp(frame, T.kachel + 20, T.steps[0] - 14, 0, 1, EASE.inOut) * (1 - zu)}}>
+        <Grund farbe="rot" cy={58} />
+      </AbsoluteFill>
       <Streifen weg={-c.z + (frame > T.ring ? (frame - T.ring) * 34 : 0)} tempo={v + 26 + 130 * zu} color={COLOR.studioWhite} opacity={ramp(frame, T.kachel + 24, T.steps[0] - 4, 0, 0.8, EASE.out)} seed="gang" />
       <Smear x={seit * 0.8} y={v * 0.12} style={{inset: 0}}>
         <AbsoluteFill style={{perspective: 1250, perspectiveOrigin: '50% 58%'}}>
@@ -149,7 +153,7 @@ const Gang: React.FC = () => {
                     backfaceVisibility: 'visible',
                   }}
                 >
-                  <div style={{width: 124, height: 124, flex: 'none', borderRadius: 62, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: COLOR.obsidian, color: COLOR.textOnDark, fontSize: 66, fontWeight: 650, transform: `rotate(${(1 - da) * -300}deg) scale(${0.3 + 0.7 * da})`}}>{i + 1}</div>
+                  <div style={{width: 124, height: 124, flex: 'none', borderRadius: 62, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: F.rot.mitte, color: COLOR.textOnDark, fontSize: 66, fontWeight: 650, transform: `rotate(${(1 - da) * -300}deg) scale(${0.3 + 0.7 * da})`}}>{i + 1}</div>
                   <div style={{fontSize: i === 4 ? 62 : 74, fontWeight: 650, letterSpacing: '-0.04em', whiteSpace: 'nowrap'}}>
                     {Array.from(text).map((char, k) => (
                       <span key={k} style={{opacity: frame > T.steps[i] - 10 + k * 0.8 ? 1 : 0.12}}>{char}</span>
@@ -202,10 +206,11 @@ const Loesung: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: COLOR.studioWhite}}>
       <AbsoluteFill style={{transform: `translate(${s1.x + s2.x + s3.x}px, ${s1.y + s2.y + s3.y}px) rotate(${s1.r + s2.r + s3.r}deg) scale(1.07)`}}>
-        <Farblicht name="cafe" opacity={0.95} x={50 + Math.sin(frame / 30) * 16} y={60 + Math.cos(frame / 26) * 9} size={108} />
-        <Streifen weg={frame * 26 + dive * 900 + swirl * 700} tempo={24 + 160 * Math.exp(-t / 10) + (dive > 0 && dive < 1 ? 240 * dive : 0) + 60 * Math.sin(Math.PI * swirl)} color={COLOR.obsidian} opacity={0.34} seed="hell" cy={MITTE.y} anzahl={100} />
-        <Lichtleck name="cafe" start={T.land} strength={0.9} />
-        <Lichtleck name="cafe" start={T.swirl + 6} strength={0.9} reverse />
+        <Grund farbe="gelb" />
+        <Flut at={T.swirl + 2} x={MITTE.x} y={MITTE.y} rand={COLOR.studioWhite}>
+          <Grund farbe="blau" />
+        </Flut>
+        <Streifen weg={frame * 26 + dive * 900 + swirl * 700} tempo={24 + 160 * Math.exp(-t / 10) + (dive > 0 && dive < 1 ? 240 * dive : 0) + 60 * Math.sin(Math.PI * swirl)} color={frame > T.swirl + 14 ? COLOR.studioWhite : COLOR.obsidian} opacity={0.42} seed="hell" cy={MITTE.y} anzahl={100} />
 
         {/* Platte: fällt, kreiselt, wird angetippt */}
         {innen < 1 ? (
@@ -215,7 +220,7 @@ const Loesung: React.FC = () => {
             <Platte src="photos/nfc-google.png" size={740} x={MITTE.x} y={MITTE.y - (1 - fall) * 200} rotateX={34 + kipp * Math.cos(t / 3.2) + Math.sin(frame / 15) * 7 - tief * 6} rotateY={kipp * Math.sin(t / 3.2) + Math.sin(frame / 19) * 14 + (1 - fall) * 200} rotateZ={(1 - fall) * 300 + (kreisel % 360)} scale={1 + (1 - fall) * 2.6 - tief * 0.05} opacity={Math.min(1, fall * 4) * (1 - ramp(dive, 0.05, 0.4, 0, 1, EASE.out))} glanz={0.1 + ((frame * 1.7) % 90) / 90} />
           </AbsoluteFill>
         ) : null}
-        <Splitter at={T.land} x={MITTE.x} y={MITTE.y} anzahl={70} kraft={900} dauer={62} color={COLOR.obsidian} seed="land" />
+        <Splitter at={T.land} x={MITTE.x} y={MITTE.y} anzahl={70} kraft={900} dauer={62} color={BUNT} seed="land" />
 
         {/* Handy: fliegt im Bogen herein, tippt, die Kamera stürzt in den Bildschirm */}
         {frame >= T.phone && innen < 1 ? (
@@ -227,10 +232,10 @@ const Loesung: React.FC = () => {
             </div>
           </Smear>
         ) : null}
-        <Splitter at={T.tap} x={MITTE.x + 60} y={MITTE.y} anzahl={34} kraft={760} dauer={50} color={COLOR.obsidian} seed="tap" size={16} />
+        <Splitter at={T.tap} x={MITTE.x + 60} y={MITTE.y} anzahl={34} kraft={760} dauer={50} color={BUNT} seed="tap" size={16} />
 
         {/* Im Bildschirm: fünf große Sterne, die danach zum Karussell werden */}
-        {innen > 0 ? <AbsoluteFill style={{backgroundColor: COLOR.studioWhite, opacity: innen * (1 - swirl) * 0.55}} /> : null}
+        <Blitz at={T.dive + 24} strength={0.8} />
         <AbsoluteFill style={{perspective: 1300}}>
           <AbsoluteFill style={{transformStyle: 'preserve-3d', transform: `rotateY(${Math.sin((frame - T.stars) / 16) * 16 * (1 - swirl)}deg) rotateX(${Math.cos((frame - T.stars) / 19) * 9 * (1 - swirl)}deg)`, transformOrigin: `50% ${MITTE.y}px`}}>
             {[0, 1, 2, 3, 4].map((i) => {
@@ -249,7 +254,7 @@ const Loesung: React.FC = () => {
           </AbsoluteFill>
         </AbsoluteFill>
         {[0, 1, 2, 3, 4].map((i) => (
-          <Splitter key={i} at={T.stars + i * T.starStep + 8} x={540 + (i - 2) * 176} y={MITTE.y + 20} anzahl={11} kraft={420} dauer={44} color={COLOR.obsidian} sterne seed={`st${i}`} size={20} />
+          <Splitter key={i} at={T.stars + i * T.starStep + 8} x={540 + (i - 2) * 176} y={MITTE.y + 20} anzahl={11} kraft={420} dauer={44} color={[COLOR.obsidian, COLOR.studioWhite, F.rot.mitte]} sterne seed={`st${i}`} size={20} />
         ))}
 
         {[0, 2, 4].map((i) => (
@@ -273,15 +278,15 @@ const Loesung: React.FC = () => {
             </AbsoluteFill>
           </AbsoluteFill>
         ) : null}
-        <AbsoluteFill style={{opacity: 0.92 * Math.max(ramp(frame, T.land + 4, T.land + 14, 0, 1, EASE.out) * (1 - dive), kar * (1 - karWeg)), backgroundImage: `linear-gradient(to bottom, ${COLOR.studioWhite} 0%, ${withAlpha(COLOR.studioWhite, 0.86)} 27%, ${withAlpha(COLOR.studioWhite, 0)} 41%)`}} />
+        <AbsoluteFill style={{opacity: 0.92 * kar * (1 - karWeg) * 0.9, backgroundImage: `linear-gradient(to bottom, ${F.blau.mitte} 0%, ${withAlpha(F.blau.mitte, 0.8)} 26%, ${withAlpha(F.blau.mitte, 0)} 38%)`}} />
       </AbsoluteFill>
       <Wort text="Oder so." start={T.so} out={T.soOut} size={210} top={340} color={COLOR.obsidian} von="vorn" />
       <Wort text="Einmal" start={T.hold} out={T.holdOut} size={150} top={320} color={COLOR.obsidian} von="links" />
       <Wort text="dranhalten." start={T.hold + 8} out={T.holdOut} size={150} top={474} color={COLOR.obsidian} von="rechts" />
       <Wort text="Direkt zur" start={T.rate} out={T.rateOut} size={150} top={320} color={COLOR.obsidian} von="unten" />
       <Wort text="Bewertung." start={T.rate + 10} out={T.rateOut} size={150} top={474} color={COLOR.obsidian} von="vorn" />
-      <Wort text="Mit deinem" start={T.logo} out={T.logoOut} size={150} top={320} color={COLOR.obsidian} von="rechts" />
-      <Wort text="Logo." start={T.logo + 10} out={T.logoOut} size={190} top={468} color={COLOR.obsidian} von="vorn" />
+      <Wort text="Mit deinem" start={T.logo} out={T.logoOut} size={150} top={320} color={COLOR.studioWhite} von="rechts" />
+      <Wort text="Logo." start={T.logo + 10} out={T.logoOut} size={190} top={468} color={COLOR.studioWhite} von="vorn" />
     </AbsoluteFill>
   );
 };
@@ -315,11 +320,14 @@ const Ende: React.FC = () => {
         return null;
       }
       const s = (30 + (i % 3) * 16) * (1 + z * 0.35);
-      return <Stern key={i} size={s} color={COLOR.obsidian} style={{left: 540 + Math.sin(a) * 500 - s / 2, top: 1230 + z * 440 + Math.sin(a * 2 + i) * 60 - s / 2, opacity: an * (0.55 + 0.45 * z), transform: `rotate(${t * 4 + i * 40}deg)`}} />;
+      return <Stern key={i} size={s} color={i % 3 === 0 ? F.rot.mitte : i % 3 === 1 ? COLOR.obsidian : COLOR.studioWhite} style={{left: 540 + Math.sin(a) * 500 - s / 2, top: 1230 + z * 440 + Math.sin(a * 2 + i) * 60 - s / 2, opacity: an * (0.55 + 0.45 * z), transform: `rotate(${t * 4 + i * 40}deg)`}} />;
     });
   return (
     <AbsoluteFill style={{backgroundColor: COLOR.studioWhite}}>
-      <Farblicht name="cafe" opacity={0.9} x={50 + Math.sin(frame / 24) * 18} y={56} size={104} />
+      <Grund farbe="blau" />
+      <Flut at={T.end - 2} x={540} y={1230} rand={COLOR.studioWhite}>
+        <Grund farbe="gelb" />
+      </Flut>
       <Streifen weg={frame * 22} tempo={26 + 150 * Math.exp(-t / 9)} color={COLOR.obsidian} opacity={0.28} seed="hell" cy={1230} anzahl={90} />
       <Welle at={T.end} x={540} y={1230} color={COLOR.obsidian} ringe={3} />
       {stern(false)}
@@ -342,10 +350,10 @@ export const FoavNfc: React.FC<{readonly hookVariant: NfcHook}> = ({hookVariant}
   const h = HOOKS[hookVariant];
   const dunkel = frame < T.white;
   return (
-    <AbsoluteFill style={{backgroundColor: dunkel ? COLOR.obsidian : COLOR.studioWhite}}>
+    <AbsoluteFill style={{backgroundColor: dunkel ? COLOR.obsidian : F.gelb.mitte}}>
       {frame < T.kachel + 90 ? <Cafe zeit={frame} /> : null}
       {frame >= T.kachel + 18 && dunkel ? <AbsoluteFill style={{mixBlendMode: frame < T.kachel + 82 ? 'screen' : undefined}}><Gang /></AbsoluteFill> : null}
-      {frame < T.kachel + 20 ? <Splitter at={T.hook1b + 4} x={540} y={1180} anzahl={30} kraft={820} dauer={48} color={COLOR.studioWhite} sterne seed="freude" size={36} /> : null}
+      {frame < T.kachel + 20 ? <Splitter at={T.hook1b + 4} x={540} y={1180} anzahl={30} kraft={820} dauer={48} color={[F.gelb.mitte, F.gelb.hell, COLOR.studioWhite]} sterne seed="freude" size={36} /> : null}
       <Wort text={h[0].text} start={T.hook1} out={T.hook1Out} size={h[0].size} top={320} color={COLOR.textOnDark} von="vorn" />
       <Wort text={h[1].text} start={T.hook1b} out={T.hook1Out} size={h[1].size} top={330 + h[0].size} color={COLOR.textOnDark} von="unten" />
       <Wort text={h[2].text} start={T.hook2} out={T.hook2Out} size={h[2].size} top={320} color={COLOR.textOnDark} von="links" />
@@ -359,7 +367,7 @@ export const FoavNfc: React.FC<{readonly hookVariant: NfcHook}> = ({hookVariant}
       <Kreisblende start={T.loop}>
         <Cafe zeit={frame - REEL.nfc.frames} />
       </Kreisblende>
-      <Watermark color={frame >= T.white && frame < T.loop + 26 ? COLOR.obsidian : COLOR.textOnDark} />
+      <Watermark color={(frame >= T.white && frame < T.swirl + 16) || (frame >= T.end + 14 && frame < T.loop + 26) ? COLOR.obsidian : COLOR.textOnDark} />
       <Grain />
       <SafeGuides />
     </AbsoluteFill>
@@ -368,7 +376,7 @@ export const FoavNfc: React.FC<{readonly hookVariant: NfcHook}> = ({hookVariant}
 
 export const NfcCover: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: COLOR.studioWhite}}>
-    <Farblicht name="cafe" opacity={0.95} x={50} y={62} size={104} />
+    <Grund farbe="gelb" />
     <AbsoluteFill style={{perspective: 1700}}>
       <Platte src="photos/nfc-google.png" size={820} x={540} y={1190} rotateX={30} rotateY={-10} glanz={0.32} />
     </AbsoluteFill>

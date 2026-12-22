@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, random, useCurrentFrame} from 'remotion';
-import {EASE, TYPE, TYPE_SAFE, withAlpha} from '../../tokens/foav-motion-tokens';
+import {EASE, REEL, TYPE, TYPE_SAFE} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 
 /** Bausteine für Videos ohne Stillstand: Schrift, Lichtstreifen und Splitter bewegen sich in jedem Frame. */
@@ -82,7 +82,7 @@ export const Stern: React.FC<{readonly size: number; readonly color: string; rea
 );
 
 /** Explosion: Splitter oder Sterne fliegen aus einem Punkt, drehen sich und fallen. */
-export const Splitter: React.FC<{readonly at: number; readonly x: number; readonly y: number; readonly anzahl: number; readonly kraft: number; readonly dauer: number; readonly color: string; readonly sterne?: boolean; readonly seed: string; readonly size?: number}> = ({at, x, y, anzahl, kraft, dauer, color, sterne = false, seed, size = 26}) => {
+export const Splitter: React.FC<{readonly at: number; readonly x: number; readonly y: number; readonly anzahl: number; readonly kraft: number; readonly dauer: number; readonly color: string | readonly string[]; readonly sterne?: boolean; readonly seed: string; readonly size?: number}> = ({at, x, y, anzahl, kraft, dauer, color, sterne = false, seed, size = 26}) => {
   const frame = useCurrentFrame();
   const t = frame - at;
   if (t < 0 || t > dauer) {
@@ -97,8 +97,9 @@ export const Splitter: React.FC<{readonly at: number; readonly x: number; readon
         const v = kraft * (0.35 + r('v') * 0.95);
         const s = size * (0.35 + r('s') * 1.3);
         const lage = `translate3d(${Math.cos(w) * v * raus}px, ${Math.sin(w) * v * raus * 1.15 + 0.13 * t * t}px, ${(r('t') - 0.35) * 900 * raus}px) rotateX(${t * (r('a') - 0.5) * 22}deg) rotateY(${t * (r('b') - 0.5) * 26}deg) rotateZ(${t * (r('c') - 0.5) * 14}deg)`;
+        const farbe = typeof color === 'string' ? color : color[i % color.length];
         const style: React.CSSProperties = {position: 'absolute', left: x - s / 2, top: y - s / 2, transform: lage, opacity: Math.min(1, ((dauer - t) / dauer) * 2.4)};
-        return sterne ? <Stern key={i} size={s * 1.6} color={color} style={style} /> : <div key={i} style={{...style, width: s, height: s * (0.4 + r('h')), borderRadius: 5, backgroundColor: i % 4 === 0 ? withAlpha(color, 0.45) : color}} />;
+        return sterne ? <Stern key={i} size={s * 1.6} color={farbe} style={style} /> : <div key={i} style={{...style, width: s, height: s * (0.4 + r('h')), borderRadius: 5, backgroundColor: farbe}} />;
       })}
     </AbsoluteFill>
   );
@@ -122,4 +123,37 @@ export const Welle: React.FC<{readonly at: number; readonly x: number; readonly 
 export const stoss = (frame: number, at: number, kraft: number) => {
   const t = frame - at;
   return t < 0 ? {x: 0, y: 0, r: 0} : {x: Math.sin(t * 1.9) * kraft * Math.exp(-t / 8), y: Math.cos(t * 2.3) * kraft * 1.3 * Math.exp(-t / 8), r: Math.sin(t * 1.4) * kraft * 0.05 * Math.exp(-t / 9)};
+};
+
+export type Signal = keyof typeof REEL.farbe;
+
+/** Farbgrund, der nie steht: Lichtkern und zwei Farbwolken wandern. */
+export const Grund: React.FC<{readonly farbe: Signal; readonly cy?: number}> = ({farbe, cy = 60}) => {
+  const frame = useCurrentFrame();
+  const f = REEL.farbe[farbe];
+  const a = frame / 23;
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: f.mitte,
+        backgroundImage: `radial-gradient(ellipse 58% 34% at ${50 + Math.sin(a) * 20}% ${cy + Math.cos(a * 1.2) * 7}%, ${f.hell} 0%, transparent 100%), radial-gradient(ellipse 80% 46% at ${50 - Math.sin(a * 0.8) * 46}% ${100 + Math.cos(a) * 10}%, ${f.tief} 0%, transparent 100%), radial-gradient(ellipse 70% 34% at ${50 + Math.cos(a * 0.9) * 50}% ${-4 + Math.sin(a) * 6}%, ${f.tief} 0%, transparent 100%)`,
+      }}
+    />
+  );
+};
+
+/** Farbflut: Die neue Farbe schießt als Kreis aus einem Punkt über das ganze Bild. */
+export const Flut: React.FC<{readonly at: number; readonly x: number; readonly y: number; readonly dauer?: number; readonly rand: string; readonly children: React.ReactNode}> = ({at, x, y, dauer = 26, rand, children}) => {
+  const frame = useCurrentFrame();
+  if (frame < at) {
+    return null;
+  }
+  const p = ramp(frame, at, at + dauer, 0, 1, EASE.inOut);
+  const r = 1700 * p;
+  return (
+    <>
+      <AbsoluteFill style={{clipPath: p < 1 ? `circle(${r}px at ${x}px ${y}px)` : undefined}}>{children}</AbsoluteFill>
+      {p < 1 ? <div style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, boxSizing: 'border-box', borderRadius: '50%', border: `${34 * (1 - p) + 4}px solid ${rand}`}} /> : null}
+    </>
+  );
 };
