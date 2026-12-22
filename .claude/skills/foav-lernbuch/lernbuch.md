@@ -182,6 +182,15 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)
 - 19.12.: Gründer: „Beispiel mit KI erstellt muss weg“ → in **keinem** Social-Video/-Bild mehr eingeblendet (auch nicht klein unten). KI-Kennzeichnung nur über die Plattform-Häkchen (IG `isAiGenerated`, TikTok `isAigc`) und den Satz in der Caption. `reel2.py` blendet standardmäßig nichts mehr ein. Schilder „Vorher/Nachher“ bleiben ohne Zusatz.
 
+### 22.12. – Vier Morph-Filme (Dateien vom Gründer: Bézier für ElevenLabs, Opal, „Morphing“ im Apple-Stil, holo)
+Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in dem Stil.“
+- Ein Ding trägt den ganzen Film und verwandelt sich (Punkt wird Buchstabe, Knopf wird Karte). In 16 bis 24 s kaum ein Schnitt.
+- Eine Verwandlung dauert 0,2 bis 0,4 s, kippt leicht und schwingt aus. Danach 0,5 bis 1 s lesbar, ein Gedanke pro Sekunde.
+- Wörter hüpfen einzeln herein, die Zeile rückt nach. Das Wort spielt seine Bedeutung („Slower“ zieht nach, „Closer“ kommt näher).
+- Viel leere Fläche, ein Ding in der Mitte, ganze Räume wechseln die Farbe. Farbe wächst aus dem Ding heraus.
+- Musik 120 bis 130 BPM, Verwandlungen liegen auf dem Schlag, jede hat ein eigenes Geräusch.
+- Übernommen im Film `Punkt` (Website-Reel). Nie Texte, Figuren oder Marken der Vorbilder.
+
 ### 19.12. – Reel @thejimmy.vision „launch video“ (Instagram, 54 s, Datei vom Gründer)
 - Format: Handy filmt einen Laptop in dunklem Raum mit farbigem Licht dahinter, **eine einzige Handaufnahme** ohne Schnitt (einziger Schnitt = Endkarte mit Handle). Wirkt echt, nicht wie Werbung.
 - Hook: Hand drückt in Sekunde 1 eine Taste („Play“), dazu oben die ganze Zeit eine feste weiße Textbox mit einer Frage an Firmeninhaber („Was, wenn dein Betrieb … hätte?“).

@@ -1124,3 +1124,12 @@ export const FAHRT = {
   frames: 660, nacht: '#08090C', licht: '#C9D6EA', rauch: '#1A1E26', blick: 1800,
   tippen: [-78, 86], enter: 126, auf: [128, 186], schichten: [186, 236, 340, 408], satz: [214, 372], wand: [430, 520], satz2: [494, 588], marke: 606,
 } as const;
+/** `Punkt`: ein Punkt verwandelt sich durch den ganzen Film. 120 BPM, ein Schlag = 30 Frames. */
+export const PUNKT = {
+  frames: 1290, tag: '#F5F4F1', nacht: '#0B1020', mond: '#E8EDF7', grau: '#C9CCD2', dunst: '#FBD9C2',
+  schalter: 45, nachtAb: 76, mondAb: 84, schlaf: [106, 158], faellt: 162, feld: 180, nicht: [170, 262], tippen: [190, 246], druck: 260, seite: 270,
+  tipp: 350, uhr: 360, dreh: [366, 410], tipp2: 424, fertig: 435, stapel: [480, 510, 540, 570, 585], sammeln: 612, sonne: 636, morgen: [656, 720], klein: 740, nie: [735, 826], landen: 784,
+  /** Fünf Schläge, fünf Welten: Betrieb, Seite (Nummer in SEITEN), Raumfarbe, Schriftfarbe. */
+  welten: [840, 885, 930, 975], berufe: ['Bäcker.', 'Handwerker.', 'Architekten.', 'Cafés.'], seiten: [2, 3, 1, 7], raum: ['#5A1F2B', '#0D4642', '#C8B493', '#13265C'], dich: 1020, dichEnde: 1090,
+  marke: 1104, zurueck: 1190, wieder: 1206,
+} as const;

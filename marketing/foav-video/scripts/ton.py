@@ -93,11 +93,11 @@ class Mischung:
     def text(s, frame, g=.13, n=7):  # Buchstaben fliegen ein
         s.fx(wisch(.3, 1.9), frame, g)
         for k in range(n): s.fx(tipp(), frame + 3 + k * 2.4, g * .5, pan=-.4 + .8 * k / n, raum=.1)
-    def beat(s, von, bis, akkorde, g=1, hats=True, melodie=True, voll=True):
+    def beat(s, von, bis, akkorde, g=1, hats=True, melodie=True, voll=True, achtel=20):
         """Groove ab `von`: jeder Akkord gilt vier Schläge."""
         k = 0
-        while von + k * 20 < bis - 6:
-            f = von + k * 20; a = akkorde[(k // 8) % len(akkorde)]; auf = k % 2 == 0
+        while von + k * achtel < bis - 6:
+            f = von + k * achtel; a = akkorde[(k // 8) % len(akkorde)]; auf = k % 2 == 0
             if auf and (voll or k % 4 == 0):
                 s.mus(kick(), f, .62 * g, raum=.02); i = int(s.karte(f) / FPS * SR); d = 1 - .55 * np.exp(-t_(.32) * 11); e = min(len(d), s.n - i); s.duck[i:i + e] = np.minimum(s.duck[i:i + e], d[:e])
             if k % 4 == 2 and voll: s.mus(klatsch(), f, .26 * g, raum=.4)
@@ -105,8 +105,8 @@ class Mischung:
             if k % 8 in (0, 3, 6): s.mus(bass(a[0] - 12 if a[0] > 45 else a[0], .55), f, .42 * g, raum=0)
             if melodie: s.mus(zupf(a[1 + (k * 2) % (len(a) - 1)] + 12), f, .13 * g, pan=-.35 if k % 4 < 2 else .35, raum=.6)
             k += 1
-        for j in range(int(np.ceil((bis - von) / 160))):
-            f = von + j * 160; l = min(160, bis - f); s.mus(flaeche(akkorde[j % len(akkorde)][1:], l / FPS + .15, 1500, .04, .2), f, .22 * g, raum=.3)
+        for j in range(int(np.ceil((bis - von) / (8 * achtel)))):
+            f = von + j * 8 * achtel; l = min(8 * achtel, bis - f); s.mus(flaeche(akkorde[j % len(akkorde)][1:], l / FPS + .15, 1500, .04, .2), f, .22 * g, raum=.3)
     def fertig(s, still=()):
         ir_t = t_(1.9); ir = rng.standard_normal((len(ir_t), 2)) * np.exp(-ir_t * 3.6)[:, None]; ir = hoch(tief(ir, 6500), 250); ir /= np.sqrt((ir ** 2).sum(0))
         L = s.n + len(ir_t); h = np.fft.irfft(np.fft.rfft(s.hall, L, axis=0) * np.fft.rfft(ir, L, axis=0), L, axis=0)[:s.n]
@@ -377,6 +377,35 @@ def mweb():
     m.wisch(1768, 44, .35, .8)
     return m.fertig()
 
+def punkt():
+    """120 BPM. Ein Punkt verwandelt sich: jede Verwandlung hat Zug (Wisch), Aufkommen (Plopp/Schlag) und ihren eigenen Klang."""
+    m = Mischung(1290); H, D = HELL, DUNKEL; b = lambda a, e, ak, g=.9, **k: m.beat(a, e, ak, g=g, achtel=15, **k)
+    hop = lambda f, n, s=7: [m.fx(plopp(62 + 3 * i), f + i * s, .2, pan=-.25 + .25 * i, raum=.15) for i in range(n)]
+    b(0, 76, [H[0]], .75, melodie=False)
+    m.fx(klick(), 45, .9, raum=.15); m.fx(plopp(50), 50, .5); m.wisch(50, 18, .25, 1.3, pan=-.3)
+    m.wisch(98, 44, .55, .5); m.fx(schlag(2.4), 88, .9, raum=.7); m.fx(glocke(79, 2.4), 104, .2, raum=.9)
+    m.mus(flaeche(D[0][1:], 3, 800, .15, .5), 88, .35); hop(106, 2)
+    m.wisch(172, 20, .35, 1.1); m.fx(plopp(48), 180, .55); m.fx(schlag(.7), 181, .5); hop(172, 3)
+    for k in range(17): m.fx(tipp(), 190 + int(k * 3.2), .32, pan=-.2 + .025 * k, raum=.12)
+    m.fx(plopp(74), 206, .22); m.fx(klick(), 260, .85, raum=.2)
+    m.wisch(274, 30, .45, .7); m.fx(schlag(1.8), 270, .9, raum=.5); b(270, 480, [H[0], H[1]], .95); m.fx(glocke(84, 1.8), 286, .2, raum=.8); m.text(284, .1, 6)
+    m.fx(klick(), 350, .8, raum=.2); m.wisch(364, 24, .35, 1); m.fx(plopp(54), 362, .5)
+    for k in range(12): m.fx(tipp(), 366 + int(44 * (1 - (1 - (k + 1) / 12) ** .42)), .3 - .008 * k, raum=.1)
+    m.fx(klick(), 424, .8, raum=.2); m.wisch(438, 22, .35, 1); m.fx(plopp(58), 438, .45); m.fx(glocke(79, 1.6), 447, .32, raum=.6); m.fx(glocke(86, 1.8), 454, .3, raum=.6)
+    b(480, 612, [H[2], H[3]], 1)
+    for i, f in enumerate((480, 510, 540, 570, 585)): m.fx(plopp(60 + 2 * i), f + 2, .45, pan=-.2 + .1 * i); m.fx(glocke((76, 79, 81, 84, 86)[i], 1.2), f + 5, .22, pan=-.2 + .1 * i, raum=.5); m.wisch(f + 3, 14, .16, 1.4)
+    m.anstieg(588, 636, .4); m.wisch(620, 30, .4, 1); m.fx(plopp(80), 630, .3)
+    m.fx(schlag(2.2), 638, .85, raum=.8); m.wisch(654, 50, .4, .5); m.mus(flaeche(H[0][1:], 2.6, 1500, .1, .6), 638, .45); m.fx(glocke(84, 2.6), 652, .22, raum=.9); m.fx(glocke(79, 2.6), 660, .18, raum=.9); hop(656, 2)
+    b(660, 840, [H[0], H[1]], .7, melodie=False); hop(735, 4, 9); m.wisch(752, 22, .28, 1.2); m.fx(plopp(46), 784, .65); m.fx(schlag(.6), 784, .55, raum=.3); m.anstieg(800, 840, .45)
+    b(840, 1020, [H[0], H[1], H[2], H[3]], 1.15)
+    for i, f in enumerate((840, 885, 930, 975)): m.fx(schlag(1.3), f, .8, raum=.4); m.wisch(f + 6, 24, .42, .9, pan=.3 if i % 2 else -.3); m.fx(glocke((72, 76, 79, 83)[i], 1.6), f + 8, .2, raum=.7)
+    m.wisch(1028, 26, .45, .8); m.fx(plopp(44), 1034, .6); m.fx(schlag(1.6), 1034, .7, raum=.7); hop(1028, 2)
+    b(1050, 1104, [H[3]], .55, melodie=False, hats=False)
+    m.wisch(1108, 22, .3, 1.1); m.fx(schlag(2), 1110, .7, raum=.8); m.mus(flaeche(H[0][1:], 2, 1500, .06, .6), 1108, .4)
+    for i, f in enumerate((1115, 1119, 1123)): m.fx(glocke((79, 84, 88)[i], 2.2), f, .18, raum=.9)
+    m.wisch(1196, 20, .3, 1.2); m.fx(plopp(52), 1206, .5); b(1200, 1290, [H[0]], .7, melodie=False); hop(1204, 3, 6)
+    return m.fertig()
+
 def mfahrt():
     """Kamerafahrt: leise und tief. Tasten im Makro, ein Druck, der Raum geht auf, Wand, Ende."""
     m = Mischung(660); H, D = HELL, DUNKEL
@@ -491,6 +520,7 @@ def kurz_wand():
     return m.fertig()
 
 VIDEOS = {
+    'Punkt': punkt,
     'Kamerafahrt': mfahrt,
     'MotionRendering': mrend,
     'MotionWebsite': mweb,

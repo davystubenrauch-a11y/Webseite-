@@ -77,7 +77,7 @@ export const Roesterei: React.FC = () => (
   <Blatt grund={SPIEL[2]} farbe={D}>
     <Kopf name="Rösterei Nord" knopf="Bohnen" grund={D} schrift={L} punkte={['Kaffee', 'Kurse']} />
     <div style={box(56, 420, 1088, 384, 28)}><Foto src="photos/clip-milch.jpg" /></div>
-    <div style={riesig(200, 44, 150)}>Guten Morgen.</div>
+    <div style={riesig(186, 44, 165)}>Erst Kaffee.</div>
   </Blatt>
 );
 export const SEITEN = [Morgenduft, Hanghaus, Kruste, Wasserwerk, Altbau, Abendkarte, Gruenraum, Roesterei] as const;
