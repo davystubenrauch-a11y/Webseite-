@@ -183,3 +183,10 @@ Alle Videos 1080×1920, ohne Ton. Neben jedem liegt die Fassung `-60.mp4` (60 fp
 - Zeitlupe nie mit kleinem `playbackRate` (ruckelt), sondern vorher mit `python3 scripts/zeitlupe.py <quelle> <ziel> <start s> <bilder> <tempo>` berechnen (ffmpeg `minterpolate` macht gezackte Kanten).
 - **Alle Hook-Varianten rendern:** `scripts/varianten.sh FoavCafe 120 979 "" -These -Erst` rechnet den gleichen Teil nur einmal und hängt die Hooks davor. Das Skript löscht danach die Remotion-Kopien in `/tmp` (jeder Lauf lässt rund 500 MB liegen; am 21.12. war davon die Platte voll).
 - Blitzen und Flackern: höchstens zwei Aussetzer pro halbe Sekunde, sonst unangenehm für empfindliche Zuschauer.
+
+## Ton und die Reels Website + NFC (22.12.)
+
+- `python3 scripts/ton.py <Video> [<Endung> …]` berechnet Musik und Effekte passend zu den Frames, regelt auf −14 LUFS (Spitze unter −1 dBTP) und legt den Ton in die fertigen Dateien. Ohne Endung entsteht nur `out/ton/<Video>.wav`; `""` ist die Hauptvariante. Ändern sich Zeiten in den Tokens, müssen sie im Skript nachgezogen werden. `scripts/varianten.sh` erzeugt stumme Dateien, danach immer `ton.py` laufen lassen.
+- `FoavWebsite` und `FoavNfc`: Werte in `REEL`, gemeinsame Bausteine in `src/videos/reels/teile.tsx` (Kamera auf dem Handy, 3D-Platte, Schlusskarte, Kreisblende für den Loop).
+- 3D-Ebenen, die höher als das Bild (1920 px) sind, schneidet der Browser unten ab: Handy höchstens 1,4-fach zeigen, wenn die Unterkante im Bild ist.
+- Bildnummern bei `npm run stills` mit Leerzeichen trennen. Nicht zwei Remotion-Befehle in derselben Sekunde starten (Cache-Konflikt, einer liefert nichts).

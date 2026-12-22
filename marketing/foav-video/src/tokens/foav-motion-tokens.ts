@@ -832,3 +832,23 @@ export const HANDYFOTO = {
   size: {hook: 124, word: 172, end: 132},
   audio: {riser: 'audio/handyfoto/riser.wav', hit: 'audio/handyfoto/hit.wav'},
 } as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * Reels FoavWebsite und FoavNfc (22.12.): 1080×1920, 90 BPM
+ * (ein Schlag = 40 Frames), Stille 308–320, Einschlag auf 320, Loop.
+ * ───────────────────────────────────────────────────────────── */
+export const REEL = {
+  /** Kreisblende zurück zum ersten Bild. */
+  iris: 40,
+  phone: {width: 620, top: 566, perspective: 1700},
+  label: 40,
+  website: {
+    frames: 720,
+    t: {hook1: 6, hook2: 46, hookOut: 74, spots: [80, 120, 160], away: 200, question: 222, white: 308, land: 320, look: 330, lookOut: 390, typing: 338, typeStep: 1.6, button: 372, tapWord: 398, tapOut: 466, push: 396, tap: 432, note: 442, pull: 462, photo: 478, table: 486, tableOut: 552, card: 500, end: 560, end1: 576, end2: 590, credit: 606, endOut: 676, loop: 680},
+  },
+  nfc: {
+    frames: 760,
+    t: {hook1: 6, hook1Out: 46, hook2: 50, hook2Out: 94, steps: [98, 126, 152, 176, 198], question: 244, stepsOut: 226, white: 308, land: 320, so: 332, soOut: 388, phone: 396, hold: 398, holdOut: 458, tap: 440, rise: 456, rate: 470, rateOut: 548, stars: 486, starStep: 9, flip: 560, logo: 566, logoOut: 634, side: 584, end: 640, end1: 654, end2: 668, credit: 686, endOut: 716, loop: 720},
+  },
+  card: {top: 640, side: 84, radius: 48, swing: 7},
+} as const;

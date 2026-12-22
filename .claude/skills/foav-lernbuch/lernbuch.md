@@ -317,3 +317,9 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Gründer zur Wohnung Fassung 2: „sah schon sehr gut aus, etwas länger, noch mehr Motion, ein paar mehr Effekte, damit es viral gehen kann“. Allgemein: Prompts immer im Stil der Referenzvideos umsetzen, mehr Farbe und Effekte, „als ob ein Millionenunternehmen dahintersteckt“.
 - **„Beispiel“ steht in keinem Video mehr** (Gründer), auch wenn ein Auftrag es noch nennt.
 - Länger heißt neue Szenen, nicht strecken: schnelle Nahaufnahmen (dieselbe Ecke vorher → nachher, ein Wort) und ein 3D-Duell mit einer Frage an den Zuschauer.
+
+### 22.12. – Ton für Reels selbst berechnen, Website- und NFC-Reel
+- Gründer: „erzeuge die Töne selbst“. Klang per Python (numpy) statt Datenbank: kein Lizenzrisiko, jeder Effekt sitzt auf dem Bild. Vor der Verwandlung dunkel und leise, 12 Bilder Stille, dann Einschlag und Beat.
+- Handylautsprecher prüfen: Anteil über 250 Hz messen, er darf höchstens etwa 5 LU unter dem Gesamtton liegen.
+- Aufbau, der trägt: Verlust oder Lücke → Hindernisse zeigen statt erklären → Frage → Stille → Lösung in drei Worten → zurück zum Anfang.
+

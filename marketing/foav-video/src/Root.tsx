@@ -1,7 +1,7 @@
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, MOTIONFILM, SCREENFILM, WOHNUNG} from './tokens/foav-motion-tokens';
+import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, MOTIONFILM, REEL, SCREENFILM, WOHNUNG} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -14,6 +14,10 @@ import {Cafe} from './videos/FoavCafe';
 import type {CafeHook} from './videos/FoavCafe';
 import {FoavHandyfoto, calculateHandyfotoMetadata} from './videos/FoavHandyfoto';
 import type {HandyfotoHook} from './videos/FoavHandyfoto';
+import {FoavNfc} from './videos/FoavNfc';
+import type {NfcHook} from './videos/FoavNfc';
+import {FoavWebsite} from './videos/FoavWebsite';
+import type {WebsiteHook} from './videos/FoavWebsite';
 import {Wohnung} from './videos/FoavWohnung';
 import type {WohnungHook} from './videos/FoavWohnung';
 import {BAUSTEINE_FRAMES, Bausteine} from './videos/motionfilm/Bausteine';
@@ -34,6 +38,18 @@ const WOHNUNG_VARIANTS: readonly {readonly id: string; readonly hookVariant: Woh
 ];
 
 /** Aus einem Handyfoto wird ein Werbevideo. */
+const WEBSITE_VARIANTS: readonly {readonly id: string; readonly hookVariant: WebsiteHook}[] = [
+  {id: 'FoavWebsite', hookVariant: 'neugier'},
+  {id: 'FoavWebsite-These', hookVariant: 'these'},
+  {id: 'FoavWebsite-Frage', hookVariant: 'frage'},
+];
+
+const NFC_VARIANTS: readonly {readonly id: string; readonly hookVariant: NfcHook}[] = [
+  {id: 'FoavNfc', hookVariant: 'neugier'},
+  {id: 'FoavNfc-These', hookVariant: 'these'},
+  {id: 'FoavNfc-Frage', hookVariant: 'frage'},
+];
+
 const HANDYFOTO_VARIANTS: readonly {readonly id: string; readonly hookVariant: HandyfotoHook}[] = [
   {id: 'FoavHandyfoto', hookVariant: 'neugier'},
   {id: 'FoavHandyfoto-These', hookVariant: 'these'},
@@ -116,6 +132,14 @@ export const RemotionRoot: React.FC = () => {
           height={CANVAS.height}
           defaultProps={{serie: 'gleicher-ort', title: ['Gleiche Wohnung.', 'Nichts umgebaut.'], photo: staticFile(WOHNUNG.photos.before)}}
         />
+        {WEBSITE_VARIANTS.map(({id, hookVariant}) => (
+          <Composition key={id} id={id} component={FoavWebsite} durationInFrames={REEL.website.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
+        ))}
+        {NFC_VARIANTS.map(({id, hookVariant}) => (
+          <Composition key={id} id={id} component={FoavNfc} durationInFrames={REEL.nfc.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
+        ))}
+        <Still id="FoavWebsite-Cover" component={Cover} width={CANVAS.width} height={CANVAS.height} defaultProps={{serie: 'gleicher-ort', title: ['Dein Gast', 'war da.'], photo: staticFile('photos/cafe-nachher.png')}} />
+        <Still id="FoavNfc-Cover" component={Cover} width={CANVAS.width} height={CANVAS.height} defaultProps={{serie: 'gleicher-ort', title: ['Google weiß', 'nichts davon.'], photo: staticFile('photos/nfc-1-gross.jpg')}} />
         {HANDYFOTO_VARIANTS.map(({id, hookVariant}) => (
           <Composition
             key={id}
