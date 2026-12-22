@@ -56,7 +56,7 @@ export const FoavRendering: React.FC<{readonly hookVariant: WohnungHook}> = ({ho
   if (!bereit) {
     return null;
   }
-  const hook = (zeit: number) => <Schub zeilen={HOOKS[hookVariant]} starts={T.hook} zeit={zeit} out={T.hookOut} size={132} y={800} farbe="#FFFFFF" glanz={T.glanz} weight={650} />;
+  const hook = (zeit: number) => <Schub zeilen={HOOKS[hookVariant]} starts={T.hook} zeit={zeit} out={T.hookOut} size={132} y={800} farbe="#FFFFFF" glanz={T.glanz} aufFoto weight={650} />;
   // Abdunklung hinter dem Hook, damit die weiße Schrift auf dem Foto sicher lesbar ist; am Loop-Ende kommt sie wieder.
   const dunkel = 1 - ramp(frame, T.hookOut - 6, T.hookOut + 16, 0, 1, EASE.inOut) + ramp(frame, N.frames - 56, N.frames - 14, 0, 1, EASE.inOut);
   const ink = COLOR.obsidian;

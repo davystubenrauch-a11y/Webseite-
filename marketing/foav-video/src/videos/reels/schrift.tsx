@@ -33,15 +33,17 @@ export const Wischer: React.FC<{readonly x?: number; readonly y?: number; readon
   );
 };
 /** Farbe eines Worts bei der Ankunft: kommt farbig herein und wird neutral. */
-const ankunftsfarbe = (seit: number, farbe: string, n: number) => (seit >= B.farbe.bis ? farbe : interpolateColors(ramp(seit, B.farbe.ab, B.farbe.bis, 0, 1, EASE.inOut), [0, 1], [SPIEL[n % SPIEL.length], farbe]));
+const ankunftsfarbe = (seit: number, farbe: string, n: number, spiel: readonly string[] = SPIEL) => (seit >= B.farbe.bis ? farbe : interpolateColors(ramp(seit, B.farbe.ab, B.farbe.bis, 0, 1, EASE.inOut), [0, 1], [spiel[n % spiel.length], farbe]));
 /** Welle durch alle Farben des Farbspiels: 0 = Ausgangsfarbe, 1 = Zielfarbe. */
-const farbwelle = (p: number, von: string, zu: string) => (p <= 0 ? von : p >= 1 ? zu : interpolateColors(p, [0, 0.2, 0.42, 0.62, 0.8, 1], [von, ...SPIEL, zu]));
+const farbwelle = (p: number, von: string, zu: string, spiel: readonly string[] = SPIEL) => (p <= 0 ? von : p >= 1 ? zu : interpolateColors(p, [0, 0.2, 0.42, 0.62, 0.8, 1], [von, ...spiel, zu]));
+/** Aufgehelltes Farbspiel für weiße Schrift auf Fotos: Dort ist das volle Blau zu dunkel zum Lesen. */
+const SPIEL_HELL = SPIEL.map((f) => interpolateColors(0.55, [0, 1], [f, '#FFFFFF']));
 const tempo = (f: (t: number) => number, t: number) => Math.min(B.unschaerfeMax, Math.abs(f(t + 0.5) - f(t - 0.5)) * B.unschaerfe);
 
 type Basis = {readonly zeit: number; readonly out: number; readonly size: number; readonly y: number; readonly farbe: string; readonly weight?: number};
 
 /** Zeilen, deren Wörter nacheinander von rechts hereinfahren (nie durch schon stehende Wörter hindurch). Beim Abgang ziehen die Zeilen in Gegenrichtung davon. */
-export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly farben?: readonly string[]; readonly max?: number; /** Ab hier läuft eine Farbwelle durch die Wörter. */ readonly glanz?: number}> = ({zeilen, starts, zeit, out, size: wunsch, y, farbe, farben, weight = 600, max = 800, glanz}) => {
+export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly farben?: readonly string[]; readonly max?: number; /** Ab hier läuft eine Farbwelle durch die Wörter. */ readonly glanz?: number; /** Schrift steht auf einem Foto: Farben aufhellen. */ readonly aufFoto?: boolean}> = ({zeilen, starts, zeit, out, size: wunsch, y, farbe, farben, weight = 600, max = 800, glanz, aufFoto = false}) => {
   if (!useFontReady() || zeit < starts[0] || zeit > out + B.abgang) {
     return null;
   }
@@ -69,7 +71,7 @@ export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readon
               const nr = n;
               const f = farben?.[i] ?? farbe;
               return (
-                <Wischer key={k} x={tempo(lage, zeit)} style={{position: 'absolute', left: links, top: 0, opacity: ramp(zeit, s, s + 7, 0, 1, EASE.out) * (1 - ramp(zeit, out + B.abgang - 9, out + B.abgang - 1, 0, 1, EASE.in)), transform: `translateX(${lage(zeit)}px)`, color: g > 0 ? farbwelle(g, f, f) : ankunftsfarbe(zeit - s, f, nr)}}>
+                <Wischer key={k} x={tempo(lage, zeit)} style={{position: 'absolute', left: links, top: 0, opacity: ramp(zeit, s, s + 7, 0, 1, EASE.out) * (1 - ramp(zeit, out + B.abgang - 9, out + B.abgang - 1, 0, 1, EASE.in)), transform: `translateX(${lage(zeit)}px)`, color: g > 0 ? farbwelle(g, f, f, aufFoto ? SPIEL_HELL : SPIEL) : ankunftsfarbe(zeit - s, f, nr, aufFoto ? SPIEL_HELL : SPIEL)}}>
                   {wort}
                 </Wischer>
               );
