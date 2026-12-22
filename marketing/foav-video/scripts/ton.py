@@ -293,7 +293,15 @@ VIDEOS = {
 }
 if __name__ == '__main__':
     v, endungen = sys.argv[1], sys.argv[2:]
-    wav = f'out/ton/{v}.wav'; lauter(VIDEOS[v](), wav)
+    wav = f'out/ton/{v}.wav'; mix = VIDEOS[v](); lauter(mix, wav)
+    spitze = lambda f: float(re.search(r'Peak:\s+(-?[\d.]+)', subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('Summary:')[1])[1])
     for e in endungen:
         f = f'out/final/{v}{e}.mp4'; tmp = f + '.neu.mp4'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', tmp], check=True); os.replace(tmp, f); print('fertig', f)
+        # AAC hebt Spitzen etwas an: am fertigen Video messen und bei Bedarf strenger begrenzen.
+        for grenze in (None, -2.2, -2.9, -3.6):
+            if grenze: lauter(mix, wav, spitze=grenze)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', tmp], check=True)
+            s = spitze(tmp)
+            if s <= -1: break
+        else: raise SystemExit(f'{f}: Spitze {s} dBTP, Grenze -1.0')
+        os.replace(tmp, f); print('fertig', f, f'Spitze im Video {s} dBTP')
