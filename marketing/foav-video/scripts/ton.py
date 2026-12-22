@@ -77,9 +77,9 @@ def zupf(m, s=.5):
 
 class Mischung:
     def __init__(s, frames):
-        s.n = int(frames / FPS * SR); s.trocken = np.zeros((s.n, 2)); s.hall = np.zeros((s.n, 2)); s.musik = np.zeros((s.n, 2)); s.duck = np.ones(s.n)
+        s.n = int(frames / FPS * SR); s.trocken = np.zeros((s.n, 2)); s.hall = np.zeros((s.n, 2)); s.musik = np.zeros((s.n, 2)); s.duck = np.ones(s.n); s.karte = lambda f: f  # Zeiten alter Fassungen auf den neuen Schnitt legen
     def _add(s, bus, y, frame, g, pan=0):
-        i = int(frame / FPS * SR); y = np.stack([y * min(1, 1 - pan), y * min(1, 1 + pan)], 1) if y.ndim == 1 else y
+        i = int(s.karte(frame) / FPS * SR); y = np.stack([y * min(1, 1 - pan), y * min(1, 1 + pan)], 1) if y.ndim == 1 else y
         if i < 0: y = y[-i:]; i = 0
         k = min(len(y), s.n - i)
         if k > 0: bus[i:i + k] += y[:k] * g
@@ -99,7 +99,7 @@ class Mischung:
         while von + k * 20 < bis - 6:
             f = von + k * 20; a = akkorde[(k // 8) % len(akkorde)]; auf = k % 2 == 0
             if auf and (voll or k % 4 == 0):
-                s.mus(kick(), f, .62 * g, raum=.02); i = int(f / FPS * SR); d = 1 - .55 * np.exp(-t_(.32) * 11); e = min(len(d), s.n - i); s.duck[i:i + e] = np.minimum(s.duck[i:i + e], d[:e])
+                s.mus(kick(), f, .62 * g, raum=.02); i = int(s.karte(f) / FPS * SR); d = 1 - .55 * np.exp(-t_(.32) * 11); e = min(len(d), s.n - i); s.duck[i:i + e] = np.minimum(s.duck[i:i + e], d[:e])
             if k % 4 == 2 and voll: s.mus(klatsch(), f, .26 * g, raum=.4)
             if hats: s.mus(hut(k % 4 == 3), f + (0 if auf else 1.2), (.12 if auf else .2) * g, pan=.25, raum=.05)
             if k % 8 in (0, 3, 6): s.mus(bass(a[0] - 12 if a[0] > 45 else a[0], .55), f, .42 * g, raum=0)
@@ -194,18 +194,28 @@ def handyfoto():
     return m.fertig()
 
 def website():
-    """Stil Nachtstudio (840 Frames): trockener Takt mit 90 BPM, die Seite fliegt weg, Fenster klacken im Takt, Stille vor dem Umschnitt."""
-    m = Mischung(840)
+    """1160 Frames; die Zeiten der ersten Fassung wandern über `karte`. Vorher: Stil Nachtstudio (840 Frames): trockener Takt mit 90 BPM, die Seite fliegt weg, Fenster klacken im Takt, Stille vor dem Umschnitt."""
+    m = Mischung(1160)
+    # Neue Szenen: leeres Buch (186–304), Nahaufnahme (480–560), Buchung beim Wirt (836–950)
+    m.wisch(206, 40, .5, .7); m.text(202, .12, 6); m.fx(schlag(1.4), 226, .6, raum=.6); m.mus(flaeche([38, 45, 53, 57], 124 / FPS, 600, .2, .3), 192, .34)
+    for k in range(3): m.mus(kick(), 200 + 40 * k, .34, raum=.4)
+    for f in (262, 282, 302): m.fx(klick() * .5, f, .3, raum=.5)
+    m.anstieg(270, 320, .4)
+    m.fx(schlag(2.2), 480, 1, raum=.5); m.wisch(492, 60, .4, .55); m.text(500, .12, 5); m.anstieg(500, 560, .5); m.mus(flaeche([41, 53, 60, 64], 90 / FPS, 900, .1, .2), 480, .32); m.fx(glocke(72, 2), 524, .2, raum=.9)
+    m.wisch(858, 46, .5, .8, pan=.3); m.beat(840, 960, [HELL[0], HELL[1]]); m.text(868, .12, 7)
+    m.wisch(898, 30, .4, 1.3, pan=.5); m.fx(schlag(1), 904, .5, raum=.4)
+    for i, n in enumerate((76, 81, 88)): m.fx(glocke(n, 1.8), 904 + 7 * i, .3, raum=.8)
+    m.karte = lambda f: f + 320 if f >= 636 else f + 200 if f >= 360 else f + 120 if f >= 192 else f
     m.mus(flaeche([40, 47, 52], 200 / FPS, 500, .15, .2), 0, .3); m.fx(schlag(.9), 0, .4, raum=.4)
     for k in range(5): m.mus(kick(), k * 40, .32, raum=.3)
     m.fx(tipp(), 46, .5); m.wisch(64, 34, .35, .8); m.wisch(90, 40, .6, 1.2, pan=.4); m.text(84, .14, 6)
-    m.fx(schlag(1.6), 108, .8, raum=.5); m.fx(brummen(.16), 128, .3); m.fx(glocke(79, 1.2), 130, .34, raum=.5); m.fx(glocke(84, 1.4), 138, .3, raum=.5); m.anstieg(150, 200, .45)
+    m.fx(schlag(1.6), 108, .8, raum=.5); m.fx(brummen(.16), 128, .3); m.fx(glocke(79, 1.2), 130, .34, raum=.5); m.fx(glocke(84, 1.4), 138, .3, raum=.5); m.anstieg(150, 186, .35)
     m.beat(200, 344, [DUNKEL[0], DUNKEL[1]], g=.95, melodie=False)
     for i, f in enumerate((200, 240, 280)): m.fx(schlag(.8), f, .8, raum=.25); m.fx(klick(), f, .7, pan=(-.3, .3, 0)[i]); m.wisch(f + 5, 26, .3, 1 + .15 * i)
     for i in range(5): f = 290 + 9 * i; m.fx(plopp(67 + 2 * i), f + 4, .5, pan=(-.5, .5, -.5, .5, 0)[i]); m.fx(klick(), f + 6, .4, pan=(-.5, .5, -.5, .5, 0)[i])
     m.wisch(346, 26, .7, 1); m.fx(schlag(2), 360, .95, raum=.5); m.mus(flaeche([52, 59, 64, 67], 300 / FPS, 1600, .3, .5), 360, .26)
     m.wisch(368, 50, .3, .7); m.fx(plopp(60), 416, .3); m.fx(glocke(76, 2), 418, .2, raum=.8); m.text(378, .12, 6)
-    m.beat(440, 640, HELL, hats=False)
+    m.beat(440, 636, HELL, hats=False)
     m.wisch(468, 48, .55, .55); m.fx(schlag(1.2), 482, .5, raum=.5); m.fx(plopp(64), 486, .25); m.fx(plopp(67), 491, .25); m.fx(plopp(72), 496, .25); m.wisch(568, 40, .22, .7); m.wisch(658, 40, .2, .8)
     for f in (440, 500, 580): m.wisch(f + 6, 26, .28, 1.3); m.fx(schlag(.6), f, .4, raum=.2)
     m.wisch(504, 36, .34, .9, pan=.5); m.fx(klick(), 540, .9, raum=.3); m.wisch(556, 26, .22, 1)
@@ -213,11 +223,21 @@ def website():
     m.fx(plopp(72), 570, .35, pan=-.5); m.fx(plopp(76), 580, .35, pan=.5)
     m.wisch(648, 40, .42, .7); m.fx(schlag(1.4), 660, .6, raum=.5); m.beat(660, 760, [HELL[2], HELL[3]]); m.text(652, .12, 6); m.fx(glocke(84, 2.2), 680, .16, raum=.9)
     m.wisch(776, 60, .5, .8, pan=-.3); m.text(792, .12, 6); m.fx(plopp(55), 806, .3)
-    return m.fertig(still=[(352, 360)])
+    return m.fertig(still=[(472, 480)])
 
 def wohnung():
     """Stil Tageslicht (840 Frames): warm; die Lamellen klacken wie eine Anzeigetafel, der Ring rauscht, das Foto fliegt heim."""
-    m = Mischung(840)
+    m = Mischung(1160)
+    # Neue Szenen: Frage (246–320), Neubau (584–826)
+    m.mus(flaeche([50, 57, 62, 65], 100 / FPS, 800, .3, .3), 236, .3); m.text(246, .12, 7); m.wisch(262, 40, .25, .6); m.fx(glocke(74, 2), 270, .16, raum=.9)
+    for k in range(2): m.mus(kick(), 250 + 40 * k, .3, raum=.4)
+    m.wisch(592, 44, .6, .7); m.fx(schlag(1.6), 606, .7, raum=.5); m.text(604, .12, 7); m.mus(flaeche([41, 53, 60, 64], 70 / FPS, 900, .15, .2), 588, .28); m.anstieg(612, 652, .5)
+    m.wisch(676, 50, .6, .8, pan=-.3); m.fx(schlag(2), 668, .9, raum=.5); m.text(668, .12, 6); m.beat(668, 816, [HELL[0], HELL[2]], g=.9)
+    for i, n in enumerate((72, 76, 79)): m.fx(glocke(n, 1.8), 672 + 8 * i, .22, pan=-.4 + .4 * i, raum=.8)
+    m.wisch(736, 60, .4, .6, pan=.2); m.fx(glocke(69, 2.4), 752, .22, raum=.9)
+    for i in range(6): m.fx(klick() * .6, 756 + 5 * i, .3, pan=-.5 + .2 * i, raum=.4)
+    m.wisch(818, 46, .6, .8)
+    m.karte = lambda f: f + 320 if f >= 506 else f + 80 if f >= 246 else f
     m.mus(flaeche([55, 62, 67, 71], 200 / FPS, 1300, .2, .4), 0, .28); m.fx(schlag(.8), 0, .3, raum=.5); m.anstieg(2, 30, .3)
     for i in range(9): f = 24 + 6 * i; m.wisch(f + 17, 22, .16, 1.4, pan=-.6 + .15 * i); m.fx(klick(), f + 17, .55, pan=-.6 + .15 * i, raum=.3); m.fx(plopp(52 + i), f + 30, .22, pan=-.6 + .15 * i)
     m.wisch(150, 60, .5, .6); m.fx(schlag(1.8), 134, .7, raum=.6); m.text(172, .12, 6); m.text(188, .12, 6)
@@ -228,7 +248,7 @@ def wohnung():
     for i in range(8): m.fx(plopp(60 + (0, 2, 4, 7, 9, 12, 14, 16)[i]), 344 + 2.2 * i, .26, pan=-.7 + .2 * i)
     m.beat(338, 500, [HELL[1], HELL[2]]); m.text(356, .12, 5)
     for f in (366, 410, 454): m.wisch(f + 5, 26, .3, 1.3); m.fx(schlag(.6), f + 4, .4, raum=.2)
-    m.wisch(520, 50, .6, .7); m.fx(schlag(1.5), 528, .7, raum=.5); m.beat(540, 716, [HELL[3], HELL[0]], hats=False, g=.85)
+    m.wisch(526, 50, .6, .7); m.fx(schlag(1.5), 534, .7, raum=.5); m.beat(540, 716, [HELL[3], HELL[0]], hats=False, g=.85)
     m.fx(plopp(60), 558, .3); m.fx(glocke(81, 1.6), 560, .18, raum=.8); m.text(544, .12, 8)
     m.fx(schlag(1), 632, .4, raum=.5); m.text(632, .12, 8); m.text(652, .1, 6); m.fx(glocke(84, 2.2), 656, .16, raum=.9)
     m.anstieg(722, 806, .55); m.wisch(790, 60, .6, .8); m.fx(schlag(1.2), 806, .6, raum=.5); m.text(800, .12, 6)

@@ -26,6 +26,15 @@ const HOOKS: Record<WohnungHook, readonly [string, string]> = {
 const KARTEN = ['wohnung', 'haus-tag', 'bad', 'cafe', 'villa', 'haus-nacht', 'cafe-2', 'haus-abend'].map((n) => `photos/ring/${n}.jpg`);
 
 const F = REEL.farbe;
+/** Die Nacht zieht von links über den Raum und am Ende nach rechts wieder ab. `innen` = Teil in der Nacht, sonst der Teil am Tag. */
+const nachtMaske = (frame: number, innen: boolean): React.CSSProperties => {
+  const an = ramp(frame, T.abend, T.nacht + 30, -40, 140, EASE.inOut);
+  const ab = ramp(frame, T.neuOut, T.neuOut + 44, -40, 140, EASE.inOut);
+  const [a, b] = innen ? ['black', 'transparent'] : ['transparent', 'black'];
+  const maske = ab > -40 ? `linear-gradient(100deg, ${b} ${ab}%, ${a} ${ab + 34}%)` : `linear-gradient(100deg, ${a} ${an - 30}%, ${b} ${an}%)`;
+  return {maskImage: maske, WebkitMaskImage: maske};
+};
+
 /** Der leere Raum steht in blassem Licht. Die Lichtlinie, die einrichtet, flutet auch den Raum mit Farbe. */
 const Buehne: React.FC = () => {
   const frame = useCurrentFrame();
@@ -36,6 +45,7 @@ const Buehne: React.FC = () => {
     <AbsoluteFill>
       {p < 1 ? <Farbraum raum={F.blass} dauer={N.frames} /> : null}
       {p > 0 ? <Farbraum raum={F.flut} dauer={N.frames} style={p < 1 ? {maskImage: maske, WebkitMaskImage: maske} : undefined} /> : null}
+      {frame >= T.abend && frame < T.neuOut + 44 ? <Farbraum raum={F.abend} dauer={N.frames} style={nachtMaske(frame, true)} /> : null}
     </AbsoluteFill>
   );
 };
@@ -58,9 +68,16 @@ export const FoavRendering: React.FC<{readonly hookVariant: WohnungHook}> = ({ho
       {hook(frame)}
       {frame >= N.frames + T.hook[0] ? hook(frame - N.frames) : null}
       <Schub zeilen={['So sieht sie', 'wirklich aus.']} starts={T.a} zeit={frame} out={T.aOut} size={116} y={390} farbe={ink} />
+      <Schub zeilen={['Würdest du hier', 'einziehen?']} starts={T.b} zeit={frame} out={T.bOut} size={112} y={390} farbe={ink} farben={[ink, F.schrift.flut]} />
       <Hilfslinien wort="Eingerichtet." at={T.linien} zeit={frame} out={T.linienOut} size={132} y={400} farbe={ink} linie={F.schrift.flut} />
       <Schub zeilen={['Auch für']} starts={T.auch} zeit={frame} out={T.ringOut - 8} size={76} y={800} farbe={F.schrift.flut} max={420} />
-      <Rolle worte={['Cafés.', 'Neubauten.', 'Bäder.']} ats={T.sorten} zeit={frame} out={T.ringOut - 6} size={94} y={892} farbe={ink} />
+      <Rolle worte={['Cafés.', 'Bäder.', 'Neubauten.']} ats={T.sorten} zeit={frame} out={T.ringOut - 6} size={94} y={892} farbe={ink} />
+      <Schub zeilen={['Noch nicht gebaut.']} starts={T.neuA} zeit={frame} out={T.neuAOut} size={112} y={470} farbe={ink} />
+      {[ink, '#FFFFFF'].map((farbe, i) => (
+        <AbsoluteFill key={farbe} style={nachtMaske(frame, i === 1)}>
+          <Schub zeilen={['Schon zu sehen.']} starts={T.neuB} zeit={frame} out={T.neuBOut} size={124} y={470} farbe={farbe} />
+        </AbsoluteFill>
+      ))}
       <Schub zeilen={['Bereit fürs Inserat.']} starts={T.e} zeit={frame} out={T.eOut} size={104} y={430} farbe={ink} />
       <Schub zeilen={['Virtuell eingerichtet', 'von FOAV.']} starts={T.end} zeit={frame} out={T.endOut} size={104} y={440} farbe={ink} farben={[ink, F.schrift.flut]} />
       <SafeGuides />

@@ -323,3 +323,9 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Handylautsprecher prüfen: Anteil über 250 Hz messen, er darf höchstens etwa 5 LU unter dem Gesamtton liegen.
 - Aufbau, der trägt: Verlust oder Lücke → Hindernisse zeigen statt erklären → Frage → Stille → Lösung in drei Worten → zurück zum Anfang.
 
+## 22.12. – Reels Website und Rendering (Rückmeldungen eines Tages)
+- Sauberer Look schlägt Effekte: Partikel, Splitter, Gelb und wackelnde Buchstaben wurden abgelehnt; satte Farbräume (Blau, Orange/Pink, Violett) kamen an.
+- Geräte müssen echte Einzelheiten haben (Tastenbeschriftung, Lautsprecher, Metallkorn, Raumfarbe im Metall), sonst wirken sie „gerendert“.
+- Eine Beispielseite muss zeigen, was sie dem Betrieb bringt (Tisch aussuchen → reserviert). Ein schönes Produktbild allein überzeugt nicht.
+- Jedes Reel braucht einen eigenen Aufbau und je Satz eine andere Schrift-Bewegung.
+- Geschichte schließen: Der Verlust vom Anfang (leeres Buch) kommt am Ende als Gewinn zurück (dieselbe Ansicht, Buchung drin).

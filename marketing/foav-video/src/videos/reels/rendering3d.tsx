@@ -98,6 +98,62 @@ const Ring: React.FC<{readonly bilder: readonly THREE.Texture[]}> = ({bilder}) =
   );
 };
 
+/** Zeitraffer auf einem großen Abzug: Grundstück → Haus → Abend → Nacht. Eine weiche Lichtkante zieht jedes Mal über das Bild. */
+const NEUBAU = ['grundstueck', 'tag', 'abend', 'nacht'].map((n) => `photos/neubau/${n}.jpg`);
+const Neubau: React.FC<{readonly bilder: readonly THREE.Texture[]}> = ({bilder}) => {
+  const frame = useCurrentFrame();
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: {a: {value: null}, b: {value: null}, p: {value: 0}, linie: {value: 0}, format: {value: 4 / 3}},
+        vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `varying vec2 v; uniform sampler2D a; uniform sampler2D b; uniform float p; uniform float linie; uniform float format;
+          void main(){
+            vec2 d = abs(v - 0.5) * vec2(format, 1.0) - vec2(format, 1.0) * 0.5 + 0.045;
+            float rand = length(max(d, 0.0)) - 0.045;
+            float kante = 1.0 - smoothstep(-0.0015, 0.0015, rand);
+            float x = v.x + (v.y - 0.5) * 0.22;
+            float ort = -0.35 + 1.7 * p;
+            float m = 1.0 - smoothstep(ort - 0.16, ort, x);
+            vec3 f = mix(texture2D(a, v).rgb, texture2D(b, v).rgb, m);
+            float l = smoothstep(ort - 0.10, ort - 0.02, x) * (1.0 - smoothstep(ort - 0.02, ort + 0.012, x));
+            f += vec3(1.0, 0.86, 0.78) * l * linie;
+            gl_FragColor = vec4(f, kante);
+            #include <colorspace_fragment>
+          }`,
+        transparent: true,
+        toneMapped: false,
+      }),
+    [],
+  );
+  if (frame < T.neu || frame > T.neuOut + 40) {
+    return null;
+  }
+  const stufen = [T.haus, T.abend, T.nacht];
+  const i = Math.max(0, stufen.reduce((n, s, k) => (frame >= s ? k : n), 0));
+  const p = ramp(frame, stufen[i], stufen[i] + (i === 0 ? 48 : 36), 0, 1, EASE.inOut);
+  const u = material.uniforms;
+  u.a.value = bilder[i];
+  u.b.value = bilder[i + 1];
+  u.p.value = p;
+  u.linie.value = (i === 0 ? 0.85 : 0.3) * Math.sin(p * Math.PI);
+  const da = ramp(frame, T.neu, T.neu + 46, 0, 1, EASE.out);
+  const weg = ramp(frame, T.neuOut, T.neuOut + 38, 0, 1, EASE.in);
+  const t = frame - T.neu;
+  const b = 1.62;
+  return (
+    <group position={[0, 1.36 - (1 - da) * 0.9 - weg * 0.8, weg * -2 + 0.55 * (1 - ramp(frame, T.neu + 30, T.neu + 90, 0, 1, EASE.inOut))]} rotation={[-0.05 + (1 - da) * -0.7 - weg * 0.5, 0.34 - t * 0.003 + (1 - da) * 1.5 - weg * 1.1, (1 - da) * 0.2]} scale={Math.max(0.0001, (0.25 + 0.75 * da) * Math.min(1, da * 4) * (1 - weg))}>
+      <mesh material={material} castShadow>
+        <planeGeometry args={[b, b * 0.75]} />
+      </mesh>
+      <mesh position={[0, 0, -0.012]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[b * 0.97, b * 0.72]} />
+        <meshStandardMaterial color="#F4F1F6" roughness={0.6} />
+      </mesh>
+    </group>
+  );
+};
+
 /** Lage des Fotos im Inserat auf dem Laptop-Bildschirm (Maße aus `seiten.tsx`: Seite 1512 × 982, Foto 72/150, 800 × 760). */
 const fotoImInserat = (dreh: number) => {
   const sw = LAPTOP3D.w - 0.1;
@@ -139,14 +195,14 @@ const Heimflug: React.FC<{readonly tex: THREE.Texture; readonly dreh: number}> =
 const Inhalt: React.FC<{readonly karten: readonly string[]}> = ({karten}) => {
   const frame = useCurrentFrame();
   const {camera} = useThree();
-  const tex = useBilder(['screens/klar/inserat.jpg', 'photos/wohnung-vorher-licht.jpg', 'photos/wohnung-nachher-licht.jpg', ...karten]);
+  const tex = useBilder(['screens/klar/inserat.jpg', 'photos/wohnung-vorher-licht.jpg', 'photos/wohnung-nachher-licht.jpg', ...NEUBAU, ...karten]);
   const pos = bahn3(frame, N.kamera.pos);
   const ziel = bahn3(frame, N.kamera.ziel);
   const d = ramp(frame, T.back, T.back + 60, 0, 1, EASE.inOut) * (1 - ramp(frame, T.heim, T.heim + 60, 0, 1, EASE.inOut));
   camera.position.set(pos[0] + Math.sin(frame / 60) * 0.14 * d, pos[1] + Math.sin(frame / 47) * 0.05 * d, pos[2]);
   camera.lookAt(ziel[0], ziel[1], ziel[2]);
   const fn = useMemo(() => (tex ? (ctx: CanvasRenderingContext2D, f: number) => wohnungSchirm(ctx, f, [tex[1].image as CanvasImageSource, tex[2].image as CanvasImageSource]) : null), [tex]);
-  const ringe = useMemo(() => (tex ? tex.slice(3) : []), [tex]);
+  const ringe = useMemo(() => (tex ? tex.slice(3 + NEUBAU.length) : []), [tex]);
   if (!tex || !fn) {
     return <Licht />;
   }
@@ -168,6 +224,7 @@ const Inhalt: React.FC<{readonly karten: readonly string[]}> = ({karten}) => {
       ) : null}
       <Lamellen voll={tex[2]} leer={tex[1]} kamera={pos[2]} />
       <Ring bilder={ringe} />
+      <Neubau bilder={tex.slice(3, 3 + NEUBAU.length)} />
       {lm > 0.001 ? (
         <group rotation={[lr[0], lr[1], lr[2]]} scale={lm}>
           <MacBook tex={tex[0]} auf={bahn(frame, N.laptop.auf)} hell={bahn(frame, N.laptop.hell)} />

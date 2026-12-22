@@ -5,6 +5,7 @@ import {SafeGuides} from '../components/SafeGuides';
 import {EASE, REEL} from '../tokens/foav-motion-tokens';
 import {ramp} from './raum/rampe';
 import {Geraete} from './reels/geraete';
+import {bahn} from './reels/szene3d';
 import {Farbraum} from './reels/farbraum';
 import {Karte3D} from './reels/macbook';
 import {CLIPS, morgenduft} from './reels/morgenduft';
@@ -50,6 +51,7 @@ const BUCHUNG: readonly Schild[] = [
   {kopf: 'Bestätigt', zeile: 'Café Morgenduft', hell: false, ort: [0.5, 0.12, 0.62], dreh: -0.04, breite: 1.1, at: T.tap + 36, farbe: '#FF2F9A'},
 ];
 
+const NAH_MASKE = 'linear-gradient(to bottom, black 26%, transparent 46%, transparent 58%, black 74%)';
 const F = REEL.farbe;
 const KANTEN = [[0, F.kante.kalt], [T.schnitt, F.kante.glut], [T.zurueck[1] - 14, F.kante.kalt]] as const;
 
@@ -67,9 +69,11 @@ const Buehne: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const Szene: React.FC = () => (
+const Ebene: React.FC<{readonly nur: 'laptop' | 'handy'; readonly style?: React.CSSProperties}> = ({nur, style}) => (
   <Geraete
     teil="hell"
+    nur={nur}
+    style={style}
     cfg={{...N.hell, kanten: KANTEN}}
     zeichne={webSchirm}
     bilder={BILDER}
@@ -84,11 +88,26 @@ const Szene: React.FC = () => (
           </group>
         </Wegflug>
         <Schilder liste={STURM} bis={T.spotsOut - 10} flucht={2.2} />
-        <Schilder liste={BUCHUNG} bis={T.worteOut} />
+        <Schilder liste={BUCHUNG} bis={T.worteOut - 14} />
       </>
     )}
   />
 );
+/** Zwei Ebenen wie bei einer echten Kamera: Steht das Handy vorn, liegt der Laptop außerhalb der Schärfe. */
+const Szene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const laptop = frame >= T.schnitt && frame <= T.zurueck[1];
+  const handy = frame < T.schnitt || frame >= N.hell.handy.mass[2][0];
+  const nah = frame >= N.nah.von && frame < N.nah.bis;
+  const weich = bahn(frame, N.schaerfe);
+  return (
+    <AbsoluteFill>
+      {laptop ? <Ebene nur="laptop" style={weich > 0.2 ? {filter: `blur(${weich}px)`} : undefined} /> : null}
+      {nah ? <Ebene nur="laptop" style={{filter: `blur(${N.nah.staerke}px)`, maskImage: NAH_MASKE, WebkitMaskImage: NAH_MASKE}} /> : null}
+      {handy ? <Ebene nur="handy" /> : null}
+    </AbsoluteFill>
+  );
+};
 
 export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hookVariant}) => {
   const frame = useCurrentFrame();
@@ -106,9 +125,12 @@ export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hook
       {hook(frame)}
       {frame >= N.frames + T.hookA[0] ? hook(frame - N.frames) : null}
       <Schub zeilen={zwei} starts={T.hookB} zeit={frame} out={T.hookBOut} size={128} y={440} farbe={WEISS} farben={[F.schrift.kalt, WEISS]} weight={650} />
+      <Schub zeilen={['Und du?', 'Merkst es nicht mal.']} starts={T.du} zeit={frame} out={T.duOut} size={120} y={440} farbe={WEISS} farben={[WEISS, F.schrift.kalt]} weight={650} />
       {spot >= 0 && frame < T.spotsOut + 8 ? <Rolle fest="Zu" worte={['klein.', 'voll.', 'kompliziert.']} ats={T.spots} zeit={frame} out={T.spotsOut - 6} size={N.gross[2]} y={410} farbe={F.schrift.kalt} farbeWort={WEISS} weight={650} /> : null}
-      <Schub zeilen={['Oder so.']} starts={T.so} zeit={frame} out={T.soOut - 6} size={150} y={440} farbe={WEISS} weight={650} />
+      <Schub zeilen={['Oder so.']} starts={T.so} zeit={frame} out={T.soOut - 6} size={170} y={440} farbe={WEISS} weight={650} />
+      <Schub zeilen={['So einladend', 'wie dein Café.']} starts={T.wie} zeit={frame} out={T.wieOut - 6} size={116} y={440} farbe={WEISS} farben={[F.schrift.glut, WEISS]} weight={650} />
       <Rolle fest="Ein" worte={['Blick.', 'Tipp.', 'Tisch.']} ats={T.worte} zeit={frame} out={T.worteOut} size={150} y={430} farbe={F.schrift.glut} farbeWort={WEISS} weight={650} />
+      <Schub zeilen={['Und du', 'siehst es sofort.']} starts={T.sofort} zeit={frame} out={T.sofortOut} size={120} y={420} farbe={WEISS} farben={[WEISS, F.schrift.glut]} weight={650} />
       <Schub zeilen={['Derselbe Gast.', 'Geblieben.']} starts={T.end} zeit={frame} out={T.endOut} size={120} y={470} farbe={WEISS} glanz={T.endGlanz} akzent={F.schrift.welleGlut} weight={650} />
       <Schub zeilen={['FOAV']} starts={[T.marke]} zeit={frame} out={T.endOut} size={52} y={1640} farbe={WEISS} weight={650} />
       <SafeGuides />

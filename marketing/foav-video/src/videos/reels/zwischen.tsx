@@ -1,0 +1,20 @@
+import React from 'react';
+import {Freeze, useCurrentFrame} from 'remotion';
+import {FoavRendering} from '../FoavRendering';
+import {FoavWebsite} from '../FoavWebsite';
+
+/** Frame n zeigt Bild floor(n / 3) plus 1/8, 2/8 oder 3/8 Bild: eine Blende von 180 Grad in vier Schritten (der erste ist das Bild selbst). */
+const Zwischen: React.FC<{readonly children: React.ReactNode}> = ({children}) => {
+  const n = useCurrentFrame();
+  return <Freeze frame={Math.floor(n / 3) + ((n % 3) + 1) / 8}>{children}</Freeze>;
+};
+export const WebsiteZwischen: React.FC = () => (
+  <Zwischen>
+    <FoavWebsite hookVariant="neugier" />
+  </Zwischen>
+);
+export const RenderingZwischen: React.FC = () => (
+  <Zwischen>
+    <FoavRendering hookVariant="neugier" />
+  </Zwischen>
+);

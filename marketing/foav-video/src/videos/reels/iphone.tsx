@@ -90,6 +90,24 @@ export const IPhone: React.FC<{readonly zeichne: (ctx: CanvasRenderingContext2D,
       <mesh geometry={tasten.laut} position={[-PW / 2 - 0.006, 0.54, 0]}>{titan}</mesh>
       <mesh geometry={tasten.laut} position={[-PW / 2 - 0.006, 0.2, 0]}>{titan}</mesh>
 
+      {/* Antennenstreifen, Ladebuchse und Lautsprecher */}
+      {([[-1, 1.1], [1, 1.1], [-1, -1.1], [1, -1.1]] as const).map(([s, y]) => (
+        <mesh key={`${s}${y}`} position={[(s * PW) / 2, y, 0]}>
+          <boxGeometry args={[0.0022, 0.022, PT - 0.03]} />
+          <meshStandardMaterial color="#77736C" roughness={0.6} metalness={0.2} />
+        </mesh>
+      ))}
+      <mesh position={[0, -PH / 2, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.03, 1, 1]}>
+        <capsuleGeometry args={[0.026, 0.12, 6, 16]} />
+        <meshStandardMaterial color="#08080A" roughness={0.6} />
+      </mesh>
+      {[-0.44, -0.38, -0.32, -0.26, 0.26, 0.32, 0.38, 0.44].map((x) => (
+        <mesh key={x} position={[x, -PH / 2 - 0.0006, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[0.017, 16]} />
+          <meshStandardMaterial color="#08080A" roughness={0.7} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+
       {/* Front: schwarzes Glas, Bildschirm, Dynamic Island mit Linse, Spiegelung */}
       <mesh geometry={g.glas} position={[0, 0, z + 0.0005]}>
         <meshPhysicalMaterial color="#030304" roughness={0.12} clearcoat={1} clearcoatRoughness={0.03} />
@@ -110,7 +128,7 @@ export const IPhone: React.FC<{readonly zeichne: (ctx: CanvasRenderingContext2D,
 
       {/* Rückseite: mattes Glas, Kamerafeld mit drei Linsen, Blitz und Sensor */}
       <mesh geometry={g.glas} position={[0, 0, -z - 0.0005]} rotation={[0, Math.PI, 0]}>
-        <meshPhysicalMaterial color={M.ruecken} metalness={0.35} roughness={0.55} clearcoat={0.3} clearcoatRoughness={0.5} />
+        <meshPhysicalMaterial color={M.ruecken} metalness={0.75} roughness={0.34} clearcoat={0.6} clearcoatRoughness={0.28} />
       </mesh>
       <group position={[0.3, PH / 2 - 0.47, -z - 0.012]}>
         <mesh geometry={g.feld}>

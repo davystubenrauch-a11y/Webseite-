@@ -35,7 +35,69 @@ const serif = (c: Ctx, t: string, x: number, y: number, size: number, farbe: str
   c.fillStyle = farbe;
   c.fillText(t, x, y);
 };
+/** Blick des Wirts: sein Reservierungsbuch. Erst leer, am Ende steht die Buchung drin. */
+const buch = (c: Ctx, frame: number, voll: boolean) => {
+  c.fillStyle = '#F6F4F1';
+  c.fillRect(0, 0, W, H);
+  text(c, 'Dein Betrieb', 28, 116, 17, 500, COLOR.mutedGray);
+  text(c, 'Reservierungen', 28, 156, 37, 650, COLOR.obsidian);
+  ['Mo', 'Di', 'Mi', 'Do', 'Fr'].forEach((tag, i) => {
+    const x = 28 + i * 69;
+    if (i === 1) {
+      kasten(c, x, 186, 61, 74, 18, COLOR.obsidian);
+    }
+    text(c, tag, x + 30.5, 214, 14, 500, i === 1 ? 'rgba(255,255,255,0.7)' : COLOR.mutedGray, 'center');
+    text(c, String(21 + i), x + 30.5, 243, 22, 600, i === 1 ? '#FFFFFF' : COLOR.obsidian, 'center');
+  });
+  const p = voll ? ramp(frame, WT.buchung, WT.buchung + 30, 0, 1, EASE.out) : 0;
+  ['17:00', '18:00', '19:00', '20:00', '21:00'].forEach((zeit, i) => {
+    const y = 292 + i * 96;
+    text(c, zeit, 28, y + 47, 17, 500, COLOR.mutedGray);
+    c.save();
+    c.setLineDash([7, 7]);
+    c.strokeStyle = 'rgba(10,11,14,0.17)';
+    c.lineWidth = 1.8;
+    c.beginPath();
+    c.roundRect(92, y, W - 120, 80, 18);
+    c.stroke();
+    c.restore();
+    text(c, 'frei', 116, y + 47, 17, 500, 'rgba(10,11,14,0.3)');
+    if (i === 2 && p > 0) {
+      c.save();
+      c.globalAlpha = Math.min(1, p * 2);
+      c.translate(92 + (W - 120) / 2 + (1 - p) * 210, y + 40);
+      c.scale(0.9 + 0.1 * p, 0.9 + 0.1 * p);
+      const g = c.createLinearGradient(-136, 0, 136, 0);
+      g.addColorStop(0, '#FF5A1F');
+      g.addColorStop(1, '#FF2F9A');
+      c.shadowColor = 'rgba(255,60,90,0.42)';
+      c.shadowBlur = 40 * p;
+      c.shadowOffsetY = 14;
+      c.fillStyle = g;
+      c.beginPath();
+      c.roundRect(-(W - 120) / 2 - 6, -46, W - 108, 92, 20);
+      c.fill();
+      c.shadowColor = 'transparent';
+      text(c, 'Tisch am Fenster', -(W - 120) / 2 + 18, -6, 20, 650, '#FFFFFF');
+      text(c, '2 Personen · neu', -(W - 120) / 2 + 18, 20, 16, 500, 'rgba(255,255,255,0.88)');
+      c.restore();
+    }
+  });
+  kasten(c, 28, 774, W - 56, 2, 1, 'rgba(10,11,14,0.07)');
+  text(c, p > 0.5 ? '1 neue Reservierung' : 'Keine neuen Reservierungen', W / 2, 808, 17, 550, p > 0.5 ? '#E0341F' : COLOR.mutedGray, 'center');
+  status(c, COLOR.obsidian);
+  griff(c, COLOR.obsidian);
+};
+const mitte = ([a, b]: readonly [number, number]) => (a + b) / 2;
 export const webSchirm: Zeichner = (c, frame, [alt, neu, ...rest]) => {
+  if (frame >= mitte(WT.duWende) && frame < WT.spots[0]) {
+    buch(c, frame, false);
+    return;
+  }
+  if (frame >= mitte(WT.sofortWende) && frame < WT.wechsel) {
+    buch(c, frame, true);
+    return;
+  }
   if (frame < WT.schnitt || frame >= WT.wechsel) {
     const wegwischen = frame >= WT.wisch && frame < WT.spots[0];
     if (wegwischen) {
