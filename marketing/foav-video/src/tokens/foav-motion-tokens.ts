@@ -1089,3 +1089,21 @@ export const GROSS = {
   gast: {rollt: [1516, 1560], kommt: [1590, 1634], tipp: 1676, karte: 1684, sterne: 1698, weg: [1744, 1766]},
   ende: {sog: [1744, 1800], satz: 1794, marke: 1850, flug: [1888, 1920]},
 } as const;
+
+/**
+ * Motion-Reihe (Gründer 22.12. nachts: „ein eigenes Video für Webseiten, Rendering …, in diesem richtig krassen Motion Design mit den Vorlagen“).
+ * Je Angebot ein Film mit eigener Farbwelt. Zeiten in Frames, Raster 20 = Achtel bei 90 BPM. mx = Mitte der sicheren Textfläche.
+ */
+export const MOTION = {mx: 502, textMax: 850, blau: '#0E1B3D', papier: '#F6F2EA', wein: '#5A1F2B', wald: '#1D3B2E', schatten: 'rgba(8, 14, 34, 0.32)', glasHell: 'rgba(255,255,255,0.62)', glasDunkel: 'rgba(22,28,46,0.62)'} as const;
+export const MWEB = {
+  frames: 1800,
+  suche: {tippen: [-6, 60], zeiger: [56, 92], klick: 98, weg: [112, 140]},
+  treffer: {von: 112, satz: 150, zoom: [178, 222], nichts: 200, weg: [262, 292]},
+  worte: {von: 288, a: 292, b: 326, riesig: [360, 452]},
+  bau: {von: 440, linie: [448, 496], leiste: 486, titel: 500, bild: [528, 566], farben: [604, 636, 668], schrift: 700, kipp: [736, 790], flug: [776, 872]},
+  kreis: {von: 868, satz: 896, drehen: [868, 1080], sog: [1056, 1096]},
+  geraete: {laptop: 1090, handy: 1176, ende: 1262},
+  pille: {von: 1258, auf: [1266, 1296], stapel: [1316, 1346, 1372], satz: 1280, weg: [1424, 1446]},
+  ringe: {von: 1440, worte: [1456, 1500, 1544], weg: [1580, 1600]},
+  ende: {von: 1590, satz: 1604, marke: 1690, zurueck: [1752, 1800]},
+} as const;

@@ -89,6 +89,14 @@ Regel daraus: Der Takt des Referenzvideos bleibt (ein Wort pro Bild, immer schne
 
 Stimme für alle Videos: die geklonte Hausstimme „FOAV Sprecher“ (Higgsfield, siehe Lernbuch im Hauptprojekt). Vor jeder Erzeugung Modell, Dauer und Kosten nennen und auf OK warten. Im Sprechtext „Forf“ schreiben, wenn FOAV gesprochen wird.
 
+## Motion-Reihe (Gründer 22.12. nachts: „nicht ein Video für alles“, sondern ein eigenes je Angebot, „in diesem richtig krassen Motion Design mit den Vorlagen“)
+
+Das gilt jetzt für neue Reels: **ein Film je Angebot**, rund 30 s, jeder mit eigener Farbwelt und eigenen Szenen, im Stil der Raylight-Vorlagen (nur Bewegungsideen, keine Marken, keine Vorlagendateien).
+
+- Werkzeugkasten `src/videos/motion/bausteine.tsx`: `Verlauf` (fließende Farbwolken), `Fokus` (Wörter werden scharf), `Tippen` (Schreibanimation), `Riese` (Riesenwort zieht vorbei), `Leuchtrand` (Licht läuft um eine Kante), `glas`, `Zeiger` mit `bahn` (Mausklick). `motion/webseiten.tsx`: acht Startseiten erfundener Betriebe.
+- `MotionWebsite` (Zeiten `MWEB`, 30 s): Suchfeld, Treffer im Raum, „Website“ riesig, Seite baut sich auf, acht Seiten kreisen, Laptop und Handy (Blender), Meldungen, Ringe, „Dein Laden. Online.“.
+- Danach: Rendering, Werbevideo, NFC. `FoavGross` ist damit nur noch Bausteinsammlung, nicht zum Posten.
+
 ## Großer Motion-Film `FoavGross` (Gründer 22.12. abends: „deutlich länger und deutlich mehr Motion … orientiere dich an den ganzen Vorlagen“)
 
 `src/videos/GrosserFilm.tsx`, Zeiten in `GROSS`, 32 s, alle vier Angebote in einem Film. Das ist jetzt der Maßstab für die Dichte: **alle 0,5 bis 1,5 s ein neues Bild, und jede Szene wächst aus der vorigen.** Ruhige Standszenen mit einem Satz sind zu wenig.

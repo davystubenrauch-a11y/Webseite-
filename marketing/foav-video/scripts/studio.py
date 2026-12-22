@@ -8,7 +8,7 @@ was, vid = sys.argv[1:3]; B = f'out/studio/{vid}'
 nr = lambda p: int(re.findall(r'(\d+)\.jpe?g$', p)[0])
 bilder = {nr(p): p for p in glob.glob(f'{B}/bild/*.jp*g')}; N = len(bilder)
 # Harte Schnitte: Das Bild davor darf nicht in den Schnitt hinein verschwimmen.
-SCHNITTE = {'FoavWebsite': [320, 360, 400, 480, 560], 'FoavGross': [550, 640, 724]}.get(vid, [])
+SCHNITTE = {'FoavWebsite': [320, 360, 400, 480, 560], 'FoavGross': [550, 640, 724], 'MotionWebsite': [1176]}.get(vid, [])
 klein = lambda i: cv2.resize(cv2.imread(bilder[i], 0), (270, 480), interpolation=cv2.INTER_AREA).astype(np.int16)
 
 def tempo(i):
