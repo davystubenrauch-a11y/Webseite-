@@ -1107,3 +1107,15 @@ export const MWEB = {
   ringe: {von: 1440, worte: [1456, 1500, 1544], weg: [1580, 1600]},
   ende: {von: 1590, satz: 1604, marke: 1690, zurueck: [1752, 1800]},
 } as const;
+/** Motion-Reihe 2: Rendering. Creme, Terrakotta, Waldgrün. */
+export const MREND = {
+  frames: 1680,
+  creme: '#F4EBDD', ton: '#C9673F', sand: '#E3C9A4', holz: '#B98A5A',
+  stapel: {wisch: [46, 82, 114], satz: 40, weg: [128, 156]},
+  plan: {von: 140, linie: [150, 214], hoch: [214, 270], moebel: 250, satz1: 152, satz2: 232, tauch: [306, 350]},
+  raum: {von: 336, klip: [372, 510], marken: [420, 446, 474], satz1: 352, satz2: 470, weg: [548, 576]},
+  regler: {von: 560, skizze: [574, 626], satz1: 580, satz2: 636, zug: [[632, 680], [698, 730], [740, 790]], satz3: 740, weg: [812, 840]},
+  haus: {von: 826, bau: [874, 914], satz: 838, sonne: [[930, 966], [992, 1028]], worte: [872, 934, 996], weg: [1046, 1076]},
+  gang: {von: 1056, flug: [1056, 1300], satz1: 1086, satz2: 1180, riese: [1240, 1330]},
+  ende: {von: 1306, foto: [1316, 1360], satz1: 1330, satz2: 1416, marke: 1520, zurueck: [1600, 1650]},
+} as const;

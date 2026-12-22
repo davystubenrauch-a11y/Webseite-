@@ -377,6 +377,46 @@ def mweb():
     m.wisch(1768, 44, .35, .8)
     return m.fertig()
 
+def mrend():
+    """Motion-Reihe Rendering: wischen, Grundriss, einrichten, Regler, Sonnenbogen, Bildergang."""
+    m = Mischung(1680); H, D = HELL, DUNKEL
+    m.beat(0, 140, [H[2]], g=.75, melodie=False); m.mus(flaeche(H[2][1:], 3, 1300, .05, .5), 0, .25)
+    for i, f in enumerate((46, 82, 114)): m.wisch(f, 28, .5, 1, pan=.35 if i % 2 else -.35); m.fx(plopp(58 + 3 * i), f - 12, .3)
+    m.text(40, .1, 8); m.wisch(152, 40, .5, .6)
+    # Grundriss
+    m.fx(schlag(1.8), 146, .85, raum=.6); m.beat(146, 340, [D[0], D[1]], g=.9)
+    for k in range(14): m.fx(tipp(), 152 + k * 3, .22, pan=-.3 + .04 * k, raum=.15)
+    for k in range(11): m.fx(glocke(72 + [0, 2, 4, 7, 9][k % 5], .7), 154 + k * 5, .07, raum=.6)
+    m.anstieg(196, 232, .35); m.fx(schlag(1.3), 218, .7, raum=.5); m.text(232, .1, 7)
+    for k in range(9): m.fx(plopp(55 + 2 * k), 262 + k * 5, .3, pan=-.4 + .1 * k); m.fx(schlag(.4), 266 + k * 5, .14)
+    m.anstieg(296, 344, .5); m.wisch(334, 44, .6, .5)
+    # Raum
+    m.fx(schlag(2), 346, .8, raum=.8); m.beat(346, 560, [H[0], H[1]], g=.9); m.text(352, .12, 6)
+    m.wisch(410, 60, .3, .8); m.text(470, .12, 6)
+    for i, f in enumerate((420, 446, 474)): m.fx(plopp(66 + 3 * i), f, .35); m.fx(glocke(79 + 2 * i, 1.4), f + 2, .2, raum=.6)
+    m.wisch(558, 36, .5, .9)
+    # Regler
+    m.beat(560, 826, [H[3], H[0]], g=.95); m.fx(schlag(1.2), 562, .6, raum=.4); m.text(580, .1, 6); m.wisch(596, 60, .2, 1.4)
+    for f in (632, 698, 740): m.fx(klick(), f, .7)
+    m.wisch(656, 50, .35, .9, pan=-.3); m.wisch(714, 34, .35, 1); m.wisch(764, 52, .4, .8, pan=.3); m.fx(glocke(84, 1.8), 786, .24, raum=.8); m.text(636, .1, 6); m.text(740, .1, 6)
+    m.wisch(830, 36, .5, .8)
+    # Haus
+    m.fx(schlag(1.4), 836, .7, raum=.5); m.beat(836, 1056, [H[2], H[0], D[0]], g=.95); m.text(838, .1, 6)
+    m.anstieg(862, 892, .3); m.fx(schlag(1.4), 896, .8, raum=.5); m.wisch(894, 40, .35, .7)
+    for f, n in ((934, 76), (996, 72)): m.wisch(f + 14, 40, .35, .7); m.fx(glocke(n, 2.2), f + 8, .24, raum=.9); m.text(f, .1, 5)
+    m.anstieg(1020, 1062, .4); m.wisch(1066, 44, .55, .6)
+    # Gang
+    m.fx(schlag(2), 1064, .9, raum=.6); m.beat(1064, 1306, [D[0], D[1], H[3]], g=1)
+    for k in range(9): m.wisch(1100 + k * 22, 26, .14 + .012 * k, .8, pan=.6 if k % 2 else -.6)
+    m.text(1086, .12, 7); m.text(1180, .12, 7); m.fx(schlag(1.6), 1244, .8, raum=.6); m.wisch(1270, 90, .5, .5); m.wisch(1312, 40, .5, .8)
+    # Schluss
+    m.fx(schlag(1.8), 1316, .75, raum=.6); m.beat(1316, 1520, [H[0], H[1]], g=.8); m.wisch(1336, 36, .3, .9)
+    for k in range(15): m.fx(tipp(), 1332 + int(k * 3.4), .24, pan=-.2 + .03 * k, raum=.15)
+    m.fx(klick(), 1414, .7); m.wisch(1432, 40, .45, .9); m.fx(glocke(84, 2), 1444, .24, raum=.8); m.text(1416, .12, 7); m.wisch(1504, 34, .35, 1)
+    m.fx(schlag(1.8), 1520, .75, raum=.7); m.fx(glocke(79, 2.2), 1522, .22, raum=.9); m.fx(glocke(84, 2.2), 1530, .16, raum=.9); m.mus(flaeche(H[0][1:], 3, 1300, .05, .5), 1520, .3)
+    m.wisch(1614, 44, .35, .8)
+    return m.fertig()
+
 def kurz_fenster():
     m = Mischung(560)
     m.mus(flaeche([45, 52, 57, 60], 1.9, 800, .1, .3), 0, .3); m.text(34, .13, 7)
@@ -436,6 +476,7 @@ def kurz_wand():
     return m.fertig()
 
 VIDEOS = {
+    'MotionRendering': mrend,
     'MotionWebsite': mweb,
     'FoavGross': gross,
     'Kurz-Fenster': kurz_fenster,
