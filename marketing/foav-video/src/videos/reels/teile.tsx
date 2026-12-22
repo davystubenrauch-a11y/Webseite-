@@ -1,7 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, Img, staticFile, useCurrentFrame} from 'remotion';
+import {useFontReady} from '../../components/font';
 import {phoneScreen, phoneSize} from '../../components/Phone3D';
-import {CANVAS, COLOR, DUR, EASE, REEL, TYPE, TYPE_SAFE, springIn, withAlpha} from '../../tokens/foav-motion-tokens';
+import {BEAT, CANVAS, COLOR, COVER, DUR, EASE, REEL, TYPE, TYPE_SAFE, springIn, withAlpha} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 
 const W = REEL.phone.width;
@@ -115,3 +116,15 @@ export const Platte: React.FC<{readonly src: string; readonly size: number; read
     <div style={{position: 'absolute', inset: 4, borderRadius: '50%', backgroundImage: `linear-gradient(118deg, transparent ${glanz * 100 - 22}%, ${withAlpha(COLOR.studioWhite, 0.55)} ${glanz * 100}%, transparent ${glanz * 100 + 14}%)`, transform: 'translateZ(1px)'}} />
   </div>
 );
+
+/** Titel eines Titelbilds, oben im Bereich, den das Profilraster (3:4) nicht abschneidet. */
+export const Titel: React.FC<{readonly lines: readonly string[]; readonly color: string}> = ({lines, color}) => {
+  useFontReady();
+  return (
+    <div style={{position: 'absolute', left: TYPE_SAFE.x, top: COVER.titleTop - 60, fontFamily: TYPE.family, fontWeight: BEAT.fontWeight, letterSpacing: BEAT.letterSpacing, lineHeight: 1, fontSize: 136, color}}>
+      {lines.map((line) => (
+        <div key={line}>{line}</div>
+      ))}
+    </div>
+  );
+};

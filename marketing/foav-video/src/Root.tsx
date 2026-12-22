@@ -14,9 +14,9 @@ import {Cafe} from './videos/FoavCafe';
 import type {CafeHook} from './videos/FoavCafe';
 import {FoavHandyfoto, calculateHandyfotoMetadata} from './videos/FoavHandyfoto';
 import type {HandyfotoHook} from './videos/FoavHandyfoto';
-import {FoavNfc} from './videos/FoavNfc';
+import {FoavNfc, NfcCover} from './videos/FoavNfc';
 import type {NfcHook} from './videos/FoavNfc';
-import {FoavWebsite} from './videos/FoavWebsite';
+import {FoavWebsite, WebsiteCover} from './videos/FoavWebsite';
 import type {WebsiteHook} from './videos/FoavWebsite';
 import {Wohnung} from './videos/FoavWohnung';
 import type {WohnungHook} from './videos/FoavWohnung';
@@ -138,8 +138,8 @@ export const RemotionRoot: React.FC = () => {
         {NFC_VARIANTS.map(({id, hookVariant}) => (
           <Composition key={id} id={id} component={FoavNfc} durationInFrames={REEL.nfc.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
         ))}
-        <Still id="FoavWebsite-Cover" component={Cover} width={CANVAS.width} height={CANVAS.height} defaultProps={{serie: 'gleicher-ort', title: ['Dein Gast', 'war da.'], photo: staticFile('photos/cafe-nachher.png')}} />
-        <Still id="FoavNfc-Cover" component={Cover} width={CANVAS.width} height={CANVAS.height} defaultProps={{serie: 'gleicher-ort', title: ['Google weiß', 'nichts davon.'], photo: staticFile('photos/nfc-1-gross.jpg')}} />
+        <Still id="FoavWebsite-Cover" component={WebsiteCover} width={CANVAS.width} height={CANVAS.height} />
+        <Still id="FoavNfc-Cover" component={NfcCover} width={CANVAS.width} height={CANVAS.height} />
         {HANDYFOTO_VARIANTS.map(({id, hookVariant}) => (
           <Composition
             key={id}

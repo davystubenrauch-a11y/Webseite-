@@ -10,7 +10,7 @@ import {AlteSeite, HEADLINE_CHARS, NeueSeite} from './motionfilm/screens';
 import {Blitz, Farblicht, Lichtleck, Staub} from './raum/Effekte';
 import {Oben} from './raum/Szenen';
 import {ramp} from './raum/rampe';
-import {Kleinzeile, Kreisblende, Oberlicht, PHONE, Schlusskarte, blick, imGeraet} from './reels/teile';
+import {Kleinzeile, Kreisblende, Oberlicht, PHONE, Schlusskarte, Titel, blick, imGeraet} from './reels/teile';
 import type {Blick} from './reels/teile';
 
 /** Der Gast geht, weil die Seite nervt → was hätte ihn gehalten? → ein Blick, ein Tipp, ein Tisch. Loop. */
@@ -256,3 +256,13 @@ export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hook
     </AbsoluteFill>
   );
 };
+
+export const WebsiteCover: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: COLOR.obsidian}}>
+    <AbsoluteFill style={{translate: '0px 130px'}}>
+      <Alt zeit={0} />
+    </AbsoluteFill>
+    <Titel lines={['Dein Gast', 'war da.']} color={COLOR.textOnDark} />
+    <Grain />
+  </AbsoluteFill>
+);

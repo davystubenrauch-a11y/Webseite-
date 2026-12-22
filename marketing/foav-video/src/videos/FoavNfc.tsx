@@ -10,7 +10,7 @@ import {BewertungsScreen} from './motionfilm/screens';
 import {Blitz, Farblicht, Lichtleck, Staub} from './raum/Effekte';
 import {Oben} from './raum/Szenen';
 import {ramp} from './raum/rampe';
-import {Kleinzeile, Kreisblende, Oberlicht, Platte, Schlusskarte} from './reels/teile';
+import {Kleinzeile, Kreisblende, Oberlicht, Platte, Schlusskarte, Titel} from './reels/teile';
 
 /** Der Gast ist begeistert, aber der Weg zur Bewertung ist lang → fünf Schritte → oder: einmal dranhalten. Loop. */
 
@@ -51,7 +51,7 @@ const Schritte: React.FC = () => {
   const weg = ramp(frame, T.stepsOut, T.stepsOut + 18, 0, 1, EASE.in);
   return (
     <AbsoluteFill style={{perspective: 1500}}>
-      <Farblicht name="foto" opacity={0.9 * (1 - weg)} x={50} y={60} size={96} />
+      <Farblicht name="foto" opacity={0.9 * (1 - weg) * ramp(frame, T.steps[0], T.steps[0] + 30, 0, 1, EASE.inOut)} x={50} y={60} size={96} />
       <AbsoluteFill style={{transformStyle: 'preserve-3d', transform: `rotateY(${Math.sin(frame / 24) * 7}deg) rotateX(${7 + weg * 40}deg) scale(${1 - 0.5 * weg})`, transformOrigin: '50% 62%'}}>
         {SCHRITTE.map((text, i) => {
           const start = T.steps[i];
@@ -220,3 +220,14 @@ export const FoavNfc: React.FC<{readonly hookVariant: NfcHook}> = ({hookVariant}
     </AbsoluteFill>
   );
 };
+
+export const NfcCover: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: COLOR.studioWhite}}>
+    <Farblicht name="cafe" opacity={0.95} x={50} y={62} size={104} />
+    <AbsoluteFill style={{perspective: 1700}}>
+      <Platte src="photos/nfc-google.png" size={820} x={540} y={1190} rotateX={30} rotateY={-10} glanz={0.32} />
+    </AbsoluteFill>
+    <Titel lines={['Google weiß', 'nichts davon.']} color={COLOR.obsidian} />
+    <Grain />
+  </AbsoluteFill>
+);
