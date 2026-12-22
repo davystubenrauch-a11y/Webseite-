@@ -2,7 +2,7 @@ import {ALTSEITE, SchirmAlt, SchirmAltLang} from './videos/reels/altseite';
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, GROSS, FAHRT, KURZ, LFOKUS, LLAEUFT, LLINSE, LPLATTE, LSCHALTER, PUNKT, MREND, MWEB, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
+import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, GROSS, FAHRT, KURZ, LFOKUS, LLAEUFT, LLINSE, LPLATTE, LSCHALTER, LSUCHE, PUNKT, MREND, MWEB, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -32,6 +32,7 @@ import {Linse} from './licht/Linse';
 import {Platte} from './licht/Platte';
 import {Laeuft} from './licht/Laeuft';
 import {Fokus} from './licht/Fokus';
+import {Suche} from './licht/Suche';
 import {LichtProbe} from './licht/probe';
 import {Punkt} from './videos/Punkt';
 import {Kamerafahrt} from './videos/Kamerafahrt';
@@ -137,6 +138,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Platte" component={Platte} durationInFrames={LPLATTE.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Laeuft" component={Laeuft} durationInFrames={LLAEUFT.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Fokus" component={Fokus} durationInFrames={LFOKUS.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+        <Composition id="Suche" component={Suche} durationInFrames={LSUCHE.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Schalter" component={Schalter} durationInFrames={LSCHALTER.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="LichtProbe" component={LichtProbe} durationInFrames={60} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Punkt" component={Punkt} durationInFrames={PUNKT.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />

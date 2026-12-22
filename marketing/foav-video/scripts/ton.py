@@ -451,6 +451,26 @@ def linse():
     for i, f in enumerate((1094, 1099, 1104)): m.fx(glocke((79, 84, 91)[i], 2.4), f, .2, raum=.95)
     m.wisch(1206, 40, .4, .5); return m.fertig()
 
+def suche():
+    """120 BPM, schwarz und elektrisch. Tippen, Lupe als Gleiten, Stille an der Lücke, dann geht das Licht an."""
+    m = Mischung(1020); H, D = HELL, DUNKEL; b = lambda a, e, ak, g=.9, **k: m.beat(a, e, ak, g=g, achtel=15, **k)
+    m.mus(flaeche(D[0][1:], 2.2, 800, .1, .6), 0, .4); m.fx(brummen(.5), 0, .14)
+    for i in range(16): m.fx(tipp(), 18 + i * 3.3, .4 + .08 * (i % 3), pan=-.25 + .03 * i)
+    m.anstieg(60, 86, .3); m.fx(klick(), 86, .95, raum=.15); m.fx(schlag(2.2), 90, .9, raum=.6); m.wisch(104, 34, .46, .9); m.fx(glocke(84, 1.8), 90, .24, raum=.9)
+    b(90, 252, [D[0], D[1]], 1.)
+    for i in range(7): m.fx(plopp(52 + 2 * i), 106 + i * 5, .26, pan=-.3 + .1 * i)
+    for f, t, x in ((128, 1.3, .3), (160, 1., -.3), (200, 1.2, .3), (240, .9, -.2)): m.wisch(f, 34, .28, t, pan=x)
+    m.fx(schlag(1.8), 262, .8, raum=.9); m.mus(flaeche(D[1][1:], 1.6, 420, .06, .8), 262, .42); m.fx(glocke(62, 2.6), 264, .24, raum=1.)
+    m.fx(brummen(.5), 350, .22); m.anstieg(338, 392, .46); m.wisch(372, 36, .4, 1.4, pan=.4)
+    m.fx(schlag(2.4), 392, 1., raum=.6); m.mus(flaeche(H[0][1:], 1.8, 1500, .04, .7), 390, .46)
+    for i in range(4): m.fx(glocke((72, 76, 79, 84)[i], 2), 392 + 4 * i, .24, pan=-.3 + .2 * i, raum=.8)
+    b(390, 780, [H[0], H[1], D[1], H[3]], 1.14); m.fx(klick(), 468, .9, raum=.15); m.wisch(490, 34, .48, .8); m.fx(schlag(1.8), 486, .8, raum=.5); m.fx(plopp(62), 516, .36)
+    m.wisch(590, 40, .26, 1.1); m.fx(plopp(59), 576, .34); m.fx(klick(), 598, .5); m.fx(plopp(64), 600, .26); m.fx(klick(), 630, .5); m.fx(plopp(67), 632, .26)
+    m.fx(klick(), 684, 1., raum=.15); m.fx(glocke(79, 2), 692, .32, raum=.6); m.fx(glocke(86, 2.2), 700, .3, raum=.7); m.fx(schlag(2), 688, .85, raum=.5)
+    m.anstieg(750, 782, .36); m.wisch(784, 32, .46, 1.); m.fx(schlag(2.4), 786, .9, raum=.8); b(780, 930, [H[0]], .75, melodie=False); m.mus(flaeche(H[0][1:], 2.6, 1000, .06, .8), 782, .4)
+    for i, f in enumerate((794, 799, 804)): m.fx(glocke((72, 79, 84)[i], 2.4), f, .2, raum=.95)
+    m.wisch(940, 40, .42, .7); m.fx(plopp(55), 944, .3); return m.fertig()
+
 def fokus():
     """120 BPM, hell und ruhig. Der Fokusring tickt, jedes Scharfstellen ist ein Doppelton wie bei einer Kamera."""
     m = Mischung(1080); H, D = HELL, DUNKEL; b = lambda a, e, ak, g=.9, **k: m.beat(a, e, ak, g=g, achtel=15, **k)
@@ -626,6 +646,7 @@ def kurz_wand():
     return m.fertig()
 
 VIDEOS = {
+    'Suche': suche,
     'Fokus': fokus,
     'Laeuft': laeuft,
     'Platte': platte,

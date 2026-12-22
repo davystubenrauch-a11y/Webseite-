@@ -125,3 +125,19 @@ export const schnitt = (c: Ctx, f: number, zeilen: readonly string[], {at, out =
     }
   });
 };
+/** Kante: Buchstaben steigen hinter einer unsichtbaren Kante auf und ziehen nach oben ab. */
+export const steigt = (c: Ctx, f: number, zeilen: readonly string[], {at, out = 1e6, size: s0, x = 540, y, farbe, w = 600, max = 800}: T, schritt = 1.7) => {
+  if (f < at || f > out + 46) return;
+  const size = passend(zeilen, s0, max, w); let n = 0;
+  zeilen.forEach((z, r) => {
+    const b = breite(z, size, w); const x0 = x - b / 2; const yy = y + r * size * 1.04;
+    c.save(); c.beginPath(); c.rect(x0 - size * 0.1, yy - size * 0.55, b + size * 0.2, size * 1.14); c.clip();
+    [...z].forEach((k, i) => {
+      const p = feder(f - at - n * schritt, 15, 0.86); const q = lauf(f, out + n * 0.8, out + n * 0.8 + 18, EASE.in); n++;
+      if (k === ' ' || p <= 0 || q >= 1) return;
+      const px = x0 + breite(z.slice(0, i + 1), size, w) - breite(k, size, w) / 2;
+      c.save(); c.translate(px, yy + (1 - p - q) * size * 1.14); c.rotate((1 - p) * 0.16); wort(c, k, 0, 0, size, farbe, {w}); c.restore();
+    });
+    c.restore();
+  });
+};

@@ -1156,3 +1156,7 @@ export const LLAEUFT = {
 export const LFOKUS = {
   frames: 1080, so: 66, scharf: 126, halt: [210, 324, 438, 552], alle: 672, sinn: 786, marke: 888, los: 1002,
 } as const;
+/** Website-Film „Suche“: schwarzer Raum, vier Farben laufen um eine Suchleiste aus Glas, eine Lupe findet die Lücke. */
+export const LSUCHE = {
+  frames: 1020, tippen: [16, 70], senden: 86, liste: 96, scroll: 196, luecke: 262, licht: 350, voll: 390, tipp: 468, seite: 480, schau: 570, buch: 660, ok: 684, marke: 780, los: 930,
+} as const;
