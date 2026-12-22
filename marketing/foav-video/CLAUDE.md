@@ -236,3 +236,12 @@ Vorbild: Raylight-Vorlagen „Revolut App“, „Crystal“, „Fast, secure & r
 - **B. Schwung (NFC-Reel).** Ein Gegenstand, drei Auftritte. Jeder: Einflug mit halber Drehung in rund 1 s, rund 1,5 s fast Ruhe (winziges Weiterdrehen), dann Ausflug, der immer schneller wird. Übergabe beim höchsten Tempo: Bild kurz leer, nächster Auftritt aus derselben Richtung. Hintergrund: eine einzige Farbe als weicher Schein, der mit dem Auftritt auf- und mit dem Abgang abschwillt. Nur Farben von foav.de.
 - **Beide:** höchstens 2–4 Wörter gleichzeitig, Schrift steht, wenn das Gerät ruhig ist. Kein gleichmäßiges Tempo als `linear` bauen (Regel): sehr flache Kurve, die über die Schnitte hinausläuft.
 - Damit sind die beiden Reels verschieden aufgebaut (Regel „nie zwei gleiche“). Vor dem ganzen Rechnen: Bewegung als schnelle Vorschau prüfen, dann Probebilder zeigen.
+- **Dazu Glas und Schrift (Gründer 22.12.: „Liquid Glass oder Text Animation, da gibt's so viel Nützliches“).** 9 Glas- und 16 Schrift-Vorlagen in Bildfolgen angesehen. Ausgewählt, je Reel nur einmal und nie dieselbe zweimal hintereinander:
+  - *Gegenstand wechselt den Text* (Vorbild „Phone-Text Animation“): Das Gerät dreht sich quer durchs Bild, hinter ihm verschwindet der alte Satz und steht der neue. → NFC-Reel, mit der Platte.
+  - *Strich zieht den Text heraus* („Text Animation“, moypOJA7): Ein dünner senkrechter Strich fährt zur Seite und legt das Wort frei, fährt zurück und legt das nächste frei. → Rendering-Reel, der Strich ist zugleich die Grenze vorher/nachher zwischen leerem und eingerichtetem Raum.
+  - *Riesenwort zieht sich zurück* („Text animation is easy“): Die Kamera startet in einem Buchstaben und fährt heraus, bis der Satz lesbar ist. → Hook-Variante.
+  - *Farbverlauf läuft durch die Buchstaben* („Launch text animation“): nur ein Schlüsselwort, Farben aus `SPIEL`.
+  - *Glasleiste* („Bouncy liquid glass“): Eine Glasform wird vom Knopf zum Kreis zur Leiste; was dahinter liegt, wird gebrochen. → NFC-Reel als Leiste „Google-Bewertung“ über dem Handy. Echtes Glas in Blender, kein CSS-Weichzeichner.
+  - *Getönte Glasplatten fächern auf* („Liquid Glass“): mehrere Scheiben hintereinander, die sich drehen und überlagern. → Rendering-Reel: drei Scheiben, in jeder derselbe Raum anders eingerichtet.
+  - *Zeichen aus Glas* („Glass Texture“): Makro über Glaskanten, erst am Ende erkennt man das Zeichen. → Schluss mit „FOAV“, ruhig, nicht wackelnd.
+  - Nicht übernehmen: schwebende Glaskugeln und Scheiben nur als Deko, Lichtstreifen, Lila, Neonrand.
