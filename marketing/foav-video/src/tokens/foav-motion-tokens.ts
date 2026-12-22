@@ -900,7 +900,7 @@ export const REEL = {
    */
   web: {
     frames: 780,
-    t: {hookA: [2, 10, 22, 30], hookAOut: 78, drop: 70, hookB: [104, 112], hookBOut: 152, spots: [160, 200, 240], spotsOut: 288, gast: [296, 303, 310], weg: 330, wegOut: 356, schnitt: 360, so: [380, 388], soOut: 430, a: [440, 448], aOut: 490, b: [500, 508], tap: 540, bOut: 570, c: [580, 588], cOut: 630, end1: [650, 657], end2: [672], marke: 690, endOut: 730},
+    t: {hookA: [-22, -14, 4, 12], hookAOut: 78, drop: 70, hookB: [104, 112], hookBOut: 152, spots: [160, 200, 240], spotsOut: 288, gast: [296, 303, 310], weg: 330, wegOut: 356, schnitt: 360, so: [380, 388], soOut: 430, a: [440, 448], aOut: 490, b: [500, 508], tap: 540, bOut: 570, c: [580, 588], cOut: 630, end1: [650, 657], end2: [672], marke: 690, endOut: 730},
     gross: [230, 250, 150],
     hell: {
       start: 0,

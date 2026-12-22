@@ -196,7 +196,7 @@ def handyfoto():
 def website():
     """Stil Nachtstudio (780 Frames): trockener Takt mit 90 BPM, harte Schläge auf den Schnitten, Stille vor dem Umschnitt."""
     m = Mischung(780)
-    m.mus(flaeche([40, 47, 52], 150 / FPS, 500, .2, .2), 0, .3); m.text(2, .16, 6); m.text(22, .16, 6)
+    m.mus(flaeche([40, 47, 52], 150 / FPS, 500, .2, .2), 0, .3); m.text(4, .16, 6); m.text(12, .16, 6)
     m.wisch(70, 44, .45, .8); m.fx(schlag(1.2), 112, .6, raum=.4); m.text(104, .16, 6)
     m.beat(160, 330, [DUNKEL[0], DUNKEL[1]], g=.9, melodie=False)
     for i, f in enumerate((160, 200, 240)): m.fx(schlag(.7), f, .75, raum=.25); m.fx(klick(), f, .7, pan=(-.3, .3, 0)[i]); m.wisch(f + 4, 30, .25, 1 + .15 * i); m.fx(brummen(.12), f + 12, .1)

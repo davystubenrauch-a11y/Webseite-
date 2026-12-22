@@ -60,6 +60,8 @@ export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hook
       <Geraete teil="hell" cfg={N.hell} zeichne={webSchirm} bilder={BILDER} laptop="screens/klar/desktop.jpg" />
 
       <Satz zeilen={zeilen(eins, T.hookA)} zeit={frame} out={T.hookAOut} size={124} y={620} {...hell} />
+      {/* Loop: Der Hook baut sich am Ende wieder auf, damit Bild 0 schon Schrift zeigt. */}
+      {frame >= N.frames - 28 ? <Satz zeilen={zeilen(eins, T.hookA)} zeit={frame - N.frames} out={T.hookAOut} size={124} y={620} {...hell} /> : null}
       {frame < T.weg ? <Satz zeilen={[{text: 'Und dein Gast?', starts: T.gast}]} zeit={frame} out={9999} size={124} y={470} {...hell} /> : null}
       <Satz zeilen={[{text: 'Oder so.', starts: T.so}]} zeit={frame} out={T.soOut} size={150} y={440} {...hell} />
       <Satz zeilen={[{text: 'Ein Blick.', starts: T.a}]} zeit={frame} out={T.aOut} size={150} y={440} {...hell} />
