@@ -3,8 +3,10 @@ import {useThree} from '@react-three/fiber';
 import React, {useEffect, useMemo, useState} from 'react';
 import {continueRender, delayRender, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
-import {CANVAS, COLOR, EASE, FONT, REEL} from '../../tokens/foav-motion-tokens';
+import {CANVAS, EASE, REEL} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
+import {IPHONE, IPhone, aufSchirm} from './iphone';
+import {STERNE, bewertung, suche} from './schirme';
 
 /**
  * Echte 3D-Szene für das NFC-Reel: Platte (Körper, Kuppel aus Harz, Druck), Handy, Sterne, Funkringe.
@@ -33,9 +35,14 @@ const useBild = (src: string) => {
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = 8;
       setTex(t);
-      continueRender(handle);
     });
-  }, [src, handle]);
+  }, [src]);
+  // Erst weiterrendern, wenn die Textur im Zustand angekommen und alles damit neu gezeichnet ist.
+  useEffect(() => {
+    if (tex) {
+      continueRender(handle);
+    }
+  }, [tex, handle]);
   return tex;
 };
 
@@ -102,141 +109,11 @@ const Platte: React.FC<{readonly tex: THREE.Texture | null; readonly dunkel: boo
   );
 };
 
-/* ───────────── Handy ───────────── */
-const PW = 1.46;
-const PH = 3.02;
-const rund = (w: number, h: number, r: number) => {
-  const s = new THREE.Shape();
-  s.moveTo(-w / 2 + r, -h / 2);
-  s.lineTo(w / 2 - r, -h / 2);
-  s.absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0, false);
-  s.lineTo(w / 2, h / 2 - r);
-  s.absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2, false);
-  s.lineTo(-w / 2 + r, h / 2);
-  s.absarc(-w / 2 + r, h / 2 - r, r, Math.PI / 2, Math.PI, false);
-  s.lineTo(-w / 2, -h / 2 + r);
-  s.absarc(-w / 2 + r, -h / 2 + r, r, Math.PI, Math.PI * 1.5, false);
-  return s;
-};
-const SW = 780;
-const SH = 1688;
 const STERN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
   const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
   const r = i % 2 ? 0.46 : 1;
   return [Math.cos(a) * r, Math.sin(a) * r] as const;
 });
-/** Mitte der Sterne auf dem Bildschirm (Pixel der Bildschirm-Textur). */
-const STERNE_Y = 640;
-const sternX = (i: number) => SW / 2 + (i - 2) * 118;
-
-const zeichne = (ctx: CanvasRenderingContext2D, frame: number) => {
-  const an = ramp(frame, T.tap, T.tap + 18, 0, 1, EASE.out);
-  ctx.fillStyle = COLOR.obsidian;
-  ctx.fillRect(0, 0, SW, SH);
-  ctx.textAlign = 'center';
-  ctx.fillStyle = COLOR.textOnDark;
-  ctx.font = `550 168px ${FONT.family}`;
-  ctx.fillText('14:32', SW / 2, 470);
-  if (an <= 0) {
-    return;
-  }
-  ctx.save();
-  ctx.translate(0, SH * (1 - an));
-  ctx.fillStyle = COLOR.studioWhite;
-  ctx.fillRect(0, 0, SW, SH);
-  ctx.fillStyle = COLOR.mutedGray;
-  ctx.font = `500 30px ${FONT.family}`;
-  ctx.fillText('Café Morgenduft', SW / 2, 380);
-  ctx.fillStyle = COLOR.obsidian;
-  ctx.font = `600 58px ${FONT.family}`;
-  ctx.fillText('Wie war es bei uns?', SW / 2, 480);
-  for (let i = 0; i < 5; i++) {
-    const p = ramp(frame, T.stars + i * T.starStep, T.stars + i * T.starStep + 14, 0, 1, EASE.out);
-    const form = (r: number) => {
-      ctx.beginPath();
-      STERN.forEach(([x, y], k) => (k ? ctx.lineTo(sternX(i) + x * r, STERNE_Y + y * r) : ctx.moveTo(sternX(i) + x * r, STERNE_Y + y * r)));
-      ctx.closePath();
-    };
-    form(46);
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = '#C9CDD6';
-    ctx.stroke();
-    if (p > 0) {
-      form(46 * (0.4 + 0.6 * p));
-      ctx.fillStyle = D.stern;
-      ctx.globalAlpha = Math.min(1, p * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-  }
-  ctx.fillStyle = COLOR.mutedGray;
-  ctx.font = `400 30px ${FONT.family}`;
-  ctx.fillText('Ein Tipp genügt.', SW / 2, 770);
-  ctx.fillStyle = COLOR.surfaceGray;
-  ctx.beginPath();
-  ctx.roundRect(48, 850, SW - 96, 270, 36);
-  ctx.fill();
-  ctx.fillStyle = COLOR.obsidian;
-  ctx.beginPath();
-  ctx.roundRect(48, 1170, SW - 96, 112, 56);
-  ctx.fill();
-  ctx.fillStyle = COLOR.textOnDark;
-  ctx.font = `600 34px ${FONT.family}`;
-  ctx.fillText('Absenden', SW / 2, 1238);
-  ctx.restore();
-};
-
-const Handy: React.FC = () => {
-  const frame = useCurrentFrame();
-  const teile = useMemo(() => {
-    const rahmen = new THREE.ExtrudeGeometry(rund(PW - 0.06, PH - 0.06, 0.25), {depth: 0.1, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 6, curveSegments: 24});
-    rahmen.translate(0, 0, -0.05);
-    const flaeche = (inset: number, r: number) => {
-      const g = new THREE.ShapeGeometry(rund(PW - inset, PH - inset, r), 24);
-      const p = g.attributes.position;
-      const uv = g.attributes.uv;
-      for (let i = 0; i < p.count; i++) {
-        uv.setXY(i, p.getX(i) / (PW - inset) + 0.5, p.getY(i) / (PH - inset) + 0.5);
-      }
-      return g;
-    };
-    const canvas = document.createElement('canvas');
-    canvas.width = SW;
-    canvas.height = SH;
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
-    return {rahmen, glas: flaeche(0.02, 0.26), schirm: flaeche(0.12, 0.21), insel: new THREE.ShapeGeometry(rund(0.42, 0.115, 0.057), 12), canvas, tex};
-  }, []);
-  const ctx = teile.canvas.getContext('2d');
-  if (ctx) {
-    zeichne(ctx, frame);
-    teile.tex.needsUpdate = true;
-  }
-  return (
-    <group>
-      <mesh geometry={teile.rahmen} castShadow>
-        <meshPhysicalMaterial color={D.handy.rahmen} metalness={0.85} roughness={0.32} clearcoat={0.4} />
-      </mesh>
-      <mesh geometry={teile.glas} position={[0, 0, 0.0805]}>
-        <meshBasicMaterial color="#050608" />
-      </mesh>
-      <mesh geometry={teile.schirm} position={[0, 0, 0.0815]}>
-        <meshBasicMaterial map={teile.tex} toneMapped={false} />
-      </mesh>
-      <mesh geometry={teile.insel} position={[0, PH / 2 - 0.2, 0.0825]}>
-        <meshBasicMaterial color="#050608" />
-      </mesh>
-      <mesh geometry={teile.glas} position={[0, 0, 0.083]}>
-        <meshStandardMaterial color="#ffffff" metalness={1} roughness={0.04} transparent opacity={0.1} />
-      </mesh>
-    </group>
-  );
-};
-
-/** Punkt der Bildschirm-Textur im Koordinatensystem des Handys. */
-const aufSchirm = (x: number, y: number): V3 => [((x / SW) - 0.5) * (PW - 0.12), (0.5 - y / SH) * (PH - 0.12), 0.09];
 
 const Stern3D: React.FC = () => {
   const g = useMemo(() => {
@@ -318,7 +195,7 @@ const Inhalt: React.FC = () => {
 
       {handyDa ? (
         <group position={[hp[0], hp[1] - druck * 0.2, hp[2]]} rotation={[hr[0] + Math.sin(t / 37) * 0.02, hr[1] + Math.sin(t / 45) * 0.04, hr[2]]}>
-          <Handy />
+          <IPhone zeichne={bewertung} />
           {/* Fünf Sterne lösen sich aus dem Bildschirm und schweben davor */}
           {[0, 1, 2, 3, 4].map((i) => {
             const start = T.stars + i * T.starStep + 4;
@@ -327,7 +204,7 @@ const Inhalt: React.FC = () => {
             if (p <= 0 || weg >= 1) {
               return null;
             }
-            const von = aufSchirm(sternX(i), STERNE_Y);
+            const von = aufSchirm(STERNE.x(i), STERNE.y);
             const schweb = Math.sin((frame - start) / 19 + i * 1.3);
             return (
               <group key={i} position={[von[0] * (1 + 0.3 * p), von[1] + schweb * 0.03 * p, von[2] + p * (0.42 - 0.07 * Math.abs(i - 2)) * (1 - weg)]} rotation={[schweb * 0.12, (1 - p) * Math.PI * 2 + schweb * 0.25 + weg * 3, 0]} scale={(0.085 + 0.055 * p) * (1 - weg)}>
@@ -341,15 +218,47 @@ const Inhalt: React.FC = () => {
   );
 };
 
-export const Szene3D: React.FC<{readonly style?: React.CSSProperties}> = ({style}) => (
+/** Dunkler Teil: nur das Handy. Die Kamera springt von Schritt zu Schritt an eine andere Stelle des Geräts. */
+const Weg: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {camera} = useThree();
+  const foto = useBild('photos/cafe-nachher.png');
+  const W = D.weg;
+  const t = frame - T.phone;
+  const keys = (i: number): Keys => W.blick.map((b, n) => [n === 0 ? T.phone : T.steps[n] + 6, b[i]] as const);
+  const s = bahn(frame, keys(0));
+  const fy = bahn(frame, keys(1));
+  const dist = W.abstand / s;
+  const hoehe = (0.5 - fy) * IPHONE.h + dist * W.versatz;
+  camera.position.set(Math.sin(t / 80) * 0.15, hoehe, dist);
+  camera.lookAt(0, hoehe, 0);
+  (camera as THREE.PerspectiveCamera).fov = 26;
+  camera.updateProjectionMatrix();
+  const da = ramp(frame, T.phone, T.phone + 50, 0, 1, EASE.out);
+  const weg = ramp(frame, T.down, T.down + 28, 0, 1, EASE.in);
+  const zeichne = useMemo(() => (ctx: CanvasRenderingContext2D, f: number) => suche(ctx, f, foto ? (foto.image as CanvasImageSource) : null), [foto]);
+  return (
+    <>
+      <Studio />
+      <ambientLight intensity={0.35} />
+      <directionalLight position={[-4, 5, 6]} intensity={1.2} />
+      <group position={[0, -(1 - da) * 5.2 - weg * 6.5, 0]} rotation={[bahn(frame, keys(2)) + (1 - da) * 0.9 + weg * 0.7, bahn(frame, keys(3)) + (1 - da) * -2.6 + t * 0.0006, bahn(frame, keys(4))]}>
+        {/* Erst zeigen, wenn das Foto da ist: Der Bildschirm wird nur bei einem neuen Frame neu gezeichnet. */}
+        {foto ? <IPhone zeichne={zeichne} /> : null}
+      </group>
+    </>
+  );
+};
+
+export const Szene3D: React.FC<{readonly teil: 'weg' | 'loesung'; readonly style?: React.CSSProperties}> = ({teil, style}) => (
   <ThreeCanvas
     width={CANVAS.width}
     height={CANVAS.height}
     style={{position: 'absolute', inset: 0, ...style}}
     shadows={{type: THREE.PCFSoftShadowMap}}
     gl={{antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: D.belichtung}}
-    camera={{fov: 30, near: 0.05, far: 80, position: [0, 4, 6]}}
+    camera={{fov: 26, near: 0.05, far: 80, position: [0, 4, 6]}}
   >
-    <Inhalt />
+    {teil === 'weg' ? <Weg /> : <Inhalt />}
   </ThreeCanvas>
 );
