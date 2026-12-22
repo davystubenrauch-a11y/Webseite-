@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Freeze, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Freeze, Img, staticFile, useCurrentFrame} from 'remotion';
 import {useFontReady} from '../components/font';
 import {SafeGuides} from '../components/SafeGuides';
 import {COLOR, EASE, REEL} from '../tokens/foav-motion-tokens';
@@ -117,7 +117,13 @@ const Szene: React.FC = () => {
   );
 };
 
-export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hookVariant}) => {
+/** Bilder aus Blender (`studio/dreh.py`, 30 je Sekunde) statt der three.js-Geräte; Raum und Schatten sind schon darin. */
+const Gedreht: React.FC = () => {
+  const frame = useCurrentFrame();
+  return <Img src={staticFile(`studio/web/${String(frame - (frame % 2)).padStart(4, '0')}.jpg`)} style={{position: 'absolute', width: '100%', height: '100%'}} />;
+};
+
+export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook; readonly gedreht?: boolean}> = ({hookVariant, gedreht}) => {
   const frame = useCurrentFrame();
   const bereit = useFontReady();
   if (!bereit) {
@@ -128,8 +134,7 @@ export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hook
   const spot = T.spots.reduce((n, s, i) => (frame >= s ? i : n), -1);
   return (
     <AbsoluteFill style={{backgroundColor: F.graphit.grund}}>
-      <Buehne />
-      <Szene />
+      {gedreht ? <Gedreht /> : <><Buehne /><Szene /></>}
       {hook(frame)}
       {frame >= N.frames + T.hookA[0] ? hook(frame - N.frames) : null}
       <Kante zeilen={zwei} starts={[T.hookB[0], T.hookB[3]]} zeit={frame} out={T.hookBOut} size={128} y={440} farbe={WEISS} weight={650} />

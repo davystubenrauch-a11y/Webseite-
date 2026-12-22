@@ -123,6 +123,8 @@ export const RemotionRoot: React.FC = () => {
         ))}
         {/* Je Bild drei Zwischenbilder innerhalb der halben Belichtungszeit; `scripts/studio.mjs` rechnet daraus die Bewegungsunschärfe. */}
         <Composition id="FoavWohnung-Zwischen" component={RenderingZwischen} durationInFrames={REEL.render.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+        {/* Geräte aus Blender: Bilder liegen in public/studio/web (nicht im Repository), erst mit studio/dreh.py rechnen. */}
+        <Composition id="FoavWebsite-Gedreht" component={FoavWebsite} durationInFrames={REEL.web.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant: 'neugier' as const, gedreht: true}} />
         <Composition id="FoavWebsite-Zwischen" component={WebsiteZwischen} durationInFrames={REEL.web.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="FoavNfc-Zwischen" component={NfcZwischen} durationInFrames={REEL.nfc.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Still id="FoavWohnung-Cover" component={RenderingCover} width={CANVAS.width} height={CANVAS.height} />

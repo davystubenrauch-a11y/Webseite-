@@ -15,3 +15,6 @@ public/screens/spiruli/
 # Rohdateien aus Higgsfield (Kopien liegen umbenannt in public/photos und public/plates).
 eingang/
 __pycache__/
+
+# Gerechnete Gerätebilder aus Blender (studio/dreh.py)
+public/studio/
