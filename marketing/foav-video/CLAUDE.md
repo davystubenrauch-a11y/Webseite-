@@ -97,6 +97,9 @@ Das gilt jetzt für neue Reels: **ein Film je Angebot**, rund 30 s, jeder mit ei
 - `MotionWebsite` (Zeiten `MWEB`, 30 s): Suchfeld, Treffer im Raum, „Website“ riesig, Seite baut sich auf, acht Seiten kreisen, Laptop und Handy (Blender), Meldungen, Ringe, „Dein Laden. Online.“.
 - `MotionRendering` (Zeiten `MREND`, 28 s, Creme/Terrakotta/Waldgrün): Inserate werden weggewischt, Grundriss wächst in 3D, Wohnung richtet sich ein, Skizze und Regler, Sonnenbogen über dem Haus, Flug durch einen Bildergang, Karte dreht sich.
 - 3D-Gruppen (`preserve-3d`) nie mit `opacity` ausblenden: Das macht sie flach und zeigt die falsche Kartenseite. Stattdessen kleiner werden lassen.
+- **Gründer 22.12. abends: „schaut ein bisschen amateurhaft aus, muss richtig professionell sein“.** `MotionWebsite` und `MotionRendering` nicht fertig rechnen oder posten. Was daran billig wirkte: fette 700er-Schrift in jeder Szene, immer „Text oben, Ding unten“, viele Farbwolken, Kreisblenden, viele kurze Einzelszenen.
+- **Neuer Maßstab `Kamerafahrt` (Zeiten `FAHRT`, 11 s, wartet auf Urteil der Gründer):** eine Einstellung ohne Schnitt, eine Kamera auf glatter Bahn (`kurve`, steht nie), Dinge verwandeln sich ineinander statt überzublenden, dunkles Studio mit einem Licht, Farbe nur aus Fotos und Seiten, Tiefenschärfe, feine Schrift (500, höchstens 112 px), höchstens drei Wörter gleichzeitig.
+- Unschärfe über `backdrop-filter` spiegelt am Bildrand den Inhalt. Bei hellen Dingen die Elemente selbst mit `filter: blur` weichzeichnen.
 - Danach: Werbevideo, NFC. `FoavWebsite-Studio.mp4` (Blender-Fassung, 19 s) ist fertig und verschickt. `FoavGross` ist damit nur noch Bausteinsammlung, nicht zum Posten.
 
 ## Großer Motion-Film `FoavGross` (Gründer 22.12. abends: „deutlich länger und deutlich mehr Motion … orientiere dich an den ganzen Vorlagen“)

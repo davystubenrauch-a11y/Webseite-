@@ -2,7 +2,7 @@ import {ALTSEITE, SchirmAlt, SchirmAltLang} from './videos/reels/altseite';
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, GROSS, KURZ, MREND, MWEB, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
+import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, GROSS, FAHRT, KURZ, MREND, MWEB, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -22,11 +22,12 @@ import {SEITE} from './videos/reels/morgenduft';
 import {WEB_KARTEN} from './videos/reels/web-karten';
 import {SCHIRM} from './videos/reels/schirme';
 import {KARTE_MASS, TafelHandy, TafelKarten, TafelLaptop} from './videos/reels/tafel';
-import {GrossZwischen, MotionRenderingZwischen, MotionWebsiteZwischen, NfcZwischen, RenderingZwischen, WebsiteZwischen} from './videos/reels/zwischen';
+import {GrossZwischen, KamerafahrtZwischen, MotionRenderingZwischen, MotionWebsiteZwischen, NfcZwischen, RenderingZwischen, WebsiteZwischen} from './videos/reels/zwischen';
 import {FoavWebsite, WebsiteCover} from './videos/FoavWebsite';
 import type {WebsiteHook} from './videos/FoavWebsite';
 import {FoavRendering, RenderingCover} from './videos/FoavRendering';
 import type {WohnungHook} from './videos/FoavRendering';
+import {Kamerafahrt} from './videos/Kamerafahrt';
 import {MotionRendering} from './videos/MotionRendering';
 import {MotionWebsite} from './videos/MotionWebsite';
 import {GrosserFilm} from './videos/GrosserFilm';
@@ -125,6 +126,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FoavGross" component={GrosserFilm} durationInFrames={GROSS.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
       <Composition id="FoavGross-Zwischen" component={GrossZwischen} durationInFrames={GROSS.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
       <Folder name="Motion">
+        <Composition id="Kamerafahrt" component={Kamerafahrt} durationInFrames={FAHRT.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+        <Composition id="Kamerafahrt-Zwischen" component={KamerafahrtZwischen} durationInFrames={FAHRT.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="MotionRendering" component={MotionRendering} durationInFrames={MREND.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="MotionRendering-Zwischen" component={MotionRenderingZwischen} durationInFrames={MREND.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="MotionWebsite" component={MotionWebsite} durationInFrames={MWEB.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />

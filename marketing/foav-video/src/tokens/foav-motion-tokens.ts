@@ -1119,3 +1119,8 @@ export const MREND = {
   gang: {von: 1056, flug: [1056, 1300], satz1: 1086, satz2: 1180, riese: [1240, 1330]},
   ende: {von: 1306, foto: [1316, 1360], satz1: 1330, satz2: 1416, marke: 1520, zurueck: [1600, 1650]},
 } as const;
+/** Kamerafahrt-Probe: dunkles Studio, ein Licht, eine Kamera. */
+export const FAHRT = {
+  frames: 660, nacht: '#08090C', licht: '#C9D6EA', rauch: '#1A1E26', blick: 1800,
+  tippen: [-78, 86], enter: 126, auf: [128, 186], schichten: [186, 236, 340, 408], satz: [214, 372], wand: [430, 520], satz2: [494, 588], marke: 606,
+} as const;

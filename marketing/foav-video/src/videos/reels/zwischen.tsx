@@ -2,6 +2,7 @@ import React from 'react';
 import {Freeze, useCurrentFrame} from 'remotion';
 import {FoavNfc} from '../FoavNfc';
 import {FoavRendering} from '../FoavRendering';
+import {Kamerafahrt} from '../Kamerafahrt';
 import {MotionRendering} from '../MotionRendering';
 import {MotionWebsite} from '../MotionWebsite';
 import {GrosserFilm} from '../GrosserFilm';
@@ -40,5 +41,10 @@ export const MotionWebsiteZwischen: React.FC = () => (
 export const MotionRenderingZwischen: React.FC = () => (
   <Zwischen>
     <MotionRendering />
+  </Zwischen>
+);
+export const KamerafahrtZwischen: React.FC = () => (
+  <Zwischen>
+    <Kamerafahrt />
   </Zwischen>
 );

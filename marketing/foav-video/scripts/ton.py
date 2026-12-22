@@ -377,6 +377,21 @@ def mweb():
     m.wisch(1768, 44, .35, .8)
     return m.fertig()
 
+def mfahrt():
+    """Kamerafahrt: leise und tief. Tasten im Makro, ein Druck, der Raum geht auf, Wand, Ende."""
+    m = Mischung(660); H, D = HELL, DUNKEL
+    m.mus(flaeche(D[0][1:], 4, 700, .2, .6), 0, .34)
+    for k in range(14): m.fx(tipp(), 2 + int(k * 6.1), .34 if k % 3 else .42, pan=-.35 + .05 * k, raum=.25)
+    m.wisch(104, 46, .22, .5); m.fx(klick(), 124, .8, raum=.3); m.fx(schlag(2.4), 128, .95, raum=.8)
+    m.wisch(150, 60, .42, .55); m.mus(flaeche(H[0][1:], 6, 1100, .3, 1.2), 140, .4); m.fx(glocke(79, 2.6), 176, .16, raum=.95); m.fx(glocke(86, 2.6), 196, .09, raum=.95)
+    m.beat(208, 430, [H[0], H[1]], g=.62, melodie=False)
+    for i, f in enumerate((186, 200, 214)): m.fx(plopp(55 + 4 * i), f, .16, pan=-.2 + .2 * i, raum=.5)
+    m.wisch(262, 90, .18, .5, pan=.3); m.wisch(372, 60, .2, .6); m.fx(schlag(.8), 408, .4, raum=.5)
+    m.anstieg(420, 476, .32); m.fx(schlag(2.2), 480, .8, raum=.8); m.wisch(478, 90, .45, .5)
+    m.mus(flaeche(H[3][1:], 3, 1300, .1, .9), 476, .4); m.beat(480, 600, [H[3]], g=.6, melodie=False)
+    m.fx(schlag(2.4), 606, .7, raum=.9); m.fx(glocke(79, 2.8), 608, .2, raum=.95); m.fx(glocke(86, 2.8), 618, .1, raum=.95)
+    return m.fertig()
+
 def mrend():
     """Motion-Reihe Rendering: wischen, Grundriss, einrichten, Regler, Sonnenbogen, Bildergang."""
     m = Mischung(1680); H, D = HELL, DUNKEL
@@ -476,6 +491,7 @@ def kurz_wand():
     return m.fertig()
 
 VIDEOS = {
+    'Kamerafahrt': mfahrt,
     'MotionRendering': mrend,
     'MotionWebsite': mweb,
     'FoavGross': gross,
