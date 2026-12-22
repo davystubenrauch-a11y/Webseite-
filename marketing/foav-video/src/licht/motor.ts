@@ -24,7 +24,7 @@ export type Glas = {
   /** Kugel 0…1 mit Tag- und Nachtseite; kugelwinkel = Stand der Sonne (0 = voll, 1.6 = halb, 3 = neu), narben = Krater. */ readonly kugel?: number; readonly kugelwinkel?: number; readonly narben?: number;
   /** Eigenes Leuchten der Fläche. */ readonly strahlt?: number;
 };
-export type Kamera = {readonly x?: number; readonly y?: number; readonly s?: number; readonly dreh?: number; readonly kippX?: number; readonly kippY?: number};
+export type Kamera = {readonly x?: number; readonly y?: number; readonly s?: number; readonly dreh?: number; readonly kippX?: number; readonly kippY?: number; /** false: beim Kippen nicht heranrücken (Film „Schalter“ ist so gerechnet) */ readonly eng?: boolean};
 export type Lichtfleck = {readonly x: number; readonly y: number; readonly r: number; readonly farbe: string; readonly a: number};
 export type Look = {readonly licht?: number; readonly himmel?: string; readonly boden?: string; readonly gluehen?: number; readonly vignette?: number; readonly korn?: number};
 export type Ctx = OffscreenCanvasRenderingContext2D;
@@ -204,7 +204,7 @@ export class Motor {
   private readonly bild: Ziel; private readonly kopie: Ziel; private readonly summe: Ziel;
   private readonly zweit: Ziel; private readonly hell: Ziel; private readonly b: Ziel[]; private readonly z: Ziel[];
   private readonly blatt: OffscreenCanvas; private readonly ctx: Ctx; private readonly tex: WebGLTexture;
-  private kam: Required<Kamera> = {x: 540, y: 960, s: 1, dreh: 0, kippX: 0, kippY: 0};
+  private kam: Required<Kamera> = {x: 540, y: 960, s: 1, dreh: 0, kippX: 0, kippY: 0, eng: true};
   private look: Look = {};
   constructor(canvas: HTMLCanvasElement, readonly w = 1080, readonly h = 1920) {
     const gl = canvas.getContext('webgl2', {alpha: false, antialias: false, preserveDrawingBuffer: true, premultipliedAlpha: false});
@@ -260,7 +260,7 @@ export class Motor {
 
   // ── für die Filme ──
   /** Blick der Kamera: x/y = Punkt der Bühne in der Bildmitte, s = Vergrößerung. Kippen nur ganz außen (gesamtes Bild). */
-  kamera(k: Kamera) { this.kam = {x: 540, y: 960, s: 1, dreh: 0, kippX: 0, kippY: 0, ...k}; }
+  kamera(k: Kamera) { this.kam = {x: 540, y: 960, s: 1, dreh: 0, kippX: 0, kippY: 0, eng: true, ...k}; }
   stil(l: Look) { this.look = l; }
   /** Grundfarbe des Bildes. */
   grund(farbe: string) { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.bild.f); const [r, g, b] = rgb(farbe); gl.clearColor(r, g, b, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
@@ -349,7 +349,7 @@ export class Motor {
       zeichne(this, f + (teile > 1 ? ((i + 0.5) / teile - 0.5) * verschluss : 0));
       const u = this.nimm('KIPP', this.summe, this.bild.t);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.uniform2f(u.uK, this.kam.kippX, this.kam.kippY); gl.uniform1f(u.uAnteil, 1 / teile); gl.uniform1f(u.uEng, eng(this.kam.kippX, this.kam.kippY, this.w, this.h));
+      gl.uniform2f(u.uK, this.kam.kippX, this.kam.kippY); gl.uniform1f(u.uAnteil, 1 / teile); gl.uniform1f(u.uEng, !this.kam.eng ? 1 : eng(this.kam.kippX, this.kam.kippY, this.w, this.h));
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); this.los(); gl.disable(gl.BLEND);
     }
     gl.bindTexture(gl.TEXTURE_2D, this.summe.t); gl.generateMipmap(gl.TEXTURE_2D);

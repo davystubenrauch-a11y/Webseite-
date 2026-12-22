@@ -24,16 +24,17 @@ export const zeichneLinse: LichtFilm['zeichne'] = (m, f, bild) => {
   const nah = fenster(f, T.lupe[0] - 26, T.fall, 40, 26);
   const st = f < T.lupe[1] - 8 ? 0 : f < T.lupe[2] - 8 ? 1 : 2;
   const [zx, zy] = [0, 1, 2].reduce(([ax, ay], i) => { const g = i ? feder(f - T.lupe[i] + 10, 11, 0.95) : 1; const [px, py] = ort(LUPE[i][1], LUPE[i][2]); return [misch(ax, px, g), misch(ay, py, g)]; }, [M, 960]);
+  const ruhig = 1 - lauf(f, T.los - 20, T.frames - 4); // Schwünge laufen vor der Schleife aus
   const cam = {
-    x: misch(M, misch(M, zx, 0.32), nah) + 6 * Math.sin(f / 50), y: misch(960, misch(960, zy, 0.36), nah) + 5 * Math.cos(f / 43),
+    x: misch(M, misch(M, zx, 0.32), nah) + 6 * ruhig * Math.sin(f / 50), y: misch(960, misch(960, zy, 0.36), nah) + 5 * misch(1, Math.cos(f / 43), ruhig),
     s: 1.0 + 0.075 * lauf(f, 0, T.auf1, EASE.inOut) * (1 - lauf(f, T.auf1, T.auf1 + 60)) + 0.14 * nah + 0.09 * lauf(f, T.wiese - 20, T.auf2 + 20) * (1 - lauf(f, T.auf2, T.auf2 + 60)) + 0.1 * lauf(f, T.leiste, T.zu) * (1 - lauf(f, T.zu, T.zu + 30)),
-    kippX: 0.03 * Math.sin(f / 46), kippY: 0.035 * Math.sin(f / 37) + 0.05 * Math.sin((f - T.regler[0]) / 20) * fenster(f, T.regler[0], T.regler[3], 20, 20),
+    kippX: 0.03 * ruhig * Math.sin(f / 46), kippY: 0.035 * ruhig * Math.sin(f / 37) + 0.05 * Math.sin((f - T.regler[0]) / 20) * fenster(f, T.regler[0], T.regler[3], 20, 20),
   };
   // Nie über den Bildrand hinaus fahren
   const [ax, ay] = [Math.max(0, BB / 2 - 540 / cam.s - 26), Math.max(0, BH / 2 - 960 / cam.s - 34)];
   m.kamera({...cam, x: klemme(cam.x, M - ax, M + ax), y: klemme(cam.y, 960 - ay, 960 + ay)});
   const abends = lauf(f, T.abend, T.nacht + 20);
-  m.stil({licht: -1.95 + 0.4 * Math.sin(f / 60), himmel: '#F3F1EE', boden: '#6B625A', gluehen: 0.4 + 0.5 * abends, vignette: 0.16});
+  m.stil({licht: -1.95 + 0.4 * ruhig * Math.sin(f / 60), himmel: '#F3F1EE', boden: '#6B625A', gluehen: 0.4 + 0.5 * abends, vignette: 0.16});
 
   const x = kurve(f, [[T.linse, 1330], [58, 760], [94, 300], [T.text, M]]) + (f < T.text ? 0 : 0);
   const y = kurve(f, [[T.linse, 1560], [58, 1190], [94, 1250], [T.text, 505]]);
@@ -115,7 +116,7 @@ export const zeichneLinse: LichtFilm['zeichne'] = (m, f, bild) => {
     const nx = misch(misch(M, oX, zu), M, los); const ny = misch(misch(960, 880, zu), 960, los); const d = misch(misch(2700, o, zu), 2900, los);
     const klein = klemme(zu) * (1 - los);
     m.glas({formen: [{x: nx, y: ny, w: d, h: d}], durch: (c) => { // Der Raum schrumpft mit ins Glas
-      const z = klemme(d / 1010, 0.17, 1); c.translate(nx, ny); c.scale(z, z); c.translate(-M, -misch(960, 900, klein)); if (f < T.los - 26) male(c, 'nacht'); else { male(c, 'nacht'); c.globalAlpha = lauf(f, T.los - 26, T.los - 4); male(c, 'leer', 0.1); titel(c, ['Vier', 'Wände.'], W, 392, 215); } }, rand: misch(80, 34, klein), dicke: misch(150, 50, klein), saum: 0.5, deckt: 0.01, hoch: 40, schatten: 0.4 * (1 - los)});
+      const z = klemme(d / 1010, 0.17, 1); c.translate(nx, ny); c.scale(z, z); c.translate(-M, -misch(960, 900, klein)); if (f < T.los - 26) male(c, 'nacht'); else { male(c, 'nacht'); c.globalAlpha = lauf(f, T.los - 26, T.los - 4); male(c, 'leer', 0.1); titel(c, ['Vier', 'Wände.'], W, 392, 215); } }, rand: misch(80, 34, klein), dicke: misch(150, 50, klein) * (1 - los), saum: 0.5 * (1 - los), glanz: 1 - los, deckt: 0.01 * (1 - los), hoch: 40, schatten: 0.4 * (1 - los)});
   }
 };
 export const linseFilm: LichtFilm = {zeichne: zeichneLinse, bilder: (f) => {

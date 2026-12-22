@@ -28,7 +28,7 @@ const raum = (m: Motor, f: number, n: number) => {
   ]);
   // Tageslicht fällt schräg durch ein Fenster
   const licht = tag * (1 - n) * (1 - warm);
-  if (licht > 0.01) m.malen((c) => { c.filter = 'blur(46px)'; c.globalAlpha = 0.85 * licht; c.fillStyle = W; c.translate(M + 60 * Math.sin(f / 90), 700); c.rotate(-0.42); for (let i = 0; i < 4; i++) c.fillRect(-900 + i * 420, -1500, 260, 3000); });
+  if (licht > 0.01) m.malen((c) => { c.filter = 'blur(46px)'; c.globalAlpha = 0.85 * licht; c.fillStyle = W; c.translate(M + 60 * Math.sin(f / 90) * (1 - lauf(f, T.zurueck - 10, T.frames - 4)), 700); c.rotate(-0.42); for (let i = 0; i < 4; i++) c.fillRect(-900 + i * 420, -1500, 260, 3000); });
 };
 /** Glühende Füllung: weiche Farbwolken wandern im Körper. */
 const glut = (c: Ctx, x: number, y: number, b: number, f: number, a: number) => {
@@ -44,9 +44,10 @@ export const zeichneSchalter: LichtFilm['zeichne'] = (m, f, bild) => {
   const TY = 1010; const [SB, SH] = [600, 288];
   // Kamera: atmet, taucht in Knopf und Karte, kippt
   const taucht = fenster(f, T.los - 4, T.mond[1] - 4, 26, 24);
-  m.kamera({x: M + 7 * Math.sin(f / 47), y: 960 - 60 * taucht, s: 1.02 + 0.012 * Math.sin(f / 60) + 0.16 * taucht + 0.05 * lauf(f, 2, T.um, EASE.inOut) * (1 - lauf(f, T.los, T.los + 30)) + 0.06 * lauf(f, T.seite + 10, T.tipp) * (1 - lauf(f, T.rad, T.rad + 24)) + 0.07 * lauf(f, T.marke + 10, T.zurueck) * (1 - lauf(f, T.zurueck, T.zurueck + 30)),
-    kippX: 0.05 * Math.sin(f / 52) + 0.16 * fenster(f, T.leiste, T.senden, 40, 20) - 0.1 * fenster(f, T.stapel[0], T.sammeln, 40, 26), kippY: 0.06 * Math.sin(f / 41) + 0.17 * Math.sin((f - T.seite) / 26) * fenster(f, T.seite, T.rad, 24, 20)});
-  m.stil({licht: -1.95 + 0.5 * Math.sin(f / 70), himmel: farbmix('#EEF2F8', '#5F7FC8', n), boden: farbmix('#8D93A0', '#0A1022', n), gluehen: misch(0.35, 1.05, n), vignette: misch(0.06, 0.3, n)});
+  const ruhig = 1 - lauf(f, T.zurueck - 10, T.frames - 4); // Schwünge laufen vor der Schleife aus
+  m.kamera({eng: false, x: M + 7 * ruhig * Math.sin(f / 47), y: 960 - 60 * taucht, s: 1.02 + 0.012 * ruhig * Math.sin(f / 60) + 0.16 * taucht + 0.05 * lauf(f, 2, T.um, EASE.inOut) * (1 - lauf(f, T.los, T.los + 30)) + 0.06 * lauf(f, T.seite + 10, T.tipp) * (1 - lauf(f, T.rad, T.rad + 24)) + 0.07 * lauf(f, T.marke + 10, T.zurueck) * (1 - lauf(f, T.zurueck, T.zurueck + 30)),
+    kippX: 0.05 * ruhig * Math.sin(f / 52) + 0.16 * fenster(f, T.leiste, T.senden, 40, 20) - 0.1 * fenster(f, T.stapel[0], T.sammeln, 40, 26), kippY: 0.06 * ruhig * Math.sin(f / 41) + 0.17 * Math.sin((f - T.seite) / 26) * fenster(f, T.seite, T.rad, 24, 20)});
+  m.stil({licht: -1.95 + 0.5 * ruhig * Math.sin(f / 70), himmel: farbmix('#EEF2F8', '#5F7FC8', n), boden: farbmix('#8D93A0', '#0A1022', n), gluehen: misch(0.35, 1.05, n), vignette: misch(0.06, 0.3, n)});
   raum(m, f, n);
 
   const hell = farbmix(D, W, klemme((n - 0.42) * 7));
