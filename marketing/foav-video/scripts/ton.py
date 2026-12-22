@@ -379,7 +379,7 @@ def mweb():
 
 def punkt():
     """120 BPM. Ein Punkt verwandelt sich: jede Verwandlung hat Zug (Wisch), Aufkommen (Plopp/Schlag) und ihren eigenen Klang."""
-    m = Mischung(1290); H, D = HELL, DUNKEL; b = lambda a, e, ak, g=.9, **k: m.beat(a, e, ak, g=g, achtel=15, **k)
+    m = Mischung(1260); H, D = HELL, DUNKEL; b = lambda a, e, ak, g=.9, **k: m.beat(a, e, ak, g=g, achtel=15, **k)
     hop = lambda f, n, s=7: [m.fx(plopp(62 + 3 * i), f + i * s, .2, pan=-.25 + .25 * i, raum=.15) for i in range(n)]
     b(0, 76, [H[0]], .75, melodie=False)
     m.fx(klick(), 45, .9, raum=.15); m.fx(plopp(50), 50, .5); m.wisch(50, 18, .25, 1.3, pan=-.3)
@@ -396,14 +396,16 @@ def punkt():
     for i, f in enumerate((480, 510, 540, 570, 585)): m.fx(plopp(60 + 2 * i), f + 2, .45, pan=-.2 + .1 * i); m.fx(glocke((76, 79, 81, 84, 86)[i], 1.2), f + 5, .22, pan=-.2 + .1 * i, raum=.5); m.wisch(f + 3, 14, .16, 1.4)
     m.anstieg(588, 636, .4); m.wisch(620, 30, .4, 1); m.fx(plopp(80), 630, .3)
     m.fx(schlag(2.2), 638, .85, raum=.8); m.wisch(654, 50, .4, .5); m.mus(flaeche(H[0][1:], 2.6, 1500, .1, .6), 638, .45); m.fx(glocke(84, 2.6), 652, .22, raum=.9); m.fx(glocke(79, 2.6), 660, .18, raum=.9); hop(656, 2)
-    b(660, 840, [H[0], H[1]], .7, melodie=False); hop(735, 4, 9); m.wisch(752, 22, .28, 1.2); m.fx(plopp(46), 784, .65); m.fx(schlag(.6), 784, .55, raum=.3); m.anstieg(800, 840, .45)
+    b(660, 840, [H[0], H[1]], .7, melodie=False); hop(735, 4, 9); m.wisch(752, 22, .28, 1.2); m.fx(plopp(46), 784, .65); m.fx(schlag(.6), 784, .55, raum=.3); m.anstieg(804, 840, .4)
+    m.fx(plopp(58), 816, .5); m.fx(plopp(65), 834, .4)
     b(840, 1020, [H[0], H[1], H[2], H[3]], 1.15)
     for i, f in enumerate((840, 885, 930, 975)): m.fx(schlag(1.3), f, .8, raum=.4); m.wisch(f + 6, 24, .42, .9, pan=.3 if i % 2 else -.3); m.fx(glocke((72, 76, 79, 83)[i], 1.6), f + 8, .2, raum=.7)
     m.wisch(1028, 26, .45, .8); m.fx(plopp(44), 1034, .6); m.fx(schlag(1.6), 1034, .7, raum=.7); hop(1028, 2)
     b(1050, 1104, [H[3]], .55, melodie=False, hats=False)
     m.wisch(1108, 22, .3, 1.1); m.fx(schlag(2), 1110, .7, raum=.8); m.mus(flaeche(H[0][1:], 2, 1500, .06, .6), 1108, .4)
     for i, f in enumerate((1115, 1119, 1123)): m.fx(glocke((79, 84, 88)[i], 2.2), f, .18, raum=.9)
-    m.wisch(1196, 20, .3, 1.2); m.fx(plopp(52), 1206, .5); b(1200, 1290, [H[0]], .7, melodie=False); hop(1204, 3, 6)
+    m.fx(tipp(), 1140, .3); m.fx(tipp(), 1156, .3); m.fx(plopp(82), 1168, .3)
+    m.wisch(1196, 20, .3, 1.2); m.fx(plopp(52), 1206, .5); b(1200, 1260, [H[0]], .7, melodie=False); hop(1204, 3, 6)
     return m.fertig()
 
 def mfahrt():

@@ -1126,7 +1126,9 @@ export const FAHRT = {
 } as const;
 /** `Punkt`: ein Punkt verwandelt sich durch den ganzen Film. 120 BPM, ein Schlag = 30 Frames. */
 export const PUNKT = {
-  frames: 1290, tag: '#F5F4F1', nacht: '#0B1020', mond: '#E8EDF7', grau: '#C9CCD2', dunst: '#FBD9C2',
+  /** Kamera schiebt in Haltestellen weiter heran: [von, bis, um wie viel]. */
+  schub: [[2, 44, 0.05], [106, 164, 0.09], [190, 262, 0.06], [286, 356, 0.1], [372, 430, 0.1], [444, 480, 0.09], [660, 738, 0.08], [752, 836, 0.07], [848, 884, 0.05], [893, 929, 0.05], [938, 974, 0.05], [983, 1018, 0.05], [1034, 1100, 0.12], [1112, 1186, 0.12]],
+  huepfen: [800, 818], frames: 1260, tag: '#F5F4F1', nacht: '#0B1020', mond: '#E8EDF7', grau: '#C9CCD2', dunst: '#FBD9C2',
   schalter: 45, nachtAb: 76, mondAb: 84, schlaf: [106, 158], faellt: 162, feld: 180, nicht: [170, 262], tippen: [190, 246], druck: 260, seite: 270,
   tipp: 350, uhr: 360, dreh: [366, 410], tipp2: 424, fertig: 435, stapel: [480, 510, 540, 570, 585], sammeln: 612, sonne: 636, morgen: [656, 720], klein: 740, nie: [735, 826], landen: 784,
   /** Fünf Schläge, fünf Welten: Betrieb, Seite (Nummer in SEITEN), Raumfarbe, Schriftfarbe. */

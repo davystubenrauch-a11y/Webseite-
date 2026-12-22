@@ -136,6 +136,14 @@ const Bild: React.FC<{readonly f: number}> = ({f}) => {
   const druck = (at: number) => ramp(f, at - 5, at, 0, 1, EASE.in) - ramp(f, at, at + 16, 0, 1, EASE.out);
   const loch = Math.max(0, feder(f - T.marke - 10, 15, 0.6) - feder(f - T.zurueck + 10, 22, 0.95));
   const himmel = io(f, [T.sonne - 14, T.sonne + 62]);
+  // Satzpunkt hüpft weiter: Er schläft nie. Die Sonne steigt und schlägt im Takt.
+  const sprung = T.huepfen.reduce((a, at, i) => { const t = (f - at) / 16; return t > 0 && t < 1 ? a + 4 * t * (1 - t) * (i ? 32 : 54) : a; }, 0);
+  const druecken = T.huepfen.reduce((a, at) => (f > at + 16 ? 0.34 * Math.exp(-(f - at - 16) / 6) * Math.cos((f - at - 16) / 4) : a), 0);
+  const herz = f > T.morgen[0] && f < T.klein ? 0.09 * Math.exp(-((f - T.morgen[0]) % 30) / 8) * ramp(f, T.morgen[0] + 20, T.morgen[0] + 30, 0, 1, EASE.out) : 0;
+  const steigt = f > T.sonne && f < T.klein + 30 ? 46 * Math.sin((f - T.sonne) / 34) * (1 - ramp(f, T.klein, T.klein + 30, 0, 1, EASE.inOut)) : 0;
+  // Das O schaut nach links, nach rechts und blinzelt
+  const blick = (-0.17 * an(f, T.marke + 34, 12) + 0.34 * an(f, T.marke + 50, 12) - 0.17 * an(f, T.marke + 68, 10)) * o;
+  const lid = 1 - 0.9 * (an(f, T.marke + 62, 5) - an(f, T.marke + 68, 8));
   const breit = Math.max(4, b);
   const hoch = Math.max(4, h);
 
@@ -205,7 +213,7 @@ const Bild: React.FC<{readonly f: number}> = ({f}) => {
       })}
 
       {/* Der Punkt */}
-      <div style={{position: 'absolute', left: x - breit / 2, top: y - hoch / 2, width: breit, height: hoch, borderRadius: Math.min(Math.max(r, 2), breit / 2, hoch / 2), overflow: 'hidden', backgroundColor: c, transformOrigin: f > T.landen && f < W0 ? '50% 100%' : '50% 50%', transform: `perspective(1600px) rotateY(${f > T.seite && f < T.uhr ? 9 * Math.sin((f - T.seite) / 24) : 0}deg) rotate(${kipp}deg) scale(${(1 + Math.min(0.5, Math.abs(vx) / 90) + stauch) * (1 - 0.05 * druck(T.druck))}, ${(1 - Math.min(0.24, Math.abs(vx) / 160) - stauch) * (1 - 0.05 * druck(T.druck))})`, boxShadow: f > T.sonne - 10 && f < T.klein + 20 ? `0 0 ${160 * himmel}px ${withAlpha(SONNE, 0.55)}` : (f > T.klein && f < W0) || (f > T.dich + 14 && f < T.zurueck) ? undefined : `0 ${hoch > 400 ? 60 : 16}px ${hoch > 400 ? 120 : 40}px ${withAlpha(D, nacht && f < T.sonne ? 0.07 : 0.26)}`}}>
+      <div style={{position: 'absolute', left: x - breit / 2, top: y - hoch / 2 - sprung - steigt, width: breit, height: hoch, borderRadius: Math.min(Math.max(r, 2), breit / 2, hoch / 2), overflow: 'hidden', backgroundColor: c, transformOrigin: f > T.landen && f < W0 ? '50% 100%' : '50% 50%', transform: `perspective(1600px) rotateY(${f > T.seite && f < T.uhr ? 9 * Math.sin((f - T.seite) / 24) : 0}deg) rotate(${kipp}deg) scale(${(1 + Math.min(0.5, Math.abs(vx) / 90) + stauch + druecken + herz) * (1 - 0.05 * druck(T.druck))}, ${(1 - Math.min(0.24, Math.abs(vx) / 160) - stauch - druecken + herz) * (f > T.marke && f < T.zurueck ? lid : 1) * (1 - 0.05 * druck(T.druck))})`, boxShadow: f > T.sonne - 10 && f < T.klein + 20 ? `0 0 ${160 * himmel}px ${withAlpha(SONNE, 0.55)}` : (f > T.klein && f < W0) || (f > T.dich + 14 && f < T.zurueck) ? undefined : `0 ${hoch > 400 ? 60 : 16}px ${hoch > 400 ? 120 : 40}px ${withAlpha(D, nacht && f < T.sonne ? 0.07 : 0.26)}`}}>
         {/* Mond: Schatten schiebt sich davor */}
         {f > T.mondAb && f < T.feld - 4 ? <div style={{position: 'absolute', left: `${zug(f, [[T.mondAb, -120], [T.mondAb + 8, -34], [T.faellt - 4, -130]], 12, 0.8)}%`, top: `${-10 + 3 * Math.sin(f / 16)}%`, width: '104%', height: '104%', borderRadius: '50%', backgroundColor: '#141C33', filter: 'blur(5px)'}} /> : null}
         <Drin f={f} at={T.feld + 4} out={T.druck + 2}>
@@ -243,7 +251,7 @@ const Bild: React.FC<{readonly f: number}> = ({f}) => {
             </div>
           );
         }) : null}
-        {loch > 0.01 ? <div style={{position: 'absolute', left: '50%', top: '50%', width: o * 0.6 * loch, height: o * 0.6 * loch, borderRadius: '50%', backgroundColor: T.tag, transform: 'translate(-50%, -50%)'}} /> : null}
+        {loch > 0.01 ? <div style={{position: 'absolute', left: '50%', top: '50%', width: o * 0.6 * loch, height: o * 0.6 * loch, borderRadius: '50%', backgroundColor: T.tag, transform: `translate(-50%, -50%) translateX(${blick}px)`}} /> : null}
       </div>
 
       {/* Knopf */}
@@ -279,5 +287,6 @@ export const Punkt: React.FC = () => {
   const f = useCurrentFrame();
   if (!useFontReady()) return null;
   const w = (f / T.frames) * Math.PI * 2;
-  return <AbsoluteFill style={{backgroundColor: T.tag, overflow: 'hidden'}}><AbsoluteFill style={{transform: `translateY(${7 * Math.sin(w * 9)}px) scale(${1.034 + 0.016 * Math.sin(w * 7)})`}}><Bild f={f} /></AbsoluteFill><SafeGuides /></AbsoluteFill>;
+  const schub = T.schub.reduce((a, [von, bis, um]) => a + um * (ramp(f, von, bis, 0, 1, (t) => 1 - (1 - t) ** 1.5) - ramp(f, bis, bis + 22, 0, 1, EASE.inOut)), 0);
+  return <AbsoluteFill style={{backgroundColor: T.tag, overflow: 'hidden'}}><AbsoluteFill style={{transform: `translateY(${7 * Math.sin(w * 9)}px) scale(${1.034 + 0.016 * Math.sin(w * 7) + schub}) rotate(${0.5 * Math.sin(w * 5)}deg)`, transformOrigin: '50% 42%'}}><Bild f={f} /></AbsoluteFill><SafeGuides /></AbsoluteFill>;
 };
