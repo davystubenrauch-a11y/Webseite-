@@ -48,24 +48,23 @@ CHAPTERS = [
      'aussen/pool-sauna', 'aussen/terrasse-pool', [
         ['aussen/pool-kraeuter', 'aussen/pool-liegewiese', '!aussen/terrasse-pool'],
         ['aussen/terrasse-tafel', 'aussen/outdoor-kueche'],
-        ['aussen/sauna-innen', 'luft/haus-terrasse', 'aussen/blick-tuer-pool'],
-        ['aussen/terrasse-lounge', 'aussen/garten'],
+        ['aussen/sauna-innen', 'aussen/terrasse-lounge', 'aussen/blick-tuer-pool'],
     ]),
     ('wohnen', 'Die Stuben', 'Holzbalken, Kachelofen und alte fränkische Möbel. Am großen Tisch sitzen zwölf.',
      'innen/bauernstube', 'innen/gute-stube', [
         ['!innen/gute-stube', 'innen/wohnzimmer', 'innen/kamin'],
-        ['innen/wohnzimmer-tv', 'innen/klavier', 'innen/wohnzimmer-2'],
-        ['innen/spielzimmer', 'innen/gute-stube-2', 'innen/flur'],
+        ['innen/klavier', 'innen/wohnzimmer-2', 'innen/spielzimmer'],
     ]),
     ('kueche', 'Kochen und Essen', 'Kochinsel, Gasherd mit sechs Flammen und eine Eckbank unter dem Sprossenfenster.',
      'innen/kueche', 'innen/kueche', [
-        ['innen/kueche-2', 'innen/essecke', 'innen/kueche-detail'],
+        ['innen/kueche-2', 'innen/flur'],
+        ['innen/kueche-detail', 'innen/essecke'],
     ]),
     ('schlafen', 'Schlafen', 'Fünf Schlafzimmer, Bettwäsche und Handtücher sind dabei.',
      'innen/schlafzimmer-1', 'innen/schlafzimmer-5', [
         ['innen/schlafzimmer-2', 'innen/bett-detail', 'innen/schlafzimmer-3'],
-        ['innen/detail-uhr', 'innen/schlafzimmer-4', 'innen/schreibtisch-2'],
-        ['innen/bad', 'innen/dusche', 'innen/bad-detail'],
+        ['innen/schlafzimmer-6', 'innen/schlafzimmer-einzel', 'innen/schlafzimmer-7'],
+        ['innen/schreibtisch', 'innen/bad', 'innen/bad-detail'],
     ]),
 ]
 

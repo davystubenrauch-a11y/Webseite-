@@ -1,5 +1,5 @@
 """Lage: Was ist in der Nähe? Echte Karte (OpenStreetMap, umgefärbt) mit nummerierten Punkten + Liste.
-Zeiten aus OpenStreetMap-Koordinaten (Photon) geschätzt und gerundet; Haus = Hinterer Johannishof 49.7764, 9.9149.
+Zeiten am 22.12.2026 mit dem OpenStreetMap-Routenplaner (zu Fuß / Auto) geprüft und aufgerundet; Haus = Hinterer Johannishof 49.7764, 9.9149.
 Kartenausschnitt: images/karte/umgebung(.webp|-sm.webp), Zoom 15, Grenzen N/S/W/E unten."""
 import math
 
@@ -11,10 +11,10 @@ CAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v
 
 GROUPS = [
   ('walk', 'Zu Fuß vom Haus', WALK, [
-    ('10', 'Frankenwarte', 'Aussichtsturm im Wald', (49.78182, 9.90691)),
+    ('15', 'Frankenwarte', 'Aussichtsturm im Wald', (49.78182, 9.90691)),
     ('15', 'Schützenhof', 'Gasthaus mit Terrasse', (49.77998, 9.92339)),
     ('20', 'Käppele und Nikolaushof', 'Wallfahrtskirche von Balthasar Neumann, daneben Restaurant mit Blick auf die Stadt', (49.78400, 9.92190)),
-    ('30', 'Festung Marienberg', 'über die Weinberge hinunter', (49.78980, 9.91924)),
+    ('40', 'Festung Marienberg', 'über die Weinberge hinunter', (49.78980, 9.91924)),
   ]),
   ('car', 'Mit dem Auto oder Taxi', CAR, [
     ('8', 'Dallenbergbad', 'Freibad im Sommer', (49.76923, 9.93738)),
