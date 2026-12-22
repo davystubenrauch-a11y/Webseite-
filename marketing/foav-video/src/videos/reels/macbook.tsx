@@ -60,7 +60,7 @@ export const MacBook: React.FC<{readonly tex: THREE.Texture | null; readonly auf
     }),
     [],
   );
-  const alu = <meshPhysicalMaterial color={M.alu} metalness={1} roughness={0.34} clearcoat={0.2} clearcoatRoughness={0.5} />;
+  const alu = <meshPhysicalMaterial color={M.alu} metalness={0.72} roughness={0.46} clearcoat={0.2} clearcoatRoughness={0.5} />;
   const tasten: React.ReactNode[] = [];
   REIHEN.forEach((n, r) => {
     for (let i = 0; i < n; i++) {
@@ -83,7 +83,7 @@ export const MacBook: React.FC<{readonly tex: THREE.Texture | null; readonly auf
       </mesh>
       {tasten}
       <mesh geometry={g.pad} position={[0, H + 0.001, 0.62]} rotation={[-Math.PI / 2, 0, 0]}>
-        <meshPhysicalMaterial color={M.alu} metalness={1} roughness={0.22} clearcoat={0.5} clearcoatRoughness={0.3} />
+        <meshPhysicalMaterial color={M.alu} metalness={0.72} roughness={0.4} clearcoat={0.3} clearcoatRoughness={0.3} />
       </mesh>
 
       {/* Deckel: dreht sich am hinteren Rand */}

@@ -2,17 +2,20 @@ import React from 'react';
 import {AbsoluteFill, Freeze, useCurrentFrame} from 'remotion';
 import {useFontReady} from '../components/font';
 import {SafeGuides} from '../components/SafeGuides';
-import {REEL, withAlpha} from '../tokens/foav-motion-tokens';
+import {EASE, REEL, withAlpha} from '../tokens/foav-motion-tokens';
+import {ramp} from './raum/rampe';
 import {Geraete} from './reels/geraete';
-import {Satz} from './reels/klar';
-import type {Zeile} from './reels/klar';
+import {Karte3D} from './reels/macbook';
+import {Schilder, Wegflug} from './reels/schilder';
+import type {Schild} from './reels/schilder';
 import {webSchirm} from './reels/schirme2';
+import {Rolle, Schub} from './reels/schrift';
 import {Titel} from './reels/teile';
 
 /**
- * Stil „Nachtstudio“ (22.12. nachts, Gründer: nicht alle Reels im selben Stil): schwarzer Raum, riesige Schrift hinter dem Gerät,
- * harte Schnitte im Takt. Hook als Aufforderung („Öffne mal deine Website. Am Handy.“), drei Makro-Einstellungen auf die alte Seite,
- * Schnitt: Laptop klappt im Dunkeln auf, Handy, ein Tipp, ein Tisch.
+ * Stil „Nachtstudio“, Fassung 2 (22.12.): Hook „Dein Gast war auf deiner Website. Gebucht hat er woanders.“
+ * Das Handy ist ab Bild 0 da, der Gast wischt die Seite weg und sie fliegt aus dem Gerät. „Zu klein / voll / kompliziert“ rollt im Takt,
+ * Fenster stapeln sich um das Handy. Schnitt: Laptop, Handy, ein Tipp, Karten der Buchung. Das Handy dreht sich in den Loop zurück.
  */
 const N = REEL.web;
 const T = N.t;
@@ -21,25 +24,60 @@ const BILDER = ['screens/klar/alt.jpg', 'screens/klar/neu.jpg'] as const;
 
 export type WebsiteHook = 'neugier' | 'these' | 'frage';
 type Paar = readonly [string, string];
-const HOOKS: Record<WebsiteHook, readonly [Paar, string]> = {
-  neugier: [['Öffne mal', 'deine Website.'], 'Am Handy.'],
-  these: [['Dein Gast sieht', 'deine Website.'], 'Am Handy.'],
-  frage: [['Wie sieht deine', 'Website aus?'], 'Am Handy.'],
+const HOOKS: Record<WebsiteHook, readonly [Paar, Paar]> = {
+  neugier: [['Dein Gast war auf', 'deiner Website.'], ['Gebucht hat er', 'woanders.']],
+  these: [['Deine Website', 'kostet dich Gäste.'], ['Und keiner', 'sagt es dir.']],
+  frage: [['Würdest du hier', 'einen Tisch buchen?'], ['Dein Gast', 'auch nicht.']],
 };
-/** Zeile 1 nimmt die ersten Startframes, Zeile 2 die folgenden; weitere Wörter folgen im Abstand von 6 Frames. */
-const zeilen = (paar: Paar, starts: readonly number[]): readonly Zeile[] => {
-  const a = paar[0].split(' ').length;
-  const start = (i: number) => (i < starts.length ? starts[i] : starts[starts.length - 1] + (i - starts.length + 1) * 6);
-  return paar.map((text, n) => ({text, starts: text.split(' ').map((_, k) => start(n === 0 ? k : a + k))}));
-};
-const WORTE = ['Zu klein.', 'Zu voll.', 'Zu kompliziert.'] as const;
-const hell = {dunkel: true, farbe: C.creme, akzent: C.leise, weight: 650} as const;
+
+/** Fenster, die sich vor die alte Seite schieben. */
+const STURM: readonly Schild[] = [
+  {kopf: 'Newsletter abonnieren?', zeile: 'Nichts mehr verpassen', knopf: 'Ja, gerne', hell: true, ort: [-0.36, 0.95, 0.34], dreh: 0.05, at: T.sturm},
+  {kopf: 'Mitteilungen erlauben?', zeile: 'Diese Seite möchte senden', knopf: 'Zulassen', hell: false, ort: [0.4, 0.3, 0.62], dreh: -0.05, at: T.sturm + 9},
+  {kopf: 'Speisekarte.pdf', zeile: 'Datei wird geladen', knopf: 'Öffnen', hell: true, ort: [-0.42, -0.28, 0.84], dreh: -0.04, at: T.sturm + 18},
+  {kopf: 'Standort freigeben?', zeile: 'Für die Anfahrt', knopf: 'Erlauben', hell: false, ort: [0.36, -0.82, 1.02], dreh: 0.06, at: T.sturm + 27},
+  {kopf: 'Unsere App laden', zeile: 'Noch bequemer', knopf: 'Jetzt laden', hell: true, ort: [-0.1, 0.62, 1.26], dreh: -0.03, at: T.sturm + 36},
+];
+/** Karten, die nach dem Tipp aus dem Handy kommen. */
+const BUCHUNG: readonly Schild[] = [
+  {kopf: 'Tisch für zwei', zeile: 'Heute, 19:00', hell: true, ort: [-0.66, 0.62, 0.5], dreh: 0.04, breite: 1.1, at: T.tap + 26},
+  {kopf: 'Bestätigt', zeile: 'Café Morgenduft', hell: false, ort: [0.5, 0.12, 0.62], dreh: -0.04, breite: 1.1, at: T.tap + 36},
+];
 
 const Buehne: React.FC = () => {
   const frame = useCurrentFrame();
   const a = (frame / N.frames) * Math.PI * 2;
-  return <AbsoluteFill style={{backgroundColor: C.nacht, backgroundImage: `radial-gradient(ellipse 80% 42% at ${50 + Math.sin(a * 2) * 18}% ${34 + Math.cos(a * 3) * 6}%, ${withAlpha(C.creme, 0.13)} 0%, ${withAlpha(C.creme, 0.05)} 45%, ${withAlpha(C.creme, 0)} 100%)`}} />;
+  const x = 50 + Math.sin(a * 2) * 18;
+  // Das Licht der neuen Seite wärmt den Raum, sobald der Laptop angeht.
+  const an = ramp(frame, T.schnitt + 20, T.schnitt + 64, 0, 1, EASE.inOut) * (1 - ramp(frame, T.endOut - 6, T.endOut + 30, 0, 1, EASE.inOut));
+  const licht = (farbe: string, k: number, form: string) => `radial-gradient(ellipse ${form}, ${withAlpha(farbe, k)} 0%, ${withAlpha(farbe, k * 0.62)} 28%, ${withAlpha(farbe, k * 0.22)} 58%, ${withAlpha(farbe, 0)} 100%)`;
+  return (
+    <AbsoluteFill style={{backgroundColor: C.nacht}}>
+      <AbsoluteFill style={{backgroundImage: licht(C.creme, 0.15, `85% 46% at ${x}% ${42 + Math.cos(a * 3) * 5}%`)}} />
+      <AbsoluteFill style={{opacity: an, backgroundImage: licht(C.warm, 0.42, `95% 44% at ${52 + Math.sin(a * 5) * 10}% 56%`)}} />
+    </AbsoluteFill>
+  );
 };
+const Szene: React.FC = () => (
+  <Geraete
+    teil="hell"
+    cfg={N.hell}
+    zeichne={webSchirm}
+    bilder={BILDER}
+    laptop="screens/klar/desktop.jpg"
+    amHandy={([alt]) => (
+      <>
+        <Wegflug at={T.weg}>
+          <group scale={1.376}>
+            <Karte3D tex={alt} hoehe={852 / 393} />
+          </group>
+        </Wegflug>
+        <Schilder liste={STURM} bis={T.spotsOut - 10} flucht={2.2} />
+        <Schilder liste={BUCHUNG} bis={T.worteOut} />
+      </>
+    )}
+  />
+);
 
 export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hookVariant}) => {
   const frame = useCurrentFrame();
@@ -48,28 +86,20 @@ export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hook
     return null;
   }
   const [eins, zwei] = HOOKS[hookVariant];
+  const hook = (zeit: number) => <Schub zeilen={eins} starts={T.hookA} zeit={zeit} out={T.hookAOut} size={112} y={440} farbe={C.creme} glanz={T.glanz} akzent={C.glanz} weight={650} />;
   const spot = T.spots.reduce((n, s, i) => (frame >= s ? i : n), -1);
   return (
     <AbsoluteFill style={{backgroundColor: C.nacht}}>
       <Buehne />
-      {/* Hinter dem Gerät: das zweite Hook-Wort und die drei Mängel, riesig, vom Handy angeschnitten */}
-      <Satz zeilen={[{text: zwei, starts: T.hookB}]} zeit={frame} out={T.hookBOut} size={196} y={560} {...hell} />
-      {spot >= 0 && frame < T.spotsOut ? <Satz key={spot} zeilen={[{text: WORTE[spot], starts: WORTE[spot].split(' ').map((_, k) => T.spots[spot] + k * 3)}]} zeit={frame} out={9999} size={N.gross[spot]} y={[470, 380, 420][spot]} {...hell} /> : null}
-      {frame >= T.weg && frame < T.wegOut ? <Satz zeilen={[{text: 'Weg.', starts: [T.weg]}]} zeit={frame} out={9999} size={330} y={860} {...hell} /> : null}
-
-      <Geraete teil="hell" cfg={N.hell} zeichne={webSchirm} bilder={BILDER} laptop="screens/klar/desktop.jpg" />
-
-      <Satz zeilen={zeilen(eins, T.hookA)} zeit={frame} out={T.hookAOut} size={124} y={620} {...hell} />
-      {/* Loop: Der Hook baut sich am Ende wieder auf, damit Bild 0 schon Schrift zeigt. */}
-      {frame >= N.frames - 28 ? <Satz zeilen={zeilen(eins, T.hookA)} zeit={frame - N.frames} out={T.hookAOut} size={124} y={620} {...hell} /> : null}
-      {frame < T.weg ? <Satz zeilen={[{text: 'Und dein Gast?', starts: T.gast}]} zeit={frame} out={9999} size={124} y={470} {...hell} /> : null}
-      <Satz zeilen={[{text: 'Oder so.', starts: T.so}]} zeit={frame} out={T.soOut} size={150} y={440} {...hell} />
-      <Satz zeilen={[{text: 'Ein Blick.', starts: T.a}]} zeit={frame} out={T.aOut} size={150} y={440} {...hell} />
-      <Satz zeilen={[{text: 'Ein Tipp.', starts: T.b}]} zeit={frame} out={T.bOut} size={150} y={440} {...hell} />
-      <Satz zeilen={[{text: 'Ein Tisch.', starts: T.c}]} zeit={frame} out={T.cOut} size={150} y={440} {...hell} />
-      <Satz zeilen={[{text: 'Derselbe Gast.', starts: T.end1}]} zeit={frame} out={T.endOut} size={112} y={420} {...hell} />
-      <Satz zeilen={[{text: 'Geblieben.', starts: T.end2}]} zeit={frame} out={T.endOut} size={112} y={548} dunkel farbe={C.leise} akzent={C.creme} weight={650} />
-      <Satz zeilen={[{text: 'FOAV', starts: [T.marke]}]} zeit={frame} out={T.endOut} size={52} y={1640} {...hell} />
+      <Szene />
+      {hook(frame)}
+      {frame >= N.frames + T.hookA[0] ? hook(frame - N.frames) : null}
+      <Schub zeilen={zwei} starts={T.hookB} zeit={frame} out={T.hookBOut} size={128} y={440} farbe={C.creme} farben={[C.leise, C.creme]} weight={650} />
+      {spot >= 0 && frame < T.spotsOut + 8 ? <Rolle fest="Zu" worte={['klein.', 'voll.', 'kompliziert.']} ats={T.spots} zeit={frame} out={T.spotsOut - 6} size={N.gross[2]} y={410} farbe={C.leise} farbeWort={C.creme} weight={650} /> : null}
+      <Schub zeilen={['Oder so.']} starts={T.so} zeit={frame} out={T.soOut - 6} size={150} y={440} farbe={C.creme} weight={650} />
+      <Rolle fest="Ein" worte={['Blick.', 'Tipp.', 'Tisch.']} ats={T.worte} zeit={frame} out={T.worteOut} size={150} y={430} farbe={C.leise} farbeWort={C.creme} weight={650} />
+      <Schub zeilen={['Derselbe Gast.', 'Geblieben.']} starts={T.end} zeit={frame} out={T.endOut} size={120} y={470} farbe={C.creme} glanz={T.endGlanz} akzent={C.glanz} weight={650} />
+      <Schub zeilen={['FOAV']} starts={[T.marke]} zeit={frame} out={T.endOut} size={52} y={1640} farbe={C.creme} weight={650} />
       <SafeGuides />
     </AbsoluteFill>
   );
@@ -77,10 +107,10 @@ export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hook
 
 export const WebsiteCover: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: C.nacht}}>
-    <Freeze frame={700}>
+    <Freeze frame={40}>
       <Buehne />
-      <Geraete teil="hell" cfg={N.hell} zeichne={webSchirm} bilder={BILDER} laptop="screens/klar/desktop.jpg" />
+      <Szene />
     </Freeze>
-    <Titel lines={['Öffne mal', 'deine Website.']} color={C.creme} />
+    <Titel lines={['Dein Gast war auf', 'deiner Website.']} color={C.creme} />
   </AbsoluteFill>
 );

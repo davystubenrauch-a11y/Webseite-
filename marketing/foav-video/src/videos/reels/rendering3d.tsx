@@ -1,0 +1,185 @@
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import React, {useMemo} from 'react';
+import {useCurrentFrame} from 'remotion';
+import * as THREE from 'three';
+import {CANVAS, EASE, REEL} from '../../tokens/foav-motion-tokens';
+import {ramp} from '../raum/rampe';
+import {Licht, useBilder} from './geraete';
+import {IPHONE, IPhone} from './iphone';
+import {Karte3D, LAPTOP3D, MacBook} from './macbook';
+import {SCHIRM} from './schirme';
+import {LAMELLEN_ENDE, wohnungSchirm} from './schirme2';
+import {bahn, bahn3} from './szene3d';
+
+/** 3D-Bühne des Rendering-Reels: alles an einem Ort, ein Gegenstand wird zum nächsten. Einheit: 1 = 10 cm. */
+const N = REEL.render;
+const T = N.t;
+const HANDY = REEL.geraete.handy;
+const SW = (IPHONE.w - 2 * IPHONE.rand) * HANDY;
+const SH = (IPHONE.h - 2 * IPHONE.rand) * HANDY;
+const VORN = (IPHONE.t / 2 + 0.0015) * HANDY;
+const FORMAT = SCHIRM.w / SCHIRM.h;
+
+/** Ausschnitt eines Bildes wie `object-fit: cover`: [links, unten, Breite, Höhe] in Texturkoordinaten. */
+const ausschnitt = (tex: THREE.Texture, format: number, hoehe = 0.5): readonly [number, number, number, number] => {
+  const img = tex.image as {width: number; height: number};
+  const a = img.width / img.height;
+  return a > format ? [(1 - format / a) / 2, 0, format / a, 1] : [0, (1 - a / format) * (1 - hoehe), 1, a / format];
+};
+const streifen = (b: number, h: number, [u, v, w, t]: readonly [number, number, number, number], i: number, n: number) => {
+  const g = new THREE.PlaneGeometry(b, h);
+  g.setAttribute('uv', new THREE.Float32BufferAttribute([u + (w * i) / n, v + t, u + (w * (i + 1)) / n, v + t, u + (w * i) / n, v, u + (w * (i + 1)) / n, v], 2));
+  return g;
+};
+
+/** Das Foto zerfällt in senkrechte Lamellen, die sich nacheinander drehen: vorn eingerichtet, hinten leer. */
+const Lamellen: React.FC<{readonly voll: THREE.Texture; readonly leer: THREE.Texture; readonly kamera: number}> = ({voll, leer, kamera}) => {
+  const frame = useCurrentFrame();
+  const n = N.lamellen;
+  const b = SW / n;
+  const geo = useMemo(() => Array.from({length: n}, (_, i) => ({vorn: streifen(b, SH, ausschnitt(voll, FORMAT), i, n), hinten: streifen(b, SH, ausschnitt(leer, FORMAT), i, n)})), [voll, leer, b, n]);
+  if (frame < T.lamellen || frame >= LAMELLEN_ENDE) {
+    return null;
+  }
+  const z = VORN + b * 0.62;
+  const k = (kamera - z) / (kamera - VORN);
+  return (
+    <group position={[0, 1, z]} scale={[k, k, 1]}>
+      {geo.map((g, i) => {
+        const start = T.lamellen + i * T.lamelleStufe;
+        const p = ramp(frame, start, start + T.lamelleDauer, 0, 1, EASE.inOut);
+        const licht = 0.35 + 0.65 * Math.abs(Math.cos(p * Math.PI));
+        const farbe = new THREE.Color(licht, licht, licht);
+        return (
+          <group key={i} position={[(i - (n - 1) / 2) * b, 0, 0]} rotation={[0, p * Math.PI, 0]}>
+            <mesh geometry={g.vorn} position={[0, 0, 0.003]}>
+              <meshBasicMaterial map={voll} color={farbe} toneMapped={false} />
+            </mesh>
+            <mesh geometry={g.hinten} position={[0, 0, -0.003]} rotation={[0, Math.PI, 0]}>
+              <meshBasicMaterial map={leer} color={farbe} toneMapped={false} />
+            </mesh>
+            {(p > 0 && p < 1 ? [-1, 1] : []).map((s) => (
+              <mesh key={s} position={[(s * b) / 2, 0, 0]} rotation={[0, (s * Math.PI) / 2, 0]}>
+                <planeGeometry args={[0.006, SH]} />
+                <meshBasicMaterial color="#D9D2C6" />
+              </mesh>
+            ))}
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
+/** Bilder platzen aus dem Handy, laufen als Ring um die Zeile und ziehen sich am Ende zum Laptop zusammen. */
+const Ring: React.FC<{readonly bilder: readonly THREE.Texture[]}> = ({bilder}) => {
+  const frame = useCurrentFrame();
+  const R = N.ring;
+  if (frame < T.ring || frame > T.ringOut + 44) {
+    return null;
+  }
+  return (
+    <>
+      {bilder.map((tex, i) => {
+        const img = tex.image as {width: number; height: number};
+        const p = ramp(frame, T.ring + i * 2.2, T.ring + 44 + i * 2.2, 0, 1, EASE.out);
+        const weg = ramp(frame, T.ringOut + i * 1.6, T.ringOut + 28 + i * 1.6, 0, 1, EASE.in);
+        const a = (i / bilder.length) * Math.PI * 2 + (frame - T.ring) * R.tempo - (1 - p) * R.schwung + weg * 1.6;
+        const r = p * (1 - weg);
+        const quer = img.width > img.height;
+        return (
+          <group key={i} position={[R.mitte[0] + Math.cos(a) * R.rx * r, 1 + (R.mitte[1] - 1) * p - weg * 0.5 + Math.sin(a) * R.ry * r, 0.1 + 0.22 * Math.sin(a * 2 + i) * r + i * 0.004]} rotation={[-Math.sin(a) * 0.22 * r, Math.cos(a) * 0.42 * r, Math.sin(frame / 40 + i) * 0.03 + (1 - p) * 0.5]} scale={Math.max(0.0001, R.mass * (quer ? 1.12 : 0.88) * (0.2 + 0.8 * p) * (1 - weg))}>
+            <Karte3D tex={tex} hoehe={img.height / img.width} />
+          </group>
+        );
+      })}
+    </>
+  );
+};
+
+/** Lage des Fotos im Inserat auf dem Laptop-Bildschirm (Maße aus `seiten.tsx`: Seite 1512 × 982, Foto 72/150, 800 × 760). */
+const fotoImInserat = (dreh: number) => {
+  const sw = LAPTOP3D.w - 0.1;
+  const sh = sw / (3024 / 1964);
+  const m = new THREE.Matrix4().makeRotationY(dreh);
+  m.multiply(new THREE.Matrix4().makeTranslation(0, LAPTOP3D.h + 0.004, -LAPTOP3D.t / 2 + 0.012));
+  m.multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2 - REEL.geraete.laptop.winkel));
+  m.multiply(new THREE.Matrix4().makeTranslation(((72 + 400) / 1512 - 0.5) * sw, LAPTOP3D.t / 2 + 0.012 + (0.5 - (150 + 380) / 982) * sh, 0.006));
+  const ort = new THREE.Vector3();
+  const lage = new THREE.Quaternion();
+  m.decompose(ort, lage, new THREE.Vector3());
+  return {ort, lage, b: (800 / 1512) * sw, h: (760 / 982) * sh};
+};
+
+/** Das Foto löst sich aus dem Inserat, fliegt auf die Kamera zu und füllt das Bild: Anfang des Loops. */
+const Heimflug: React.FC<{readonly tex: THREE.Texture; readonly dreh: number}> = ({tex, dreh}) => {
+  const frame = useCurrentFrame();
+  const map = useMemo(() => tex.clone(), [tex]);
+  if (frame < T.heim) {
+    return null;
+  }
+  const p = ramp(frame, T.heim, T.heimBis, 0, 1, EASE.inOut);
+  const s = fotoImInserat(dreh);
+  const b = s.b + (SW - s.b) * p;
+  const h = s.h + (SH - s.h) * p;
+  const [u, v, w, t] = ausschnitt(map, b / h, 0.64 + (0.5 - 0.64) * p);
+  map.offset.set(u, v);
+  map.repeat.set(w, t);
+  const bogen = Math.sin(p * Math.PI);
+  const ort = s.ort.clone().lerp(new THREE.Vector3(0, 1, VORN + 0.004), p).add(new THREE.Vector3(0, bogen * 0.35, bogen * 1.6));
+  return (
+    <mesh position={ort} quaternion={s.lage.clone().slerp(new THREE.Quaternion(), p)} scale={[b, h, 1]}>
+      <planeGeometry args={[1, 1]} />
+      <meshBasicMaterial map={map} toneMapped={false} />
+    </mesh>
+  );
+};
+
+const Inhalt: React.FC<{readonly karten: readonly string[]}> = ({karten}) => {
+  const frame = useCurrentFrame();
+  const {camera} = useThree();
+  const tex = useBilder(['screens/klar/inserat.jpg', 'photos/wohnung-vorher.png', 'photos/wohnung-nachher.png', ...karten]);
+  const pos = bahn3(frame, N.kamera.pos);
+  const ziel = bahn3(frame, N.kamera.ziel);
+  const d = ramp(frame, T.back, T.back + 60, 0, 1, EASE.inOut) * (1 - ramp(frame, T.heim, T.heim + 60, 0, 1, EASE.inOut));
+  camera.position.set(pos[0] + Math.sin(frame / 60) * 0.14 * d, pos[1] + Math.sin(frame / 47) * 0.05 * d, pos[2]);
+  camera.lookAt(ziel[0], ziel[1], ziel[2]);
+  const fn = useMemo(() => (tex ? (ctx: CanvasRenderingContext2D, f: number) => wohnungSchirm(ctx, f, [tex[1].image as CanvasImageSource, tex[2].image as CanvasImageSource]) : null), [tex]);
+  const ringe = useMemo(() => (tex ? tex.slice(3) : []), [tex]);
+  if (!tex || !fn) {
+    return <Licht />;
+  }
+  const hm = frame >= T.heimBis ? 1 : bahn(frame, N.handy.mass);
+  const hr = frame >= T.heimBis ? ([0, 0, 0] as const) : bahn3(frame, N.handy.rot);
+  const lm = bahn(frame, N.laptop.mass);
+  const lr = bahn3(frame, N.laptop.rot);
+  return (
+    <>
+      <Licht />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[80, 80]} />
+        <shadowMaterial opacity={REEL.geraete.schatten} />
+      </mesh>
+      {hm > 0.03 ? (
+        <group position={[0, 1 + Math.sin(frame / 41) * 0.015 * d, 0]} rotation={[hr[0], hr[1] + Math.sin(frame / 45) * 0.03 * d, hr[2]]} scale={hm * HANDY}>
+          <IPhone zeichne={fn} />
+        </group>
+      ) : null}
+      <Lamellen voll={tex[2]} leer={tex[1]} kamera={pos[2]} />
+      <Ring bilder={ringe} />
+      {lm > 0.001 ? (
+        <group rotation={[lr[0], lr[1], lr[2]]} scale={lm}>
+          <MacBook tex={tex[0]} auf={bahn(frame, N.laptop.auf)} hell={bahn(frame, N.laptop.hell)} />
+        </group>
+      ) : null}
+      <Heimflug tex={tex[2]} dreh={lr[1]} />
+    </>
+  );
+};
+
+export const RenderingBuehne: React.FC<{readonly karten: readonly string[]}> = ({karten}) => (
+  <ThreeCanvas width={CANVAS.width} height={CANVAS.height} style={{position: 'absolute', inset: 0}} shadows={{type: THREE.PCFSoftShadowMap}} gl={{antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1}} camera={{fov: 26, near: 0.05, far: 120, position: [0, 1, 2.42]}}>
+    <Inhalt karten={karten} />
+  </ThreeCanvas>
+);

@@ -18,7 +18,7 @@ const G = REEL.geraete;
 export type Zeichner = (ctx: CanvasRenderingContext2D, frame: number, bilder: readonly CanvasImageSource[]) => void;
 
 /** Lädt mehrere Bilder als Texturen; der Render wartet, bis alle da sind. */
-const useBilder = (srcs: readonly string[]) => {
+export const useBilder = (srcs: readonly string[]) => {
   const [tex, setTex] = useState<readonly THREE.Texture[] | null>(null);
   const [handle] = useState(() => delayRender(`Texturen ${srcs.join(', ')}`));
   const schluessel = srcs.join('|');
@@ -50,7 +50,7 @@ const useBilder = (srcs: readonly string[]) => {
   return tex;
 };
 
-const Licht: React.FC<{readonly dunkel?: boolean; readonly nacht?: boolean}> = ({dunkel, nacht}) => (
+export const Licht: React.FC<{readonly dunkel?: boolean; readonly nacht?: boolean}> = ({dunkel, nacht}) => (
   <>
     <Studio />
     <ambientLight intensity={dunkel ? 0.35 : 0.55} />
@@ -112,7 +112,7 @@ export type HellCfg = {
 };
 
 /** Weißer Raum: Laptop, Handy und (optional) ein Ring aus Fotoabzügen auf einem Boden, der nur Schatten zeigt. */
-const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonly bilder: readonly string[]; readonly laptop: string; readonly karten: readonly string[]}> = ({cfg, zeichne, bilder, laptop, karten}) => {
+const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonly bilder: readonly string[]; readonly laptop: string; readonly karten: readonly string[]; readonly amHandy?: (bilder: readonly THREE.Texture[]) => React.ReactNode}> = ({cfg, zeichne, bilder, laptop, karten, amHandy}) => {
   const frame = useCurrentFrame();
   const {camera} = useThree();
   const tex = useBilder([laptop, ...bilder, ...karten]);
@@ -147,6 +147,7 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
       {hm > 0.001 && fn ? (
         <group position={[hp[0], hp[1] + Math.sin(t / 41) * 0.015 * d, hp[2]]} rotation={[hr[0] + Math.sin(t / 37) * 0.015 * d, hr[1] + Math.sin(t / 45) * 0.035 * d, hr[2]]} scale={hm * G.handy}>
           <IPhone zeichne={fn} />
+          {amHandy && handyBilder ? amHandy(handyBilder) : null}
         </group>
       ) : null}
       {cfg.reihe && tex && frame >= cfg.reihe.von && frame < cfg.reihe.bis + 30
@@ -183,7 +184,7 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
   );
 };
 
-type Props = ({readonly teil: 'dunkel'; readonly cfg: DunkelCfg} | {readonly teil: 'hell'; readonly cfg: HellCfg; readonly laptop: string; readonly karten?: readonly string[]}) & {readonly zeichne: Zeichner; readonly bilder: readonly string[]; readonly style?: React.CSSProperties};
+type Props = ({readonly teil: 'dunkel'; readonly cfg: DunkelCfg} | {readonly teil: 'hell'; readonly cfg: HellCfg; readonly laptop: string; readonly karten?: readonly string[]; /** Zusätzliche 3D-Teile im Koordinatensystem des Handys. */ readonly amHandy?: (bilder: readonly THREE.Texture[]) => React.ReactNode}) & {readonly zeichne: Zeichner; readonly bilder: readonly string[]; readonly style?: React.CSSProperties};
 
 export const Geraete: React.FC<Props> = (p) => (
   <ThreeCanvas
@@ -194,6 +195,6 @@ export const Geraete: React.FC<Props> = (p) => (
     gl={{antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1}}
     camera={{fov: 26, near: 0.05, far: 120, position: [0, 4, 12]}}
   >
-    {p.teil === 'dunkel' ? <Dunkel cfg={p.cfg} zeichne={p.zeichne} bilder={p.bilder} /> : <Hell cfg={p.cfg} zeichne={p.zeichne} bilder={p.bilder} laptop={p.laptop} karten={p.karten ?? []} />}
+    {p.teil === 'dunkel' ? <Dunkel cfg={p.cfg} zeichne={p.zeichne} bilder={p.bilder} /> : <Hell cfg={p.cfg} zeichne={p.zeichne} bilder={p.bilder} laptop={p.laptop} karten={p.karten ?? []} amHandy={p.amHandy} />}
   </ThreeCanvas>
 );

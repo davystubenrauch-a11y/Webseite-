@@ -28,21 +28,43 @@ const rahmen = (c: Ctx, frame: number, at: number, bis: number, x: number, y: nu
 const WT = REEL.web.t;
 /** Website-Reel: erst die alte Seite mit drei Rahmen, nach dem Schnitt die neue Seite mit Tipp und Bestätigung. */
 export const webSchirm: Zeichner = (c, frame, [alt, neu]) => {
-  if (frame < WT.schnitt) {
+  if (frame < WT.schnitt || frame >= WT.wechsel) {
+    const wegwischen = frame >= WT.wisch && frame < WT.spots[0];
+    if (wegwischen) {
+      // Der Gast wischt die Seite weg: Sie wird zur Karte, dahinter liegt der Startbildschirm. Ab `weg` fliegt sie als 3D-Karte.
+      const p = ramp(frame, WT.wisch, WT.weg, 0, 1, EASE.inOut);
+      const g = c.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#5B4636');
+      g.addColorStop(0.5, '#1E1A1B');
+      g.addColorStop(1, '#3A2C24');
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      text(c, 'Dienstag, 22. Dezember', W / 2, 150, 20, 500, 'rgba(244,241,234,0.8)', 'center');
+      text(c, '14:32', W / 2, 250, 98, 600, '#F4F1EA', 'center');
+      griff(c, '#F4F1EA');
+      if (frame < WT.weg) {
+        const k = 1 - 0.14 * p;
+        c.save();
+        c.translate(W / 2, H / 2);
+        c.scale(k, k);
+        c.beginPath();
+        c.roundRect(-W / 2, -H / 2, W, H, 44 * p);
+        c.clip();
+        c.drawImage(alt, -W / 2, -H / 2, W, H);
+        c.restore();
+        c.globalAlpha = ramp(frame, WT.wisch - 8, WT.wisch, 0, 1, EASE.out) * (1 - p * 0.6);
+        c.fillStyle = 'rgba(120,120,126,0.55)';
+        c.beginPath();
+        c.arc(W / 2, H - 40 - 330 * p, 27, 0, Math.PI * 2);
+        c.fill();
+        c.globalAlpha = 1;
+      }
+      return;
+    }
     c.drawImage(alt, 0, 0, W, H);
     const [a, b, d] = WT.spots;
-    rahmen(c, frame, a, b, 8, 56, W - 16, 38);
-    rahmen(c, frame, b, d, 8, 98, W - 16, 216);
-    c.strokeStyle = COLOR.studioWhite;
-    if (frame >= d && frame < WT.spotsOut) {
-      const p = ramp(frame, d, d + 12, 0, 1, EASE.out);
-      c.globalAlpha = p;
-      c.lineWidth = 3.5;
-      c.beginPath();
-      c.roundRect(12 - (1 - p) * 16, 520 - (1 - p) * 16, W - 24 + (1 - p) * 32, 176 + (1 - p) * 32, 12);
-      c.stroke();
-      c.globalAlpha = 1;
-    }
+    rahmen(c, frame, a + 4, b, 8, 56, W - 16, 38);
+    rahmen(c, frame, b + 4, d, 8, 98, W - 16, 216);
     status(c, COLOR.obsidian);
     return;
   }
@@ -85,38 +107,31 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu]) => {
 };
 
 const RT = REEL.render.t;
-const linie = (c: Ctx, x: number, nachRechts: boolean) => {
-  const a = nachRechts ? x - 70 : x - 26;
+const linie = (c: Ctx, x: number) => {
+  const a = x - 70;
   const g = c.createLinearGradient(a, 0, a + 96, 0);
-  const stops: readonly (readonly [number, number])[] = nachRechts ? [[0, 0], [0.72, 0.55], [0.8, 1], [1, 0]] : [[0, 0], [0.2, 1], [0.28, 0.55], [1, 0]];
-  stops.forEach(([o, k]) => g.addColorStop(o, `rgba(255,255,255,${k})`));
+  ([[0, 0], [0.72, 0.55], [0.8, 1], [1, 0]] as const).forEach(([o, k]) => g.addColorStop(o, `rgba(255,255,255,${k})`));
   c.fillStyle = g;
   c.fillRect(a, 0, 96, H);
 };
-/**
- * Rendering-Reel: Das Foto füllt den Bildschirm. Erst eingerichtet, eine Lichtlinie zieht nach links und zeigt den leeren Raum,
- * später zieht sie nach rechts und richtet ihn wieder ein. Ohne Statusleiste, damit das Bild in Frame 0 das ganze Video füllt.
- */
+/** Ende der Lamellen-Drehung: Ab hier zeigt der Bildschirm den leeren Raum. */
+export const LAMELLEN_ENDE = RT.lamellen + (REEL.render.lamellen - 1) * RT.lamelleStufe + RT.lamelleDauer + 2;
+/** Rendering-Reel: eingerichtet → (Lamellen davor) → leer → Lichtlinie richtet wieder ein. Ohne Statusleiste, weil das Bild am Anfang das Video füllt. */
 export const wohnungSchirm: Zeichner = (c, frame, [leer, voll]) => {
-  if (frame < RT.wipe2) {
+  if (frame < RT.lamellen || frame >= RT.heim) {
     bild(c, voll, 0, 0, W, H, 0);
-    const p = ramp(frame, RT.wipe1, RT.wipe1 + RT.wipeLen, 0, 1, EASE.inOut);
-    if (p > 0) {
-      const x = W + 30 - (W + 60) * p;
-      c.save();
-      c.beginPath();
-      c.rect(x, 0, W - x + 40, H);
-      c.clip();
-      bild(c, leer, 0, 0, W, H, 0);
-      c.restore();
-      if (p < 1) {
-        linie(c, x, false);
-      }
-    }
+    return;
+  }
+  if (frame < LAMELLEN_ENDE) {
+    c.fillStyle = REEL.stil.luecke;
+    c.fillRect(0, 0, W, H);
     return;
   }
   bild(c, leer, 0, 0, W, H, 0);
   const p = ramp(frame, RT.wipe2, RT.wipe2 + RT.wipeLen, 0, 1, EASE.inOut);
+  if (p <= 0) {
+    return;
+  }
   const x = -30 + (W + 60) * p;
   c.save();
   c.beginPath();
@@ -125,6 +140,6 @@ export const wohnungSchirm: Zeichner = (c, frame, [leer, voll]) => {
   bild(c, voll, 0, 0, W, H, 0);
   c.restore();
   if (p < 1) {
-    linie(c, x, true);
+    linie(c, x);
   }
 };

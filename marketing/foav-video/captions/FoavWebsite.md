@@ -1,6 +1,6 @@
 # FoavWebsite
 
-Gilt für `FoavWebsite`, `FoavWebsite-These`, `FoavWebsite-Frage`. Mein Tipp: `FoavWebsite` („Dein Gast war da. Jetzt ist er weg.“)
+Gilt für `FoavWebsite`, `FoavWebsite-These`, `FoavWebsite-Frage`. Mein Tipp: `FoavWebsite` („Dein Gast war auf deiner Website. Gebucht hat er woanders.“)
 
 ## Caption
 
