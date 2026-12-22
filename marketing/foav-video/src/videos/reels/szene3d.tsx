@@ -159,7 +159,7 @@ const STERN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
   return [Math.cos(a) * r, Math.sin(a) * r] as const;
 });
 
-const Stern3D: React.FC = () => {
+export const Stern3D: React.FC = () => {
   const g = useMemo(() => {
     const s = new THREE.Shape();
     STERN.forEach(([x, y], k) => (k ? s.lineTo(x, y) : s.moveTo(x, y)));

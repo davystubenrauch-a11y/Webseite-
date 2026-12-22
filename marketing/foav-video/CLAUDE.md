@@ -89,9 +89,18 @@ Regel daraus: Der Takt des Referenzvideos bleibt (ein Wort pro Bild, immer schne
 
 Stimme für alle Videos: die geklonte Hausstimme „FOAV Sprecher“ (Higgsfield, siehe Lernbuch im Hauptprojekt). Vor jeder Erzeugung Modell, Dauer und Kosten nennen und auf OK warten. Im Sprechtext „Forf“ schreiben, wenn FOAV gesprochen wird.
 
+## Großer Motion-Film `FoavGross` (Gründer 22.12. abends: „deutlich länger und deutlich mehr Motion … orientiere dich an den ganzen Vorlagen“)
+
+`src/videos/GrosserFilm.tsx`, Zeiten in `GROSS`, 32 s, alle vier Angebote in einem Film. Das ist jetzt der Maßstab für die Dichte: **alle 0,5 bis 1,5 s ein neues Bild, und jede Szene wächst aus der vorigen.** Ruhige Standszenen mit einem Satz sind zu wenig.
+
+Bausteine zum Wiederverwenden: Foto schrumpft zur Karte und geht in einer Wand unter (`Hook`, `Wand`), Hilfslinien werden zur Farbfläche (`Rahmen`), Laufschrift reißt auf (`Laufschrift`), Buchung wächst zur Fläche (`Website`), Flug durch den Buchstaben, sechs Streifen drehen sich um (`Raeume`), Kartenstapel mit Wortrad (`Haus`, `Rad`), Sucher und Karussell (`Filmteil`, `Ring`), rollende Platte mit Funkringen und Sternen (`Gast`), Sog zur Mitte (`Ende`). Letztes Bild = erstes Bild.
+
+- Ablauf: `scripts/ueberblick.mjs FoavGross --jedes=10` zum Durchsehen (30 s), `scripts/studio.mjs FoavGross` mit Bewegungsunschärfe, dann `scripts/ton.py FoavGross ""`.
+- Material außerhalb des Repositorys: `public/studio/klip/<name>/` (Clips aus `public/plates/*-60.mp4` als 30 Bilder je Sekunde), `public/studio/web60/` (`python3 scripts/zwischenbild.py 484-546 568-660 706-792 846-944`).
+
 ## Kurzvideos (Gründer 22.12. abends: „ganz viele Videos mithilfe der unglaublichen Vorlagen“)
 
-`src/videos/KurzReels.tsx`, Werte in `KURZ`, Ton in `scripts/ton.py`, rendern mit `npm run final -- <Id>` und danach `python3 scripts/ton.py <Id> ""`. Je Video genau ein Effekt aus den Raylight-Vorlagen, selbst gebaut; keinen davon in dieser Reihe wiederholen. Warten auf die Meinung der Gründer, dann erst Hook-Varianten, Titelbild, Stimme.
+`src/videos/KurzReels.tsx`, Werte in `KURZ`, Ton in `scripts/ton.py`, rendern mit `npm run final -- <Id>` und danach `python3 scripts/ton.py <Id> ""`. Je Video genau ein Effekt aus den Raylight-Vorlagen, selbst gebaut; keinen davon in dieser Reihe wiederholen. Gründer 22.12.: zu kurz und zu wenig Bewegung. Ersetzt durch `FoavGross`; Platte und Ruhetag wurden nicht mehr fertig gerechnet.
 
 | Id | Angebot | Effekt |
 |---|---|---|

@@ -20,8 +20,8 @@ const Bild: React.FC<{readonly src: string; readonly von: number; readonly bis: 
   return <Img src={staticFile(src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: ort, transform: `scale(${ramp(f, von, bis, a, b, EASE.drift)})`}} />;
 };
 /** Dunkelt oben ab, damit Schrift auf Fotos lesbar bleibt. */
-const Oben: React.FC<{readonly kraft?: number}> = ({kraft = 0.62}) => <AbsoluteFill style={{background: `linear-gradient(to bottom, ${withAlpha(COLOR.obsidian, kraft)} 0%, ${withAlpha(COLOR.obsidian, kraft * 0.8)} 28%, ${withAlpha(COLOR.obsidian, 0)} 58%)`}} />;
-const Versatz: React.FC<{readonly children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{transform: `translateX(${X - CANVAS.width / 2}px)`}}>{children}</AbsoluteFill>;
+export const Oben: React.FC<{readonly kraft?: number}> = ({kraft = 0.62}) => <AbsoluteFill style={{background: `linear-gradient(to bottom, ${withAlpha(COLOR.obsidian, kraft)} 0%, ${withAlpha(COLOR.obsidian, kraft * 0.8)} 28%, ${withAlpha(COLOR.obsidian, 0)} 58%)`}} />;
+export const Versatz: React.FC<{readonly children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{transform: `translateX(${X - CANVAS.width / 2}px)`}}>{children}</AbsoluteFill>;
 const Marke: React.FC<{readonly at: number; readonly farbe: string; readonly out: number}> = ({at, farbe, out}) => {
   const zeit = useCurrentFrame();
   return <Kante zeilen={['FOAV']} starts={[at]} zeit={zeit} out={out} size={KURZ.marke.size} y={KURZ.marke.y} farbe={farbe} weight={650} />;
@@ -29,7 +29,7 @@ const Marke: React.FC<{readonly at: number; readonly farbe: string; readonly out
 
 /* ───────────── 1. Der Raum in den Buchstaben (Rendering) ───────────── */
 const F = KURZ.fenster;
-const Wortfenster: React.FC<{readonly wort: keyof typeof WORTPFAD; readonly src: string; /** Mitte des Buchstabenbalkens, in den hineingefahren wird, in em ab Wortanfang (an Geist 800 gemessen). */ readonly ziel: number; readonly zoom: number; readonly drift: number; readonly hoehe?: number}> = ({wort, src, ziel, zoom, drift, hoehe = 0.36}) => {
+export const Wortfenster: React.FC<{readonly wort: keyof typeof WORTPFAD; readonly src: string; /** Mitte des Buchstabenbalkens, in den hineingefahren wird, in em ab Wortanfang (an Geist 800 gemessen). */ readonly ziel: number; readonly zoom: number; readonly drift: number; readonly hoehe?: number}> = ({wort, src, ziel, zoom, drift, hoehe = 0.36}) => {
   const {breit, d} = WORTPFAD[wort];
   const size = Math.min(F.size, (1000 * 850) / breit);
   const links = X - (breit * size) / 2000;

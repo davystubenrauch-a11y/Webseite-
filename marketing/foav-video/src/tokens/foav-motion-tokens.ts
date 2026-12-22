@@ -1073,3 +1073,19 @@ export const KURZ = {
   platte: {frames: 640, laeufe: [78, 186, 294], dauer: 58, ankunft: 346, radius: 2.0, weit: 4.6, abstand: 10.4, y: 0.45, abgang: 550},
   wand: {frames: 526, frage: 8, eben: 150, fahrt: [204, 268], dreh: [236, 290], voll: [262, 330], tempo: 0.48, ende: 440, karte: {w: 300, h: 650, abstand: 34}},
 } as const;
+
+/**
+ * Großer Motion-Film (Gründer 22.12.: „ein richtig perfektes Motion-Video wie in den Referenzen“, „es muss viel mehr passieren“).
+ * 32 s, alle Zeiten in Frames, Raster 20 = Achtel bei 90 BPM.
+ */
+export const GROSS = {
+  frames: 1920,
+  hook: {fotos: [0, 40, 80], klein: [116, 150]},
+  wand: {von: 116, bild: 176, weg: [150, 260], satz: [168, 214], rein: [300, 330]},
+  linien: {von: 330, zu: [330, 360], auf: [416, 440]},
+  website: {von: 416, reihen: 440, tor: [484, 510], makro: 490, laptop: 550, handy: 640, buchung: 724, karte: [790, 818]},
+  raum: {hoch: [822, 844], wort: 818, flug: [864, 902], klip: [900, 992], streifen: 988, dreh: 1030, weg: [1098, 1122], bau: 1096, karten: [1108, 1146, 1176, 1206], voll: [1236, 1262]},
+  film: {von: 1254, foto: [1258, 1284], knips: 1306, auf: [1314, 1338], baender: 1396, ring: 1440, ende: 1530},
+  gast: {rollt: [1516, 1560], kommt: [1590, 1634], tipp: 1676, karte: 1684, sterne: 1698, weg: [1744, 1766]},
+  ende: {sog: [1744, 1800], satz: 1794, marke: 1850, flug: [1888, 1920]},
+} as const;

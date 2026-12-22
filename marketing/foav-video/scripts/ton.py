@@ -286,6 +286,54 @@ def nfc():
     return m.fertig()
 
 # ───── Kurzvideos (22.12.): je Video ein eigener Klang, passend zum Effekt.
+def gross():
+    """Großer Motion-Film: 32 s, jede Szene mit eigenem Akzent, Groove trägt durch."""
+    m = Mischung(1920); H, D = HELL, DUNKEL
+    # Hook: drei Fotos, drei Schläge
+    for i, f in enumerate((0, 40, 80)): m.fx(schlag(.9), f, .6, raum=.4); m.wisch(f + 6, 30, .3 if f else .15, 1, pan=(-.4, .4, 0)[i]); m.fx(glocke((72, 76, 79)[i], 1.6), f + 4, .14, raum=.7)
+    m.mus(flaeche(H[0][1:], 2, 1500, .05, .4), 0, .3); m.beat(0, 116, [H[0]], g=.75)
+    m.wisch(132, 44, .45, .7); m.text(128, .12, 8); m.wisch(174, 30, .35, 1.2)
+    for k in range(12): m.fx(tipp(), 150 + k * 5, .2, pan=-.5 + k / 11, raum=.1)                     # Seiten schießen ein
+    m.beat(160, 300, [D[0], D[1]], g=.85, melodie=False); m.text(214, .12, 7); m.fx(schlag(1.2), 244, .5, raum=.5)
+    m.anstieg(268, 330, .6); m.wisch(322, 44, .5, .6)
+    # Rahmen
+    for k, f in enumerate((332, 338, 344, 350)): m.fx(klick(), f, .3, pan=-.4 + .27 * k)
+    m.fx(schlag(1.4), 330, .6, raum=.6); m.text(340, .12, 9); m.text(366, .14, 4); m.fx(glocke(84, 1.8), 368, .16, raum=.8); m.mus(flaeche(H[2][1:], 1.6, 1400, .05, .3), 330, .26)
+    m.anstieg(392, 436, .5); m.wisch(428, 34, .45, .8)
+    # Website
+    m.fx(schlag(2), 440, .95, raum=.5); m.beat(440, 800, [H[0], H[1], H[2]], g=1); m.wisch(498, 36, .5, .7); m.fx(schlag(1), 510, .5)
+    m.wisch(550, 28, .4, 1.1, pan=.3); m.fx(schlag(1), 550, .6, raum=.4); m.text(556, .12, 11)
+    m.wisch(644, 30, .4, 1, pan=-.3); m.fx(schlag(.9), 640, .55, raum=.4); m.text(650, .12, 9); m.fx(klick(), 674, .5); m.fx(glocke(81, 1.4), 704, .24); m.fx(glocke(88, 1.4), 712, .2)
+    m.wisch(734, 34, .45, 1.1, pan=.3); m.fx(schlag(.9), 724, .5, raum=.4); m.text(734, .12, 7); m.fx(plopp(64), 778, .4); m.fx(glocke(84, 1.6), 782, .24)
+    m.anstieg(778, 818, .4); m.wisch(806, 34, .5, .7); m.wisch(834, 30, .4, 1)
+    # Räume
+    m.fx(schlag(1.6), 822, .7, raum=.6); m.mus(flaeche(D[0], 1.3, 600, .05, .2), 818, .3); m.anstieg(846, 890, .5); m.wisch(884, 44, .55, .6)
+    m.fx(schlag(2), 900, .85, raum=.6); m.beat(900, 1100, [H[1], H[3]], g=.95)
+    for k in range(7): m.fx(plopp(50 + 2 * k), 906 + 11 * k, .26, pan=-.4 + .13 * k, raum=.3)                # Möbel kommen
+    m.text(914, .1, 7)
+    for i in range(6):
+        m.wisch(994 + i * 3, 22, .16, 1.3, pan=-.6 + .24 * i); m.fx(klick(), 1043 + i * 5, .34, pan=-.6 + .24 * i, raum=.2); m.wisch(1104 + (5 - i) * 2, 20, .14, 1.1, pan=-.6 + .24 * i)
+    m.text(998, .1, 9); m.text(1056, .12, 9); m.fx(schlag(1.2), 1070, .55, raum=.5)
+    m.beat(1108, 1254, [H[2], H[0]], g=.95)
+    for i, f in enumerate((1108, 1146, 1176, 1206)): m.wisch(f + 6, 28, .35, .9, pan=-.2 + .15 * i); m.fx(plopp(56 + 4 * i), f + 14, .35); m.fx(glocke((72, 76, 79, 84)[i], 1.6), f + 14, .16, raum=.7)
+    m.wisch(1250, 40, .5, .7)
+    # Film
+    m.fx(schlag(1.6), 1258, .7, raum=.5); m.beat(1260, 1390, [H[3]], g=.9); m.text(1266, .12, 8)
+    for i in range(4): m.fx(tipp(), 1271 + i * 3, .24)
+    m.fx(klick(), 1304, .9, raum=.3); m.fx(klick(), 1309, .6, raum=.3); m.wisch(1326, 34, .5, .7); m.fx(schlag(1.6), 1334, .75, raum=.5); m.text(1328, .12, 9)
+    for i in range(3): m.wisch(1404 + i * 6, 26, .35, 1.1, pan=(-.5, .5, -.5)[i]); m.fx(schlag(.7), 1406 + i * 6, .35)
+    m.beat(1396, 1516, [H[0]], g=1); m.wisch(1456, 50, .45, .6); m.text(1456, .12, 9)
+    # Gast
+    m.wisch(1538, 56, .6, .45); m.fx(schlag(1.4), 1540, .7, raum=.5); m.text(1536, .12, 9); m.mus(flaeche(H[2][1:], 1.6, 1200, .05, .3), 1540, .28)
+    m.wisch(1602, 40, .5, .8); m.fx(schlag(1.8), 1624, .8, raum=.5); m.beat(1620, 1744, [H[1], H[3]], g=.95); m.text(1626, .12, 8)
+    m.fx(klick(), 1676, .9, raum=.3); m.fx(schlag(1), 1676, .5, raum=.5)
+    for i, n in enumerate((72, 74, 76, 79, 84)): m.fx(glocke(n, 1.2), 1702 + 7 * i, .28, pan=-.4 + .2 * i, raum=.6); m.fx(plopp(n), 1702 + 7 * i, .2)
+    # Zusammen
+    m.anstieg(1738, 1796, .75); m.wisch(1780, 70, .5, .6); m.fx(schlag(2.4), 1800, 1, raum=.7); m.text(1796, .13, 8); m.text(1812, .12, 8)
+    m.beat(1800, 1890, [H[2]], g=.8, hats=False); m.fx(schlag(1.6), 1850, .7, raum=.6); m.fx(glocke(84, 2), 1852, .2, raum=.9)
+    m.anstieg(1876, 1918, .45); m.wisch(1906, 40, .45, .7)
+    return m.fertig()
+
 def kurz_fenster():
     m = Mischung(560)
     m.mus(flaeche([45, 52, 57, 60], 1.9, 800, .1, .3), 0, .3); m.text(34, .13, 7)
@@ -345,6 +393,7 @@ def kurz_wand():
     return m.fertig()
 
 VIDEOS = {
+    'FoavGross': gross,
     'Kurz-Fenster': kurz_fenster,
     'Kurz-Strich': kurz_strich,
     'Kurz-Ruhetag': kurz_ruhetag,

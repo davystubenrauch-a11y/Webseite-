@@ -2,7 +2,7 @@ import {ALTSEITE, SchirmAlt, SchirmAltLang} from './videos/reels/altseite';
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, KURZ, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
+import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, GROSS, KURZ, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -22,11 +22,12 @@ import {SEITE} from './videos/reels/morgenduft';
 import {WEB_KARTEN} from './videos/reels/web-karten';
 import {SCHIRM} from './videos/reels/schirme';
 import {KARTE_MASS, TafelHandy, TafelKarten, TafelLaptop} from './videos/reels/tafel';
-import {NfcZwischen, RenderingZwischen, WebsiteZwischen} from './videos/reels/zwischen';
+import {GrossZwischen, NfcZwischen, RenderingZwischen, WebsiteZwischen} from './videos/reels/zwischen';
 import {FoavWebsite, WebsiteCover} from './videos/FoavWebsite';
 import type {WebsiteHook} from './videos/FoavWebsite';
 import {FoavRendering, RenderingCover} from './videos/FoavRendering';
 import type {WohnungHook} from './videos/FoavRendering';
+import {GrosserFilm} from './videos/GrosserFilm';
 import {KurzFenster, KurzPlatte, KurzRuhetag, KurzStrich, KurzWand} from './videos/KurzReels';
 import {BAUSTEINE_FRAMES, Bausteine} from './videos/motionfilm/Bausteine';
 
@@ -119,6 +120,8 @@ export const RemotionRoot: React.FC = () => {
           </React.Fragment>
         ))}
       </Folder>
+      <Composition id="FoavGross" component={GrosserFilm} durationInFrames={GROSS.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+      <Composition id="FoavGross-Zwischen" component={GrossZwischen} durationInFrames={GROSS.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
       <Folder name="Kurz">
         {(
           [

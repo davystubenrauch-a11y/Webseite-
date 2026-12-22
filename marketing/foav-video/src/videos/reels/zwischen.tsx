@@ -2,6 +2,7 @@ import React from 'react';
 import {Freeze, useCurrentFrame} from 'remotion';
 import {FoavNfc} from '../FoavNfc';
 import {FoavRendering} from '../FoavRendering';
+import {GrosserFilm} from '../GrosserFilm';
 import {FoavWebsite} from '../FoavWebsite';
 
 /** Frame n zeigt Bild floor(n / 3) plus 1/8, 2/8 oder 3/8 Bild: eine Blende von 180 Grad in vier Schritten (der erste ist das Bild selbst). */
@@ -22,5 +23,10 @@ export const RenderingZwischen: React.FC = () => (
 export const NfcZwischen: React.FC = () => (
   <Zwischen>
     <FoavNfc hookVariant="neugier" />
+  </Zwischen>
+);
+export const GrossZwischen: React.FC = () => (
+  <Zwischen>
+    <GrosserFilm />
   </Zwischen>
 );
