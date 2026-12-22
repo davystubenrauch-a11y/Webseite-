@@ -75,7 +75,7 @@ const Loesung: React.FC = () => {
       <Satz zeilen={[{text: 'Mit deinem', starts: [T.logo[0], T.logo[1]]}, {text: 'Logo.', starts: [T.logo[2]]}]} zeit={frame} out={T.logoOut} size={N.text} y={Y.oben} />
       <Satz zeilen={[{text: 'Ein Tipp.', starts: T.end1}]} zeit={frame} out={T.endOut} size={150} y={430} />
       <Satz zeilen={[{text: 'Statt fünf Schritte.', starts: T.end2}]} zeit={frame} out={T.endOut} size={72} y={566} farbe={COLOR.mutedGray} />
-      <Satz zeilen={[{text: 'FOAV', starts: [T.end2[2] + 14]}]} zeit={frame} out={T.endOut} size={40} y={1690} weight={650} />
+      <Satz zeilen={[{text: 'FOAV', starts: [T.end2[2] + 14]}]} zeit={frame} out={T.endOut} size={52} y={1610} weight={650} />
     </>
   );
 };
@@ -94,7 +94,6 @@ export const FoavNfc: React.FC<{readonly hookVariant: NfcHook}> = ({hookVariant}
     <AbsoluteFill style={{backgroundColor: COLOR.studioWhite}}>
       <Raumlicht loop={N.frames} hoch={0.5 - 0.5 * Math.cos((frame / N.frames) * Math.PI * 4)} />
       {frame < T.dot1 + 40 ? <HookEins paar={eins} zeit={frame} /> : null}
-      {frame >= N.frames - 34 ? <HookEins paar={eins} zeit={frame - N.frames} /> : null}
 
       {frame < T.dot2 + 40 ? (
         <Punktblende at={T.dot1} von={punktOrt(satz(eins, T.hook1), N.text, Y.mitte)}>
@@ -111,6 +110,8 @@ export const FoavNfc: React.FC<{readonly hookVariant: NfcHook}> = ({hookVariant}
           <Loesung />
         </Punktblende>
       ) : null}
+      {/* Loop: Der erste Satz baut sich schon wieder auf, Frame 959 geht nahtlos in Frame 0 über. */}
+      {frame >= N.frames - 34 ? <HookEins paar={eins} zeit={frame - N.frames} /> : null}
       <SafeGuides />
     </AbsoluteFill>
   );
