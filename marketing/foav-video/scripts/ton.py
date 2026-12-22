@@ -232,6 +232,7 @@ def nfc():
     for i, n in enumerate((72, 74, 76, 79, 84)): m.fx(glocke(n, 1.2), 688 + 7 * i, .26, pan=-.4 + .2 * i, raum=.6); m.fx(plopp(n), 688 + 7 * i, .2)
     m.anstieg(716, 756, .4); m.wisch(752, 40, .5, .7); m.fx(schlag(1.4), 758, .6, raum=.5)   # durch den Bildschirm
     m.beat(758, 926, [HELL[2], HELL[3], HELL[0]]); m.text(768, .12, 6); m.text(784, .12, 5)
+    for i, f in enumerate((770, 800, 830)): m.wisch(f + 14, 28, .3, 1 + .1 * i); m.fx(schlag(.6), f + 29, .4, raum=.3); m.fx(plopp(60 + 4 * i), f + 29, .3)
     m.wisch(854, 40, .35, .8); m.fx(schlag(1.4), 866, .55, raum=.5); m.text(860, .12, 6); m.text(880, .1, 12); m.fx(glocke(84, 2.2), 868, .18, raum=.9)
     m.wisch(920, 36, .3, .6)
     return m.fertig()

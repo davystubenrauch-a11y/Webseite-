@@ -4,12 +4,12 @@ import {Phone3D, phoneSize} from '../components/Phone3D';
 import {useFontReady} from '../components/font';
 import {SafeGuides} from '../components/SafeGuides';
 import {Watermark} from '../components/Watermark';
-import {COLOR, EASE, REEL, TYPE, springIn, withAlpha} from '../tokens/foav-motion-tokens';
-import {BewertungsScreen} from './motionfilm/screens';
+import {COLOR, EASE, REEL, withAlpha} from '../tokens/foav-motion-tokens';
 import {ramp} from './raum/rampe';
 import {Punktblende, Raumlicht, Satz, punktOrt} from './reels/klar';
 import type {Zeile} from './reels/klar';
 import {SuchScreen} from './reels/suche';
+import {Szene3D} from './reels/szene3d';
 import {Platte, Titel} from './reels/teile';
 
 /**
@@ -20,7 +20,6 @@ import {Platte, Titel} from './reels/teile';
 const N = REEL.nfc;
 const T = N.t;
 const Y = {mitte: 800, oben: 480};
-const PLATTE = {x: 540, y: 1150, size: 700};
 
 export type NfcHook = 'neugier' | 'these' | 'frage';
 type Paar = readonly [string, string];
@@ -89,88 +88,20 @@ const Schritte: React.FC = () => {
   );
 };
 
-/* ───────────── Weißer Raum: Platte, Handy, Sterne ───────────── */
-const PW = 640;
-const PH = phoneSize(PW).height;
-
-const Tippen: React.FC = () => {
+/* ───────────── Weißer Raum: echte 3D-Szene, darüber die Sätze ───────────── */
+const Loesung: React.FC = () => {
   const frame = useCurrentFrame();
-  const zurueck = ramp(frame, T.dot2 + 14, T.dot2 + 78, 0, 1, EASE.out);
-  const platteWeg = ramp(frame, T.near, T.near + 26, 0, 1, EASE.inOut);
-  const an = ramp(frame, T.turn, T.tap - 4, 0, 1, EASE.inOut);
-  const druck = ramp(frame, T.tap - 9, T.tap, 0, 1, EASE.in) - ramp(frame, T.tap, T.tap + 16, 0, 1, EASE.out);
-  const nah = ramp(frame, T.near, T.near + 38, 0, 1, EASE.inOut);
-  const durch = ramp(frame, T.durch, T.durch + 26, 0, 1, EASE.in);
-  const licht = ramp(frame, T.tap, T.tap + 16, 0, 1, EASE.out);
-  const ring = ramp(frame, T.tap, T.tap + 40, 0, 1, EASE.out);
-  const drift = (frame - T.dot2) * 0.05;
-  const s = 0.62 + 0.26 * nah + 0.05 * ramp(frame, T.near + 38, T.durch, 0, 1, EASE.drift);
-  const x = 1500 - 820 * an - 140 * nah;
-  const y = 1130 + 90 * (1 - an) + 24 * druck + 150 * nah;
+  const scharf = ramp(frame, T.dot2 + 6, T.dot2 + 50, 0, 1, EASE.out);
   return (
     <>
-      {platteWeg < 1 ? (
-        <AbsoluteFill style={{perspective: 1700, perspectiveOrigin: '50% 60%', opacity: 1 - platteWeg, filter: platteWeg > 0 ? `blur(${platteWeg * 22}px)` : undefined}}>
-          <Platte src="photos/nfc-google.png" size={PLATTE.size} x={PLATTE.x - an * 90} y={PLATTE.y + an * 40 + druck * 8} scale={1 + 3.4 * (1 - zurueck) ** 1.5 + platteWeg * 0.25} rotateX={52 - 24 * zurueck + drift} rotateY={-38 + 26 * zurueck + drift * 1.6} rotateZ={-64 * (1 - zurueck) - 4} glanz={ramp(frame, T.dot2 + 40, T.dot2 + 120, -0.3, 1.4, EASE.drift)} />
-        </AbsoluteFill>
-      ) : null}
-      {ring > 0 && ring < 1 ? <div style={{position: 'absolute', left: 450 - 620 * ring, top: 1190 - 470 * ring, width: 1240 * ring, height: 940 * ring, boxSizing: 'border-box', borderRadius: '50%', border: `2px solid ${REEL.klar.akzent}`, opacity: (1 - ring) * 0.7}} /> : null}
-      {frame >= T.turn && durch < 1 ? (
-        <AbsoluteFill style={{perspective: 2000, perspectiveOrigin: '50% 60%', opacity: 1 - ramp(durch, 0.55, 1, 0, 1, EASE.inOut)}}>
-          <div style={{position: 'absolute', left: x - PW / 2, top: y - PH / 2, width: PW, height: PH, transformStyle: 'preserve-3d', transform: `scale3d(${s + durch * 4}, ${s + durch * 4}, ${s + durch * 4})`, transformOrigin: '50% 78%'}}>
-            <Phone3D width={PW} shadow={0} rotateY={-22 * (1 - nah) + 205 * (1 - an) + Math.sin((frame - T.near) / 24) * 4 * nah * (1 - durch)} rotateX={(20 - 8 * druck) * (1 - nah) + 3 * nah * (1 - durch)} rotateZ={10 * (1 - nah)}>
-              <div style={{position: 'absolute', inset: 0, backgroundColor: COLOR.obsidian, color: COLOR.textOnDark, fontFamily: TYPE.family, textAlign: 'center'}}>
-                <div style={{marginTop: 150, fontSize: 88, fontWeight: 550, letterSpacing: '-0.045em'}}>14:32</div>
-              </div>
-              <div style={{position: 'absolute', inset: 0, transform: `translateY(${(1 - licht) * 100}%)`}}>
-                <BewertungsScreen stars={[0, 1, 2, 3, 4].map((i) => springIn(frame, T.stars + i * T.starStep, 'card'))} />
-              </div>
-            </Phone3D>
-          </div>
-        </AbsoluteFill>
-      ) : null}
-      <AbsoluteFill style={{backgroundImage: `linear-gradient(to bottom, ${COLOR.studioWhite} 0%, ${withAlpha(COLOR.studioWhite, 0.92)} 26%, ${withAlpha(COLOR.studioWhite, 0)} 36%)`, opacity: nah * (1 - durch)}} />
+      <Szene3D style={{filter: scharf < 1 ? `blur(${(1 - scharf) * 16}px)` : undefined}} />
       <Satz zeilen={[{text: 'Oder so.', starts: T.so}]} zeit={frame} out={T.soOut} size={150} y={Y.oben} />
       <Satz zeilen={[{text: 'Einmal', starts: [T.dran[0]]}, {text: 'dranhalten.', starts: [T.dran[1]]}]} zeit={frame} out={T.dranOut} size={N.text} y={Y.oben} />
-      <Satz zeilen={[{text: 'Direkt zur', starts: [T.direkt[0], T.direkt[1]]}, {text: 'Bewertung.', starts: [T.direkt[2]]}]} zeit={frame} out={T.direktOut} size={104} y={420} />
+      <Satz zeilen={[{text: 'Direkt zur', starts: [T.direkt[0], T.direkt[1]]}, {text: 'Bewertung.', starts: [T.direkt[2]]}]} zeit={frame} out={T.direktOut} size={104} y={430} />
+      <Satz zeilen={[{text: 'Mit deinem', starts: [T.logo[0], T.logo[1]]}, {text: 'Logo.', starts: [T.logo[2]]}]} zeit={frame} out={T.logoOut} size={N.text} y={Y.oben} />
+      <Satz zeilen={[{text: 'Ein Tipp.', starts: T.end1}]} zeit={frame} out={T.endOut} size={150} y={430} />
+      <Satz zeilen={[{text: 'Statt fünf Schritte.', starts: T.end2}]} zeit={frame} out={T.endOut} size={72} y={566} farbe={COLOR.mutedGray} />
     </>
-  );
-};
-
-/* ───────────── Ring aus Logo-Platten → eine Platte ───────────── */
-const LOGOS = ['nfc-morgenduft', 'nfc-logo-schwarz', 'nfc-logo-weiss'] as const;
-const ANZAHL = 9;
-
-const Ring: React.FC = () => {
-  const frame = useCurrentFrame();
-  if (frame < T.ring) {
-    return null;
-  }
-  const zu = ramp(frame, T.zusammen, T.zusammen + 34, 0, 1, EASE.inOut);
-  const weg = ramp(frame, T.endOut, T.endOut + 20, 0, 1, EASE.in);
-  const dreh = -90 + ramp(frame, T.ring, T.ring + 60, -150, 0, EASE.out) + (frame - T.ring) * 0.42 + zu * 70;
-  return (
-    <AbsoluteFill style={{perspective: 1900, perspectiveOrigin: '50% 50%'}}>
-      {Array.from({length: ANZAHL}, (_, k) => ANZAHL - 1 - k).map((i) => {
-        const da = ramp(frame, T.ring + i * 1.6, T.ring + 44 + i * 1.6, 0, 1, EASE.out);
-        const a = ((i / ANZAHL) * 360 + dreh) * (Math.PI / 180);
-        const held = i === 0;
-        const x = 540 + Math.cos(a) * 385 * da * (1 - zu);
-        const y = 880 + 250 * zu + Math.sin(a) * 610 * da * (1 - zu);
-        const sicht = held ? 1 - weg : da * (1 - ramp(zu, 0.55, 0.95, 0, 1, EASE.inOut));
-        if (sicht <= 0) {
-          return null;
-        }
-        const size = 560;
-        const s = (held ? 0.43 + 0.75 * zu + 0.04 * ramp(frame, T.zusammen + 34, T.endOut, 0, 1, EASE.drift) - weg * 0.25 : 0.43) * (0.3 + 0.7 * da);
-        const blur = (1 - da) * 16 + (held ? weg * 24 : 0);
-        return (
-          <div key={i} style={{position: 'absolute', inset: 0, transformStyle: blur > 0.3 ? 'flat' : 'preserve-3d', filter: blur > 0.3 ? `blur(${blur}px)` : undefined, perspective: blur > 0.3 ? 1900 : undefined}}>
-            <Platte src={`photos/${LOGOS[i % 3]}.png`} edge={i % 3 === 1 ? COLOR.graphiteCard : COLOR.surfaceGray} size={size} x={x} y={y} scale={s} opacity={Math.min(1, da * 2) * sicht} rotateX={14 * zu + Math.sin(a) * -16 * (1 - zu)} rotateY={Math.cos(a) * 24 * (1 - zu) + (held ? zu * (-20 + (frame - T.zusammen) * 0.32) : 0)} rotateZ={0} glanz={held ? ramp(frame, T.zusammen + 20, T.endOut + 6, -0.3, 1.4, EASE.drift) : -1} />
-          </div>
-        );
-      })}
-    </AbsoluteFill>
   );
 };
 
@@ -200,19 +131,12 @@ export const FoavNfc: React.FC<{readonly hookVariant: NfcHook}> = ({hookVariant}
         </Punktblende>
       ) : null}
 
-      {frame < T.dot2 + 40 ? (
+      {frame >= T.dot2 ? (
         <Punktblende at={T.dot2} von={punktOrt(FRAGE, N.text, Y.mitte)}>
           <Raumlicht loop={N.frames} hoch={0.5 - 0.5 * Math.cos((frame / N.frames) * Math.PI * 4)} />
-          <Tippen />
+          <Loesung />
         </Punktblende>
-      ) : frame < T.durch + 30 ? (
-        <Tippen />
       ) : null}
-
-      <Ring />
-      <Satz zeilen={[{text: 'Mit deinem', starts: [T.logo[0], T.logo[1]]}, {text: 'Logo.', starts: [T.logo[2]]}]} zeit={frame} out={T.zusammen - 4} size={92} y={880} />
-      <Satz zeilen={[{text: 'Ein Tipp.', starts: T.end1}]} zeit={frame} out={T.endOut} size={150} y={430} />
-      <Satz zeilen={[{text: 'Statt fünf Schritte.', starts: T.end2}]} zeit={frame} out={T.endOut} size={72} y={566} farbe={COLOR.mutedGray} />
       <Watermark color={dunkel ? COLOR.textOnDark : COLOR.mutedGray} />
       <SafeGuides />
     </AbsoluteFill>

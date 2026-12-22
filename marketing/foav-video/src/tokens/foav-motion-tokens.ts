@@ -856,11 +856,35 @@ export const REEL = {
     frames: 720,
     t: {hook1: 6, hook2: 46, hookOut: 74, spots: [80, 120, 160], away: 200, question: 222, white: 308, land: 320, look: 330, lookOut: 390, typing: 338, typeStep: 1.6, button: 372, tapWord: 398, tapOut: 466, push: 396, tap: 432, note: 442, pull: 462, photo: 478, table: 486, tableOut: 552, card: 500, end: 560, end1: 576, end2: 590, credit: 606, endOut: 676, loop: 680},
   },
-  /** Fassung 4 (22.12.): klarer Produktfilm. */
+  /** Fassung 5 (22.12.): klarer Produktfilm, Platte, Handy und Sterne als echte 3D-Szene. */
   nfc: {
     frames: 960,
     text: 116,
-    t: {hook1: [-32, -24, 12, 22], dot1: 84, hook2: [112, 119, 130, 138], hook2Out: 186, phone: 182, steps: [214, 254, 294, 330, 368], down: 412, question: [420, 427, 436, 443], dot2: 486, so: [532, 540], soOut: 580, dran: [588, 598], dranOut: 652, turn: 578, tap: 630, near: 650, direkt: [662, 669, 677], stars: 688, starStep: 7, direktOut: 734, durch: 734, ring: 752, logo: [768, 775, 784], zusammen: 838, end1: [860, 867], end2: [880, 886, 893], credit: 906, endOut: 908},
+    t: {hook1: [-32, -24, 12, 22], dot1: 84, hook2: [112, 119, 130, 138], hook2Out: 186, phone: 182, steps: [214, 254, 294, 330, 368], down: 412, question: [420, 427, 436, 443], dot2: 486, so: [532, 540], soOut: 578, dran: [588, 598], dranOut: 650, turn: 572, tap: 630, direkt: [664, 671, 679], stars: 690, starStep: 7, direktOut: 738, durch: 740, flips: [770, 800, 830], logo: [772, 779, 788], logoOut: 848, held: 846, end1: [862, 869], end2: [882, 888, 895], endOut: 912},
+    /** 3D-Szene: Plattenradius = 1, Platte liegt bei y = 0. */
+    drei: {
+      dicke: 0.1,
+      woelbung: 0.035,
+      belichtung: 1,
+      schatten: 0.17,
+      stern: '#F9B208',
+      platte: {hell: '#F2F2F0', dunkel: '#16171A', glanz: 0.42},
+      handy: {
+        rahmen: '#2B2D33',
+        pos: [[572, [4.2, 2.6, 0.8]], [622, [0.7, 1.05, 0.45]], [648, [0.7, 1.05, 0.45]], [690, [0, 2.3, 0.2]], [740, [0, 2.3, 0.2]], [776, [0.4, 9.5, -2]]],
+        rot: [[572, [-1.2, 1.3, 0.5]], [622, [-1.08, 0.2, 0.22]], [648, [-1.08, 0.2, 0.22]], [690, [-0.1, 0, 0]], [740, [-0.1, 0, 0]], [776, [0.5, 0.9, 0.2]]],
+      },
+      studio: {raum: '#3B404B', boden: '#22252C', dreh: 0.006},
+      kamera: {
+        pos: [[486, [0.9, 0.5, 1.5]], [566, [0.3, 4.7, 7.6]], [622, [-1.1, 5.2, 9.6]], [650, [-1.1, 5.2, 9.6]], [692, [0, 3.4, 10.6]], [740, [0, 3.4, 10.6]], [776, [0, 5.4, 8.6]], [846, [0, 5.2, 8.6]], [900, [0, 2.4, 9.2]], [960, [0.25, 2.3, 8.8]]],
+        ziel: [[486, [0, 0.1, 0]], [566, [0, 0.62, 0]], [622, [0.2, 1.75, 0]], [650, [0.2, 1.75, 0]], [692, [0, 3.0, 0]], [740, [0, 3.0, 0]], [776, [0, 0.55, 0]], [846, [0, 0.6, 0]], [900, [0, 1.75, 0]], [960, [0, 1.75, 0]]],
+        fov: [[486, 34], [566, 26], [960, 26]],
+      },
+      platteDreh: [[486, -1.3], [566, -0.14], [760, 0.1], [846, 0], [960, 0.12]],
+      wurf: 30,
+      wurfHoehe: 1.5,
+      heldKipp: 0.95,
+    },
   },
   card: {top: 640, side: 84, radius: 48, swing: 7},
 } as const;
