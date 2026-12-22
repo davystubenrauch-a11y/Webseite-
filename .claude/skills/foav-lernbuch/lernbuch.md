@@ -9,6 +9,7 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Bilderquelle bei Models: Agenturseite (Munich Models → Sedcard mit großen Fotos und Maßen). Instagram verlangt eine Anmeldung und geht nicht.
 - 3D-Gesicht ohne KI-Bild: MediaPipe-Gesichtspunkte + Personenmaske → Tiefenrelief aus dem Originalfoto, WebGL-Gitter. Foto vor Schwarz nehmen. Drehung auf etwa 6 bis 12 Grad begrenzen, darüber verzerrt das Gesicht. Quellen: `docs/entwuerfe/denise-jost/` (ohne Fotos).
 - „Startseite sieht komisch aus“: Name lag hinter dem Kopf (im iPad-Hochformat unsichtbar), buntes Oberteil, wirkte ausgeschnitten. → Magazincover: Schwarz-Weiß, Ränder laufen ins Schwarz aus, Name groß davor. Die Gründer schauen am iPad: immer auch 820×1100 und 1180×740 prüfen.
+- Wanderndes Licht auf dem Gesicht („schwarz im Gesicht“) abgelehnt: Gesichter immer gleichmäßig hell, keine Schatten-Effekte. Wow-Effekt stattdessen: Lichtpunkte formen sich zum 3D-Kopf, drehen sich nach vorn und werden zum Foto. Rundum-3D-Kopf aus einem Foto nicht bauen (Seiten wären erfunden).
 
 ### 2026-11-25 · Search Console nach Hosting-Wechsel
 - Prüfen: Canonical/Sitemap/robots zeigen auf dieselbe Adresse, auf die die Seite wirklich weiterleitet (bei foav.de war es apex vs. www). Google-Bestätigung per DNS-TXT beim Nameserver-Wechsel mit umziehen. Bei Kunden-Websites von Anfang an eine Adresse festlegen.
