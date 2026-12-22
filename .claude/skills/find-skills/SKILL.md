@@ -143,3 +143,9 @@ I can still help you with this task directly! Would you like me to proceed?
 If this is something you do often, you could create your own skill:
 npx skills init my-xyz-skill
 ```
+
+## FOAV-Umgebung (Claude-Cloud)
+
+- Suche hier so starten, sonst schlägt sie fehl: `NODE_USE_ENV_PROXY=1 npx -y skills find <begriffe>` (Host skills.sh ist in der Umgebung „Standard“ freigegeben).
+- Vor jeder Installation die `SKILL.md` und mitgelieferte Skripte lesen. Viele Treffer stammen von unbekannten Konten mit zusammengewürfelten Namen: nicht empfehlen.
+- Installieren heißt: Ordner nach `.claude/skills/` legen und auf beide Zweige pushen, sonst ist er in der nächsten Sitzung weg.
