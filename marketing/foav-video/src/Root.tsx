@@ -1,3 +1,4 @@
+import {ALTSEITE, SchirmAlt, SchirmAltLang} from './videos/reels/altseite';
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
@@ -15,7 +16,7 @@ import type {CafeHook} from './videos/FoavCafe';
 import {FoavHandyfoto, calculateHandyfotoMetadata} from './videos/FoavHandyfoto';
 import type {HandyfotoHook} from './videos/FoavHandyfoto';
 import {FoavNfc, NfcCover} from './videos/FoavNfc';
-import {InseratDesktop, LAPTOP, SchirmAlt, SchirmNeu, SeiteDesktop} from './videos/reels/seiten';
+import {InseratDesktop, LAPTOP, SchirmNeu, SeiteDesktop} from './videos/reels/seiten';
 import type {NfcHook} from './videos/FoavNfc';
 import {RenderingZwischen, WebsiteZwischen} from './videos/reels/zwischen';
 import {FoavWebsite, WebsiteCover} from './videos/FoavWebsite';
@@ -127,7 +128,8 @@ export const RemotionRoot: React.FC = () => {
         {NFC_VARIANTS.map(({id, hookVariant}) => (
           <Composition key={id} id={id} component={FoavNfc} durationInFrames={REEL.nfc.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
         ))}
-        <Still id="Schirm-Alt" component={SchirmAlt} width={390} height={844} />
+        <Still id="Schirm-Alt" component={SchirmAlt} width={ALTSEITE.w} height={ALTSEITE.h} />
+        <Still id="Schirm-AltLang" component={SchirmAltLang} width={ALTSEITE.w} height={ALTSEITE.lang} />
         <Still id="Schirm-Neu" component={SchirmNeu} width={390} height={844} />
         <Still id="Schirm-Desktop" component={SeiteDesktop} width={LAPTOP.w} height={LAPTOP.h} />
         <Still id="Schirm-Inserat" component={InseratDesktop} width={LAPTOP.w} height={LAPTOP.h} />

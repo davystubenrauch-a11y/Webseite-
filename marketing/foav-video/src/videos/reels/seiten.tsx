@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {COLOR, TYPE} from '../../tokens/foav-motion-tokens';
-import {AlteSeite, NeueSeite} from '../motionfilm/screens';
+import {NeueSeite} from '../motionfilm/screens';
 
 /**
  * Bildschirminhalte als Standbilder. Sie werden einmal gerendert (`npm run stills -- Schirm-… 0 --only --scale=…`)
@@ -9,7 +9,6 @@ import {AlteSeite, NeueSeite} from '../motionfilm/screens';
  */
 export const LAPTOP = {w: 1512, h: 982} as const;
 
-export const SchirmAlt: React.FC = () => <AlteSeite />;
 export const SchirmNeu: React.FC = () => <NeueSeite />;
 
 const seite: React.CSSProperties = {backgroundColor: COLOR.studioWhite, fontFamily: TYPE.family, color: COLOR.obsidian};

@@ -10,9 +10,9 @@ Die Zeit ist der Einsatz des Satzes; er liegt auf der Schrift im Bild. Musik unt
 | 0,1 s | Dein Gast war auf deiner Website. |
 | 1,6 s | Gebucht hat er woanders. |
 | 3,5 s | Und du? Merkst es nicht mal. |
-| 5,3 s | Zu klein. |
-| 6,0 s | Zu voll. |
-| 6,7 s | Zu kompliziert. |
+| 5,3 s | Nur Floskeln. |
+| 6,0 s | Nur PDF. |
+| 6,7 s | Nur Telefon. |
 | 8,4 s | Oder so. |
 | 9,5 s | So einladend wie dein Café. |
 | 10,8 s | Ein Blick. |

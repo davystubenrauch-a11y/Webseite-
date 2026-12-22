@@ -899,22 +899,29 @@ export const REEL = {
    * Website: `kalt` (alte Seite) → harter Umschnitt → `glut` (neue Seite). Rendering: `blass` (leer) → `flut` (eingerichtet).
    */
   farbe: {
-    kalt: {
-      grund: '#0A06B8',
+    /** Website-Reel, Fassung „Farbe = Buchung“ (Gründer 22.12.: „neutraler, mit Akzenten“): Räume neutral, Farbe trägt nur, was gebucht ist. */
+    graphit: {
+      grund: '#141417',
       lichter: [
-        {farbe: '#25D3FF', x: 50, y: 40, rx: 62, ry: 25, kraft: 0.95, weg: 7, runden: 2, phase: 0},
-        {farbe: '#1F5BFF', x: 50, y: 50, rx: 120, ry: 52, kraft: 0.95, weg: 5, runden: 1, phase: 1},
-        {farbe: '#7A2BFF', x: 8, y: 92, rx: 90, ry: 34, kraft: 0.75, weg: 10, runden: 1, phase: 2.4},
-        {farbe: '#02004A', x: 50, y: 0, rx: 130, ry: 30, kraft: 0.9, weg: 3, runden: 1, phase: 0},
+        {farbe: '#6B6B73', x: 50, y: 40, rx: 70, ry: 26, kraft: 0.85, weg: 7, runden: 2, phase: 0},
+        {farbe: '#3A3A41', x: 50, y: 52, rx: 125, ry: 50, kraft: 0.9, weg: 5, runden: 1, phase: 1},
+        {farbe: '#08080A', x: 50, y: 0, rx: 130, ry: 28, kraft: 0.9, weg: 3, runden: 1, phase: 0},
       ],
     },
-    glut: {
-      grund: '#E5305F',
+    hell: {
+      grund: '#ECEAE8',
       lichter: [
-        {farbe: '#FFB07A', x: 52, y: 50, rx: 80, ry: 28, kraft: 1, weg: 8, runden: 3, phase: 0},
-        {farbe: '#FF6A24', x: 50, y: 54, rx: 120, ry: 42, kraft: 1, weg: 5, runden: 2, phase: 1},
-        {farbe: '#FF35B4', x: 90, y: 96, rx: 130, ry: 42, kraft: 1, weg: 10, runden: 2, phase: 2.4},
-        {farbe: '#6B12B8', x: 40, y: 0, rx: 150, ry: 38, kraft: 1, weg: 6, runden: 1, phase: 0},
+        {farbe: '#FFFFFF', x: 50, y: 24, rx: 100, ry: 34, kraft: 1, weg: 5, runden: 1, phase: 0},
+        {farbe: '#FF6A3D', x: 78, y: 62, rx: 62, ry: 20, kraft: 0.5, weg: 9, runden: 2, phase: 0.8},
+        {farbe: '#FF4F9A', x: 16, y: 74, rx: 58, ry: 18, kraft: 0.32, weg: 9, runden: 2, phase: 2.6},
+      ],
+    },
+    /** Licht der Buchung: leuchtet im Raum auf, sobald ein Tisch vergeben ist (`REEL.web.licht`). */
+    buchungslicht: {
+      grund: 'transparent',
+      lichter: [
+        {farbe: '#FF5A24', x: 50, y: 56, rx: 92, ry: 30, kraft: 0.9, weg: 6, runden: 2, phase: 0},
+        {farbe: '#FF7A4A', x: 60, y: 80, rx: 110, ry: 28, kraft: 0.6, weg: 8, runden: 2, phase: 2},
       ],
     },
     blass: {
@@ -946,20 +953,21 @@ export const REEL = {
       ],
     },
     /** Farbiges Kantenlicht an den Geräten: links, rechts. */
-    kante: {kalt: ['#22C8FF', '#7A3BFF', '#1420D8'], glut: ['#FF8A3C', '#FF2F9A', '#D8305A'], flut: ['#8A4BFF', '#FF6A5C', '#C9A0F0']},
+    kante: {neutral: ['#FFFFFF', '#C9CBD6', '#4A4A52'], hell: ['#FFFFFF', '#FFC3A8', '#E9E4E1'], flut: ['#8A4BFF', '#FF6A5C', '#C9A0F0']},
     /** Zweitfarbe der Schrift und Farbwelle auf Wörtern. */
-    schrift: {kalt: '#A9C6FF', glut: '#FFD0B8', welleKalt: '#5FE3FF', welleGlut: '#FFC7A3', flut: '#6A21F0'},
-    fenster: ['#FF2F7D', '#1F5BFF', '#FF5A1F', '#7A2BFF', '#00A3E0'],
+    schrift: {flut: '#6A21F0', leise: '#9A9AA2', blass: '#77777F'},
+    /** Einzige Akzentfarbe des Website-Reels: steht immer für die Buchung (auf Dunkel und auf Hell). */
+    buchung: {dunkel: '#FF6A3D', hell: '#E8401A'},
   },
   /** Bewegte Schrift (`reels/schrift.tsx`): Ankunft, Abgang (Frames), Anlauf (Vielfaches der Schriftgröße), Unschärfe je px Tempo. */
-  schrift: {ankunft: 26, abgang: 16, anlauf: 2.4, weit: 620, unschaerfe: 0.42, unschaerfeMax: 34, sperrung: 0.16},
+  schrift: {ankunft: 26, abgang: 16, anlauf: 2.4, weit: 620, unschaerfe: 0.42, unschaerfeMax: 34, sperrung: 0.16, kante: {stufe: 0.9, dauer: 24, neigung: 9}, gewicht: {stufe: 0.8, dauer: 16, welle: 1.5, wellenDauer: 26}},
   /**
    * Website-Reel, Stil „Nachtstudio“ (22.12., Fassung 2 nach „noch ein paar Fehler, Hook nicht überzeugend“): Der Gast wischt die alte Seite
    * weg, sie fliegt aus dem Handy. Harte Schnitte im Takt (ein Schlag = 40 Frames), Fenster-Sturm, dann Laptop und Handy im Licht der neuen Seite.
    */
   web: {
     frames: 1160,
-    t: {hookA: [-50, -44, -38, -32, -24, -16], hookAOut: 72, glanz: 10, wisch: 50, weg: 72, hookB: [84, 91, 98, 108], meldung: 128, meldungGross: 138, meldungBis: 172, hookBOut: 184, spots: [320, 360, 400], sturm: 410, du: [202, 222, 232, 240], duWende: [186, 226], duOut: 304, spotsOut: 468, schnitt: 480, so: [500, 510], soOut: 548, wie: [572, 580, 588, 596], wieOut: 630, zurueck: [1072, 1112], worte: [640, 700, 780], tap: 740, worteOut: 830, sofortWende: [836, 880], sofort: [868, 876, 888, 896], buchung: 896, sofortOut: 948, end: [972, 980, 996], endGlanz: 1020, marke: 1002, endOut: 1070, wechsel: 1106},
+    t: {hookA: [-50, -44, -38, -32, -24, -16], hookAOut: 72, glanz: 10, wisch: 50, weg: 72, hookB: [84, 91, 98, 108], meldung: 128, meldungGross: 138, meldungBis: 172, hookBOut: 184, spots: [320, 360, 400], spotY: [0, 700, 788], sturm: 414, du: [202, 222, 232, 240], duWende: [186, 226], duWelle: 252, duOut: 304, spotsOut: 468, schnitt: 480, so: [506], soOut: 548, wie: [572, 580, 588, 596], wieOut: 630, zurueck: [1072, 1112], worte: [640, 700, 780], tap: 740, worteOut: 830, sofortWende: [836, 880], sofort: [868, 876, 888, 896], buchung: 896, sofortOut: 948, end: [972, 980, 996], endGlanz: 1020, marke: 1002, endOut: 1070, wechsel: 1106},
     wegflug: {dauer: 40, ziel: [1.9, 3.6, 2.6], dreh: [-0.7, 1.5, -0.5], mass: 0.86},
     gross: [230, 230, 128],
     /** Beispielseite „Morgenduft“ am Laptop: draußen, Flug durch die Scheibe (`tief`), Raum-Clip ab `raumAb`, gewählter Platz, zurück nach draußen. */
@@ -967,6 +975,8 @@ export const REEL = {
     schaerfe: [[694, 0], [728, 7], [948, 9], [984, 0]],
     /** Nahaufnahme: ab hier nach oben und unten weich (Anteil der Bildhöhe). */
     nah: {von: 480, bis: 560, staerke: 9},
+    /** Stärke des Buchungslichts: erst beim Café nebenan, nach dem Schnitt bei dir. */
+    licht: [[130, 0], [152, 0.62], [176, 0.5], [196, 0], [436, 0], [456, 0.62], [479, 0.62], [480, 0], [744, 0], [776, 0.95], [830, 0.55], [894, 0.5], [920, 0.95], [960, 0.6], [1018, 0.6], [1046, 0.95], [1080, 0]],
     seite: {an: 592, tief: [648, 684], raumAb: 660, platz: [752, 788], heim: [960, 1000]},
     hell: {
       start: 0,

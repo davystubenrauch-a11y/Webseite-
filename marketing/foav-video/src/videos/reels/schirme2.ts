@@ -1,5 +1,6 @@
 import {COLOR, EASE, REEL} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
+import {ALTSEITE} from './altseite';
 import type {Zeichner} from './geraete';
 import {CLIPS, clipBild, tischSchild, tische} from './morgenduft';
 import {SCHIRM, bild, finger, griff, kasten, status, text} from './schirme';
@@ -68,9 +69,9 @@ const buch = (c: Ctx, frame: number, voll: boolean) => {
       c.translate(92 + (W - 120) / 2 + (1 - p) * 210, y + 40);
       c.scale(0.9 + 0.1 * p, 0.9 + 0.1 * p);
       const g = c.createLinearGradient(-136, 0, 136, 0);
-      g.addColorStop(0, '#FF5A1F');
-      g.addColorStop(1, '#FF2F9A');
-      c.shadowColor = 'rgba(255,60,90,0.42)';
+      g.addColorStop(0, REEL.farbe.buchung.dunkel);
+      g.addColorStop(1, REEL.farbe.buchung.hell);
+      c.shadowColor = 'rgba(232,64,26,0.42)';
       c.shadowBlur = 40 * p;
       c.shadowOffsetY = 14;
       c.fillStyle = g;
@@ -89,7 +90,7 @@ const buch = (c: Ctx, frame: number, voll: boolean) => {
   griff(c, COLOR.obsidian);
 };
 const mitte = ([a, b]: readonly [number, number]) => (a + b) / 2;
-export const webSchirm: Zeichner = (c, frame, [alt, neu, ...rest]) => {
+export const webSchirm: Zeichner = (c, frame, [alt, lang, neu, ...rest]) => {
   if (frame >= mitte(WT.duWende) && frame < WT.spots[0]) {
     buch(c, frame, false);
     return;
@@ -104,9 +105,9 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu, ...rest]) => {
       // Der Gast wischt die Seite weg: Sie wird zur Karte, dahinter liegt der Startbildschirm. Ab `weg` fliegt sie als 3D-Karte.
       const p = ramp(frame, WT.wisch, WT.weg, 0, 1, EASE.inOut);
       const g = c.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, '#2B5BFF');
-      g.addColorStop(0.5, '#6A2BFF');
-      g.addColorStop(1, '#FF5FA8');
+      g.addColorStop(0, '#2B2B30');
+      g.addColorStop(0.55, '#55555C');
+      g.addColorStop(1, '#A3A3AA');
       c.fillStyle = g;
       c.fillRect(0, 0, W, H);
       text(c, 'Dienstag, 22. Dezember', W / 2, 150, 20, 500, 'rgba(244,241,234,0.8)', 'center');
@@ -155,10 +156,21 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu, ...rest]) => {
       }
       return;
     }
-    c.drawImage(alt, 0, 0, W, H);
+    if (frame < WT.spots[0] || frame >= WT.schnitt) {
+      c.drawImage(alt, 0, 0, W, H);
+      status(c, COLOR.obsidian);
+      return;
+    }
+    // Der Gast sucht: Begrüßung, Karte, Reservierung. Die Seite scrollt mit, der Rahmen zeigt, was er dort findet.
     const [a, b, d] = WT.spots;
-    rahmen(c, frame, a + 4, b, 8, 56, W - 16, 38);
-    rahmen(c, frame, b + 4, d, 8, 98, W - 16, 216);
+    const [y0, y1, y2] = WT.spotY;
+    const oben = y0 + (y1 - y0) * ramp(frame, b - 8, b + 14, 0, 1, EASE.inOut) + (y2 - y1) * ramp(frame, d - 8, d + 14, 0, 1, EASE.inOut);
+    c.drawImage(lang, 0, -oben, W, ALTSEITE.lang);
+    rahmen(c, frame, a + 4, b - 6, 34, 232 - oben, W - 68, 160);
+    rahmen(c, frame, b + 8, d - 6, 91, 1076 - oben, W - 182, 68);
+    rahmen(c, frame, d + 8, WT.schnitt, 108, 1415 - oben, W - 216, 68);
+    c.fillStyle = 'rgba(255,255,255,0.96)';
+    c.fillRect(0, 0, W, 54);
     status(c, COLOR.obsidian);
     return;
   }

@@ -77,7 +77,7 @@ export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readon
 };
 
 /** „Ein“ bleibt stehen, das letzte Wort rollt von unten nach: Blick. → Tipp. → Tisch. Ohne `fest` rollt nur das Wort. */
-export const Rolle: React.FC<Basis & {readonly fest?: string; readonly worte: readonly string[]; readonly ats: readonly number[]; readonly farbeWort?: string}> = ({fest = '', worte, ats, zeit, out, size, y, farbe, farbeWort = farbe, weight = 600}) => {
+export const Rolle: React.FC<Basis & {readonly fest?: string; readonly worte: readonly string[]; readonly ats: readonly number[]; readonly farbeWort?: string; /** Eigene Farbe je Wort. */ readonly farben?: readonly string[]}> = ({fest = '', worte, ats, zeit, out, size, y, farbe, farbeWort = farbe, farben, weight = 600}) => {
   if (!useFontReady() || zeit < ats[0] || zeit > out + B.abgang) {
     return null;
   }
@@ -95,7 +95,7 @@ export const Rolle: React.FC<Basis & {readonly fest?: string; readonly worte: re
           const lage = (t: number) => (1 - ramp(t, ats[i] - 2, ats[i] + 20, 0, 1, EASE.out)) * h - (i < worte.length - 1 ? ramp(t, ats[i + 1] - 6, ats[i + 1] + 14, 0, 1, EASE.inOut) * h : 0);
           const p = lage(zeit);
           return Math.abs(p) >= h - 0.5 ? null : (
-            <Wischer key={wort} y={tempo(lage, zeit)} style={{position: 'absolute', left: 60, top: 0, transform: `translateY(${p}px)`, color: farbeWort}}>
+            <Wischer key={wort} y={tempo(lage, zeit)} style={{position: 'absolute', left: 60, top: 0, transform: `translateY(${p}px)`, color: farben?.[i] ?? farbeWort}}>
               {wort}
             </Wischer>
           );
@@ -138,6 +138,65 @@ export const Hilfslinien: React.FC<Basis & {readonly wort: string; readonly at: 
         <Wischer key={i} x={zu > 0 && zu < 1 ? 4 * Math.sin(zu * Math.PI) * Math.min(1, Math.abs(i - mitte) / 3) : 0} style={{position: 'absolute', left: lagen[i], top: 0, opacity: ramp(zeit, at + i * 1.4, at + i * 1.4 + 12, 0, 1, EASE.out)}}>
           {b}
         </Wischer>
+      ))}
+    </div>
+  );
+};
+
+/** Zeilen steigen Buchstabe für Buchstabe hinter einer unsichtbaren Kante hoch und verschwinden beim Abgang nach oben. */
+export const Kante: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly farben?: readonly string[]; readonly max?: number}> = ({zeilen, starts, zeit, out, size: wunsch, y, farbe, farben, weight = 600, max = 800}) => {
+  if (!useFontReady() || zeit < starts[0] || zeit > out + B.abgang) {
+    return null;
+  }
+  const size = passt(zeilen, wunsch, weight, max);
+  const h = size * 1.12;
+  const K = B.kante;
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y - (zeilen.length * h) / 2, textAlign: 'center', fontFamily: TYPE.family, fontWeight: weight, fontSize: size, lineHeight: `${h}px`, letterSpacing: spur, whiteSpace: 'pre', transform: `scale(${1 + 0.04 * ramp(zeit, starts[0], out + B.abgang, 0, 1, EASE.drift)})`}}>
+      {zeilen.map((zeile, i) => (
+        <div key={zeile} style={{height: h * 1.16, marginBottom: -h * 0.16, overflow: 'hidden', color: farben?.[i] ?? farbe}}>
+          {Array.from(zeile).map((b, k) => {
+            const s = starts[i] + k * K.stufe;
+            const lage = (t: number) => ((1 - ramp(t, s, s + K.dauer, 0, 1, EASE.out)) * 1.15 - ramp(t, out + k * 0.25, out + k * 0.25 + 11, 0, 1, EASE.in) * 1.2) * h;
+            return (
+              <span key={k} style={{display: 'inline-block', transform: `translateY(${lage(zeit)}px) rotate(${(1 - ramp(zeit, s, s + K.dauer, 0, 1, EASE.out)) * K.neigung}deg)`, transformOrigin: '0% 100%', filter: tempo(lage, zeit) > 0.6 ? `blur(${Math.min(5, tempo(lage, zeit) * 0.3)}px)` : undefined}}>
+                {b}
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+/**
+ * Die Strichstärke trägt den Sinn (Geist ist stufenlos): Eine Welle läuft durch die Buchstaben und macht das Wort dünn und blass
+ * („Merkst es nicht mal.“) oder schwer („Geblieben.“). `von`/`bis` = Gewicht je Zeile, ohne Eintrag bleibt die Zeile stehen.
+ */
+export const Gewicht: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly welle: number; readonly verlauf: readonly (readonly [number, number])[]; readonly farben: readonly (readonly [string, string])[]; readonly max?: number}> = ({zeilen, starts, welle, verlauf, zeit, out, size: wunsch, y, farbe, farben, max = 800}) => {
+  if (!useFontReady() || zeit < starts[0] || zeit > out + B.abgang) {
+    return null;
+  }
+  const size = Math.min(...zeilen.map((z, i) => passt([z], wunsch, Math.max(...verlauf[i]), max)));
+  const h = size * 1.12;
+  const G = B.gewicht;
+  const weg = ramp(zeit, out, out + B.abgang - 3, 0, 1, EASE.in);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y - (zeilen.length * h) / 2, textAlign: 'center', fontFamily: TYPE.family, fontSize: size, lineHeight: `${h}px`, letterSpacing: spur, whiteSpace: 'pre', color: farbe, opacity: 1 - weg, filter: weg > 0 ? `blur(${weg * 18}px)` : undefined, transform: `scale(${1 + 0.04 * ramp(zeit, starts[0], out + B.abgang, 0, 1, EASE.drift) + weg * 0.06})`}}>
+      {zeilen.map((zeile, i) => (
+        <div key={zeile} style={{height: h}}>
+          {Array.from(zeile).map((b, k) => {
+            const da = ramp(zeit, starts[i] + k * G.stufe, starts[i] + k * G.stufe + G.dauer, 0, 1, EASE.out);
+            const p = ramp(zeit, welle + k * G.welle, welle + k * G.welle + G.wellenDauer, 0, 1, EASE.inOut);
+            const [a, e] = verlauf[i];
+            return (
+              <span key={k} style={{fontWeight: Math.round(a + (e - a) * p), color: interpolateColors(p, [0, 1], [farben[i][0], farben[i][1]]), opacity: da, filter: da < 1 ? `blur(${(1 - da) * 14}px)` : undefined}}>
+                {b}
+              </span>
+            );
+          })}
+        </div>
       ))}
     </div>
   );

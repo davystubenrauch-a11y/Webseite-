@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Freeze, useCurrentFrame} from 'remotion';
 import {useFontReady} from '../components/font';
 import {SafeGuides} from '../components/SafeGuides';
-import {EASE, REEL} from '../tokens/foav-motion-tokens';
+import {COLOR, EASE, REEL} from '../tokens/foav-motion-tokens';
 import {ramp} from './raum/rampe';
 import {Geraete} from './reels/geraete';
 import {bahn} from './reels/szene3d';
@@ -12,20 +12,22 @@ import {CLIPS, morgenduft} from './reels/morgenduft';
 import {Schilder, Wegflug} from './reels/schilder';
 import type {Schild} from './reels/schilder';
 import {webSchirm} from './reels/schirme2';
-import {Rolle, Schub} from './reels/schrift';
+import {Gewicht, Kante, Rolle, Schub} from './reels/schrift';
 import {Titel} from './reels/teile';
 
 /**
- * Stil „Nachtstudio“, Fassung 2 (22.12.): Hook „Dein Gast war auf deiner Website. Gebucht hat er woanders.“
- * Das Handy ist ab Bild 0 da, der Gast wischt die Seite weg und sie fliegt aus dem Gerät. „Zu klein / voll / kompliziert“ rollt im Takt,
- * Fenster stapeln sich um das Handy. Schnitt: Laptop, Handy, ein Tipp, Karten der Buchung. Das Handy dreht sich in den Loop zurück.
+ * Fassung „Farbe = Buchung“ (22.12.): Räume neutral, Orange trägt nur, was gebucht ist. Hook „Dein Gast war auf deiner Website. Gebucht hat er woanders.“
+ * Das Handy ist ab Bild 0 da, der Gast wischt die Seite weg und sie fliegt aus dem Gerät. „Nur Floskeln / PDF / Telefon“ rollt im Takt,
+ * drei Karten zeigen den Weg des Gastes bis zum Café nebenan. Schnitt: Laptop, Handy, ein Tipp, Karten der Buchung. Das Handy dreht sich in den Loop zurück.
  */
 const N = REEL.web;
 const T = N.t;
+const F = REEL.farbe;
 const nr = (name: string, n: number) => Array.from({length: n}, (_, i) => `screens/morgenduft/${name}-${String(i + 1).padStart(2, '0')}.jpg`);
 /** Alte Seite, danach Raum und Platz der neuen Seite (30 Bilder je Sekunde). */
 const WEISS = '#FFFFFF';
-const BILDER = ['screens/klar/alt.jpg', ...nr('raum', CLIPS.raum), ...nr('platz', CLIPS.platz)];
+const INK = COLOR.obsidian;
+const BILDER = ['screens/klar/alt.jpg', 'screens/klar/alt-lang.jpg', ...nr('raum', CLIPS.raum), ...nr('platz', CLIPS.platz)];
 /** Bilder der bewegten Laptop-Seite, Reihenfolge wie in `reels/morgenduft.ts`. */
 const SEITE = [...nr('strasse', CLIPS.strasse), ...nr('raum', CLIPS.raum), ...nr('platz', CLIPS.platz)];
 
@@ -37,38 +39,37 @@ const HOOKS: Record<WebsiteHook, readonly [Paar, Paar]> = {
   frage: [['Würdest du hier', 'einen Tisch buchen?'], ['Dein Gast', 'auch nicht.']],
 };
 
-/** Fenster, die sich vor die alte Seite schieben. */
+/** Was der Gast auf dem Weg zum Tisch erlebt. Nur die letzte Karte hat Farbe: Dort klappt es, nebenan. */
 const STURM: readonly Schild[] = [
-  {kopf: 'Newsletter abonnieren?', zeile: 'Nichts mehr verpassen', knopf: 'Ja, gerne', hell: true, ort: [-0.36, 0.95, 0.34], dreh: 0.05, at: T.sturm, farbe: REEL.farbe.fenster[0]},
-  {kopf: 'Mitteilungen erlauben?', zeile: 'Diese Seite möchte senden', knopf: 'Zulassen', hell: false, ort: [0.4, 0.3, 0.62], dreh: -0.05, at: T.sturm + 9, farbe: REEL.farbe.fenster[1]},
-  {kopf: 'Speisekarte.pdf', zeile: 'Datei wird geladen', knopf: 'Öffnen', hell: true, ort: [-0.42, -0.28, 0.84], dreh: -0.04, at: T.sturm + 18, farbe: REEL.farbe.fenster[2]},
-  {kopf: 'Standort freigeben?', zeile: 'Für die Anfahrt', knopf: 'Erlauben', hell: false, ort: [0.36, -0.82, 1.02], dreh: 0.06, at: T.sturm + 27, farbe: REEL.farbe.fenster[3]},
-  {kopf: 'Unsere App laden', zeile: 'Noch bequemer', knopf: 'Jetzt laden', hell: true, ort: [-0.1, 0.62, 1.26], dreh: -0.03, at: T.sturm + 36, farbe: REEL.farbe.fenster[4]},
+  {kopf: 'Speisekarte.pdf', zeile: 'Wird heruntergeladen', knopf: 'Öffnen', hell: false, ort: [-0.38, 0.92, 0.34], dreh: 0.05, at: T.sturm},
+  {kopf: 'Café Morgenduft', zeile: 'Keine Antwort', knopf: 'Erneut anrufen', hell: true, ort: [0.36, 0.34, 0.62], dreh: -0.05, at: T.sturm + 11},
+  {kopf: 'Café nebenan', zeile: 'Tisch frei um 19:00', knopf: 'Jetzt reservieren', hell: true, ort: [-0.14, -0.34, 1.0], dreh: 0.03, breite: 1.4, at: T.sturm + 24, farbe: REEL.farbe.buchung.dunkel},
 ];
 /** Karten, die nach dem Tipp aus dem Handy kommen. */
 const BUCHUNG: readonly Schild[] = [
-  {kopf: 'Tisch für zwei', zeile: 'Heute, 19:00', hell: true, ort: [-0.66, 0.62, 0.5], dreh: 0.04, breite: 1.1, at: T.tap + 26, farbe: '#FF4A1C'},
-  {kopf: 'Bestätigt', zeile: 'Café Morgenduft', hell: false, ort: [0.5, 0.12, 0.62], dreh: -0.04, breite: 1.1, at: T.tap + 36, farbe: '#FF2F9A'},
+  {kopf: 'Tisch für zwei', zeile: 'Heute, 19:00', hell: true, ort: [-0.66, 0.62, 0.5], dreh: 0.04, breite: 1.1, at: T.tap + 26, farbe: F.buchung.hell},
+  {kopf: 'Bestätigt', zeile: 'Café Morgenduft', hell: false, ort: [0.5, 0.12, 0.62], dreh: -0.04, breite: 1.1, at: T.tap + 36, farbe: F.buchung.hell},
 ];
 
 /** Die Meldung vom Sperrbildschirm kommt groß nach vorn: Am Handy selbst wäre sie zu klein zum Lesen. */
-const MELDUNG: readonly Schild[] = [{kopf: 'Tisch reserviert', zeile: 'Café nebenan · Heute, 19:00', hell: true, ort: [0, 0.17, 0.5], dreh: -0.02, breite: 1.95, at: T.meldungGross, farbe: '#5B3BFF'}];
+const MELDUNG: readonly Schild[] = [{kopf: 'Tisch reserviert', zeile: 'Café nebenan · Heute, 19:00', hell: true, ort: [0, 0.17, 0.5], dreh: -0.02, breite: 1.95, at: T.meldungGross, farbe: REEL.farbe.buchung.dunkel}];
 
 const NAH_MASKE = 'linear-gradient(to bottom, black 26%, transparent 46%, transparent 58%, black 74%)';
-const F = REEL.farbe;
-const KANTEN = [[0, F.kante.kalt], [T.schnitt, F.kante.glut], [T.zurueck[1] - 14, F.kante.kalt]] as const;
+const KANTEN = [[0, F.kante.neutral], [T.schnitt, F.kante.hell], [T.zurueck[1] - 14, F.kante.neutral]] as const;
 
-/** Kaltes Blau für die alte Seite, harter Umschnitt in die Glut. Am Ende öffnet sich hinter dem Handy wieder das Blau. */
+/** Graphit für die alte Seite, harter Umschnitt ins helle Studio. Am Ende öffnet sich hinter dem Handy wieder das Graphit. */
 const Buehne: React.FC = () => {
   const frame = useCurrentFrame();
   const auf = ramp(frame, T.zurueck[0], T.zurueck[1], 0, 1, EASE.inOut);
-  const glut = frame >= T.schnitt && auf < 1;
+  const hell = frame >= T.schnitt && auf < 1;
   const r = auf * 130;
   const maske = `radial-gradient(circle at 60% 52%, black ${r - 26}%, transparent ${r}%)`;
+  const licht = bahn(frame, N.licht);
   return (
     <AbsoluteFill>
-      {glut ? <Farbraum raum={F.glut} dauer={N.frames} /> : null}
-      {!glut || auf > 0 ? <Farbraum raum={F.kalt} dauer={N.frames} style={glut ? {maskImage: maske, WebkitMaskImage: maske} : undefined} /> : null}
+      {hell ? <Farbraum raum={F.hell} dauer={N.frames} /> : null}
+      {!hell || auf > 0 ? <Farbraum raum={F.graphit} dauer={N.frames} style={hell ? {maskImage: maske, WebkitMaskImage: maske} : undefined} /> : null}
+      {licht > 0.005 ? <Farbraum raum={F.buchungslicht} dauer={N.frames} style={{opacity: licht}} /> : null}
     </AbsoluteFill>
   );
 };
@@ -120,30 +121,30 @@ export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hook
     return null;
   }
   const [eins, zwei] = HOOKS[hookVariant];
-  const hook = (zeit: number) => <Schub zeilen={eins} starts={T.hookA} zeit={zeit} out={T.hookAOut} size={112} y={440} farbe={WEISS} glanz={T.glanz} akzent={F.schrift.welleKalt} weight={650} />;
+  const hook = (zeit: number) => <Schub zeilen={eins} starts={T.hookA} zeit={zeit} out={T.hookAOut} size={112} y={440} farbe={WEISS} glanz={T.glanz} akzent={F.schrift.leise} weight={650} />;
   const spot = T.spots.reduce((n, s, i) => (frame >= s ? i : n), -1);
   return (
-    <AbsoluteFill style={{backgroundColor: F.kalt.grund}}>
+    <AbsoluteFill style={{backgroundColor: F.graphit.grund}}>
       <Buehne />
       <Szene />
       {hook(frame)}
       {frame >= N.frames + T.hookA[0] ? hook(frame - N.frames) : null}
-      <Schub zeilen={zwei} starts={T.hookB} zeit={frame} out={T.hookBOut} size={128} y={440} farbe={WEISS} farben={[F.schrift.kalt, WEISS]} weight={650} />
-      <Schub zeilen={['Und du?', 'Merkst es nicht mal.']} starts={T.du} zeit={frame} out={T.duOut} size={120} y={440} farbe={WEISS} farben={[WEISS, F.schrift.kalt]} weight={650} />
-      {spot >= 0 && frame < T.spotsOut + 8 ? <Rolle fest="Zu" worte={['klein.', 'voll.', 'kompliziert.']} ats={T.spots} zeit={frame} out={T.spotsOut - 6} size={N.gross[2]} y={410} farbe={F.schrift.kalt} farbeWort={WEISS} weight={650} /> : null}
-      <Schub zeilen={['Oder so.']} starts={T.so} zeit={frame} out={T.soOut - 6} size={170} y={440} farbe={WEISS} weight={650} />
-      <Schub zeilen={['So einladend', 'wie dein Café.']} starts={T.wie} zeit={frame} out={T.wieOut - 6} size={116} y={440} farbe={WEISS} farben={[F.schrift.glut, WEISS]} weight={650} />
-      <Rolle fest="Ein" worte={['Blick.', 'Tipp.', 'Tisch.']} ats={T.worte} zeit={frame} out={T.worteOut} size={150} y={430} farbe={F.schrift.glut} farbeWort={WEISS} weight={650} />
-      <Schub zeilen={['Und du', 'siehst es sofort.']} starts={T.sofort} zeit={frame} out={T.sofortOut} size={120} y={420} farbe={WEISS} farben={[WEISS, F.schrift.glut]} weight={650} />
-      <Schub zeilen={['Derselbe Gast.', 'Geblieben.']} starts={T.end} zeit={frame} out={T.endOut} size={120} y={500} farbe={WEISS} glanz={T.endGlanz} akzent={F.schrift.welleGlut} weight={650} />
-      <Schub zeilen={['FOAV']} starts={[T.marke]} zeit={frame} out={T.endOut} size={52} y={298} farbe={WEISS} weight={650} />
+      <Kante zeilen={zwei} starts={[T.hookB[0], T.hookB[3]]} zeit={frame} out={T.hookBOut} size={128} y={440} farbe={WEISS} farben={[WEISS, F.buchung.dunkel]} weight={650} />
+      <Gewicht zeilen={['Und du?', 'Merkst es nicht mal.']} starts={[T.du[0], T.du[1]]} welle={T.duWelle} verlauf={[[650, 650], [650, 120]]} farben={[[WEISS, WEISS], [WEISS, F.schrift.blass]]} zeit={frame} out={T.duOut} size={120} y={440} farbe={WEISS} />
+      {spot >= 0 && frame < T.spotsOut + 8 ? <Rolle fest="Nur" worte={['Floskeln.', 'PDF.', 'Telefon.']} ats={T.spots} zeit={frame} out={T.spotsOut - 6} size={N.gross[2]} y={410} farbe={F.schrift.leise} farbeWort={WEISS} weight={650} /> : null}
+      <Kante zeilen={['Oder so.']} starts={[T.so[0]]} zeit={frame} out={T.soOut - 6} size={190} y={440} farbe={WEISS} weight={650} />
+      <Schub zeilen={['So einladend', 'wie dein Café.']} starts={T.wie} zeit={frame} out={T.wieOut - 6} size={116} y={440} farbe={INK} weight={650} />
+      <Rolle fest="Ein" worte={['Blick.', 'Tipp.', 'Tisch.']} ats={T.worte} zeit={frame} out={T.worteOut} size={150} y={430} farbe={COLOR.mutedGray} farben={[INK, INK, F.buchung.hell]} weight={650} />
+      <Schub zeilen={['Und du', 'siehst es sofort.']} starts={T.sofort} zeit={frame} out={T.sofortOut} size={120} y={420} farbe={INK} glanz={T.buchung} akzent={F.buchung.hell} weight={650} />
+      <Gewicht zeilen={['Derselbe Gast.', 'Geblieben.']} starts={[T.end[0], T.end[2]]} welle={T.endGlanz - 6} verlauf={[[600, 600], [200, 800]]} farben={[[INK, INK], [INK, F.buchung.hell]]} zeit={frame} out={T.endOut} size={120} y={500} farbe={INK} />
+      <Schub zeilen={['FOAV']} starts={[T.marke]} zeit={frame} out={T.endOut} size={52} y={298} farbe={INK} weight={650} />
       <SafeGuides />
     </AbsoluteFill>
   );
 };
 
 export const WebsiteCover: React.FC = () => (
-  <AbsoluteFill style={{backgroundColor: F.kalt.grund}}>
+  <AbsoluteFill style={{backgroundColor: F.graphit.grund}}>
     <Freeze frame={40}>
       <Buehne />
       <Szene />
