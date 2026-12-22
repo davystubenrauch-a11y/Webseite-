@@ -1,5 +1,6 @@
 import React from 'react';
 import {Freeze, useCurrentFrame} from 'remotion';
+import {FoavNfc} from '../FoavNfc';
 import {FoavRendering} from '../FoavRendering';
 import {FoavWebsite} from '../FoavWebsite';
 
@@ -16,5 +17,10 @@ export const WebsiteZwischen: React.FC = () => (
 export const RenderingZwischen: React.FC = () => (
   <Zwischen>
     <FoavRendering hookVariant="neugier" />
+  </Zwischen>
+);
+export const NfcZwischen: React.FC = () => (
+  <Zwischen>
+    <FoavNfc hookVariant="neugier" />
   </Zwischen>
 );

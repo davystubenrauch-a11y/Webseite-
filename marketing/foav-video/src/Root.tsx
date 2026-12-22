@@ -18,7 +18,7 @@ import type {HandyfotoHook} from './videos/FoavHandyfoto';
 import {FoavNfc, NfcCover} from './videos/FoavNfc';
 import {InseratDesktop, LAPTOP, SchirmNeu, SeiteDesktop} from './videos/reels/seiten';
 import type {NfcHook} from './videos/FoavNfc';
-import {RenderingZwischen, WebsiteZwischen} from './videos/reels/zwischen';
+import {NfcZwischen, RenderingZwischen, WebsiteZwischen} from './videos/reels/zwischen';
 import {FoavWebsite, WebsiteCover} from './videos/FoavWebsite';
 import type {WebsiteHook} from './videos/FoavWebsite';
 import {FoavRendering, RenderingCover} from './videos/FoavRendering';
@@ -121,6 +121,7 @@ export const RemotionRoot: React.FC = () => {
         {/* Je Bild drei Zwischenbilder innerhalb der halben Belichtungszeit; `scripts/studio.mjs` rechnet daraus die Bewegungsunschärfe. */}
         <Composition id="FoavWohnung-Zwischen" component={RenderingZwischen} durationInFrames={REEL.render.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="FoavWebsite-Zwischen" component={WebsiteZwischen} durationInFrames={REEL.web.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+        <Composition id="FoavNfc-Zwischen" component={NfcZwischen} durationInFrames={REEL.nfc.frames * 3} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Still id="FoavWohnung-Cover" component={RenderingCover} width={CANVAS.width} height={CANVAS.height} />
         {WEBSITE_VARIANTS.map(({id, hookVariant}) => (
           <Composition key={id} id={id} component={FoavWebsite} durationInFrames={REEL.web.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
