@@ -133,7 +133,26 @@
       dt.textContent = t; dd.textContent = range(l, h); row.append(dt, dd); dl.append(row);
     });
     $('.book__total strong', book).textContent = range(lo, hi);
+    const pp = (x) => Math.ceil(x / n / g);
+    $('.book__pp', book).textContent = `Das sind ${range(pp(lo), pp(hi))} pro Person und Nacht.`;
+    // letzter Tag für die kostenlose Stornierung: 14 Tage vor Anreise (AGB)
+    const free = new Date(a); free.setDate(free.getDate() - 14);
+    $('.book__free', book).textContent = iso(free) >= today
+      ? `Kostenlos stornierbar bis ${free.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}` : '';
     out.hidden = false;
+  };
+
+  /* E-Mail-Frage nimmt die gewählten Daten mit, Weinkeller-Hinweis nur bei Bedarf */
+  const ask = $('[data-ask]');
+  const askFx = () => {
+    if (!book) return;
+    const f = book.elements, a = parse(f.arrival.value), d = parse(f.departure.value), de = (x) => x.toLocaleDateString('de-DE');
+    $('.book__keller', book).hidden = !+f.keller.value;
+    if (!ask) return;
+    const w = a && d ? `${de(a)} bis ${de(d)}, ${f.adults.value} Gäste` : '';
+    const k = +f.keller.value ? '\nWeinkeller: ' + f.keller.selectedOptions[0].textContent : '';
+    ask.href = 'mailto:info@derjohannishof.de?subject=' + encodeURIComponent('Anfrage Johannishof' + (w ? ', ' + w : ''))
+      + (w ? '&body=' + encodeURIComponent(`Reisedaten: ${w}${k}\n\nMeine Frage: `) : '');
   };
 
   const sync = (src) => {
@@ -142,7 +161,7 @@
       ['arrival', 'departure', 'adults'].forEach((n) => { f.elements[n].value = src.elements[n].value; });
       f.elements.departure.min = src.elements.departure.min;
     });
-    calc();
+    calc(); askFx();
   };
 
   forms.forEach((f) => {
@@ -171,23 +190,19 @@
     });
   });
   if (book) {
-    book.elements.keller.addEventListener('change', calc);
+    book.elements.keller.addEventListener('change', () => { calc(); askFx(); });
     fetch('data/johannishof.json').then((r) => r.json()).then((j) => { P = j.preise; calc(); }).catch(() => {});
   }
 
-  /* Bewertungen: eine Stimme nach der anderen */
-  const qs = $('[data-quotes]');
-  if (qs) {
-    const items = $$('blockquote', qs), nav = $('.voices__nav', qs), count = $('.voices__count', qs);
-    let i = 0;
-    const show = (n) => {
-      i = (n + items.length) % items.length;
-      items.forEach((q, k) => { q.classList.toggle('is-on', k === i); q.setAttribute('aria-hidden', String(k !== i)); });
-      count.textContent = `${i + 1} / ${items.length}`;
-    };
-    nav.hidden = false;
-    $$('button', nav).forEach((b) => b.addEventListener('click', () => show(i + +b.dataset.q)));
-    show(0);
+  /* Menü auf Handy und Tablet */
+  const mBtn = $('.top__menu'), menu = $('#menu');
+  if (mBtn && menu) {
+    const set = (on) => { menu.hidden = !on; mBtn.setAttribute('aria-expanded', String(on)); top.classList.toggle('is-open', on); };
+    mBtn.addEventListener('click', () => set(menu.hidden));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); mBtn.focus(); } });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('.top')) set(false); });
+    matchMedia('(min-width: 1101px)').addEventListener('change', () => set(false));
   }
 
   /* Großansicht: alle Fotos der Seite der Reihe nach, Grundrisse einzeln */
