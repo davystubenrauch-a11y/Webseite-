@@ -201,6 +201,7 @@ def website():
     for k in range(3): m.mus(kick(), 200 + 40 * k, .34, raum=.4)
     for f in (262, 282, 302): m.fx(klick() * .5, f, .3, raum=.5)
     m.anstieg(270, 320, .4)
+    m.wisch(136, 30, .35, 1.2); m.fx(plopp(72), 146, .3)
     m.fx(schlag(2.2), 480, 1, raum=.5); m.wisch(492, 60, .4, .55); m.text(500, .12, 5); m.anstieg(500, 560, .5); m.mus(flaeche([41, 53, 60, 64], 90 / FPS, 900, .1, .2), 480, .32); m.fx(glocke(72, 2), 524, .2, raum=.9)
     m.wisch(858, 46, .5, .8, pan=.3); m.beat(840, 960, [HELL[0], HELL[1]]); m.text(868, .12, 7)
     m.wisch(898, 30, .4, 1.3, pan=.5); m.fx(schlag(1), 904, .5, raum=.4)
@@ -237,6 +238,8 @@ def wohnung():
     m.wisch(736, 60, .4, .6, pan=.2); m.fx(glocke(69, 2.4), 752, .22, raum=.9)
     for i in range(6): m.fx(klick() * .6, 756 + 5 * i, .3, pan=-.5 + .2 * i, raum=.4)
     m.wisch(818, 46, .6, .8)
+    for i in range(5): m.wisch(952 + 5 * i, 28, .24, 1.1 + .06 * i, pan=(-.6, 0, .6, -.5, .5)[i]); m.fx(plopp((60, 64, 67, 72, 76)[i]), 972 + 5 * i, .24, pan=(-.6, 0, .6, -.5, .5)[i])
+    m.fx(schlag(1.8), 984, .6, raum=.6); m.wisch(1030, 36, .35, .8)
     m.karte = lambda f: f + 320 if f >= 506 else f + 80 if f >= 246 else f
     m.mus(flaeche([55, 62, 67, 71], 200 / FPS, 1300, .2, .4), 0, .28); m.fx(schlag(.8), 0, .3, raum=.5); m.anstieg(2, 30, .3)
     for i in range(9): f = 24 + 6 * i; m.wisch(f + 17, 22, .16, 1.4, pan=-.6 + .15 * i); m.fx(klick(), f + 17, .55, pan=-.6 + .15 * i, raum=.3); m.fx(plopp(52 + i), f + 30, .22, pan=-.6 + .15 * i)

@@ -51,6 +51,9 @@ const BUCHUNG: readonly Schild[] = [
   {kopf: 'Bestätigt', zeile: 'Café Morgenduft', hell: false, ort: [0.5, 0.12, 0.62], dreh: -0.04, breite: 1.1, at: T.tap + 36, farbe: '#FF2F9A'},
 ];
 
+/** Die Meldung vom Sperrbildschirm kommt groß nach vorn: Am Handy selbst wäre sie zu klein zum Lesen. */
+const MELDUNG: readonly Schild[] = [{kopf: 'Tisch reserviert', zeile: 'Café nebenan · Heute, 19:00', hell: true, ort: [0, 0.17, 0.5], dreh: -0.02, breite: 1.95, at: T.meldungGross, farbe: '#5B3BFF'}];
+
 const NAH_MASKE = 'linear-gradient(to bottom, black 26%, transparent 46%, transparent 58%, black 74%)';
 const F = REEL.farbe;
 const KANTEN = [[0, F.kante.kalt], [T.schnitt, F.kante.glut], [T.zurueck[1] - 14, F.kante.kalt]] as const;
@@ -87,6 +90,7 @@ const Ebene: React.FC<{readonly nur: 'laptop' | 'handy'; readonly style?: React.
             <Karte3D tex={alt} hoehe={852 / 393} />
           </group>
         </Wegflug>
+        <Schilder liste={MELDUNG} bis={T.meldungBis} />
         <Schilder liste={STURM} bis={T.spotsOut - 10} flucht={2.2} />
         <Schilder liste={BUCHUNG} bis={T.worteOut - 14} />
       </>
@@ -131,8 +135,8 @@ export const FoavWebsite: React.FC<{readonly hookVariant: WebsiteHook}> = ({hook
       <Schub zeilen={['So einladend', 'wie dein Café.']} starts={T.wie} zeit={frame} out={T.wieOut - 6} size={116} y={440} farbe={WEISS} farben={[F.schrift.glut, WEISS]} weight={650} />
       <Rolle fest="Ein" worte={['Blick.', 'Tipp.', 'Tisch.']} ats={T.worte} zeit={frame} out={T.worteOut} size={150} y={430} farbe={F.schrift.glut} farbeWort={WEISS} weight={650} />
       <Schub zeilen={['Und du', 'siehst es sofort.']} starts={T.sofort} zeit={frame} out={T.sofortOut} size={120} y={420} farbe={WEISS} farben={[WEISS, F.schrift.glut]} weight={650} />
-      <Schub zeilen={['Derselbe Gast.', 'Geblieben.']} starts={T.end} zeit={frame} out={T.endOut} size={120} y={470} farbe={WEISS} glanz={T.endGlanz} akzent={F.schrift.welleGlut} weight={650} />
-      <Schub zeilen={['FOAV']} starts={[T.marke]} zeit={frame} out={T.endOut} size={52} y={1640} farbe={WEISS} weight={650} />
+      <Schub zeilen={['Derselbe Gast.', 'Geblieben.']} starts={T.end} zeit={frame} out={T.endOut} size={120} y={500} farbe={WEISS} glanz={T.endGlanz} akzent={F.schrift.welleGlut} weight={650} />
+      <Schub zeilen={['FOAV']} starts={[T.marke]} zeit={frame} out={T.endOut} size={52} y={298} farbe={WEISS} weight={650} />
       <SafeGuides />
     </AbsoluteFill>
   );

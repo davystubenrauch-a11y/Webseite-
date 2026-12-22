@@ -154,6 +154,39 @@ const Neubau: React.FC<{readonly bilder: readonly THREE.Texture[]}> = ({bilder})
   );
 };
 
+/** Schlussbild nach der Shotcraft-Karte „Gruppenfoto“: Alles, was das Video gezeigt hat, kommt um den Laptop zusammen. */
+const Treffen: React.FC<{readonly bilder: readonly THREE.Texture[]}> = ({bilder}) => {
+  const frame = useCurrentFrame();
+  const G = N.treffen;
+  if (frame < T.treffen || frame > T.treffenBis + 40) {
+    return null;
+  }
+  return (
+    <>
+      {G.plaetze.map((o, i) => {
+        const tex = bilder[o.bild];
+        const img = tex.image as {width: number; height: number};
+        const an = T.treffen + i * G.stufe;
+        const p = ramp(frame, an, an + G.dauer, 0, 1, EASE.out);
+        const weg = ramp(frame, T.treffenBis + i * 2, T.treffenBis + 26 + i * 2, 0, 1, EASE.in);
+        const fern = 1 - p + weg;
+        const seite = Math.sign(o.ort[0]) || 1;
+        const oben = o.ort[1] > 1 ? 1 : -1;
+        return (
+          <group
+            key={o.bild}
+            position={[o.ort[0] + seite * fern * 1.7, o.ort[1] + oben * fern * 1.5 + Math.sin(frame / 31 + i * 2) * 0.02, o.ort[2] + fern * 1.4]}
+            rotation={[o.dreh[0] - oben * fern * 0.8, o.dreh[1] + seite * fern * 1.5 + Math.sin(frame / 43 + i) * 0.05, o.dreh[2] - seite * fern * 0.5]}
+            scale={o.mass}
+          >
+            <Karte3D tex={tex} hoehe={img.height / img.width} />
+          </group>
+        );
+      })}
+    </>
+  );
+};
+
 /** Lage des Fotos im Inserat auf dem Laptop-Bildschirm (Maße aus `seiten.tsx`: Seite 1512 × 982, Foto 72/150, 800 × 760). */
 const fotoImInserat = (dreh: number) => {
   const sw = LAPTOP3D.w - 0.1;
@@ -224,6 +257,7 @@ const Inhalt: React.FC<{readonly karten: readonly string[]}> = ({karten}) => {
       ) : null}
       <Lamellen voll={tex[2]} leer={tex[1]} kamera={pos[2]} />
       <Ring bilder={ringe} />
+      <Treffen bilder={ringe} />
       <Neubau bilder={tex.slice(3, 3 + NEUBAU.length)} />
       {lm > 0.001 ? (
         <group rotation={[lr[0], lr[1], lr[2]]} scale={lm}>
