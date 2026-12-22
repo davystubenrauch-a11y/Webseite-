@@ -159,7 +159,7 @@ const Inhalt: React.FC<{readonly karten: readonly string[]}> = ({karten}) => {
       <Licht kante={REEL.farbe.kante.flut} kraft={ramp(frame, T.wipe2, T.wipe2 + T.wipeLen, 0, 1, EASE.inOut)} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[80, 80]} />
-        <shadowMaterial opacity={REEL.geraete.schatten} />
+        <shadowMaterial opacity={0.07} />
       </mesh>
       {hm > 0.03 ? (
         <group position={[0, 1 + Math.sin(frame / 41) * 0.015 * d, 0]} rotation={[hr[0], hr[1] + Math.sin(frame / 45) * 0.03 * d, hr[2]]} scale={hm * HANDY}>

@@ -8,7 +8,7 @@ import {ramp} from '../raum/rampe';
 import {IPHONE, IPhone} from './iphone';
 import {LeinwandLaptop} from './leinwand';
 import {Karte3D, MacBook} from './macbook';
-import {Studio, bahn, bahn3} from './szene3d';
+import {Farbstudio, Studio, bahn, bahn3} from './szene3d';
 import type {Keys} from './szene3d';
 
 /**
@@ -53,14 +53,14 @@ export const useBilder = (srcs: readonly string[]) => {
 
 export const Licht: React.FC<{readonly dunkel?: boolean; readonly nacht?: boolean; /** Farbiges Kantenlicht von hinten links und rechts. */ readonly kante?: readonly string[]; readonly kraft?: number}> = ({dunkel, nacht, kante, kraft = 1}) => (
   <>
-    <Studio />
-    <ambientLight intensity={dunkel ? 0.35 : 0.55} />
+    {kante ? <Farbstudio farben={kante} /> : <Studio />}
+    <ambientLight intensity={dunkel ? 0.35 : kante ? 0.25 : 0.55} />
     {/* Kantenlicht von hinten: zeichnet im Dunkeln den Rahmen nach */}
     {dunkel ? <directionalLight position={[5, 3, -6]} intensity={2.2} color={REEL.klar.akzentDunkel} /> : null}
     {kante ? (
       <>
-        <directionalLight position={[-7, 1.6, -5]} intensity={6 * kraft} color={kante[0]} />
-        <directionalLight position={[7, 1.4, -4.5]} intensity={6 * kraft} color={kante[1]} />
+        <directionalLight position={[-7, 1.6, -5]} intensity={2.6 * kraft} color={kante[0]} />
+        <directionalLight position={[7, 1.4, -4.5]} intensity={2.6 * kraft} color={kante[1]} />
         <directionalLight position={[0, -3, 5]} intensity={0.12 * kraft} color={kante[1]} />
       </>
     ) : nacht ? (
@@ -69,7 +69,7 @@ export const Licht: React.FC<{readonly dunkel?: boolean; readonly nacht?: boolea
         <directionalLight position={[7, 2, -5]} intensity={1.6} color="#FFFFFF" />
       </>
     ) : null}
-    <directionalLight position={dunkel ? [-4, 5, 6] : [3.2, 8, 5]} intensity={dunkel ? 1.2 : 1.5} castShadow={!dunkel} shadow-mapSize={[2048, 2048]} shadow-radius={16} shadow-bias={-0.0004} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={8} shadow-camera-bottom={-7} shadow-camera-far={40} />
+    <directionalLight position={dunkel ? [-4, 5, 6] : [3.2, 8, 5]} intensity={dunkel ? 1.2 : kante ? 0.8 : 1.5} castShadow={!dunkel} shadow-mapSize={[2048, 2048]} shadow-radius={16} shadow-bias={-0.0004} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={8} shadow-camera-bottom={-7} shadow-camera-far={40} />
   </>
 );
 
@@ -146,7 +146,7 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
       <Licht nacht={cfg.nacht} kante={cfg.kanten?.reduce<readonly string[] | undefined>((k, [ab, farben]) => (frame >= ab ? farben : k), undefined)} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[80, 80]} />
-        <shadowMaterial opacity={G.schatten} />
+        <shadowMaterial opacity={cfg.kanten ? 0.07 : G.schatten} />
       </mesh>
       {lm > 0.001 ? (
         <group position={bahn3(frame, cfg.laptop.pos) as [number, number, number]} rotation={[lr[0], lr[1] + Math.sin(t / 90) * 0.03, lr[2]]} scale={lm}>

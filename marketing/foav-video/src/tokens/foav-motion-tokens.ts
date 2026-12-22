@@ -891,7 +891,7 @@ export const REEL = {
     },
   },
   /** Geräte-Reels (22.12. abends): realistisches Handy und Laptop im Studio. Einheit 1 = 10 cm. */
-  geraete: {schatten: 0.17, handy: 0.49, laptop: {alu: '#C3C5CA', taste: '#17181B', feld: '#0D0E10', winkel: 1.92, spiegel: 0.06}},
+  geraete: {schatten: 0.17, handy: 0.49, laptop: {alu: '#E3E4E8', taste: '#0B0C0E', feld: '#0D0E10', winkel: 1.92, spiegel: 0.06}},
   /** Farben der zwei eigenen Stile: Website im schwarzen Studio, Rendering in warmem Licht. */
   stil: {nacht: '#050506', creme: '#F4F1EA', sand: '#E7DFD2', leise: '#8B8B90', warm: '#C98F5A', glanz: '#EBC79E', luecke: '#8A3DFF', kaffee: '#2A150B', butter: '#FBEBD3', ofen: '#E9B982'},
   /**
@@ -936,7 +936,7 @@ export const REEL = {
       ],
     },
     /** Farbiges Kantenlicht an den Geräten: links, rechts. */
-    kante: {kalt: ['#22C8FF', '#7A3BFF'], glut: ['#FF8A3C', '#FF2F9A'], flut: ['#8A4BFF', '#FF6A5C']},
+    kante: {kalt: ['#22C8FF', '#7A3BFF', '#1420D8'], glut: ['#FF8A3C', '#FF2F9A', '#D8305A'], flut: ['#8A4BFF', '#FF6A5C', '#C9A0F0']},
     /** Zweitfarbe der Schrift und Farbwelle auf Wörtern. */
     schrift: {kalt: '#A9C6FF', glut: '#FFD0B8', welleKalt: '#5FE3FF', welleGlut: '#FFC7A3', flut: '#6A21F0'},
     fenster: ['#FF2F7D', '#1F5BFF', '#FF5A1F', '#7A2BFF', '#00A3E0'],
@@ -952,8 +952,8 @@ export const REEL = {
     t: {hookA: [-50, -44, -38, -32, -24, -16], hookAOut: 72, glanz: 10, wisch: 50, weg: 72, hookB: [84, 91, 98, 108], meldung: 128, hookBOut: 184, spots: [200, 240, 280], sturm: 290, spotsOut: 348, schnitt: 360, so: [378, 386], soOut: 430, zurueck: [752, 792], worte: [440, 500, 580], tap: 540, worteOut: 634, end: [652, 660, 676], endGlanz: 700, marke: 700, endOut: 750, wechsel: 786},
     wegflug: {dauer: 40, ziel: [1.9, 3.6, 2.6], dreh: [-0.7, 1.5, -0.5], mass: 0.86},
     gross: [230, 230, 128],
-    /** Beispielseite „Morgenduft“ am Laptop: Auftritt, Flug ins Croissant, Raum, zurück zum Anfang. */
-    seite: {an: 392, tief: [452, 488], raum: [530, 566], heim: [640, 680]},
+    /** Beispielseite „Morgenduft“ am Laptop: draußen, Flug durch die Scheibe (`tief`), Raum-Clip ab `raumAb`, gewählter Platz, zurück nach draußen. */
+    seite: {an: 392, tief: [448, 484], raumAb: 460, platz: [552, 588], heim: [640, 680]},
     hell: {
       start: 0,
       ende: 840,

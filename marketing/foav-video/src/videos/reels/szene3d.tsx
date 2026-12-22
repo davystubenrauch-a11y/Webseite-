@@ -77,6 +77,50 @@ export const Studio: React.FC = () => {
   return null;
 };
 
+/** Verlaufsfläche mit weichen Rändern, damit Metall sanfte Lichtkanten zeigt statt harter Rechtecke. */
+const softbox = (farbe: string, kraft: number) => {
+  const m = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {f: {value: new THREE.Color(farbe).multiplyScalar(kraft)}},
+    vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec2 v; uniform vec3 f; void main(){ vec2 d = smoothstep(vec2(0.0), vec2(0.42), v) * smoothstep(vec2(0.0), vec2(0.42), 1.0 - v); gl_FragColor = vec4(f * d.x * d.y, 1.0); }',
+  });
+  return m;
+};
+/** Studio im Licht des Farbraums: Aluminium und Titan nehmen die Farbe des Raums an, dazu große weiße Softboxen. */
+export const Farbstudio: React.FC<{readonly farben: readonly string[]; readonly dreh?: boolean}> = ({farben, dreh = true}) => {
+  const {gl, scene} = useThree();
+  const frame = useCurrentFrame();
+  const [links, rechts, grund] = farben;
+  const env = useMemo(() => {
+    const s = new THREE.Scene();
+    s.add(new THREE.Mesh(new THREE.SphereGeometry(30, 48, 24), new THREE.MeshBasicMaterial({color: new THREE.Color(grund ?? '#3B404B').lerp(new THREE.Color('#6A6D75'), 0.78).multiplyScalar(0.6), side: THREE.BackSide})));
+    const box = (w: number, h: number, pos: V3, farbe: string, kraft: number) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), softbox(farbe, kraft));
+      m.position.set(...pos);
+      m.lookAt(0, 0, 0);
+      s.add(m);
+    };
+    box(34, 20, [0, 15, -13], '#FFFFFF', 2.3);
+    box(20, 12, [-3, 18, 8], '#FFFFFF', 2.6);
+    box(9, 26, [-19, 5, 5], '#FFFFFF', 2.4);
+    box(7, 24, [19, 4, 3], '#FFFFFF', 1.7);
+    box(16, 22, [-17, 2, -12], links, 1.8);
+    box(16, 22, [17, 2, -12], rechts, 1.8);
+    box(34, 12, [0, 3, 19], '#FFFFFF', 1.5);
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const tex = pmrem.fromScene(s, 0.01).texture;
+    pmrem.dispose();
+    return tex;
+  }, [gl, links, rechts, grund]);
+  scene.environment = env;
+  scene.environmentRotation.set(0, dreh ? Math.sin(frame / 95) * 0.28 : 0, 0);
+  return null;
+};
+
 const kuppel = () => {
   const g = new THREE.CircleGeometry(0.955, 128, 0, Math.PI * 2);
   g.rotateX(-Math.PI / 2);

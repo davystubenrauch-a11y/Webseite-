@@ -23,5 +23,5 @@ export const LeinwandLaptop: React.FC<{readonly zeichne: Zeichner; readonly bild
     zeichne(ctx, frame, bilder.map((b) => b.image as CanvasImageSource));
     g.tex.needsUpdate = true;
   }
-  return <MacBook tex={g.tex} auf={auf} hell={hell} />;
+  return <MacBook tex={g.tex} auf={auf} hell={hell} schein="#FFC49A" />;
 };

@@ -1,6 +1,7 @@
 import {COLOR, EASE, REEL} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 import type {Zeichner} from './geraete';
+import {CLIPS, clipBild, tischSchild, tische} from './morgenduft';
 import {SCHIRM, bild, finger, griff, kasten, status, text} from './schirme';
 
 /** Bildschirminhalte der Geräte-Reels (logische Punkte 393 × 852). Alles hängt nur vom Frame ab. */
@@ -99,38 +100,49 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu, ...rest]) => {
     status(c, COLOR.obsidian);
     return;
   }
-  // Neue Seite: Die Milch läuft wirklich in die Tasse, darüber Marke, Satz und ein Knopf.
-  const milch = [neu, ...rest];
-  const mi = Math.max(0, Math.min(milch.length - 1, Math.floor((frame - WT.worte[1]) / 2)));
-  c.fillStyle = REEL.stil.kaffee;
-  c.fillRect(0, 0, W, H);
-  c.drawImage(milch[mi], -52, -196, 500, 889);
-  const unten = c.createLinearGradient(0, 430, 0, 640);
-  unten.addColorStop(0, 'rgba(42,21,11,0)');
-  unten.addColorStop(0.62, 'rgba(42,21,11,0.86)');
-  unten.addColorStop(1, 'rgba(42,21,11,1)');
-  c.fillStyle = unten;
-  c.fillRect(0, 430, W, H - 430);
-  const oben = c.createLinearGradient(0, 0, 0, 150);
-  oben.addColorStop(0, 'rgba(42,21,11,0.7)');
-  oben.addColorStop(1, 'rgba(42,21,11,0)');
+  // Neue Seite: Der Gast sieht den Raum und tippt seinen Tisch an.
+  const alle = [neu, ...rest];
+  const S = REEL.web.seite;
+  const bh = 880;
+  const bw = (bh * 1080) / 1912;
+  const ox = -86;
+  const oy = -14;
+  c.drawImage(clipBild(alle.slice(0, CLIPS.raum), frame, S.raumAb), ox, oy, bw, bh);
+  const oben = c.createLinearGradient(0, 0, 0, 330);
+  oben.addColorStop(0, 'rgba(16,9,8,0.9)');
+  oben.addColorStop(0.6, 'rgba(16,9,8,0.55)');
+  oben.addColorStop(1, 'rgba(16,9,8,0)');
   c.fillStyle = oben;
-  c.fillRect(0, 0, W, 150);
-  serif(c, 'Morgenduft', W / 2, 100, 38, REEL.stil.butter, 'center');
-  serif(c, 'Guten Morgen.', W / 2, 596, 66, REEL.stil.butter, 'center');
-  kasten(c, 28, 624, W - 56, 62, 31, REEL.stil.butter);
-  text(c, 'Tisch reservieren', W / 2, 662, 19, 600, REEL.stil.kaffee, 'center');
-  text(c, 'Heute geöffnet bis 22:00', W / 2, 722, 15.5, 450, 'rgba(251,235,211,0.72)', 'center');
+  c.fillRect(0, 0, W, 330);
+  serif(c, 'Wo willst', W / 2, 136, 74, REEL.stil.butter, 'center');
+  serif(c, 'du sitzen?', W / 2, 202, 74, REEL.stil.butter, 'center');
+  const ort = ([x, y]: readonly [number, number]) => [ox + x * bw, oy + y * bh] as const;
+  const t = tische(frame);
+  const druck = ramp(frame, WT.tap - 4, WT.tap, 0, 1, EASE.in);
+  const auf = (n: number) => ramp(frame, WT.worte[1] + 2 + n * 4, WT.worte[1] + 20 + n * 4, 0, 1, EASE.out);
+  const [bx, by] = ort(t.bank);
+  tischSchild(c, auf(0), bx, by, -112, 'Samtbank', true, 17.5, 0, -70);
+  const [fx, fy] = ort(t.fenster);
+  tischSchild(c, auf(1), fx, fy, 96, 'Am Fenster', true, 19, druck, -46);
+  kasten(c, 24, 752, W - 48, 58, 29, 'rgba(251,235,211,0.95)');
+  text(c, 'Heute · 19:00 · 2 Personen', W / 2, 787, 17.5, 600, REEL.stil.kaffee, 'center');
   griff(c, REEL.stil.butter);
-  const druck = ramp(frame, WT.tap - 4, WT.tap, 0, 1, EASE.in) * (1 - ramp(frame, WT.tap + 2, WT.tap + 12, 0, 1, EASE.out));
-  if (druck > 0) {
-    kasten(c, 28, 624, W - 56, 62, 31, `rgba(42,21,11,${0.24 * druck})`);
+  finger(c, frame, WT.tap, fx - 40, fy - 116);
+  // Nach dem Tipp öffnet sich vom Schild aus der Blick vom gewählten Platz.
+  const blick = ramp(frame, WT.tap + 4, WT.tap + 34, 0, 1, EASE.out);
+  if (blick > 0) {
+    c.save();
+    c.beginPath();
+    c.arc(fx - 40, fy - 116, 760 * blick, 0, Math.PI * 2);
+    c.clip();
+    const s = 1.12 - 0.12 * blick;
+    const ph = 1100 * s;
+    const pw = (ph * 1080) / 1912;
+    c.drawImage(clipBild(alle.slice(CLIPS.raum), frame, WT.tap), W / 2 - pw * 0.44, H - ph - 188 * ramp(frame, WT.tap + 8, WT.tap + 34, 0, 1, EASE.out), pw, ph);
+    c.restore();
   }
-  finger(c, frame, WT.tap, 250, 656);
   const p = ramp(frame, WT.tap + 8, WT.tap + 34, 0, 1, EASE.out);
   if (p > 0) {
-    c.fillStyle = `rgba(10,11,14,${0.34 * p})`;
-    c.fillRect(0, 0, W, H);
     const top = H - 372 * p;
     kasten(c, 0, top, W, 420, 34, REEL.stil.butter);
     kasten(c, W / 2 - 20, top + 12, 40, 5, 2.5, 'rgba(42,21,11,0.2)');
@@ -151,7 +163,7 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu, ...rest]) => {
     }
     c.stroke();
     serif(c, 'Reserviert.', W / 2, top + 188, 56, REEL.stil.kaffee, 'center');
-    text(c, 'Heute, 19:00 · 2 Personen', W / 2, top + 222, 17, 450, 'rgba(42,21,11,0.68)', 'center');
+    text(c, 'Am Fenster · Heute, 19:00', W / 2, top + 222, 17, 450, 'rgba(42,21,11,0.68)', 'center');
     kasten(c, 24, top + 254, W - 48, 56, 28, 'rgba(42,21,11,0.09)');
     text(c, 'Zum Kalender hinzufügen', W / 2, top + 288, 16, 550, COLOR.obsidian, 'center');
     griff(c, COLOR.obsidian);

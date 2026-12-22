@@ -7,7 +7,7 @@ import {ramp} from './raum/rampe';
 import {Geraete} from './reels/geraete';
 import {Farbraum} from './reels/farbraum';
 import {Karte3D} from './reels/macbook';
-import {morgenduft} from './reels/morgenduft';
+import {CLIPS, morgenduft} from './reels/morgenduft';
 import {Schilder, Wegflug} from './reels/schilder';
 import type {Schild} from './reels/schilder';
 import {webSchirm} from './reels/schirme2';
@@ -22,11 +22,11 @@ import {Titel} from './reels/teile';
 const N = REEL.web;
 const T = N.t;
 const nr = (name: string, n: number) => Array.from({length: n}, (_, i) => `screens/morgenduft/${name}-${String(i + 1).padStart(2, '0')}.jpg`);
-/** Alte Seite, danach der Milch-Film der neuen Seite (30 Bilder je Sekunde). */
+/** Alte Seite, danach Raum und Platz der neuen Seite (30 Bilder je Sekunde). */
 const WEISS = '#FFFFFF';
-const BILDER = ['screens/klar/alt.jpg', ...nr('milch', 80)];
+const BILDER = ['screens/klar/alt.jpg', ...nr('raum', CLIPS.raum), ...nr('platz', CLIPS.platz)];
 /** Bilder der bewegten Laptop-Seite, Reihenfolge wie in `reels/morgenduft.ts`. */
-const SEITE = ['screens/morgenduft/croissant.png', 'screens/morgenduft/raum.jpg', ...nr('makro', 60)];
+const SEITE = [...nr('strasse', CLIPS.strasse), ...nr('raum', CLIPS.raum), ...nr('platz', CLIPS.platz)];
 
 export type WebsiteHook = 'neugier' | 'these' | 'frage';
 type Paar = readonly [string, string];
