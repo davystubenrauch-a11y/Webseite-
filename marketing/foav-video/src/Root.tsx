@@ -2,7 +2,7 @@ import {ALTSEITE, SchirmAlt, SchirmAltLang} from './videos/reels/altseite';
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
+import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, KURZ, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -27,6 +27,7 @@ import {FoavWebsite, WebsiteCover} from './videos/FoavWebsite';
 import type {WebsiteHook} from './videos/FoavWebsite';
 import {FoavRendering, RenderingCover} from './videos/FoavRendering';
 import type {WohnungHook} from './videos/FoavRendering';
+import {KurzFenster, KurzPlatte, KurzRuhetag, KurzStrich, KurzWand} from './videos/KurzReels';
 import {BAUSTEINE_FRAMES, Bausteine} from './videos/motionfilm/Bausteine';
 
 const BILDSCHIRMFILM_FRAMES = BILDSCHIRMFILM_T.end;
@@ -116,6 +117,19 @@ export const RemotionRoot: React.FC = () => {
               defaultProps={{serie: 'ein-satz', title: ['website?']}}
             />
           </React.Fragment>
+        ))}
+      </Folder>
+      <Folder name="Kurz">
+        {(
+          [
+            ['Kurz-Fenster', KurzFenster, KURZ.fenster.frames],
+            ['Kurz-Strich', KurzStrich, KURZ.strich.frames],
+            ['Kurz-Ruhetag', KurzRuhetag, KURZ.riese.frames],
+            ['Kurz-Platte', KurzPlatte, KURZ.platte.frames],
+            ['Kurz-Wand', KurzWand, KURZ.wand.frames],
+          ] as const
+        ).map(([id, component, frames]) => (
+          <Composition key={id} id={id} component={component} durationInFrames={frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         ))}
       </Folder>
       <Folder name="Gleicher-Ort">

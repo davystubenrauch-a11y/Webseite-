@@ -139,7 +139,7 @@ const koerper = () => {
 };
 
 /** Platte: Körper aus Kunststoff, darauf der Druck unter einer gewölbten, glänzenden Schicht. */
-const Platte: React.FC<{readonly tex: THREE.Texture | null; readonly dunkel: boolean}> = ({tex, dunkel}) => {
+export const Platte: React.FC<{readonly tex: THREE.Texture | null; readonly dunkel: boolean}> = ({tex, dunkel}) => {
   const [oben, rumpf] = useMemo(() => [kuppel(), koerper()], []);
   return (
     <group>

@@ -89,6 +89,22 @@ Regel daraus: Der Takt des Referenzvideos bleibt (ein Wort pro Bild, immer schne
 
 Stimme für alle Videos: die geklonte Hausstimme „FOAV Sprecher“ (Higgsfield, siehe Lernbuch im Hauptprojekt). Vor jeder Erzeugung Modell, Dauer und Kosten nennen und auf OK warten. Im Sprechtext „Forf“ schreiben, wenn FOAV gesprochen wird.
 
+## Kurzvideos (Gründer 22.12. abends: „ganz viele Videos mithilfe der unglaublichen Vorlagen“)
+
+`src/videos/KurzReels.tsx`, Werte in `KURZ`, Ton in `scripts/ton.py`, rendern mit `npm run final -- <Id>` und danach `python3 scripts/ton.py <Id> ""`. Je Video genau ein Effekt aus den Raylight-Vorlagen, selbst gebaut; keinen davon in dieser Reihe wiederholen. Warten auf die Meinung der Gründer, dann erst Hook-Varianten, Titelbild, Stimme.
+
+| Id | Angebot | Effekt |
+|---|---|---|
+| `Kurz-Fenster` | Rendering | Raum steht in den Buchstaben, Kamera fliegt durch das I hinein und durch das F wieder heraus |
+| `Kurz-Strich` | Rendering | ein weißer Strich zieht neues Bild und neuen Satz heraus, abwechselnd von beiden Seiten |
+| `Kurz-Ruhetag` | Website | Riesenwort zieht sich zurück, dann die Blender-Aufnahme des Website-Reels |
+| `Kurz-Platte` | NFC | Platte rollt durchs Bild und lässt einen anderen Satz zurück |
+| `Kurz-Wand` | Website | Wand aus gleichen Seiten, eine Karte dreht sich um und die neue Seite läuft |
+
+- Bilder für Ruhetag und Wand liegen in `public/studio/{web,handy}` (nicht im Repository): aus `studio/alles.sh` bzw. den Tafel-Bildern (`scripts/tafel.mjs Tafel-Handy`, jedes zweite Bild 700–840, 760 px breit).
+- Stark vergrößerte Schrift verschiebt der Browser: dafür Umrisse aus `reels/wortpfade.ts` nehmen, keinen Text.
+- Raylight selbst hat keinen Anschluss im Verzeichnis. Dafür bräuchte es ein Konto der Gründer (kostenlos mit Raylight-Zeichen im Video, ohne Zeichen ab 15 $ im Monat).
+
 ## Technik in diesem Ordner
 
 | Wo | Was |

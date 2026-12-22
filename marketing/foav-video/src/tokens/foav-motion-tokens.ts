@@ -1061,3 +1061,15 @@ export const REEL = {
   },
   card: {top: 640, side: 84, radius: 48, swing: 7},
 } as const;
+
+/** Kurzvideos (22.12., Gründer: „ganz viele Videos mithilfe der Vorlagen“). Je Video ein Effekt, Zeiten in Frames bei 60 fps. */
+export const KURZ = {
+  /** Text sitzt in TYPE_SAFE, Mitte bei x 502. */
+  text: {size: 118, y: 470, mitte: 760, max: 800, gewicht: 650, x: 502},
+  marke: {size: 52, y: 1130},
+  fenster: {frames: 560, wort1: 96, wort2: 178, zoom: [232, 290], ruhe: 300, zurueck: [430, 486], faktor: 70, size: 400},
+  strich: {frames: 640, paar: 180, start: 66, dauer: 58, ende: 540, breite: 5},
+  riese: {frames: 500, raus: [0, 46], faktor: 15, website: 112, buch: 250, ende: 362, film: [664, 850]},
+  platte: {frames: 640, laeufe: [78, 186, 294], dauer: 58, ankunft: 346, radius: 2.0, weit: 4.6, abstand: 10.4, y: 0.45, abgang: 550},
+  wand: {frames: 526, frage: 8, eben: 150, fahrt: [204, 268], dreh: [236, 290], voll: [262, 330], tempo: 0.48, ende: 440, karte: {w: 300, h: 650, abstand: 34}},
+} as const;
