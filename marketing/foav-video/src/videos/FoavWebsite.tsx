@@ -6,6 +6,7 @@ import {EASE, REEL, withAlpha} from '../tokens/foav-motion-tokens';
 import {ramp} from './raum/rampe';
 import {Geraete} from './reels/geraete';
 import {Karte3D} from './reels/macbook';
+import {morgenduft} from './reels/morgenduft';
 import {Schilder, Wegflug} from './reels/schilder';
 import type {Schild} from './reels/schilder';
 import {webSchirm} from './reels/schirme2';
@@ -20,7 +21,11 @@ import {Titel} from './reels/teile';
 const N = REEL.web;
 const T = N.t;
 const C = REEL.stil;
-const BILDER = ['screens/klar/alt.jpg', 'screens/klar/neu.jpg'] as const;
+const nr = (name: string, n: number) => Array.from({length: n}, (_, i) => `screens/morgenduft/${name}-${String(i + 1).padStart(2, '0')}.jpg`);
+/** Alte Seite, danach der Milch-Film der neuen Seite (30 Bilder je Sekunde). */
+const BILDER = ['screens/klar/alt.jpg', ...nr('milch', 80)];
+/** Bilder der bewegten Laptop-Seite, Reihenfolge wie in `reels/morgenduft.ts`. */
+const SEITE = ['screens/morgenduft/croissant.png', 'screens/morgenduft/raum.jpg', ...nr('makro', 60)];
 
 export type WebsiteHook = 'neugier' | 'these' | 'frage';
 type Paar = readonly [string, string];
@@ -65,6 +70,8 @@ const Szene: React.FC = () => (
     zeichne={webSchirm}
     bilder={BILDER}
     laptop="screens/klar/desktop.jpg"
+    karten={SEITE}
+    laptopZeichne={morgenduft}
     amHandy={([alt]) => (
       <>
         <Wegflug at={T.weg}>

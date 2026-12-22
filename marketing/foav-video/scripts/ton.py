@@ -206,6 +206,7 @@ def website():
     m.wisch(346, 26, .7, 1); m.fx(schlag(2), 360, .95, raum=.5); m.mus(flaeche([52, 59, 64, 67], 300 / FPS, 1600, .3, .5), 360, .26)
     m.wisch(368, 50, .3, .7); m.fx(plopp(60), 416, .3); m.fx(glocke(76, 2), 418, .2, raum=.8); m.text(378, .12, 6)
     m.beat(440, 640, HELL, hats=False)
+    m.fx(plopp(48), 418, .35); m.wisch(474, 44, .5, .55); m.fx(schlag(1.2), 486, .5, raum=.5); m.wisch(546, 40, .22, .7); m.wisch(658, 40, .2, .8)
     for f in (440, 500, 580): m.wisch(f + 6, 26, .28, 1.3); m.fx(schlag(.6), f, .4, raum=.2)
     m.wisch(504, 36, .34, .9, pan=.5); m.fx(klick(), 540, .9, raum=.3); m.wisch(556, 26, .22, 1)
     m.fx(glocke(79, 1.6), 564, .28, raum=.8); m.fx(glocke(86, 1.8), 574, .22, raum=.8)

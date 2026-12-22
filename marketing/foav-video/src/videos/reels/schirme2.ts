@@ -27,7 +27,14 @@ const rahmen = (c: Ctx, frame: number, at: number, bis: number, x: number, y: nu
 
 const WT = REEL.web.t;
 /** Website-Reel: erst die alte Seite mit drei Rahmen, nach dem Schnitt die neue Seite mit Tipp und Bestätigung. */
-export const webSchirm: Zeichner = (c, frame, [alt, neu]) => {
+/** Schrift der erfundenen Marke „Morgenduft“. */
+const serif = (c: Ctx, t: string, x: number, y: number, size: number, farbe: string, align: CanvasTextAlign = 'left') => {
+  c.font = `400 ${size}px 'Instrument Serif'`;
+  c.textAlign = align;
+  c.fillStyle = farbe;
+  c.fillText(t, x, y);
+};
+export const webSchirm: Zeichner = (c, frame, [alt, neu, ...rest]) => {
   if (frame < WT.schnitt || frame >= WT.wechsel) {
     const wegwischen = frame >= WT.wisch && frame < WT.spots[0];
     if (wegwischen) {
@@ -92,21 +99,43 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu]) => {
     status(c, COLOR.obsidian);
     return;
   }
-  c.drawImage(neu, 0, 0, W, H);
+  // Neue Seite: Die Milch läuft wirklich in die Tasse, darüber Marke, Satz und ein Knopf.
+  const milch = [neu, ...rest];
+  const mi = Math.max(0, Math.min(milch.length - 1, Math.floor((frame - WT.worte[1]) / 2)));
+  c.fillStyle = REEL.stil.kaffee;
+  c.fillRect(0, 0, W, H);
+  c.drawImage(milch[mi], -52, -196, 500, 889);
+  const unten = c.createLinearGradient(0, 430, 0, 640);
+  unten.addColorStop(0, 'rgba(42,21,11,0)');
+  unten.addColorStop(0.62, 'rgba(42,21,11,0.86)');
+  unten.addColorStop(1, 'rgba(42,21,11,1)');
+  c.fillStyle = unten;
+  c.fillRect(0, 430, W, H - 430);
+  const oben = c.createLinearGradient(0, 0, 0, 150);
+  oben.addColorStop(0, 'rgba(42,21,11,0.7)');
+  oben.addColorStop(1, 'rgba(42,21,11,0)');
+  c.fillStyle = oben;
+  c.fillRect(0, 0, W, 150);
+  serif(c, 'Morgenduft', W / 2, 100, 38, REEL.stil.butter, 'center');
+  serif(c, 'Guten Morgen.', W / 2, 596, 66, REEL.stil.butter, 'center');
+  kasten(c, 28, 624, W - 56, 62, 31, REEL.stil.butter);
+  text(c, 'Tisch reservieren', W / 2, 662, 19, 600, REEL.stil.kaffee, 'center');
+  text(c, 'Heute geöffnet bis 22:00', W / 2, 722, 15.5, 450, 'rgba(251,235,211,0.72)', 'center');
+  griff(c, REEL.stil.butter);
   const druck = ramp(frame, WT.tap - 4, WT.tap, 0, 1, EASE.in) * (1 - ramp(frame, WT.tap + 2, WT.tap + 12, 0, 1, EASE.out));
   if (druck > 0) {
-    kasten(c, 25, 611, 187, 55, 27, `rgba(255,255,255,${0.28 * druck})`);
+    kasten(c, 28, 624, W - 56, 62, 31, `rgba(42,21,11,${0.24 * druck})`);
   }
-  finger(c, frame, WT.tap, 118, 640);
+  finger(c, frame, WT.tap, 250, 656);
   const p = ramp(frame, WT.tap + 8, WT.tap + 34, 0, 1, EASE.out);
   if (p > 0) {
     c.fillStyle = `rgba(10,11,14,${0.34 * p})`;
     c.fillRect(0, 0, W, H);
     const top = H - 372 * p;
-    kasten(c, 0, top, W, 420, 34, COLOR.studioWhite);
-    kasten(c, W / 2 - 20, top + 12, 40, 5, 2.5, '#D5DAE2');
+    kasten(c, 0, top, W, 420, 34, REEL.stil.butter);
+    kasten(c, W / 2 - 20, top + 12, 40, 5, 2.5, 'rgba(42,21,11,0.2)');
     const k = ramp(frame, WT.tap + 22, WT.tap + 46, 0, 1, EASE.out);
-    c.fillStyle = COLOR.obsidian;
+    c.fillStyle = REEL.stil.kaffee;
     c.beginPath();
     c.arc(W / 2, top + 92, 36 * (0.6 + 0.4 * k), 0, Math.PI * 2);
     c.fill();
@@ -121,9 +150,9 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu]) => {
       c.lineTo(W / 2 - 5 + 21 * (k * 2 - 1), top + 103 - 22 * (k * 2 - 1));
     }
     c.stroke();
-    text(c, 'Reserviert.', W / 2, top + 182, 33, 600, COLOR.obsidian, 'center');
-    text(c, 'Heute, 19:00 · 2 Personen', W / 2, top + 218, 17, 400, COLOR.mutedGray, 'center');
-    kasten(c, 24, top + 254, W - 48, 56, 28, COLOR.surfaceGray);
+    serif(c, 'Reserviert.', W / 2, top + 188, 56, REEL.stil.kaffee, 'center');
+    text(c, 'Heute, 19:00 · 2 Personen', W / 2, top + 222, 17, 450, 'rgba(42,21,11,0.68)', 'center');
+    kasten(c, 24, top + 254, W - 48, 56, 28, 'rgba(42,21,11,0.09)');
     text(c, 'Zum Kalender hinzufügen', W / 2, top + 288, 16, 550, COLOR.obsidian, 'center');
     griff(c, COLOR.obsidian);
   }

@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import {CANVAS, EASE, REEL} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 import {IPHONE, IPhone} from './iphone';
+import {LeinwandLaptop} from './leinwand';
 import {Karte3D, MacBook} from './macbook';
 import {Studio, bahn, bahn3} from './szene3d';
 import type {Keys} from './szene3d';
@@ -112,7 +113,7 @@ export type HellCfg = {
 };
 
 /** Weißer Raum: Laptop, Handy und (optional) ein Ring aus Fotoabzügen auf einem Boden, der nur Schatten zeigt. */
-const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonly bilder: readonly string[]; readonly laptop: string; readonly karten: readonly string[]; readonly amHandy?: (bilder: readonly THREE.Texture[]) => React.ReactNode}> = ({cfg, zeichne, bilder, laptop, karten, amHandy}) => {
+const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonly bilder: readonly string[]; readonly laptop: string; readonly karten: readonly string[]; readonly amHandy?: (bilder: readonly THREE.Texture[]) => React.ReactNode; readonly laptopZeichne?: Zeichner}> = ({cfg, zeichne, bilder, laptop, karten, amHandy, laptopZeichne}) => {
   const frame = useCurrentFrame();
   const {camera} = useThree();
   const tex = useBilder([laptop, ...bilder, ...karten]);
@@ -141,7 +142,11 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
       </mesh>
       {lm > 0.001 ? (
         <group position={bahn3(frame, cfg.laptop.pos) as [number, number, number]} rotation={[lr[0], lr[1] + Math.sin(t / 90) * 0.03, lr[2]]} scale={lm}>
-          <MacBook tex={tex ? tex[0] : null} auf={bahn(frame, cfg.laptop.auf)} hell={bahn(frame, cfg.laptop.hell)} />
+          {laptopZeichne && karten.length > 0 ? (
+            tex ? <LeinwandLaptop zeichne={laptopZeichne} bilder={tex.slice(1 + bilder.length)} auf={bahn(frame, cfg.laptop.auf)} hell={bahn(frame, cfg.laptop.hell)} /> : null
+          ) : (
+            <MacBook tex={tex ? tex[0] : null} auf={bahn(frame, cfg.laptop.auf)} hell={bahn(frame, cfg.laptop.hell)} />
+          )}
         </group>
       ) : null}
       {hm > 0.001 && fn ? (
@@ -184,7 +189,7 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
   );
 };
 
-type Props = ({readonly teil: 'dunkel'; readonly cfg: DunkelCfg} | {readonly teil: 'hell'; readonly cfg: HellCfg; readonly laptop: string; readonly karten?: readonly string[]; /** Zusätzliche 3D-Teile im Koordinatensystem des Handys. */ readonly amHandy?: (bilder: readonly THREE.Texture[]) => React.ReactNode}) & {readonly zeichne: Zeichner; readonly bilder: readonly string[]; readonly style?: React.CSSProperties};
+type Props = ({readonly teil: 'dunkel'; readonly cfg: DunkelCfg} | {readonly teil: 'hell'; readonly cfg: HellCfg; readonly laptop: string; readonly karten?: readonly string[]; /** Zusätzliche 3D-Teile im Koordinatensystem des Handys. */ readonly amHandy?: (bilder: readonly THREE.Texture[]) => React.ReactNode; /** Laptop-Bildschirm wird je Frame gezeichnet; die Bilder dafür stehen in `karten`. */ readonly laptopZeichne?: Zeichner}) & {readonly zeichne: Zeichner; readonly bilder: readonly string[]; readonly style?: React.CSSProperties};
 
 export const Geraete: React.FC<Props> = (p) => (
   <ThreeCanvas
@@ -195,6 +200,6 @@ export const Geraete: React.FC<Props> = (p) => (
     gl={{antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1}}
     camera={{fov: 26, near: 0.05, far: 120, position: [0, 4, 12]}}
   >
-    {p.teil === 'dunkel' ? <Dunkel cfg={p.cfg} zeichne={p.zeichne} bilder={p.bilder} /> : <Hell cfg={p.cfg} zeichne={p.zeichne} bilder={p.bilder} laptop={p.laptop} karten={p.karten ?? []} amHandy={p.amHandy} />}
+    {p.teil === 'dunkel' ? <Dunkel cfg={p.cfg} zeichne={p.zeichne} bilder={p.bilder} /> : <Hell cfg={p.cfg} zeichne={p.zeichne} bilder={p.bilder} laptop={p.laptop} karten={p.karten ?? []} amHandy={p.amHandy} laptopZeichne={p.laptopZeichne} />}
   </ThreeCanvas>
 );
