@@ -9,7 +9,9 @@
   },
   "private": true,
   "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.2",
     "@react-three/fiber": "9.0.4",
+    "@react-three/rapier": "2.2.0",
     "@remotion/bundler": "4.0.550",
     "@remotion/cli": "4.0.550",
     "@remotion/fonts": "4.0.550",
