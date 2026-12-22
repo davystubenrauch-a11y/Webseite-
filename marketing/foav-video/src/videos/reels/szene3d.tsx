@@ -14,20 +14,20 @@ import {STERNE, bewertung, suche} from './schirme';
  */
 const T = REEL.nfc.t;
 const D = REEL.nfc.drei;
-type V3 = readonly [number, number, number];
-type Keys = readonly (readonly [number, number | V3])[];
+export type V3 = readonly [number, number, number];
+export type Keys = readonly (readonly [number, number | V3])[];
 
 /** Wert an einer Bahn aus Stützpunkten, zwischen zwei Punkten weich (inOut). */
-const bahn = (frame: number, keys: Keys, i = -1) =>
+export const bahn = (frame: number, keys: Keys, i = -1) =>
   interpolate(
     frame,
     keys.map((k) => k[0]),
     keys.map((k) => (typeof k[1] === 'number' ? k[1] : k[1][i])),
     {easing: EASE.inOut, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
   );
-const bahn3 = (frame: number, keys: Keys): V3 => [bahn(frame, keys, 0), bahn(frame, keys, 1), bahn(frame, keys, 2)];
+export const bahn3 = (frame: number, keys: Keys): V3 => [bahn(frame, keys, 0), bahn(frame, keys, 1), bahn(frame, keys, 2)];
 
-const useBild = (src: string) => {
+export const useBild = (src: string) => {
   const [tex, setTex] = useState<THREE.Texture | null>(null);
   const [handle] = useState(() => delayRender(`Textur ${src}`));
   useEffect(() => {
@@ -47,7 +47,7 @@ const useBild = (src: string) => {
 };
 
 /** Studio: helle Lichtflächen in einem grauen Raum, als Spiegelung für Kuppel, Rahmen und Sterne. */
-const Studio: React.FC = () => {
+export const Studio: React.FC = () => {
   const {gl, scene} = useThree();
   const frame = useCurrentFrame();
   const env = useMemo(() => {

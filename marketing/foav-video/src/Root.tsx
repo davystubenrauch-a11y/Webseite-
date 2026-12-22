@@ -1,7 +1,7 @@
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, MOTIONFILM, REEL, SCREENFILM, WOHNUNG} from './tokens/foav-motion-tokens';
+import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -15,11 +15,12 @@ import type {CafeHook} from './videos/FoavCafe';
 import {FoavHandyfoto, calculateHandyfotoMetadata} from './videos/FoavHandyfoto';
 import type {HandyfotoHook} from './videos/FoavHandyfoto';
 import {FoavNfc, NfcCover} from './videos/FoavNfc';
+import {InseratDesktop, LAPTOP, SchirmAlt, SchirmNeu, SeiteDesktop} from './videos/reels/seiten';
 import type {NfcHook} from './videos/FoavNfc';
 import {FoavWebsite, WebsiteCover} from './videos/FoavWebsite';
 import type {WebsiteHook} from './videos/FoavWebsite';
-import {Wohnung} from './videos/FoavWohnung';
-import type {WohnungHook} from './videos/FoavWohnung';
+import {FoavRendering, RenderingCover} from './videos/FoavRendering';
+import type {WohnungHook} from './videos/FoavRendering';
 import {BAUSTEINE_FRAMES, Bausteine} from './videos/motionfilm/Bausteine';
 
 const BILDSCHIRMFILM_FRAMES = BILDSCHIRMFILM_T.end;
@@ -113,31 +114,19 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="Gleicher-Ort">
         {WOHNUNG_VARIANTS.map(({id, hookVariant}) => (
-          <Composition
-            key={id}
-            id={id}
-            component={Wohnung.Komposition}
-            durationInFrames={WOHNUNG.frames}
-            fps={CANVAS.fps}
-            width={CANVAS.width}
-            height={CANVAS.height}
-            defaultProps={{hookVariant}}
-            calculateMetadata={Wohnung.calculateMetadata}
-          />
+          <Composition key={id} id={id} component={FoavRendering} durationInFrames={REEL.render.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
         ))}
-        <Still
-          id="FoavWohnung-Cover"
-          component={Cover}
-          width={CANVAS.width}
-          height={CANVAS.height}
-          defaultProps={{serie: 'gleicher-ort', title: ['Gleiche Wohnung.', 'Nichts umgebaut.'], photo: staticFile(WOHNUNG.photos.before)}}
-        />
+        <Still id="FoavWohnung-Cover" component={RenderingCover} width={CANVAS.width} height={CANVAS.height} />
         {WEBSITE_VARIANTS.map(({id, hookVariant}) => (
-          <Composition key={id} id={id} component={FoavWebsite} durationInFrames={REEL.website.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
+          <Composition key={id} id={id} component={FoavWebsite} durationInFrames={REEL.web.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
         ))}
         {NFC_VARIANTS.map(({id, hookVariant}) => (
           <Composition key={id} id={id} component={FoavNfc} durationInFrames={REEL.nfc.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
         ))}
+        <Still id="Schirm-Alt" component={SchirmAlt} width={390} height={844} />
+        <Still id="Schirm-Neu" component={SchirmNeu} width={390} height={844} />
+        <Still id="Schirm-Desktop" component={SeiteDesktop} width={LAPTOP.w} height={LAPTOP.h} />
+        <Still id="Schirm-Inserat" component={InseratDesktop} width={LAPTOP.w} height={LAPTOP.h} />
         <Still id="FoavWebsite-Cover" component={WebsiteCover} width={CANVAS.width} height={CANVAS.height} />
         <Still id="FoavNfc-Cover" component={NfcCover} width={CANVAS.width} height={CANVAS.height} />
         {HANDYFOTO_VARIANTS.map(({id, hookVariant}) => (

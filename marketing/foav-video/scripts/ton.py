@@ -193,22 +193,47 @@ def handyfoto():
     m.text(730, .16); m.mus(flaeche([41, 57, 60, 64], 112 / FPS, 1300, .1, .4), 722, .24); m.fx(glocke(72, 2), 760, .14, raum=.9); m.fx(ausloeser(), 796, .7, raum=.2); m.fx(schlag(.8), 798, .4, raum=.4)
     return m.fertig()
 
+def klar(dunkelTipp, hell):
+    """Gerüst der klaren Geräte-Reels (900 Frames): Satz, dunkler Raum mit drei Wörtern, Frage, weißer Raum. `hell` setzt die Akzente der Lösung."""
+    m = Mischung(900)
+    m.mus(flaeche([57, 64, 69, 72], 100 / FPS, 1800, .3, .5), 0, .22)
+    for f in (0, 12, 22): m.text(f, .12, 5)
+    m.wisch(98, 34, .4, .6); m.fx(schlag(1.2), 106, .45, raum=.6)
+    m.mus(flaeche([45, 52, 57, 60], 90 / FPS, 700, .2, .3), 104, .3); m.text(112, .12, 6); m.text(130, .12, 6)
+    m.wisch(194, 50, .35, .7); m.beat(214, 350, [DUNKEL[0], DUNKEL[1]], g=.75, melodie=False)
+    for i, f in enumerate((214, 258, 302)):
+        m.fx(plopp(52 + 3 * i), f, .34); m.text(f - 4, .1, 6); m.wisch(f - 10, 28, .2, .9, pan=.4 if i % 2 else -.4); m.fx(klick(), f + 2, .3, pan=(-.3, 0, .3)[i], raum=.3)
+    if dunkelTipp: m.fx(brummen(.14), 306, .1)
+    m.wisch(350, 30, .3, 1.2); m.text(364, .14, 8); m.text(380, .14, 8)
+    m.anstieg(396, 444, .45); m.fx(schlag(2), 450, .8, raum=.6); m.wisch(462, 60, .3, .5)
+    hell(m)
+    m.wisch(842, 40, .35, .6); m.fx(schlag(.7), 868, .3, raum=.4)
+    return m.fertig()
+
 def website():
-    m = Mischung(720)
-    m.mus(flaeche([45, 52, 57], 210 / FPS, 420, .25, .05), 0, .3); m.fx(schlag(.9), 0, .3, raum=.4); m.text(6, .16); m.text(46, .16)
-    for k in range(5): m.mus(kick(), k * 40, .34, raum=.3)
-    for i, f in enumerate((80, 120, 160)): m.wisch(f - 2, 22, .4, .9 + .2 * i); m.fx(klick(), f + 6, .5, pan=(-.3, 0, .3)[i], raum=.3); m.fx(brummen(.12), f + 6, .1); m.text(f, .12, 5)
-    m.fx(ausloeser(), 200, .4); m.wisch(214, 26, .55, 1.3); m.fx(schlag(1), 226, .5, raum=.6); m.text(222, .2, 10); m.anstieg(226, 308, .7)
-    m.fx(schlag(2.2), 320, 1.0, raum=.5); m.fx(glocke(76, 2.5), 320, .16, raum=.9); m.wisch(326, 36, .4, .8)
-    m.beat(320, 478, HELL); m.beat(478, 560, [HELL[2], HELL[3]]); m.text(330, .14, 5)
-    for k in range(28): m.fx(tipp(), 338 + k * 1.6, .3, pan=-.2 + .4 * (k % 3) / 2, raum=.08)
-    m.fx(plopp(64), 374, .3); m.wisch(402, 30, .34, .8); m.text(398, .14, 5)
-    m.fx(klick(), 432, 1.0, raum=.3); m.fx(schlag(.8), 432, .45, raum=.3); m.fx(glocke(79, 1.6), 434, .2, raum=.8)
-    m.wisch(490, 34, .55, .8); m.text(486, .14, 5)
-    m.fx(plopp(69), 500, .3); m.fx(glocke(76, 1.6), 508, .3, raum=.7); m.fx(glocke(83, 2), 516, .3, raum=.8)
-    m.anstieg(512, 560, .4); m.fx(schlag(2), 560, .9, raum=.5); m.beat(560, 696, HELL, g=.95); m.text(576, .14); m.text(590, .12); m.fx(glocke(84, 2), 606, .12, raum=.9)
-    m.wisch(698, 40, .5, .8)
-    return m.fertig(still=[(308, 320)])
+    def hell(m):
+        m.beat(450, 760, HELL, hats=False); m.fx(glocke(76, 2), 478, .2, raum=.8); m.text(478, .12, 5)
+        m.wisch(470, 56, .3, .7); m.fx(plopp(60), 528, .3); m.fx(glocke(81, 1.6), 530, .16, raum=.8)          # Deckel klappt auf, Bildschirm an
+        m.wisch(552, 44, .3, .8); m.text(540, .12, 6)
+        m.wisch(600, 44, .34, .9, pan=.5); m.text(612, .12, 6)                                                # Handy fliegt herein
+        m.fx(klick(), 656, .9, raum=.3); m.fx(schlag(.8), 656, .4, raum=.4); m.wisch(664, 26, .24, 1)
+        m.fx(glocke(79, 1.6), 680, .28, raum=.8); m.fx(glocke(86, 1.8), 690, .22, raum=.8); m.text(700, .12, 6)
+        m.anstieg(736, 760, .3); m.wisch(752, 48, .4, .7); m.fx(schlag(1.4), 772, .55, raum=.5)
+        m.beat(772, 880, [HELL[2], HELL[3], HELL[0]]); m.text(772, .12, 6); m.text(794, .1, 8); m.fx(glocke(84, 2.2), 800, .16, raum=.9)
+    return klar(True, hell)
+
+def wohnung():
+    def hell(m):
+        m.beat(450, 760, HELL, hats=False); m.text(472, .12, 6)
+        m.anstieg(490, 512, .3); m.wisch(506, 54, .5, .6)                                                     # Lichtlinie zieht durch
+        for i, n in enumerate((72, 76, 79, 84)): m.fx(glocke(n, 1.6), 516 + 11 * i, .2, pan=-.5 + .33 * i, raum=.8)
+        m.fx(schlag(1), 560, .4, raum=.5); m.text(548, .12, 6)
+        m.wisch(596, 48, .34, .8)
+        for i in range(4): m.fx(plopp(64 + 3 * i), 604 + 5 * i, .26, pan=-.4 + .27 * i)                       # Fotoabzüge
+        m.text(616, .12, 6); m.wisch(680, 44, .3, .9, pan=-.4)
+        m.wisch(694, 50, .3, .7); m.fx(plopp(60), 744, .3); m.fx(glocke(81, 1.6), 748, .16, raum=.8); m.text(700, .12, 8)
+        m.fx(schlag(1.4), 772, .55, raum=.5); m.beat(772, 880, [HELL[2], HELL[3], HELL[0]]); m.text(772, .12, 8); m.text(794, .1, 8); m.fx(glocke(84, 2.2), 800, .16, raum=.9)
+    return klar(False, hell)
 
 def nfc():
     """Fassung 4: ruhig und klar. Weiche Fläche, Wörter als leises Tippen, wenige gezielte Akzente."""
@@ -240,7 +265,7 @@ def nfc():
 VIDEOS = {
     'FoavWebsite': website,
     'FoavNfc': nfc,
-    'FoavWohnung': lambda: raum(1040, dict(moebel=(288, 352, 384, 412, 444, 486), nachher=(500, 535, 570), details=622, duell=742, ende=882, loop=980)),
+    'FoavWohnung': wohnung,
     'FoavCafe': lambda: raum(980, dict(moebel=(306, 344, 374, 404, 428), nachher=(440, 475, 510), details=562, duell=682, ende=822, loop=920, flicker=True)),
     'FoavHandyfoto': handyfoto,
 }

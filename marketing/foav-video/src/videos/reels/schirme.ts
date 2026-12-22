@@ -15,13 +15,13 @@ const KARTE = '#ECEEF2';
 const F = FONT.family;
 type Ctx = CanvasRenderingContext2D;
 
-const kasten = (c: Ctx, x: number, y: number, w: number, h: number, r: number, farbe: string) => {
+export const kasten = (c: Ctx, x: number, y: number, w: number, h: number, r: number, farbe: string) => {
   c.fillStyle = farbe;
   c.beginPath();
   c.roundRect(x, y, w, h, r);
   c.fill();
 };
-const text = (c: Ctx, t: string, x: number, y: number, size: number, weight: number, farbe: string, align: CanvasTextAlign = 'left') => {
+export const text = (c: Ctx, t: string, x: number, y: number, size: number, weight: number, farbe: string, align: CanvasTextAlign = 'left') => {
   c.font = `${weight} ${size}px ${F}`;
   c.textAlign = align;
   c.fillStyle = farbe;
@@ -29,7 +29,7 @@ const text = (c: Ctx, t: string, x: number, y: number, size: number, weight: num
 };
 
 /** Statusleiste wie am iPhone: Uhrzeit links, Empfang, WLAN und Akku rechts. */
-const status = (c: Ctx, farbe: string) => {
+export const status = (c: Ctx, farbe: string) => {
   text(c, '14:32', 52, 37, 17, 600, farbe, 'center');
   c.fillStyle = farbe;
   [0, 1, 2, 3].forEach((i) => {
@@ -55,7 +55,7 @@ const status = (c: Ctx, farbe: string) => {
   kasten(c, 364.3, 28, 1.6, 4.5, 0.8, farbe);
 };
 /** Strich am unteren Rand. */
-const griff = (c: Ctx, farbe: string) => kasten(c, W / 2 - 70, H - 13, 140, 5, 2.5, farbe);
+export const griff = (c: Ctx, farbe: string) => kasten(c, W / 2 - 70, H - 13, 140, 5, 2.5, farbe);
 
 const STERN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
   const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
@@ -148,8 +148,8 @@ const tastatur = (c: Ctx, p: number, taste: string) => {
   kasten(c, 5, top + 172, 87, 43, 5.5, '#ABB1BD');
   text(c, '123', 48, top + 199, 15, 400, COLOR.obsidian, 'center');
 };
-const grau = (c: Ctx, x: number, y: number, w: number, h: number) => kasten(c, x, y, w, h, h / 2, LINIE);
-const finger = (c: Ctx, frame: number, at: number, x: number, y: number) => {
+export const grau = (c: Ctx, x: number, y: number, w: number, h: number) => kasten(c, x, y, w, h, h / 2, LINIE);
+export const finger = (c: Ctx, frame: number, at: number, x: number, y: number) => {
   const p = ramp(frame, at - 9, at, 0, 1, EASE.out);
   const q = ramp(frame, at + 2, at + 14, 0, 1, EASE.out);
   if (p > 0 && q < 1) {
@@ -163,7 +163,7 @@ const finger = (c: Ctx, frame: number, at: number, x: number, y: number) => {
 };
 
 const PROFIL = 2300;
-const bild = (c: Ctx, img: CanvasImageSource | null, x: number, y: number, w: number, h: number, r: number) => {
+export const bild = (c: Ctx, img: CanvasImageSource | null, x: number, y: number, w: number, h: number, r: number) => {
   c.save();
   c.beginPath();
   c.roundRect(x, y, w, h, r);
