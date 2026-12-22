@@ -19,7 +19,8 @@ export const zeichnePlatte: LichtFilm['zeichne'] = (m, f, bild) => {
   const aus = lauf(f, T.aus[0], T.aus[1], EASE.inOut);
   const warm = 0.5 + 0.5 * Math.sin(f / 60);
   const los = lauf(f, T.los, T.frames - 4, EASE.inOut);
-  m.kamera({x: M + 6 * Math.sin(f / 49), y: 960 + 5 * Math.cos(f / 41), s: 1.02 + 0.05 * lauf(f, 0, T.aus[1]) * (1 - lauf(f, T.aus[1], T.ring[1])) + 0.05 * lauf(f, T.kontakt, T.senden) * (1 - lauf(f, T.senden, T.reihe)), kippX: 0.04 * Math.sin(f / 48) + 0.1 * fenster(f, T.handy, T.senden, 50, 30), kippY: 0.05 * Math.sin(f / 39) - 0.12 * Math.sin((f - T.handy) / 48) * fenster(f, T.handy, T.senden, 40, 24)});
+  const ruhig = 1 - los;
+  m.kamera({x: M + 6 * ruhig * Math.sin(f / 49), y: 960 + 5 * ruhig * Math.sin(f / 41), s: 1.02 + 0.05 * lauf(f, 0, T.aus[1]) * (1 - lauf(f, T.aus[1], T.ring[1])) + 0.05 * lauf(f, T.kontakt, T.senden) * (1 - lauf(f, T.senden, T.reihe)), kippX: 0.04 * ruhig * Math.sin(f / 48) + 0.1 * fenster(f, T.handy, T.senden, 50, 30), kippY: 0.05 * ruhig * Math.sin(f / 39) - 0.12 * Math.sin((f - T.handy) / 48) * fenster(f, T.handy, T.senden, 40, 24)});
   m.stil({licht: -2.05 + 0.4 * Math.sin(f / 60), himmel: '#C9D2E2', boden: '#1A1412', gluehen: 0.95, vignette: 0.26, korn: 1.9});
 
   // Raum: Graphit mit warmem Schein von unten
@@ -99,7 +100,7 @@ export const zeichnePlatte: LichtFilm['zeichne'] = (m, f, bild) => {
     m.malen((c) => { ([['F', oX - o / 2 - eng - bf / 2], ['A', oX + o / 2 + eng + ba / 2], ['V', oX + o / 2 + eng + ba + bv / 2]] as const).forEach(([k, wo]) => { c.save(); c.globalAlpha = klemme(p * 1.6 - 0.4); wort(c, k, misch(oX, wo, p), 900, oS, W, {spur: 0}); c.restore(); }); });
     const kl = fenster(f, T.marke + 14, T.los - 10, 24, 14); if (kl > 0) { const d = o + 26; m.glas({formen: [{x: oX, y: 900, w: d, h: d}], ring: 2, rand: 2, deckt: 0, schatten: 0, glanz: 0, kante: '#FF9A6E', kantenlicht: 1.6 * kl, kantenlaenge: 9}); m.glas({formen: [{x: oX, y: 900, w: d, h: d}], ring: 2, rand: 2, deckt: 0, schatten: 0, glanz: 0, kante: '#FFB08A', kantenlicht: 4 * kl, kantenwinkel: f / 13, kantenlaenge: 0.6}); }
     // Schleife: Im O steht wieder das Café
-    if (f > T.los - 8) { const d = misch(o, 2900, los); const x = misch(oX, M, los); const y = misch(900, 960, los); m.glas({formen: [{x, y, w: d, h: d}], durch: (c) => { c.save(); const z = klemme(d / 1010, 0.18, 1); c.translate(x, y); c.scale(z, z); c.translate(-M, -960); cafe(c); c.fillStyle = deck('#0B0B0E', 0.34); c.fillRect(-300, -300, 1700, 2600); wort(c, 'Alle zufrieden.', M, 470, Math.min(150, (150 * 800) / breite('Alle zufrieden.', 150)), W); c.restore(); }, rand: misch(30, 80, los), dicke: 90, saum: 0.5, deckt: 0, hoch: 20, schatten: 0.3 * (1 - los), alpha: lauf(f, T.los - 8, T.los + 6)}); }
+    if (f > T.los - 8) { const d = misch(o, 2900, los); const x = misch(oX, M, los); const y = misch(900, 960, los); m.glas({formen: [{x, y, w: d, h: d}], durch: (c) => { c.save(); const z = klemme(d / 1010, 0.18, 1); c.translate(x, y); c.scale(z, z); c.translate(-M, -960); cafe(c); c.fillStyle = deck('#0B0B0E', 0.34); c.fillRect(-300, -300, 1700, 2600); wort(c, 'Alle zufrieden.', M, 470, Math.min(150, (150 * 800) / breite('Alle zufrieden.', 150)), W); c.restore(); }, rand: misch(30, 80, los), dicke: 90 * (1 - los), saum: 0.5, deckt: 0, glanz: 1 - los, hoch: 20, schatten: 0.3 * (1 - los), alpha: lauf(f, T.los - 8, T.los + 6)}); }
   }
 };
 export const plattenFilm: LichtFilm = {zeichne: zeichnePlatte, bilder: (f) => { const a: string[] = []; if (f < T.danke + 60 || f > T.los - 14) a.push(P.cafe); if (f > T.dreh - 20) a.push(P.google); if (f > T.reihe - 14) a.push(P.weiss, P.schwarz); return a; }};

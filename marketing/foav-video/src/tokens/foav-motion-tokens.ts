@@ -1148,3 +1148,11 @@ export const LLINSE = {
 export const LPLATTE = {
   frames: 1110, frage2: 28, aus: [96, 132], ring: [120, 190], dreh: 176, tipp1: 196, wellen: [270, 300, 330], handy: 340, kontakt: 390, sterne: [444, 456, 468, 480, 492], senden: 540, danke: 552, reihe: 636, wahl: [636, 726, 816], marke: 912, los: 1044,
 } as const;
+/** Werbevideo-Film „Laeuft“: Ein Foto wird weggewischt, ein Glasknopf holt es zurück und lässt es laufen. */
+export const LLAEUFT = {
+  frames: 1020, wisch: [30, 48, 64], zurueck: 106, knopf: 138, druck: 180, leiste: 196, spul: [270, 336, 390], karte: 468, gross: [516, 636], klein: [606, 726], foto: 744, marke: 864, los: 954,
+} as const;
+/** FOAV-Film „Fokus“: Schärfe wie beim Optiker, die Kamera fährt durch die Tiefe an allen vier Angeboten vorbei. */
+export const LFOKUS = {
+  frames: 1080, so: 66, scharf: 126, halt: [210, 324, 438, 552], alle: 672, sinn: 786, marke: 888, los: 1002,
+} as const;

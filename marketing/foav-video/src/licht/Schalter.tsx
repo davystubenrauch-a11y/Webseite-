@@ -92,7 +92,7 @@ export const zeichneSchalter: LichtFilm['zeichne'] = (m, f, bild) => {
     const formen: Form[] = []; const texte: (() => void)[] = [];
     [0, 1, 2, 3, 4, 5].forEach((i) => {
       const at = i ? T.stapel[i - 1] : T.stapel[0]; if (f < at || f > T.sammeln + 40) return;
-      const p = i ? feder(f - at, 17, 0.62) : 1; const w = (i ? Math.max(8, 850 * p) : b) * (1 - e) + 120 * e; const hh = (i ? Math.max(8, PH * Math.min(1, p * 1.6)) : h) * (1 - e) + 120 * e;
+      const p = i ? feder(f - at, 17, 0.62) : 1; if (p < 0.05) return; const w = (i ? Math.max(8, 850 * p) : b) * (1 - e) + 120 * e; const hh = (i ? Math.max(8, PH * Math.min(1, p * 1.6)) : h) * (1 - e) + 120 * e;
       const yy = (py(i) + (1 - p) * 360) * (1 - e) + (960 + 26 * Math.sin(i * 2 + f / 6)) * e; const xx = M + 60 * Math.sin(i * 2.1) * e * (1 - e) * 4;
       formen.push({x: xx, y: yy, w, h: hh, r: 58});
       const a = klemme((f - at - 3) / 9) * (1 - lauf(f, T.sammeln - 4, T.sammeln + 8));

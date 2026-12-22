@@ -111,3 +111,17 @@ export const glueh = (m: Motor, f: number, zeilen: readonly string[], {at, out =
     for (const k of [an, ab]) if (k > a + 1 && k < e - 1) m.leuchten(zeichne([[k - 170, deck(glut, 0)], [k - 20, deck(glut, 1)], [k + 14, deck(glut, 0)]]), 2.6);
   });
 };
+/** Schnitt: Die Zeile kommt in drei Streifen von links und rechts und rastet ein, beim Abgang fährt sie auseinander. */
+export const schnitt = (c: Ctx, f: number, zeilen: readonly string[], {at, out = 1e6, size: s0, x = 540, y, farbe, w = 600, max = 800}: T, dauer = 26) => {
+  if (f < at || f > out + 34) return;
+  const size = passend(zeilen, s0, max, w);
+  zeilen.forEach((z, r) => {
+    const b = breite(z, size, w); const yy = y + r * size * 1.04; const [oben, hoch] = [yy - size * 0.52, size * 1.08];
+    for (let i = 0; i < 3; i++) {
+      const p = lauf(f, at + i * 3 + r * 4, at + i * 3 + r * 4 + dauer, EASE.out); const q = lauf(f, out + i * 2 + r * 2, out + i * 2 + r * 2 + 20, EASE.in); if (p <= 0 || q >= 1) continue;
+      const s = (i + r) % 2 ? 1 : -1; const lage = [0, 0.4, 0.62, 1];
+      c.save(); c.beginPath(); c.rect(x - b / 2 - size * 0.06, oben + hoch * lage[i] - 0.4, b + size * 0.12, hoch * (lage[i + 1] - lage[i]) + 0.8); c.clip();
+      wort(c, z, x + s * (b + size * 0.2) * (1 - p - q), yy, size, farbe, {w}); c.restore();
+    }
+  });
+};
