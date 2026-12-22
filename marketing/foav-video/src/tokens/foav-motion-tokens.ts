@@ -107,6 +107,9 @@ export const DUR = {
 } as const;
 
 /* ───────────── Typografie ───────────── */
+/** Die eine Akzentfarbe aller Reels (Gründer 22.12.). `dunkel`/`hell` = Schrift und Knöpfe auf dunklem/hellem Raum, Rest = Licht. */
+export const AKZENT = {dunkel: '#FF6A3D', hell: '#E8401A', licht: '#FF5A24', weich: '#FF7A4A', kante: '#FFC3A8'} as const;
+
 export const TYPE = {
   // FOAV-Hausschrift Geist (public/fonts/geist-latin.woff2, dieselbe Schrift wie auf foav.de).
   family: 'Geist, "Inter Tight", system-ui, sans-serif',
@@ -912,16 +915,16 @@ export const REEL = {
       grund: '#ECEAE8',
       lichter: [
         {farbe: '#FFFFFF', x: 50, y: 24, rx: 100, ry: 34, kraft: 1, weg: 5, runden: 1, phase: 0},
-        {farbe: '#FF6A3D', x: 78, y: 62, rx: 62, ry: 20, kraft: 0.5, weg: 9, runden: 2, phase: 0.8},
-        {farbe: '#FF4F9A', x: 16, y: 74, rx: 58, ry: 18, kraft: 0.32, weg: 9, runden: 2, phase: 2.6},
+        {farbe: AKZENT.licht, x: 78, y: 62, rx: 62, ry: 20, kraft: 0.5, weg: 9, runden: 2, phase: 0.8},
+        {farbe: AKZENT.weich, x: 16, y: 74, rx: 58, ry: 18, kraft: 0.32, weg: 9, runden: 2, phase: 2.6},
       ],
     },
     /** Licht der Buchung: leuchtet im Raum auf, sobald ein Tisch vergeben ist (`REEL.web.licht`). */
     buchungslicht: {
       grund: 'transparent',
       lichter: [
-        {farbe: '#FF5A24', x: 50, y: 56, rx: 92, ry: 30, kraft: 0.9, weg: 6, runden: 2, phase: 0},
-        {farbe: '#FF7A4A', x: 60, y: 80, rx: 110, ry: 28, kraft: 0.6, weg: 8, runden: 2, phase: 2},
+        {farbe: AKZENT.licht, x: 50, y: 56, rx: 92, ry: 30, kraft: 0.9, weg: 6, runden: 2, phase: 0},
+        {farbe: AKZENT.weich, x: 60, y: 80, rx: 110, ry: 28, kraft: 0.6, weg: 8, runden: 2, phase: 2},
       ],
     },
     blass: {
@@ -953,11 +956,11 @@ export const REEL = {
       ],
     },
     /** Farbiges Kantenlicht an den Geräten: links, rechts. */
-    kante: {neutral: ['#FFFFFF', '#C9CBD6', '#4A4A52'], hell: ['#FFFFFF', '#FFC3A8', '#E9E4E1'], flut: ['#8A4BFF', '#FF6A5C', '#C9A0F0']},
+    kante: {neutral: ['#FFFFFF', '#C9CBD6', '#4A4A52'], hell: ['#FFFFFF', AKZENT.kante, '#E6E6E8'], flut: ['#8A4BFF', '#FF6A5C', '#C9A0F0']},
     /** Zweitfarbe der Schrift und Farbwelle auf Wörtern. */
     schrift: {flut: '#6A21F0', leise: '#9A9AA2', blass: '#77777F'},
     /** Einzige Akzentfarbe des Website-Reels: steht immer für die Buchung (auf Dunkel und auf Hell). */
-    buchung: {dunkel: '#FF6A3D', hell: '#E8401A'},
+    buchung: {dunkel: AKZENT.dunkel, hell: AKZENT.hell},
   },
   /** Bewegte Schrift (`reels/schrift.tsx`): Ankunft, Abgang (Frames), Anlauf (Vielfaches der Schriftgröße), Unschärfe je px Tempo. */
   schrift: {ankunft: 26, abgang: 16, anlauf: 2.4, weit: 620, unschaerfe: 0.42, unschaerfeMax: 34, sperrung: 0.16, kante: {stufe: 0.9, dauer: 24, neigung: 9}, gewicht: {stufe: 0.8, dauer: 16, welle: 1.5, wellenDauer: 26}},

@@ -1,4 +1,4 @@
-import {COLOR, EASE, REEL} from '../../tokens/foav-motion-tokens';
+import {COLOR, EASE, REEL, withAlpha} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 import {ALTSEITE} from './altseite';
 import type {Zeichner} from './geraete';
@@ -71,7 +71,7 @@ const buch = (c: Ctx, frame: number, voll: boolean) => {
       const g = c.createLinearGradient(-136, 0, 136, 0);
       g.addColorStop(0, REEL.farbe.buchung.dunkel);
       g.addColorStop(1, REEL.farbe.buchung.hell);
-      c.shadowColor = 'rgba(232,64,26,0.42)';
+      c.shadowColor = withAlpha(REEL.farbe.buchung.hell, 0.42);
       c.shadowBlur = 40 * p;
       c.shadowOffsetY = 14;
       c.fillStyle = g;
@@ -85,7 +85,7 @@ const buch = (c: Ctx, frame: number, voll: boolean) => {
     }
   });
   kasten(c, 28, 774, W - 56, 2, 1, 'rgba(10,11,14,0.07)');
-  text(c, p > 0.5 ? '1 neue Reservierung' : 'Keine neuen Reservierungen', W / 2, 808, 17, 550, p > 0.5 ? '#E0341F' : COLOR.mutedGray, 'center');
+  text(c, p > 0.5 ? '1 neue Reservierung' : 'Keine neuen Reservierungen', W / 2, 808, 17, 550, p > 0.5 ? REEL.farbe.buchung.hell : COLOR.mutedGray, 'center');
   status(c, COLOR.obsidian);
   griff(c, COLOR.obsidian);
 };
