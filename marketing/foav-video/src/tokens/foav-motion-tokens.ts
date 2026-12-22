@@ -849,10 +849,12 @@ export const REEL = {
     weight: 550,
     spur: '-0.038em',
     zeile: 1.14,
-    akzent: '#2F6BFF',
-    akzentDunkel: '#7FB0FF',
-    nacht: '#04060D',
-    dunst: {hell: ['#9DBBFF', '#CDBBFF', '#7FA6FF'], dunkel: ['#12349E', '#1B2A8F', '#4B2BA8']},
+    akzent: SPIEL[1],
+    akzentDunkel: SPIEL[2],
+    nacht: '#08090C',
+    /** Dunst am Rand in den vier Farben des Farbspiels, für Weiß aufgehellt, für Dunkel abgesenkt. */
+    dunst: {hell: ['#A3C0F2', '#FACBAD', '#A2DBD5'], dunkel: ['#1F4290', '#0F5F58', '#8A4B28']},
+    sperrbild: ['#1F3F86', '#0A1322', '#12544F'],
   },
   /** Kreisblende zurück zum ersten Bild. */
   iris: 40,

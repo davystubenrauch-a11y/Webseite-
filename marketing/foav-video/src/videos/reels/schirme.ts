@@ -75,9 +75,9 @@ export const STERNE = {y: 322, x: (i: number) => W / 2 + (i - 2) * 59, r: 23};
 export const bewertung = (c: Ctx, frame: number) => {
   const an = ramp(frame, T.tap, T.tap + 18, 0, 1, EASE.out);
   const g = c.createLinearGradient(0, 0, W, H);
-  g.addColorStop(0, '#1B2A5C');
-  g.addColorStop(0.55, '#0B0F22');
-  g.addColorStop(1, '#2A1B4F');
+  g.addColorStop(0, REEL.klar.sperrbild[0]);
+  g.addColorStop(0.55, REEL.klar.sperrbild[1]);
+  g.addColorStop(1, REEL.klar.sperrbild[2]);
   c.fillStyle = g;
   c.fillRect(0, 0, W, H);
   text(c, 'Dienstag, 22. Dezember', W / 2, 150, 20, 500, 'rgba(244,245,247,0.82)', 'center');

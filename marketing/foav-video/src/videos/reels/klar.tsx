@@ -2,7 +2,7 @@ import {measureText} from '@remotion/layout-utils';
 import React from 'react';
 import {AbsoluteFill, interpolateColors, useCurrentFrame} from 'remotion';
 import {useFontReady} from '../../components/font';
-import {COLOR, EASE, REEL, TYPE, withAlpha} from '../../tokens/foav-motion-tokens';
+import {COLOR, EASE, REEL, SPIEL, TYPE, withAlpha} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 
 /**
@@ -30,7 +30,7 @@ const lage = (zeile: Zeile, size: number, weight: number, zeit: number) => {
   return {teile, breite: x - luecke};
 };
 
-/** Mittiger Satz. Die Zeile schiebt sich für jedes neue Wort auf, das neue Wort ist kurz blau und wird dann ruhig. */
+/** Mittiger Satz. Die Zeile schiebt sich für jedes neue Wort auf, jedes neue Wort kommt in einer anderen Farbe des Farbspiels an und wird dann ruhig. */
 export const Satz: React.FC<{
   readonly zeilen: readonly Zeile[];
   readonly zeit: number;
@@ -42,7 +42,7 @@ export const Satz: React.FC<{
   readonly dunkel?: boolean;
   readonly weight?: number;
   readonly farbe?: string;
-  /** Farbe, in der ein neues Wort ankommt (Standard: Blau). */
+  /** Farbe, in der ein neues Wort ankommt (Standard: Farbspiel reihum). */
   readonly akzent?: string;
   /** Der letzte Punkt bleibt weg, weil er als Kreis weiterlebt. */
   readonly ohnePunkt?: boolean;
@@ -54,12 +54,12 @@ export const Satz: React.FC<{
     return null;
   }
   const ruhe = farbe ?? (dunkel ? COLOR.textOnDark : COLOR.obsidian);
-  const akzent = eigen ?? (dunkel ? K.akzentDunkel : K.akzent);
   const hoehe = size * K.zeile;
   return (
     <div style={{position: 'absolute', left: x, top: y - (zeilen.length * hoehe) / 2, fontFamily: TYPE.family, fontWeight: weight, fontSize: size, lineHeight: `${hoehe}px`, letterSpacing: K.spur, whiteSpace: 'pre', transform: `scale(${1 + 0.035 * ramp(zeit, erster, out, 0, 1, (t) => t) + 0.1 * weg})`, transformOrigin: '0px 50%', opacity: 1 - weg, filter: weg > 0 ? `blur(${weg * 16}px)` : undefined}}>
       {zeilen.map((zeile, n) => {
         const l = lage(zeile, size, weight, zeit);
+        const davor = zeilen.slice(0, n).reduce((sum, z) => sum + z.starts.length, 0);
         return (
           <div key={n} style={{position: 'relative', height: hoehe}}>
             {l.teile.map(({wort, links, start}, i) => (
@@ -69,7 +69,7 @@ export const Satz: React.FC<{
                   const f = ramp(zeit, start + k * 1.3 + 8, start + k * 1.3 + 36, 0, 1, EASE.inOut);
                   const punkt = ohnePunkt && n === zeilen.length - 1 && i === l.teile.length - 1 && k === alle.length - 1;
                   return (
-                    <span key={k} style={{display: 'inline-block', color: interpolateColors(f, [0, 1], [akzent, ruhe]), opacity: punkt ? 0 : p, transform: p < 1 ? `translateY(${(1 - p) * size * 0.22}px)` : undefined, filter: p < 0.985 ? `blur(${(1 - p) * 14}px)` : undefined}}>
+                    <span key={k} style={{display: 'inline-block', color: interpolateColors(f, [0, 1], [eigen ?? SPIEL[(davor + i) % SPIEL.length], ruhe]), opacity: punkt ? 0 : p, transform: p < 1 ? `translateY(${(1 - p) * size * 0.22}px)` : undefined, filter: p < 0.985 ? `blur(${(1 - p) * 14}px)` : undefined}}>
                       {char}
                     </span>
                   );
@@ -106,7 +106,7 @@ export const Punktblende: React.FC<{readonly at: number; readonly von: {readonly
   return <AbsoluteFill style={{clipPath: auf < 1 ? `circle(${r}px at ${x}px ${y}px)` : undefined}}>{children}</AbsoluteFill>;
 };
 
-/** Raum: Weiß mit weichem Farbdunst am unteren Rand oder fast Schwarz mit ruhigem blauem Licht. Läuft im Loop. */
+/** Raum: Weiß mit weichem Farbdunst am unteren Rand oder fast Schwarz mit ruhigem farbigem Licht. Läuft im Loop. */
 export const Raumlicht: React.FC<{readonly dunkel?: boolean; readonly loop: number; readonly hoch?: number}> = ({dunkel = false, loop, hoch = 0}) => {
   const frame = useCurrentFrame();
   const a = (frame / loop) * Math.PI * 2;
