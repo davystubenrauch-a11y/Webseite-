@@ -408,6 +408,67 @@ def punkt():
     m.wisch(1196, 20, .3, 1.2); m.fx(plopp(52), 1206, .5); b(1200, 1260, [H[0]], .7, melodie=False); hop(1204, 3, 6)
     return m.fertig()
 
+def schalter():
+    """120 BPM. Klick des Schalters, Nacht wird tief und weit, Buchungen tropfen herein, Morgen geht auf."""
+    m = Mischung(1050); H, D = HELL, DUNKEL; b = lambda a, e, ak, g=.9, **k: m.beat(a, e, ak, g=g, achtel=15, **k)
+    hop = lambda f, n, s=6: [m.fx(plopp(62 + 3 * i), f + i * s, .18, pan=-.2 + .2 * i, raum=.15) for i in range(n)]
+    b(0, 60, [H[0]], .7, melodie=False); m.fx(plopp(70), 22, .3); m.wisch(36, 18, .3, 1.3, pan=-.3); m.fx(klick(), 38, 1, raum=.2); m.fx(plopp(48), 40, .5)
+    m.wisch(52, 50, .4, .5); m.fx(schlag(2.4), 60, .85, raum=.8); m.mus(flaeche(D[0][1:], 4, 700, .2, .6), 56, .4)
+    m.wisch(86, 24, .35, .9); m.fx(glocke(79, 2.6), 104, .22, raum=.95); m.fx(glocke(86, 2.6), 120, .12, raum=.95)
+    m.wisch(170, 20, .35, 1.1); m.fx(plopp(48), 180, .5); m.fx(schlag(.8), 181, .6); hop(174, 3); b(180, 270, [D[0]], .75, melodie=False)
+    for k in range(17): m.fx(tipp(), 197 + int(k * 2.9), .32, pan=-.2 + .025 * k, raum=.12)
+    m.fx(plopp(74), 204, .22); m.fx(klick(), 260, .85, raum=.2)
+    m.wisch(274, 32, .45, .7); m.fx(schlag(1.8), 270, .9, raum=.5); b(270, 480, [H[0], H[1]], .95); m.fx(glocke(84, 1.8), 284, .2, raum=.8); m.text(284, .1, 6); m.fx(plopp(66), 294, .25)
+    m.fx(klick(), 348, .85, raum=.2); m.wisch(362, 24, .35, 1); m.fx(plopp(54), 362, .5)
+    for k in range(12): m.fx(tipp(), 368 + int(44 * (1 - (1 - (k + 1) / 12) ** .42)), .3 - .008 * k, raum=.1)
+    m.fx(klick(), 424, .85, raum=.2); m.wisch(434, 20, .35, 1); m.fx(plopp(58), 432, .45); m.fx(glocke(79, 1.6), 438, .32, raum=.6); m.fx(glocke(86, 1.8), 446, .3, raum=.6)
+    b(480, 612, [H[2], H[3]], 1)
+    for i, f in enumerate((480, 510, 540, 570, 585)): m.fx(plopp(60 + 2 * i), f + 2, .45, pan=-.2 + .1 * i); m.fx(glocke((76, 79, 81, 84, 86)[i], 1.2), f + 5, .22, pan=-.2 + .1 * i, raum=.5); m.wisch(f + 3, 14, .16, 1.4)
+    m.anstieg(590, 638, .4); m.wisch(620, 30, .4, 1); m.fx(giessen(.7), 612, .25)
+    m.fx(schlag(2.2), 638, .85, raum=.8); m.wisch(654, 50, .4, .5); m.mus(flaeche(H[0][1:], 2.6, 1500, .1, .6), 638, .45); m.fx(glocke(84, 2.6), 654, .22, raum=.9); m.fx(glocke(79, 2.6), 664, .18, raum=.9)
+    b(660, 840, [H[0], H[1]], .8, melodie=False); m.wisch(738, 22, .3, 1.2); hop(726, 4, 8); m.fx(plopp(46), 738, .5); m.fx(plopp(60), 792, .3); m.anstieg(806, 840, .4)
+    m.fx(schlag(2), 842, .8, raum=.7); b(840, 960, [H[2], H[0]], 1.05); m.wisch(846, 24, .4, .9); [m.fx(glocke((79, 84, 88)[i], 2.2), 850 + 4 * i, .18, raum=.9) for i in range(3)]; m.fx(tipp(), 911, .35); m.fx(tipp(), 918, .3)
+    m.wisch(964, 24, .4, 1); m.fx(plopp(50), 976, .5); m.fx(klick(), 984, .7, raum=.2); b(960, 1050, [H[0]], .75, melodie=False); hop(972, 3, 5)
+    return m.fertig()
+
+def linse():
+    """120 BPM, warm und weit. Glas klingt: gläserne Töne statt Klicks, Schritte im leeren Raum, tiefer Zug bei jedem Öffnen."""
+    m = Mischung(1230); H, D = HELL, DUNKEL; b = lambda a, e, ak, g=.9, **k: m.beat(a, e, ak, g=g, achtel=15, **k)
+    glas = lambda f, n=84, v=.2, pan=0: [m.fx(glocke(n, 2.2), f, v, pan=pan, raum=.9), m.fx(glocke(n + 7, 1.6), f + 4, v * .5, pan=-pan, raum=.9)]
+    auf = lambda f, v=.85: [m.anstieg(f - 26, f + 4, .35), m.fx(schlag(2.2), f, v, raum=.7), m.wisch(f + 8, 44, .45, .55)]
+    m.mus(flaeche(D[0][1:], 4.2, 800, .1, .8), 0, .4)
+    for i, f in enumerate((2, 32)): m.fx(plopp(40), f, .3, pan=-.2 + .4 * i, raum=.95)
+    m.wisch(40, 50, .28, .7, pan=.4); glas(48, 84, .2, .4); m.wisch(80, 40, .2, .8, pan=-.4); glas(94, 88, .14, -.4); m.wisch(124, 26, .32, 1.1); m.fx(plopp(55), 128, .45); glas(134, 79, .24)
+    auf(218); b(218, 510, [H[0], H[1]], .85)
+    m.wisch(314, 44, .42, 1, pan=.3); m.fx(klick(), 334, .5, raum=.3); m.wisch(386, 50, .42, 1, pan=-.3); m.fx(klick(), 408, .45, raum=.3); m.wisch(446, 26, .3, 1.2, pan=.4)
+    b(510, 690, [H[2], H[3]], 1)
+    for i, f in enumerate((510, 570, 630)): m.wisch(f - 6, 22, .36, 1.1, pan=(-.3, 0, .3)[i]); m.fx(plopp((62, 57, 50)[i]), f - 2, .5); glas(f + 2, (84, 86, 88)[i], .24)
+    m.wisch(700, 26, .4, .6); m.fx(plopp(45), 700, .5); auf(716, .8); m.mus(flaeche(D[1][1:], 1.9, 900, .1, .5), 712, .4)
+    m.fx(plopp(76), 782, .4); auf(806, .95); glas(812, 84, .28); b(804, 1074, [H[0], H[1], H[2]], 1.05); m.fx(plopp(58), 818, .4); m.wisch(880, 40, .4, .6)
+    m.fx(plopp(66), 912, .35)
+    for i, f in enumerate((960, 1020)): m.fx(klick(), f, .8, raum=.2); m.wisch(f + 18, 44, .42, .6); m.fx(schlag(1.6), f + 6, .6, raum=.6); glas(f + 8, (81, 76)[i], .26)
+    m.anstieg(1048, 1078, .35); m.wisch(1080, 26, .45, 1); m.fx(schlag(2.2), 1088, .75, raum=.8); m.mus(flaeche(H[0][1:], 2.4, 1500, .06, .7), 1084, .42)
+    for i, f in enumerate((1094, 1099, 1104)): m.fx(glocke((79, 84, 91)[i], 2.4), f, .2, raum=.95)
+    m.wisch(1206, 40, .4, .5); return m.fertig()
+
+def platte():
+    """120 BPM, dunkel und nah. Lampe aus, Glut zeichnet, tiefe Funkwellen, ein Kontakt, fünf Sterne als Leiter."""
+    m = Mischung(1110); H, D = HELL, DUNKEL; b = lambda a, e, ak, g=.9, **k: m.beat(a, e, ak, g=g, achtel=15, **k)
+    m.mus(flaeche(H[2][1:], 2.2, 900, .08, .6), 0, .34); m.wisch(44, 34, .2, 1.4); m.fx(klick(), 98, .8, raum=.4); m.fx(schlag(2.2), 112, .8, raum=.9); m.wisch(112, 40, .4, .4)
+    m.mus(flaeche(D[0][1:], 4.6, 600, .3, .8), 116, .42); m.anstieg(124, 180, .3); m.wisch(156, 66, .2, 1.5, pan=.3)
+    m.fx(schlag(2.4), 180, .9, raum=.8); m.wisch(184, 36, .4, .7); m.fx(plopp(48), 190, .5); m.wisch(214, 34, .2, 1.4); b(180, 330, [D[0], D[1]], .8, melodie=False)
+    for i, f in enumerate((270, 300, 330)): m.fx(brummen(.16), f, .3 + .05 * i, raum=.3); m.fx(schlag(1.6), f, .4, raum=.8); m.fx(glocke(67 + 5 * i, 2), f + 2, .14, raum=.95)
+    m.wisch(350, 40, .42, .7); m.fx(plopp(50), 366, .4); m.anstieg(362, 390, .3)
+    m.fx(brummen(.22), 390, .75, raum=.1); m.fx(glocke(79, 1.6), 392, .36, raum=.6); m.fx(glocke(86, 1.8), 400, .32, raum=.6); m.fx(schlag(1.8), 390, .8, raum=.5); m.wisch(404, 24, .3, 1.1)
+    b(390, 552, [H[0], H[1]], .95)
+    for i, f in enumerate((444, 456, 468, 480, 492)): m.fx(glocke((76, 79, 81, 84, 88)[i], 1.5), f, .3, pan=-.3 + .15 * i, raum=.5); m.fx(plopp(64 + 2 * i), f, .3, pan=-.3 + .15 * i)
+    m.fx(plopp(58), 504, .35); m.fx(klick(), 540, .9, raum=.2); m.wisch(562, 40, .45, .8); m.fx(schlag(2.2), 554, .8, raum=.8); m.mus(flaeche(H[3][1:], 1.6, 1400, .06, .6), 552, .42); m.fx(glocke(84, 2.4), 566, .26, raum=.9); m.fx(glocke(91, 2.4), 574, .18, raum=.9); m.anstieg(606, 636, .35)
+    b(630, 912, [H[0], H[1], D[1], H[3]], 1.1)
+    for i, f in enumerate((636, 726, 816)): m.wisch(f + 4, 36, .48, .8, pan=(.3, -.3, .3)[i]); m.fx(schlag(1.6), f + 10, .7, raum=.4); m.fx(plopp((55, 57, 45)[i]), f + 16, .45); m.wisch(f + 26, 26, .16, 1.6)
+    m.anstieg(884, 916, .35); m.wisch(920, 30, .45, .9); m.fx(schlag(2.4), 924, .85, raum=.8); b(912, 1044, [D[0]], .75, melodie=False); m.mus(flaeche(D[0][1:], 2.4, 900, .1, .7), 916, .4)
+    for i, f in enumerate((932, 937, 942)): m.fx(glocke((72, 79, 84)[i], 2.4), f, .2, raum=.95)
+    m.wisch(1072, 44, .4, .5); m.fx(klick(), 1086, .4, raum=.4); return m.fertig()
+
 def mfahrt():
     """Kamerafahrt: leise und tief. Tasten im Makro, ein Druck, der Raum geht auf, Wand, Ende."""
     m = Mischung(660); H, D = HELL, DUNKEL
@@ -522,6 +583,9 @@ def kurz_wand():
     return m.fertig()
 
 VIDEOS = {
+    'Platte': platte,
+    'Linse': linse,
+    'Schalter': schalter,
     'Punkt': punkt,
     'Kamerafahrt': mfahrt,
     'MotionRendering': mrend,

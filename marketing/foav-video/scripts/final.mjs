@@ -3,6 +3,7 @@
 // Rendert nach out/final/<CompositionId>.mp4: H.264, CRF 16, yuv420p, AAC 320 kbit/s.
 // Erst ausführen, wenn die Standbilder freigegeben sind.
 import {renderMedia} from '@remotion/renderer';
+import {rmSync} from 'node:fs';
 import path from 'node:path';
 import {RENDER, ROOT, browserExecutable, chromiumOptions, ensureDir, parseArgs, prepare} from './lib.mjs';
 
@@ -19,6 +20,7 @@ await renderMedia({
   outputLocation,
   ...RENDER,
   frameRange: range,
+  concurrency: flags.kerne ? Number(flags.kerne) : undefined,
   scale: flags.scale === '4/3' ? 4 / 3 : flags.scale ? Number(flags.scale) : 1, // 4/3 = 2560×1600 beim Film im Querformat
   puppeteerInstance: browser,
   browserExecutable,
@@ -34,4 +36,5 @@ await renderMedia({
   },
 });
 await close();
+rmSync(serveUrl, {recursive: true, force: true});
 console.log(path.relative(ROOT, outputLocation));

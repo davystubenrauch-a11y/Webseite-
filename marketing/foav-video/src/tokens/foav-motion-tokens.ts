@@ -1135,3 +1135,16 @@ export const PUNKT = {
   welten: [840, 885, 930, 975], berufe: ['Bäcker.', 'Handwerker.', 'Architekten.', 'Cafés.'], seiten: [2, 3, 1, 7], raum: ['#5A1F2B', '#0D4642', '#C8B493', '#13265C'], dich: 1020, dichEnde: 1090,
   marke: 1104, zurueck: 1190, wieder: 1206,
 } as const;
+/** Licht-Filme (src/licht). 120 BPM, ein Schlag = 30 Frames. */
+export const LSCHALTER = {
+  frames: 1050, druck: 22, um: 32, nacht: [34, 82], los: 84, mond: [90, 122], schlaf: [110, 160], faellt: 166, leiste: 180, nicht: [174, 258], tippen: [196, 246], senden: 260,
+  seite: 270, tipp: 348, rad: 360, dreh: [368, 414], ok: 430, stapel: [480, 510, 540, 570, 585], sammeln: 612, sonne: 638, morgen: [654, 716], punkt: 732, nie: [726, 822], landen: 778, marke: 840, zurueck: 960, schiene: 974,
+} as const;
+/** Rendering-Film „Linse“: Glas zeigt, was noch nicht da ist. */
+export const LLINSE = {
+  frames: 1230, linse: 18, text: 132, auf1: 218, regler: [292, 336, 408, 462], satz2: 420, lupe: [510, 570, 630], fall: 690, wiese: 716, haus: 804, auf2: 876, leiste: 912, abend: 960, nacht: 1020, zu: 1074, marke: 1086, los: 1182,
+} as const;
+/** NFC-Film „Platte“: fast schwarz, Licht zeichnet, die Platte ist ein echter 3D-Körper. */
+export const LPLATTE = {
+  frames: 1110, frage2: 28, aus: [96, 132], ring: [120, 190], dreh: 176, tipp1: 196, wellen: [270, 300, 330], handy: 340, kontakt: 390, sterne: [444, 456, 468, 480, 492], senden: 540, danke: 552, reihe: 636, wahl: [636, 726, 816], marke: 912, los: 1044,
+} as const;

@@ -8,5 +8,6 @@ const {id, flags} = parseArgs('node scripts/ueberblick.mjs <Id> [--jedes=20]');
 const {serveUrl, browser, composition, close} = await prepare(id);
 const ordner = path.join(ROOT, 'out/ueberblick', id);
 rmSync(ordner, {recursive: true, force: true});
-await renderFrames({composition, serveUrl, outputDir: ensureDir(ordner), inputProps: {}, imageFormat: 'jpeg', jpegQuality: 85, scale: 0.2, everyNthFrame: Number(flags.jedes ?? 20), frameRange: [Number(flags.von ?? 0), Number(flags.bis ?? composition.durationInFrames - 1)], concurrency: 2, puppeteerInstance: browser, browserExecutable, chromiumOptions, logLevel: 'error', onStart: () => undefined, onFrameUpdate: () => undefined});
+await renderFrames({composition, serveUrl, outputDir: ensureDir(ordner), inputProps: {schnell: true}, imageFormat: 'jpeg', jpegQuality: 85, scale: 0.2, everyNthFrame: Number(flags.jedes ?? 20), frameRange: [Number(flags.von ?? 0), Number(flags.bis ?? composition.durationInFrames - 1)], concurrency: 4, puppeteerInstance: browser, browserExecutable, chromiumOptions, logLevel: 'error', onStart: () => undefined, onFrameUpdate: () => undefined});
 await close();
+rmSync(serveUrl, {recursive: true, force: true});
