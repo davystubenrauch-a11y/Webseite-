@@ -3,7 +3,7 @@ import {useThree} from '@react-three/fiber';
 import React, {useMemo} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
-import {CANVAS, EASE, REEL} from '../../tokens/foav-motion-tokens';
+import {CANVAS, EASE, REEL, SPIEL} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 import {Licht, useBilder} from './geraete';
 import {IPHONE, IPhone} from './iphone';
@@ -62,7 +62,7 @@ const Lamellen: React.FC<{readonly voll: THREE.Texture; readonly leer: THREE.Tex
             {(p > 0 && p < 1 ? [-1, 1] : []).map((s) => (
               <mesh key={s} position={[(s * b) / 2, 0, 0]} rotation={[0, (s * Math.PI) / 2, 0]}>
                 <planeGeometry args={[0.006, SH]} />
-                <meshBasicMaterial color={s > 0 ? REEL.farbe.kante.flut[0] : '#FF4FB0'} toneMapped={false} />
+                <meshBasicMaterial color={SPIEL[(i + (s > 0 ? 1 : 0)) % SPIEL.length]} toneMapped={false} />
               </mesh>
             ))}
           </group>

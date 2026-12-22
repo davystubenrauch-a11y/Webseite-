@@ -15,7 +15,7 @@ const KARTE = '#ECEEF2';
 const F = FONT.family;
 type Ctx = CanvasRenderingContext2D;
 
-export const kasten = (c: Ctx, x: number, y: number, w: number, h: number, r: number, farbe: string) => {
+export const kasten = (c: Ctx, x: number, y: number, w: number, h: number, r: number, farbe: string | CanvasGradient) => {
   c.fillStyle = farbe;
   c.beginPath();
   c.roundRect(x, y, w, h, r);

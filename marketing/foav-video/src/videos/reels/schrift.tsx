@@ -2,7 +2,7 @@ import {measureText} from '@remotion/layout-utils';
 import React, {useId} from 'react';
 import {interpolateColors} from 'remotion';
 import {useFontReady} from '../../components/font';
-import {EASE, REEL, TYPE, withAlpha} from '../../tokens/foav-motion-tokens';
+import {EASE, REEL, SPIEL, TYPE, withAlpha} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 
 /**
@@ -32,12 +32,16 @@ export const Wischer: React.FC<{readonly x?: number; readonly y?: number; readon
     </div>
   );
 };
+/** Farbe eines Worts bei der Ankunft: kommt farbig herein und wird neutral. */
+const ankunftsfarbe = (seit: number, farbe: string, n: number) => (seit >= B.farbe.bis ? farbe : interpolateColors(ramp(seit, B.farbe.ab, B.farbe.bis, 0, 1, EASE.inOut), [0, 1], [SPIEL[n % SPIEL.length], farbe]));
+/** Welle durch alle Farben des Farbspiels: 0 = Ausgangsfarbe, 1 = Zielfarbe. */
+const farbwelle = (p: number, von: string, zu: string) => (p <= 0 ? von : p >= 1 ? zu : interpolateColors(p, [0, 0.2, 0.42, 0.62, 0.8, 1], [von, ...SPIEL, zu]));
 const tempo = (f: (t: number) => number, t: number) => Math.min(B.unschaerfeMax, Math.abs(f(t + 0.5) - f(t - 0.5)) * B.unschaerfe);
 
 type Basis = {readonly zeit: number; readonly out: number; readonly size: number; readonly y: number; readonly farbe: string; readonly weight?: number};
 
 /** Zeilen, deren Wörter nacheinander von rechts hereinfahren (nie durch schon stehende Wörter hindurch). Beim Abgang ziehen die Zeilen in Gegenrichtung davon. */
-export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly farben?: readonly string[]; readonly max?: number; readonly glanz?: number; readonly akzent?: string}> = ({zeilen, starts, zeit, out, size: wunsch, y, farbe, farben, weight = 600, max = 800, glanz, akzent}) => {
+export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly farben?: readonly string[]; readonly max?: number; /** Ab hier läuft eine Farbwelle durch die Wörter. */ readonly glanz?: number}> = ({zeilen, starts, zeit, out, size: wunsch, y, farbe, farben, weight = 600, max = 800, glanz}) => {
   if (!useFontReady() || zeit < starts[0] || zeit > out + B.abgang) {
     return null;
   }
@@ -61,10 +65,11 @@ export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readon
               x += wortbreite(`${wort} `, size, weight);
               const rein = (t: number) => (1 - ramp(t, s, s + B.ankunft, 0, 1, EASE.out)) * size * B.anlauf;
               const lage = (t: number) => rein(t) + raus(t);
-              const g = glanz === undefined ? 0 : ramp(zeit, glanz + k * 7 + i * 14, glanz + k * 7 + i * 14 + 10, 0, 1, EASE.inOut) * (1 - ramp(zeit, glanz + k * 7 + i * 14 + 14, glanz + k * 7 + i * 14 + 34, 0, 1, EASE.inOut));
+              const g = glanz === undefined ? 0 : ramp(zeit, glanz + k * 6 + i * 12, glanz + k * 6 + i * 12 + 48, 0, 1, EASE.inOut);
+              const nr = n;
               const f = farben?.[i] ?? farbe;
               return (
-                <Wischer key={k} x={tempo(lage, zeit)} style={{position: 'absolute', left: links, top: 0, opacity: ramp(zeit, s, s + 7, 0, 1, EASE.out) * (1 - ramp(zeit, out + B.abgang - 9, out + B.abgang - 1, 0, 1, EASE.in)), transform: `translateX(${lage(zeit)}px)`, color: g > 0 && akzent ? interpolateColors(g, [0, 1], [f, akzent]) : f}}>
+                <Wischer key={k} x={tempo(lage, zeit)} style={{position: 'absolute', left: links, top: 0, opacity: ramp(zeit, s, s + 7, 0, 1, EASE.out) * (1 - ramp(zeit, out + B.abgang - 9, out + B.abgang - 1, 0, 1, EASE.in)), transform: `translateX(${lage(zeit)}px)`, color: g > 0 ? farbwelle(g, f, f) : ankunftsfarbe(zeit - s, f, nr)}}>
                   {wort}
                 </Wischer>
               );
@@ -77,7 +82,7 @@ export const Schub: React.FC<Basis & {readonly zeilen: readonly string[]; readon
 };
 
 /** „Ein“ bleibt stehen, das letzte Wort rollt von unten nach: Blick. → Tipp. → Tisch. Ohne `fest` rollt nur das Wort. */
-export const Rolle: React.FC<Basis & {readonly fest?: string; readonly worte: readonly string[]; readonly ats: readonly number[]; readonly farbeWort?: string; /** Eigene Farbe je Wort. */ readonly farben?: readonly string[]}> = ({fest = '', worte, ats, zeit, out, size, y, farbe, farbeWort = farbe, farben, weight = 600}) => {
+export const Rolle: React.FC<Basis & {readonly fest?: string; readonly worte: readonly string[]; readonly ats: readonly number[]; readonly farbeWort?: string}> = ({fest = '', worte, ats, zeit, out, size, y, farbe, farbeWort = farbe, weight = 600}) => {
   if (!useFontReady() || zeit < ats[0] || zeit > out + B.abgang) {
     return null;
   }
@@ -95,7 +100,7 @@ export const Rolle: React.FC<Basis & {readonly fest?: string; readonly worte: re
           const lage = (t: number) => (1 - ramp(t, ats[i] - 2, ats[i] + 20, 0, 1, EASE.out)) * h - (i < worte.length - 1 ? ramp(t, ats[i + 1] - 6, ats[i + 1] + 14, 0, 1, EASE.inOut) * h : 0);
           const p = lage(zeit);
           return Math.abs(p) >= h - 0.5 ? null : (
-            <Wischer key={wort} y={tempo(lage, zeit)} style={{position: 'absolute', left: 60, top: 0, transform: `translateY(${p}px)`, color: farben?.[i] ?? farbeWort}}>
+            <Wischer key={wort} y={tempo(lage, zeit)} style={{position: 'absolute', left: 60, top: 0, transform: `translateY(${p}px)`, color: ankunftsfarbe(zeit - ats[i], farbeWort, i)}}>
               {wort}
             </Wischer>
           );
@@ -159,7 +164,7 @@ export const Kante: React.FC<Basis & {readonly zeilen: readonly string[]; readon
             const s = starts[i] + k * K.stufe;
             const lage = (t: number) => ((1 - ramp(t, s, s + K.dauer, 0, 1, EASE.out)) * 1.15 - ramp(t, out + k * 0.25, out + k * 0.25 + 11, 0, 1, EASE.in) * 1.2) * h;
             return (
-              <span key={k} style={{display: 'inline-block', transform: `translateY(${lage(zeit)}px) rotate(${(1 - ramp(zeit, s, s + K.dauer, 0, 1, EASE.out)) * K.neigung}deg)`, transformOrigin: '0% 100%', filter: tempo(lage, zeit) > 0.6 ? `blur(${Math.min(5, tempo(lage, zeit) * 0.3)}px)` : undefined}}>
+              <span key={k} style={{display: 'inline-block', color: ankunftsfarbe(zeit - s, farben?.[i] ?? farbe, Math.floor((k / zeile.length) * SPIEL.length)), transform: `translateY(${lage(zeit)}px) rotate(${(1 - ramp(zeit, s, s + K.dauer, 0, 1, EASE.out)) * K.neigung}deg)`, transformOrigin: '0% 100%', filter: tempo(lage, zeit) > 0.6 ? `blur(${Math.min(5, tempo(lage, zeit) * 0.3)}px)` : undefined}}>
                 {b}
               </span>
             );
@@ -174,7 +179,7 @@ export const Kante: React.FC<Basis & {readonly zeilen: readonly string[]; readon
  * Die Strichstärke trägt den Sinn (Geist ist stufenlos): Eine Welle läuft durch die Buchstaben und macht das Wort dünn und blass
  * („Merkst es nicht mal.“) oder schwer („Geblieben.“). `von`/`bis` = Gewicht je Zeile, ohne Eintrag bleibt die Zeile stehen.
  */
-export const Gewicht: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly welle: number; readonly verlauf: readonly (readonly [number, number])[]; readonly farben: readonly (readonly [string, string])[]; readonly max?: number}> = ({zeilen, starts, welle, verlauf, zeit, out, size: wunsch, y, farbe, farben, max = 800}) => {
+export const Gewicht: React.FC<Basis & {readonly zeilen: readonly string[]; readonly starts: readonly number[]; readonly welle: number; readonly verlauf: readonly (readonly [number, number])[]; readonly farben: readonly (readonly [string, string])[]; /** Zeilen, durch die mit der Welle die Farben laufen. */ readonly bunt?: readonly boolean[]; readonly max?: number}> = ({zeilen, starts, welle, verlauf, zeit, out, size: wunsch, y, farbe, farben, bunt, max = 800}) => {
   if (!useFontReady() || zeit < starts[0] || zeit > out + B.abgang) {
     return null;
   }
@@ -191,7 +196,7 @@ export const Gewicht: React.FC<Basis & {readonly zeilen: readonly string[]; read
             const p = ramp(zeit, welle + k * G.welle, welle + k * G.welle + G.wellenDauer, 0, 1, EASE.inOut);
             const [a, e] = verlauf[i];
             return (
-              <span key={k} style={{fontWeight: Math.round(a + (e - a) * p), color: interpolateColors(p, [0, 1], [farben[i][0], farben[i][1]]), opacity: da, filter: da < 1 ? `blur(${(1 - da) * 14}px)` : undefined}}>
+              <span key={k} style={{fontWeight: Math.round(a + (e - a) * p), color: bunt?.[i] ? farbwelle(ramp(zeit, welle + k * G.welle, welle + k * G.welle + G.wellenDauer * 1.8, 0, 1, EASE.inOut), farben[i][0], farben[i][1]) : interpolateColors(p, [0, 1], [farben[i][0], farben[i][1]]), opacity: da, filter: da < 1 ? `blur(${(1 - da) * 14}px)` : undefined}}>
                 {b}
               </span>
             );

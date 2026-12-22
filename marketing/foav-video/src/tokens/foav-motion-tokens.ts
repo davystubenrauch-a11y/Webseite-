@@ -107,8 +107,11 @@ export const DUR = {
 } as const;
 
 /* ───────────── Typografie ───────────── */
-/** Die eine Akzentfarbe aller Reels (Gründer 22.12.). `dunkel`/`hell` = Schrift und Knöpfe auf dunklem/hellem Raum, Rest = Licht. */
-export const AKZENT = {dunkel: '#FF6A3D', hell: '#E8401A', licht: '#FF5A24', weich: '#FF7A4A', kante: '#FFC3A8'} as const;
+/**
+ * Farbspiel der Reels (Gründer 22.12.: „basic, ohne konkrete Farbe für alles, aber in Effekten immer wieder Farben einbauen, wie bei der Referenz“).
+ * Räume und Schrift sind neutral. Diese Farben laufen nur durch Licht, Wörter in Bewegung und Buchungen und gehen dann wieder.
+ */
+export const SPIEL = ['#3D7BFF', '#8B5CFF', '#FF5FB4', '#FF8E5E'] as const;
 
 export const TYPE = {
   // FOAV-Hausschrift Geist (public/fonts/geist-latin.woff2, dieselbe Schrift wie auf foav.de).
@@ -902,68 +905,84 @@ export const REEL = {
    * Website: `kalt` (alte Seite) → harter Umschnitt → `glut` (neue Seite). Rendering: `blass` (leer) → `flut` (eingerichtet).
    */
   farbe: {
-    /** Website-Reel, Fassung „Farbe = Buchung“ (Gründer 22.12.: „neutraler, mit Akzenten“): Räume neutral, Farbe trägt nur, was gebucht ist. */
     graphit: {
       grund: '#141417',
       lichter: [
-        {farbe: '#6B6B73', x: 50, y: 40, rx: 70, ry: 26, kraft: 0.85, weg: 7, runden: 2, phase: 0},
-        {farbe: '#3A3A41', x: 50, y: 52, rx: 125, ry: 50, kraft: 0.9, weg: 5, runden: 1, phase: 1},
+        {farbe: '#6B6B73', x: 50, y: 40, rx: 70, ry: 26, kraft: 0.8, weg: 7, runden: 2, phase: 0},
+        {farbe: '#3A3A41', x: 50, y: 52, rx: 125, ry: 50, kraft: 0.85, weg: 5, runden: 1, phase: 1},
         {farbe: '#08080A', x: 50, y: 0, rx: 130, ry: 28, kraft: 0.9, weg: 3, runden: 1, phase: 0},
+        {farbe: SPIEL[1], x: 8, y: 98, rx: 80, ry: 26, kraft: 0.34, weg: 14, runden: 2, phase: 2},
+        {farbe: SPIEL[0], x: 96, y: 90, rx: 74, ry: 24, kraft: 0.34, weg: 14, runden: 2, phase: 0.5},
       ],
     },
     hell: {
-      grund: '#ECEAE8',
+      grund: '#F4F4F6',
       lichter: [
-        {farbe: '#FFFFFF', x: 50, y: 24, rx: 100, ry: 34, kraft: 1, weg: 5, runden: 1, phase: 0},
-        {farbe: AKZENT.licht, x: 78, y: 62, rx: 62, ry: 20, kraft: 0.5, weg: 9, runden: 2, phase: 0.8},
-        {farbe: AKZENT.weich, x: 16, y: 74, rx: 58, ry: 18, kraft: 0.32, weg: 9, runden: 2, phase: 2.6},
+        {farbe: '#FFFFFF', x: 50, y: 26, rx: 100, ry: 34, kraft: 1, weg: 5, runden: 1, phase: 0},
+        {farbe: SPIEL[1], x: 6, y: 92, rx: 78, ry: 26, kraft: 0.42, weg: 14, runden: 2, phase: 2.2},
+        {farbe: SPIEL[3], x: 98, y: 84, rx: 72, ry: 24, kraft: 0.42, weg: 14, runden: 2, phase: 0.6},
+        {farbe: SPIEL[0], x: 50, y: 108, rx: 90, ry: 22, kraft: 0.36, weg: 16, runden: 3, phase: 1},
       ],
     },
-    /** Licht der Buchung: leuchtet im Raum auf, sobald ein Tisch vergeben ist (`REEL.web.licht`). */
-    buchungslicht: {
+    /** Licht, das bei einem Ereignis aufleuchtet und wieder geht, jedes Mal in anderen Farben. */
+    kuehl: {
       grund: 'transparent',
       lichter: [
-        {farbe: AKZENT.licht, x: 50, y: 56, rx: 92, ry: 30, kraft: 0.9, weg: 6, runden: 2, phase: 0},
-        {farbe: AKZENT.weich, x: 60, y: 80, rx: 110, ry: 28, kraft: 0.6, weg: 8, runden: 2, phase: 2},
+        {farbe: SPIEL[0], x: 26, y: 52, rx: 74, ry: 27, kraft: 0.85, weg: 12, runden: 4, phase: 0},
+        {farbe: SPIEL[1], x: 80, y: 62, rx: 74, ry: 27, kraft: 0.8, weg: 12, runden: 4, phase: 2},
+      ],
+    },
+    warm: {
+      grund: 'transparent',
+      lichter: [
+        {farbe: SPIEL[2], x: 22, y: 60, rx: 72, ry: 26, kraft: 0.8, weg: 12, runden: 4, phase: 1},
+        {farbe: SPIEL[3], x: 82, y: 54, rx: 72, ry: 26, kraft: 0.85, weg: 12, runden: 4, phase: 3},
+      ],
+    },
+    alle: {
+      grund: 'transparent',
+      lichter: [
+        {farbe: SPIEL[0], x: 8, y: 46, rx: 66, ry: 23, kraft: 0.8, weg: 14, runden: 5, phase: 0},
+        {farbe: SPIEL[3], x: 94, y: 46, rx: 66, ry: 23, kraft: 0.8, weg: 14, runden: 5, phase: 2},
+        {farbe: SPIEL[1], x: 18, y: 80, rx: 74, ry: 25, kraft: 0.75, weg: 14, runden: 4, phase: 1},
+        {farbe: SPIEL[2], x: 84, y: 82, rx: 74, ry: 25, kraft: 0.75, weg: 14, runden: 4, phase: 3},
       ],
     },
     blass: {
-      grund: '#C9D3E4',
+      grund: '#D9DADF',
       lichter: [
-        {farbe: '#F5F8FD', x: 50, y: 34, rx: 110, ry: 42, kraft: 1, weg: 5, runden: 1, phase: 0},
-        {farbe: '#9DB2D6', x: 10, y: 100, rx: 110, ry: 36, kraft: 0.8, weg: 6, runden: 1, phase: 1},
+        {farbe: '#FAFAFB', x: 50, y: 34, rx: 110, ry: 42, kraft: 1, weg: 5, runden: 1, phase: 0},
+        {farbe: '#AEB1BB', x: 10, y: 100, rx: 110, ry: 34, kraft: 0.7, weg: 6, runden: 1, phase: 1},
       ],
     },
+    /** Rendering-Reel nach der Lichtlinie: weißer Raum, am Rand ziehen alle vier Farben vorbei. */
     flut: {
-      grund: '#D9B4FF',
+      grund: '#F7F7F9',
       lichter: [
-        {farbe: '#FFF3FA', x: 50, y: 24, rx: 80, ry: 22, kraft: 0.9, weg: 6, runden: 1, phase: 0},
-        {farbe: '#FF7A59', x: 98, y: 60, rx: 80, ry: 34, kraft: 0.95, weg: 10, runden: 2, phase: 0.6},
-        {farbe: '#7B3DFF', x: 0, y: 74, rx: 92, ry: 38, kraft: 0.95, weg: 10, runden: 2, phase: 2.2},
-        {farbe: '#FF4FB0', x: 56, y: 100, rx: 110, ry: 34, kraft: 0.95, weg: 9, runden: 1, phase: 1},
-        {farbe: '#8A6BFF', x: 0, y: 0, rx: 80, ry: 26, kraft: 0.7, weg: 7, runden: 1, phase: 3},
-        {farbe: '#FFA58A', x: 100, y: 6, rx: 70, ry: 24, kraft: 0.7, weg: 7, runden: 1, phase: 1},
+        {farbe: '#FFFFFF', x: 50, y: 30, rx: 84, ry: 26, kraft: 1, weg: 6, runden: 1, phase: 0},
+        {farbe: SPIEL[1], x: -4, y: 78, rx: 82, ry: 30, kraft: 0.62, weg: 14, runden: 3, phase: 2.2},
+        {farbe: SPIEL[3], x: 104, y: 60, rx: 72, ry: 28, kraft: 0.6, weg: 14, runden: 3, phase: 0.6},
+        {farbe: SPIEL[2], x: 60, y: 108, rx: 90, ry: 26, kraft: 0.55, weg: 14, runden: 2, phase: 1},
+        {farbe: SPIEL[0], x: 0, y: -4, rx: 74, ry: 20, kraft: 0.36, weg: 12, runden: 2, phase: 3},
       ],
     },
     /** Nacht in der Neubau-Szene des Rendering-Reels. */
     abend: {
-      grund: '#2A0E6E',
+      grund: '#121216',
       lichter: [
-        {farbe: '#FF7A4A', x: 50, y: 62, rx: 100, ry: 24, kraft: 0.85, weg: 7, runden: 2, phase: 0},
-        {farbe: '#C22BFF', x: 6, y: 80, rx: 100, ry: 38, kraft: 0.85, weg: 9, runden: 1, phase: 2},
-        {farbe: '#3A2BFF', x: 96, y: 24, rx: 100, ry: 40, kraft: 0.85, weg: 8, runden: 1, phase: 1},
-        {farbe: '#0C0438', x: 50, y: 0, rx: 140, ry: 30, kraft: 0.9, weg: 3, runden: 1, phase: 0},
+        {farbe: SPIEL[3], x: 50, y: 62, rx: 96, ry: 22, kraft: 0.7, weg: 9, runden: 3, phase: 0},
+        {farbe: SPIEL[1], x: 6, y: 84, rx: 90, ry: 32, kraft: 0.62, weg: 12, runden: 2, phase: 2},
+        {farbe: SPIEL[0], x: 96, y: 28, rx: 90, ry: 30, kraft: 0.5, weg: 10, runden: 2, phase: 1},
+        {farbe: '#08080A', x: 50, y: 0, rx: 140, ry: 26, kraft: 0.9, weg: 3, runden: 1, phase: 0},
       ],
     },
     /** Farbiges Kantenlicht an den Geräten: links, rechts. */
-    kante: {neutral: ['#FFFFFF', '#C9CBD6', '#4A4A52'], hell: ['#FFFFFF', AKZENT.kante, '#E6E6E8'], flut: ['#8A4BFF', '#FF6A5C', '#C9A0F0']},
+    kante: {neutral: ['#B9CCFF', '#C9B4FF', '#4A4A52'], hell: ['#D9C9FF', '#FFC9AE', '#E6E6EA'], flut: ['#A98BFF', '#FF9A78', '#E8E4F2']},
     /** Zweitfarbe der Schrift und Farbwelle auf Wörtern. */
-    schrift: {flut: '#6A21F0', leise: '#9A9AA2', blass: '#77777F'},
-    /** Einzige Akzentfarbe des Website-Reels: steht immer für die Buchung (auf Dunkel und auf Hell). */
-    buchung: {dunkel: AKZENT.dunkel, hell: AKZENT.hell},
+    schrift: {linie: SPIEL[1], leise: '#9A9AA2', blass: '#77777F'},
   },
   /** Bewegte Schrift (`reels/schrift.tsx`): Ankunft, Abgang (Frames), Anlauf (Vielfaches der Schriftgröße), Unschärfe je px Tempo. */
-  schrift: {ankunft: 26, abgang: 16, anlauf: 2.4, weit: 620, unschaerfe: 0.42, unschaerfeMax: 34, sperrung: 0.16, kante: {stufe: 0.9, dauer: 24, neigung: 9}, gewicht: {stufe: 0.8, dauer: 16, welle: 1.5, wellenDauer: 26}},
+  schrift: {ankunft: 26, abgang: 16, anlauf: 2.4, weit: 620, unschaerfe: 0.42, unschaerfeMax: 34, sperrung: 0.16, farbe: {ab: 10, bis: 40}, kante: {stufe: 0.9, dauer: 24, neigung: 9}, gewicht: {stufe: 0.8, dauer: 16, welle: 1.5, wellenDauer: 26}},
   /**
    * Website-Reel, Stil „Nachtstudio“ (22.12., Fassung 2 nach „noch ein paar Fehler, Hook nicht überzeugend“): Der Gast wischt die alte Seite
    * weg, sie fliegt aus dem Handy. Harte Schnitte im Takt (ein Schlag = 40 Frames), Fenster-Sturm, dann Laptop und Handy im Licht der neuen Seite.
@@ -978,8 +997,12 @@ export const REEL = {
     schaerfe: [[694, 0], [728, 7], [948, 9], [984, 0]],
     /** Nahaufnahme: ab hier nach oben und unten weich (Anteil der Bildhöhe). */
     nah: {von: 480, bis: 560, staerke: 9},
-    /** Stärke des Buchungslichts: erst beim Café nebenan, nach dem Schnitt bei dir. */
-    licht: [[130, 0], [152, 0.62], [176, 0.5], [196, 0], [436, 0], [456, 0.62], [479, 0.62], [480, 0], [744, 0], [776, 0.95], [830, 0.55], [894, 0.5], [920, 0.95], [960, 0.6], [1018, 0.6], [1046, 0.95], [1080, 0]],
+    /** Aufleuchtendes Raumlicht: welches Farbspiel wann wie stark ist. */
+    licht: {
+      kuehl: [[66, 0], [92, 0.5], [120, 0.3], [138, 0.75], [176, 0.6], [200, 0], [744, 0], [768, 0.8], [830, 0]],
+      warm: [[312, 0], [322, 0.5], [350, 0], [392, 0], [402, 0.4], [430, 0.2], [446, 0.8], [479, 0.7], [480, 0], [884, 0], [906, 0.85], [962, 0.2], [980, 0]],
+      alle: [[560, 0], [590, 0.7], [650, 0.25], [700, 0], [996, 0], [1036, 0.95], [1084, 0]],
+    },
     seite: {an: 592, tief: [648, 684], raumAb: 660, platz: [752, 788], heim: [960, 1000]},
     hell: {
       start: 0,

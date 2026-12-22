@@ -1,4 +1,4 @@
-import {EASE, REEL} from '../../tokens/foav-motion-tokens';
+import {EASE, REEL, SPIEL} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 import type {Zeichner} from './geraete';
 import {kasten, text} from './schirme';
@@ -40,7 +40,7 @@ export const tischSchild = (c: Ctx, p: number, x: number, y: number, hub: number
   c.moveTo(x, y);
   c.lineTo(x, oben);
   c.stroke();
-  c.fillStyle = frei ? REEL.farbe.buchung.dunkel : C.butter;
+  c.fillStyle = frei ? SPIEL[3] : C.butter;
   c.beginPath();
   c.arc(x, y, 0.32 * g, 0, Math.PI * 2);
   c.fill();
@@ -51,7 +51,7 @@ export const tischSchild = (c: Ctx, p: number, x: number, y: number, hub: number
   const h = g * 2.3;
   c.translate(x + dx, oben - h / 2);
   c.scale(0.8 + 0.2 * p - 0.05 * gewaehlt, 0.8 + 0.2 * p - 0.05 * gewaehlt);
-  kasten(c, -b / 2, -h / 2, b, h, h / 2, gewaehlt > 0 ? REEL.farbe.buchung.dunkel : frei ? C.butter : 'rgba(42,21,11,0.82)');
+  kasten(c, -b / 2, -h / 2, b, h, h / 2, gewaehlt > 0 ? SPIEL[3] : frei ? C.butter : 'rgba(42,21,11,0.82)');
   const hell = gewaehlt > 0 || !frei;
   text(c, name, -b / 2 + g, g * 0.35, g, 600, hell ? C.butter : C.kaffee);
   text(c, status, b / 2 - g, g * 0.35, g, 500, hell ? C.butter : '#C9480C', 'right');

@@ -1,4 +1,4 @@
-import {COLOR, EASE, REEL, withAlpha} from '../../tokens/foav-motion-tokens';
+import {COLOR, EASE, REEL, SPIEL, withAlpha} from '../../tokens/foav-motion-tokens';
 import {ramp} from '../raum/rampe';
 import {ALTSEITE} from './altseite';
 import type {Zeichner} from './geraete';
@@ -10,7 +10,7 @@ const {w: W, h: H} = SCHIRM;
 type Ctx = CanvasRenderingContext2D;
 
 /** Rahmen, der sich um eine Stelle legt (das Wort im Bild nennt den Mangel). */
-const rahmen = (c: Ctx, frame: number, at: number, bis: number, x: number, y: number, w: number, h: number) => {
+const rahmen = (c: Ctx, frame: number, at: number, bis: number, x: number, y: number, w: number, h: number, farbe: string = COLOR.obsidian) => {
   if (frame < at || frame >= bis) {
     return;
   }
@@ -18,7 +18,7 @@ const rahmen = (c: Ctx, frame: number, at: number, bis: number, x: number, y: nu
   const m = (1 - p) * 16;
   c.globalAlpha = p;
   c.fillStyle = 'rgba(10,11,14,0.06)';
-  c.strokeStyle = COLOR.obsidian;
+  c.strokeStyle = farbe;
   c.lineWidth = 3.5;
   c.beginPath();
   c.roundRect(x - m, y - m, w + 2 * m, h + 2 * m, 12);
@@ -69,9 +69,8 @@ const buch = (c: Ctx, frame: number, voll: boolean) => {
       c.translate(92 + (W - 120) / 2 + (1 - p) * 210, y + 40);
       c.scale(0.9 + 0.1 * p, 0.9 + 0.1 * p);
       const g = c.createLinearGradient(-136, 0, 136, 0);
-      g.addColorStop(0, REEL.farbe.buchung.dunkel);
-      g.addColorStop(1, REEL.farbe.buchung.hell);
-      c.shadowColor = withAlpha(REEL.farbe.buchung.hell, 0.42);
+      SPIEL.forEach((farbe, k) => g.addColorStop(k / (SPIEL.length - 1), farbe));
+      c.shadowColor = withAlpha(SPIEL[1], 0.42);
       c.shadowBlur = 40 * p;
       c.shadowOffsetY = 14;
       c.fillStyle = g;
@@ -85,7 +84,7 @@ const buch = (c: Ctx, frame: number, voll: boolean) => {
     }
   });
   kasten(c, 28, 774, W - 56, 2, 1, 'rgba(10,11,14,0.07)');
-  text(c, p > 0.5 ? '1 neue Reservierung' : 'Keine neuen Reservierungen', W / 2, 808, 17, 550, p > 0.5 ? REEL.farbe.buchung.hell : COLOR.mutedGray, 'center');
+  text(c, p > 0.5 ? '1 neue Reservierung' : 'Keine neuen Reservierungen', W / 2, 808, 17, 550, p > 0.5 ? COLOR.obsidian : COLOR.mutedGray, 'center');
   status(c, COLOR.obsidian);
   griff(c, COLOR.obsidian);
 };
@@ -166,7 +165,7 @@ export const webSchirm: Zeichner = (c, frame, [alt, lang, neu, ...rest]) => {
     const [y0, y1, y2] = WT.spotY;
     const oben = y0 + (y1 - y0) * ramp(frame, b - 8, b + 14, 0, 1, EASE.inOut) + (y2 - y1) * ramp(frame, d - 8, d + 14, 0, 1, EASE.inOut);
     c.drawImage(lang, 0, -oben, W, ALTSEITE.lang);
-    rahmen(c, frame, a + 4, b - 6, 34, 232 - oben, W - 68, 160);
+    rahmen(c, frame, a + 4, b - 6, 34, 232 - oben, W - 68, 160, COLOR.studioWhite);
     rahmen(c, frame, b + 8, d - 6, 91, 1076 - oben, W - 182, 68);
     rahmen(c, frame, d + 8, WT.schnitt, 108, 1415 - oben, W - 216, 68);
     c.fillStyle = 'rgba(255,255,255,0.96)';
@@ -262,7 +261,10 @@ export const wohnungSchirm: Zeichner = (c, frame, [leer, voll]) => {
     return;
   }
   if (frame < LAMELLEN_ENDE) {
-    c.fillStyle = REEL.stil.luecke;
+    // Zwischen den Lamellen leuchtet das Farbspiel durch.
+    const g = c.createLinearGradient(0, 0, W, H);
+    SPIEL.forEach((farbe, k) => g.addColorStop(k / (SPIEL.length - 1), farbe));
+    c.fillStyle = g;
     c.fillRect(0, 0, W, H);
     return;
   }

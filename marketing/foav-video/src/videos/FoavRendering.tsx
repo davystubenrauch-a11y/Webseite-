@@ -56,7 +56,7 @@ export const FoavRendering: React.FC<{readonly hookVariant: WohnungHook}> = ({ho
   if (!bereit) {
     return null;
   }
-  const hook = (zeit: number) => <Schub zeilen={HOOKS[hookVariant]} starts={T.hook} zeit={zeit} out={T.hookOut} size={132} y={800} farbe="#FFFFFF" glanz={T.glanz} akzent="#FF9BD2" weight={650} />;
+  const hook = (zeit: number) => <Schub zeilen={HOOKS[hookVariant]} starts={T.hook} zeit={zeit} out={T.hookOut} size={132} y={800} farbe="#FFFFFF" glanz={T.glanz} weight={650} />;
   // Abdunklung hinter dem Hook, damit die weiße Schrift auf dem Foto sicher lesbar ist; am Loop-Ende kommt sie wieder.
   const dunkel = 1 - ramp(frame, T.hookOut - 6, T.hookOut + 16, 0, 1, EASE.inOut) + ramp(frame, N.frames - 56, N.frames - 14, 0, 1, EASE.inOut);
   const ink = COLOR.obsidian;
@@ -68,9 +68,9 @@ export const FoavRendering: React.FC<{readonly hookVariant: WohnungHook}> = ({ho
       {hook(frame)}
       {frame >= N.frames + T.hook[0] ? hook(frame - N.frames) : null}
       <Schub zeilen={['So sieht sie', 'wirklich aus.']} starts={T.a} zeit={frame} out={T.aOut} size={116} y={390} farbe={ink} />
-      <Schub zeilen={['Würdest du hier', 'einziehen?']} starts={T.b} zeit={frame} out={T.bOut} size={112} y={390} farbe={ink} farben={[ink, F.schrift.flut]} />
-      <Hilfslinien wort="Eingerichtet." at={T.linien} zeit={frame} out={T.linienOut} size={132} y={400} farbe={ink} linie={F.schrift.flut} />
-      <Schub zeilen={['Auch für']} starts={T.auch} zeit={frame} out={T.ringOut - 8} size={76} y={800} farbe={F.schrift.flut} max={420} />
+      <Schub zeilen={['Würdest du hier', 'einziehen?']} starts={T.b} zeit={frame} out={T.bOut} size={112} y={390} farbe={ink} />
+      <Hilfslinien wort="Eingerichtet." at={T.linien} zeit={frame} out={T.linienOut} size={132} y={400} farbe={ink} linie={F.schrift.linie} />
+      <Schub zeilen={['Auch für']} starts={T.auch} zeit={frame} out={T.ringOut - 8} size={76} y={800} farbe={COLOR.mutedGray} max={420} />
       <Rolle worte={['Cafés.', 'Bäder.', 'Neubauten.']} ats={T.sorten} zeit={frame} out={T.ringOut - 6} size={94} y={892} farbe={ink} />
       <Schub zeilen={['Noch nicht gebaut.']} starts={T.neuA} zeit={frame} out={T.neuAOut} size={112} y={470} farbe={ink} />
       {[ink, '#FFFFFF'].map((farbe, i) => (
@@ -79,7 +79,7 @@ export const FoavRendering: React.FC<{readonly hookVariant: WohnungHook}> = ({ho
         </AbsoluteFill>
       ))}
       <Schub zeilen={['Bereit fürs Inserat.']} starts={T.e} zeit={frame} out={T.eOut} size={104} y={430} farbe={ink} />
-      <Schub zeilen={['Virtuell eingerichtet', 'von FOAV.']} starts={T.end} zeit={frame} out={T.endOut} size={104} y={440} farbe={ink} farben={[ink, F.schrift.flut]} />
+      <Schub zeilen={['Virtuell eingerichtet', 'von FOAV.']} starts={T.end} zeit={frame} out={T.endOut} size={104} y={440} farbe={ink} />
       <SafeGuides />
     </AbsoluteFill>
   );
