@@ -183,7 +183,7 @@ def glas_schirm(name, maske, hell):
     n.inputs['Distortion'].default_value = 1.4
     r = t.nodes.new('ShaderNodeMapRange')
     r.inputs['From Min'].default_value, r.inputs['From Max'].default_value = .42, .78
-    r.inputs['To Min'].default_value, r.inputs['To Max'].default_value = .028, .042
+    r.inputs['To Min'].default_value, r.inputs['To Max'].default_value = .034, .037
     t.links.new(c.outputs['Object'], n.inputs['Vector'])
     t.links.new(n.outputs['Fac'], r.inputs['Value'])
     t.links.new(r.outputs['Result'], b.inputs['Roughness'])
@@ -454,3 +454,66 @@ def laptop(geist, hell=1.):
 
 def zeige(name, pfad):
     bpy.data.materials[name].node_tree.nodes['Schirm'].image = bild(pfad)
+
+
+# ───────────── Karten ─────────────
+def karte(name, w, h, r, pfad, anteil=1., dick=.02, schatten=None):
+    """Glatte Karte aus Kunststoff, Vorderseite nach +z, im Maßstab des Handys. `Sicht` im Material ist die Deckkraft."""
+    o = koerper(name, umriss(w, h, r, 14, 2.1), weich(dick, .005, -dick, 5))
+    uv_xy(o, w, h)
+    m = material(name, (1, 1, 1, 1), 0, .32, Coat_Weight=.5, Coat_Roughness=.12)
+    t = m.node_tree
+    b = t.nodes['Principled BSDF']
+    i = t.nodes.new('ShaderNodeTexImage')
+    i.image = bild(pfad)
+    i.extension = 'EXTEND'
+    i.interpolation = 'Cubic'
+    u = t.nodes.new('ShaderNodeUVMap')
+    u.uv_map = 'UV'
+    k = t.nodes.new('ShaderNodeMapping')
+    k.inputs['Scale'].default_value = (1, anteil, 1)
+    k.inputs['Location'].default_value = (0, 1 - anteil, 0)
+    t.links.new(u.outputs['UV'], k.inputs['Vector'])
+    t.links.new(k.outputs['Vector'], i.inputs['Vector'])
+    d = t.nodes.new('ShaderNodeMix')
+    d.data_type, d.blend_type = 'RGBA', 'MULTIPLY'
+    d.inputs['Factor'].default_value = 1
+    d.inputs[7].default_value = (.3, .3, .3, 1)
+    t.links.new(i.outputs['Color'], d.inputs[6])
+    t.links.new(d.outputs[2], b.inputs['Base Color'])
+    t.links.new(i.outputs['Color'], b.inputs['Emission Color'])
+    b.inputs['Emission Strength'].default_value = .95
+    o.data.materials.append(m)
+    # Weicher Schlagschatten dicht hinter der Karte: Auf leuchtendem Glas gäbe es sonst keinen
+    rand = .16
+    W, H = w + 2 * rand, h + 2 * rand
+    px = 500
+    s = Image.new('L', (int(W * px), int(H * px)), 0)
+    ImageDraw.Draw(s).rounded_rectangle([rand * px, rand * px, (rand + w) * px, (rand + h) * px], r * px, fill=255)
+    sp = f'{TMP}/schatten-{name}.png'
+    s.filter(ImageFilter.GaussianBlur(.055 * px)).save(sp)
+    q = netz(name + 'Schatten', [(-W / 2, -H / 2, 0), (W / 2, -H / 2, 0), (W / 2, H / 2, 0), (-W / 2, H / 2, 0)], [(0, 1, 2, 3)])
+    uv_xy(q, W, H)
+    n = material(name + 'Schatten', (0, 0, 0, 1), 0, 1, Specular_IOR_Level=0.)
+    nt = n.node_tree
+    a = nt.nodes.new('ShaderNodeTexImage')
+    a.image = bild(sp, False)
+    x = nt.nodes.new('ShaderNodeMath')
+    x.name = 'Sicht'
+    x.operation = 'MULTIPLY'
+    nt.links.new(a.outputs['Color'], x.inputs[0])
+    nt.links.new(x.outputs[0], nt.nodes['Principled BSDF'].inputs['Alpha'])
+    q.data.materials.append(n)
+    q.location = (0, -.045, -dick - .02)
+    q.parent = o
+    q.visible_shadow = q.visible_glossy = False
+    return o, q
+
+
+def karte_sicht(o, q, da, frame):
+    for i, w in ((o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'], da), (q.data.materials[0].node_tree.nodes['Sicht'].inputs[1], da * .5)):
+        i.default_value = w
+        i.keyframe_insert('default_value', frame=frame)
+    for e in (o, q):
+        e.hide_render = da < .004
+        e.keyframe_insert('hide_render', frame=frame)

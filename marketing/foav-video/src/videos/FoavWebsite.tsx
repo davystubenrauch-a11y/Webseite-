@@ -10,7 +10,7 @@ import {Farbraum} from './reels/farbraum';
 import {Karte3D} from './reels/macbook';
 import {CLIPS, morgenduft} from './reels/morgenduft';
 import {Schilder, Wegflug} from './reels/schilder';
-import type {Schild} from './reels/schilder';
+import {BUCHUNG, MELDUNG, STURM} from './reels/web-karten';
 import {webSchirm} from './reels/schirme2';
 import {Gewicht, Kante, Rolle, Schub} from './reels/schrift';
 import {Titel} from './reels/teile';
@@ -39,21 +39,6 @@ const HOOKS: Record<WebsiteHook, readonly [Paar, Paar]> = {
   these: [['Deine Website', 'kostet dich Gäste.'], ['Und keiner', 'sagt es dir.']],
   frage: [['Würdest du hier', 'einen Tisch buchen?'], ['Dein Gast', 'auch nicht.']],
 };
-
-/** Was der Gast auf dem Weg zum Tisch erlebt. Nur die letzte Karte leuchtet: Dort klappt es, nebenan. */
-const STURM: readonly Schild[] = [
-  {kopf: 'Speisekarte.pdf', zeile: 'Wird heruntergeladen', knopf: 'Öffnen', hell: false, ort: [-0.38, 0.92, 0.34], dreh: 0.05, at: T.sturm},
-  {kopf: 'Café Morgenduft', zeile: 'Keine Antwort', knopf: 'Erneut anrufen', hell: true, ort: [0.36, 0.34, 0.62], dreh: -0.05, at: T.sturm + 11},
-  {kopf: 'Café nebenan', zeile: 'Tisch frei um 19:00', knopf: 'Jetzt reservieren', hell: true, ort: [-0.14, -0.34, 1.0], dreh: 0.03, breite: 1.4, at: T.sturm + 24, bunt: true},
-];
-/** Karten, die nach dem Tipp aus dem Handy kommen. */
-const BUCHUNG: readonly Schild[] = [
-  {kopf: 'Tisch für zwei', zeile: 'Heute, 19:00', hell: true, ort: [-0.66, 0.62, 0.5], dreh: 0.04, breite: 1.1, at: T.tap + 26, bunt: true},
-  {kopf: 'Bestätigt', zeile: 'Café Morgenduft', hell: false, ort: [0.5, 0.12, 0.62], dreh: -0.04, breite: 1.1, at: T.tap + 36, bunt: true},
-];
-
-/** Die Meldung vom Sperrbildschirm kommt groß nach vorn: Am Handy selbst wäre sie zu klein zum Lesen. */
-const MELDUNG: readonly Schild[] = [{kopf: 'Tisch reserviert', zeile: 'Café nebenan · Heute, 19:00', hell: true, ort: [0, 0.17, 0.5], dreh: -0.02, breite: 1.95, at: T.meldungGross, bunt: true}];
 
 const NAH_MASKE = 'linear-gradient(to bottom, black 26%, transparent 46%, transparent 58%, black 74%)';
 const KANTEN = [[0, F.kante.neutral], [T.schnitt, F.kante.hell], [T.zurueck[1] - 14, F.kante.neutral]] as const;

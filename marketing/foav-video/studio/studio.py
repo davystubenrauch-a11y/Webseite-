@@ -65,7 +65,12 @@ def softbox(ort, ziel, w, h, kraft, farbe=(1, 1, 1, 1), verlauf=.75, kamera=Fals
     t.links.new(c.outputs['Object'], g.inputs[0])
     t.links.new(g.outputs[0], l.inputs[0])
     t.links.new(l.outputs['Value'], r.inputs['Value'])
-    t.links.new(r.outputs['Result'], e.inputs['Strength'])
+    f = t.nodes.new('ShaderNodeMath')
+    f.name = 'Dimmer'
+    f.operation = 'MULTIPLY'
+    f.inputs[1].default_value = 1
+    t.links.new(r.outputs['Result'], f.inputs[0])
+    t.links.new(f.outputs[0], e.inputs['Strength'])
     t.links.new(e.outputs[0], aus.inputs[0])
     o.data.materials.append(m)
     o.location = ort
@@ -103,3 +108,18 @@ def kamera(ort, ziel, winkel=26, blende=.4, schaerfe=None):
         d.dof.aperture_blades = 9
     bpy.context.scene.camera = o
     return o
+
+
+def dimme(o, wert, frame):
+    """Lampe oder Softbox auf einen Anteil dimmen (Keyframe). Bei 0 wird sie ganz ausgeblendet, das spart Rechenzeit."""
+    if o.type == 'LIGHT':
+        if 'voll' not in o:
+            o['voll'] = o.data.energy
+        o.data.energy = o['voll'] * wert
+        o.data.keyframe_insert('energy', frame=frame)
+    else:
+        i = o.data.materials[0].node_tree.nodes['Dimmer'].inputs[1]
+        i.default_value = wert
+        i.keyframe_insert('default_value', frame=frame)
+    o.hide_render = wert < .004
+    o.keyframe_insert('hide_render', frame=frame)

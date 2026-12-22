@@ -19,9 +19,48 @@ export const verlauf = (x: CanvasRenderingContext2D, a: number, b: number) => {
 };
 const RAND = 40;
 
+/** Höhe einer Karte bei Breite PX. */
+export const kartenHoehe = (s: Schild) => (s.knopf ? 190 : 116);
+/** Inhalt einer Karte (ohne Fläche und Schatten), Ursprung um RAND versetzt. */
+const inhalt = (x: CanvasRenderingContext2D, s: Schild) => {
+  const f = s.hell ? COLOR.obsidian : COLOR.textOnDark;
+  if (s.knopf) {
+    text(x, s.kopf, RAND + 28, RAND + 48, 27, 600, f);
+    if (s.zeile) {
+      text(x, s.zeile, RAND + 28, RAND + 80, 19, 400, s.hell ? COLOR.mutedGray : '#A9A9AE');
+    }
+    kasten(x, RAND + 24, RAND + 112, PX - 48, 54, 14, s.bunt ? verlauf(x, RAND + 24, RAND + PX - 24) : s.hell ? COLOR.obsidian : COLOR.studioWhite);
+    text(x, s.knopf, RAND + PX / 2, RAND + 147, 21, 600, s.bunt || s.hell ? COLOR.studioWhite : COLOR.obsidian, 'center');
+  } else {
+    // Haken im Kreis, dann zwei Zeilen
+    x.fillStyle = s.bunt ? verlauf(x, RAND + 31, RAND + 89) : f;
+    x.beginPath();
+    x.arc(RAND + 60, RAND + 58, 29, 0, Math.PI * 2);
+    x.fill();
+    x.strokeStyle = s.bunt || s.hell ? COLOR.studioWhite : COLOR.obsidian;
+    x.lineWidth = 4;
+    x.lineCap = 'round';
+    x.lineJoin = 'round';
+    x.beginPath();
+    x.moveTo(RAND + 48, RAND + 59);
+    x.lineTo(RAND + 57, RAND + 68);
+    x.lineTo(RAND + 73, RAND + 49);
+    x.stroke();
+    text(x, s.kopf, RAND + 108, RAND + 52, 28, 600, f);
+    text(x, s.zeile ?? '', RAND + 108, RAND + 83, 20, 400, s.hell ? COLOR.mutedGray : '#A9A9AE');
+  }
+};
+/** Karte flach und randlos für Blender: Die runden Ecken und der Schatten kommen dort aus dem Körper. */
+export const karteFlach = (x: CanvasRenderingContext2D, s: Schild) => {
+  x.fillStyle = s.hell ? COLOR.studioWhite : '#1D1D20';
+  x.fillRect(0, 0, PX, 190);
+  x.translate(-RAND, -RAND);
+  inhalt(x, s);
+};
+
 const Karte: React.FC<{readonly s: Schild; readonly bis: number; readonly flucht: number}> = ({s, bis, flucht}) => {
   const frame = useCurrentFrame();
-  const hoehe = s.knopf ? 190 : 116;
+  const hoehe = kartenHoehe(s);
   const tex = useMemo(() => {
     const c = document.createElement('canvas');
     c.width = (PX + 2 * RAND) * 2;
@@ -33,32 +72,7 @@ const Karte: React.FC<{readonly s: Schild; readonly bis: number; readonly flucht
     x.shadowOffsetY = 18;
     kasten(x, RAND, RAND, PX, hoehe, 28, s.hell ? COLOR.studioWhite : '#1D1D20');
     x.shadowColor = 'transparent';
-    const f = s.hell ? COLOR.obsidian : COLOR.textOnDark;
-    if (s.knopf) {
-      text(x, s.kopf, RAND + 28, RAND + 48, 27, 600, f);
-      if (s.zeile) {
-        text(x, s.zeile, RAND + 28, RAND + 80, 19, 400, s.hell ? COLOR.mutedGray : '#A9A9AE');
-      }
-      kasten(x, RAND + 24, RAND + 112, PX - 48, 54, 14, s.bunt ? verlauf(x, RAND + 24, RAND + PX - 24) : s.hell ? COLOR.obsidian : COLOR.studioWhite);
-      text(x, s.knopf, RAND + PX / 2, RAND + 147, 21, 600, s.bunt || s.hell ? COLOR.studioWhite : COLOR.obsidian, 'center');
-    } else {
-      // Haken im Kreis, dann zwei Zeilen
-      x.fillStyle = s.bunt ? verlauf(x, RAND + 31, RAND + 89) : f;
-      x.beginPath();
-      x.arc(RAND + 60, RAND + 58, 29, 0, Math.PI * 2);
-      x.fill();
-      x.strokeStyle = s.bunt || s.hell ? COLOR.studioWhite : COLOR.obsidian;
-      x.lineWidth = 4;
-      x.lineCap = 'round';
-      x.lineJoin = 'round';
-      x.beginPath();
-      x.moveTo(RAND + 48, RAND + 59);
-      x.lineTo(RAND + 57, RAND + 68);
-      x.lineTo(RAND + 73, RAND + 49);
-      x.stroke();
-      text(x, s.kopf, RAND + 108, RAND + 52, 28, 600, f);
-      text(x, s.zeile ?? '', RAND + 108, RAND + 83, 20, 400, s.hell ? COLOR.mutedGray : '#A9A9AE');
-    }
+    inhalt(x, s);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
