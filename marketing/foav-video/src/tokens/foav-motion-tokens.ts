@@ -838,14 +838,15 @@ export const HANDYFOTO = {
  * (ein Schlag = 40 Frames), Stille 308–320, Einschlag auf 320, Loop.
  * ───────────────────────────────────────────────────────────── */
 export const REEL = {
-  /**
-   * Farbräume für Reels: dunkler Grund, die Farbe ist Licht (nie eine knallige Fläche; Gelb am 22.12. abgelehnt: „muss professioneller und hochwertiger sein“).
-   * Rot = Problem, Blau = Lösung, Licht = heller Studio-Moment für das eigene Logo.
-   */
-  farbe: {
-    rot: {grund: '#0E0406', kern: '#FF4A2E', mitte: '#B3120F', zweit: '#5A0A2A'},
-    blau: {grund: '#03071C', kern: '#5B9BFF', mitte: '#1746E8', zweit: '#4A2BD9'},
-    licht: {grund: '#F1F3F8', kern: '#FFFFFF', mitte: '#C5D4FF', zweit: '#D9CCFF'},
+  /** Klarer Produktfilm-Stil (22.12., nach ref1/ref2): ein Akzent, viel Weiß, weicher Dunst. Ersetzt Signalfarben und Splitter. */
+  klar: {
+    weight: 550,
+    spur: '-0.038em',
+    zeile: 1.14,
+    akzent: '#2F6BFF',
+    akzentDunkel: '#7FB0FF',
+    nacht: '#04060D',
+    dunst: {hell: ['#9DBBFF', '#CDBBFF', '#7FA6FF'], dunkel: ['#12349E', '#1B2A8F', '#4B2BA8']},
   },
   /** Kreisblende zurück zum ersten Bild. */
   iris: 40,
@@ -855,12 +856,11 @@ export const REEL = {
     frames: 720,
     t: {hook1: 6, hook2: 46, hookOut: 74, spots: [80, 120, 160], away: 200, question: 222, white: 308, land: 320, look: 330, lookOut: 390, typing: 338, typeStep: 1.6, button: 372, tapWord: 398, tapOut: 466, push: 396, tap: 432, note: 442, pull: 462, photo: 478, table: 486, tableOut: 552, card: 500, end: 560, end1: 576, end2: 590, credit: 606, endOut: 676, loop: 680},
   },
-  /** Fassung 2 (22.12.): eine durchgehende Fahrt ohne Pause. */
+  /** Fassung 4 (22.12.): klarer Produktfilm. */
   nfc: {
-    frames: 800,
-    t: {hook1: 4, hook1b: 18, hook1Out: 54, kachel: 50, hook2: 66, hook2b: 80, hook2Out: 116, steps: [122, 150, 177, 202, 226], ring: 258, question: 262, implode: 290, white: 306, land: 316, so: 324, soOut: 376, phone: 368, hold: 384, holdOut: 440, tap: 424, dive: 444, stars: 458, starStep: 9, rate: 466, swirl: 540, rateOut: 536, logo: 566, logoOut: 640, end: 650, end1: 662, end2: 676, credit: 692, endOut: 752, loop: 760},
-    gang: {abstand: 1500, seite: 520, dreh: 34},
-    kacheln: {x: 6, y: 11},
+    frames: 960,
+    text: 116,
+    t: {hook1: [-32, -24, 12, 22], dot1: 84, hook2: [112, 119, 130, 138], hook2Out: 186, phone: 182, steps: [214, 254, 294, 330, 368], down: 412, question: [420, 427, 436, 443], dot2: 486, so: [532, 540], soOut: 580, dran: [588, 598], dranOut: 652, turn: 578, tap: 630, near: 650, direkt: [662, 669, 677], stars: 688, starStep: 7, direktOut: 734, durch: 734, ring: 752, logo: [768, 775, 784], zusammen: 838, end1: [860, 867], end2: [880, 886, 893], credit: 906, endOut: 908},
   },
   card: {top: 640, side: 84, radius: 48, swing: 7},
 } as const;

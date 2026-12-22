@@ -191,8 +191,15 @@ Alle Videos 1080×1920, ohne Ton. Neben jedem liegt die Fassung `-60.mp4` (60 fp
 - 3D-Ebenen, die höher als das Bild (1920 px) sind, schneidet der Browser unten ab: Handy höchstens 1,4-fach zeigen, wenn die Unterkante im Bild ist.
 - Bildnummern bei `npm run stills` mit Leerzeichen trennen. Nicht zwei Remotion-Befehle in derselben Sekunde starten (Cache-Konflikt, einer liefert nichts).
 
-## Bewegung (Kritik der Gründer am 22.12.: „noch viel zu wenig Animation und Motion“)
+## Stil der Reels ab 22.12. abends: klarer Produktfilm
 
-- Ursache war nicht die Zahl der Effekte, sondern der Stillstand dazwischen (NFC Fassung 1: 59 % der Zeit bewegten sich unter 8 % der Bildfläche). `FoavNfc` Fassung 2 liegt bei 9 %. **Richtwert für neue Reels: höchstens 10 % ruhige Zeit**, gemessen mit `python3 scripts/bewegung.py <datei.mp4>`.
-- Mittel: Kamera steht nie, jede Szene verwandelt sich in die nächste (Kacheln, Flug, Wirbel, Implosion, Sturz ins Handy, Sterne → Karussell), Schrift atmet weiter und fliegt am Ende auf die Kamera zu. Bausteine in `src/videos/reels/bewegung.tsx` (`Wort`, `Streifen`, `Splitter`, `Welle`, `Stern`, `stoss`).
-- **Farbe (Gründer 22.12.: „passende Farben, die Aufmerksamkeit erzielen“; danach „Das Gelb schaut schrecklich aus, es muss professioneller und hochwertiger sein“):** keine knalligen Flächen und kein buntes Konfetti. Dunkle Lichträume aus `REEL.farbe` (Rot = Problem, Blau = Lösung, Licht = heller Studio-Moment für das eigene Logo), Bausteine `Grund` und `Flut`. Gilt nur für Reels, nicht für die Website, und geht dort der Regel „Farbe nur aus eigenen Fotos“ vor.
+Drei Ablehnungen der Gründer am 22.12. zu `FoavNfc`: „noch viel zu wenig Animation und Motion“ → Fassung mit Splittern, Lichtstreifen, Sternregen und Signalfarben → „Das Gelb schaut schrecklich aus“ → dunkle Farbräume → **„nicht hochwertig genug, die Referenz ist richtig professionell in einem cleanen Look, aber mit viel Motion; unsere schaut aus wie eine Werbung für Kinder mit komischen Animationen und Effekten“**.
+
+Daraus die Regeln (gelten für alle neuen Reels, Vorbild `refs/ref1` und der Film im Laptop von `refs/ref2`):
+
+- **Verboten:** Partikel, Splitter, Konfetti, fliegende Sterne, Lichtstreifen/Warp, Druckwellen, Kamera-Wackeln, Blitze, wackelnde oder einzeln einfliegende 3D-Buchstaben, knallige Farbflächen, zerbrechende Bilder.
+- **Raum:** Weiß (#FAFAFA) mit weichem blau-violettem Dunst am unteren Rand oder fast Schwarz mit ruhigem blauem Licht (`Raumlicht`). Ein Akzent (`REEL.klar.akzent`), sonst Schwarz, Weiß, Grau.
+- **Schrift:** mittig, mittlere Größe, Gewicht 550. Wörter kommen aus der Unschärfe, die Zeile schiebt sich dafür auf, das neue Wort ist kurz blau (`Satz`).
+- **Bewegung:** immer ein Gegenstand oder ein Satz. Jede Szene entsteht aus der vorigen (Satzpunkt wird zum nächsten Raum: `Punktblende`; Makro auf die Platte, die zurückfährt; durch den Handy-Bildschirm; Ring wird zu einer Platte). Die Kamera gleitet immer leicht weiter, nichts steht, nichts zappelt.
+- Bausteine: `src/videos/reels/klar.tsx`, Handy-Oberfläche `reels/suche.tsx`. Bewegung messen: `python3 scripts/bewegung.py <datei.mp4>`.
+- Technik: Buchstaben stehen einzeln im Bild, deshalb Wortbreiten als Summe der Einzelbuchstaben messen und erst nach `useFontReady()`.
