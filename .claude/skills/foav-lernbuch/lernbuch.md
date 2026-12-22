@@ -8,6 +8,7 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - Kritik der Gründer: drei Konzepte aus Screenshot-Ausschnitten (Autobahnschild, Sedcard, Sonnenuntergang) „katastrophal“. Gewünscht: super clean, teuer, Person im Mittelpunkt, 3D-Gesicht zum Bewegen, Wischen auf höchstem Niveau. → Erst echte Profibilder besorgen, dann gestalten; bei Models keine Witz-Ideen, das Foto ist die Seite.
 - Bilderquelle bei Models: Agenturseite (Munich Models → Sedcard mit großen Fotos und Maßen). Instagram verlangt eine Anmeldung und geht nicht.
 - 3D-Gesicht ohne KI-Bild: MediaPipe-Gesichtspunkte + Personenmaske → Tiefenrelief aus dem Originalfoto, WebGL-Gitter. Foto vor Schwarz nehmen. Drehung auf etwa 6 bis 12 Grad begrenzen, darüber verzerrt das Gesicht. Quellen: `docs/entwuerfe/denise-jost/` (ohne Fotos).
+- „Startseite sieht komisch aus“: Name lag hinter dem Kopf (im iPad-Hochformat unsichtbar), buntes Oberteil, wirkte ausgeschnitten. → Magazincover: Schwarz-Weiß, Ränder laufen ins Schwarz aus, Name groß davor. Die Gründer schauen am iPad: immer auch 820×1100 und 1180×740 prüfen.
 
 ### 2026-11-25 · Search Console nach Hosting-Wechsel
 - Prüfen: Canonical/Sitemap/robots zeigen auf dieselbe Adresse, auf die die Seite wirklich weiterleitet (bei foav.de war es apex vs. www). Google-Bestätigung per DNS-TXT beim Nameserver-Wechsel mit umziehen. Bei Kunden-Websites von Anfang an eine Adresse festlegen.

@@ -6,16 +6,16 @@
 body{font:400 18px/1.5 Jost,Futura,"Century Gothic",sans-serif;background:var(--k);color:var(--w);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);padding:12px var(--g);color:#fff;transition:color .4s,opacity .4s}nav.dark{color:#000}nav.off{opacity:0;pointer-events:none}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);padding:12px var(--g);color:#fff;transition:color .4s,opacity .4s}nav.dark{color:#000}nav .pill{border:1px solid;border-radius:99px;padding:0 24px;background-image:none!important;transition:background-color .3s}nav .pill:hover{background-color:#8884}nav.off{opacity:0;pointer-events:none}
 nav a{min-height:44px;display:flex;align-items:center;font-size:17px}nav a:first-child{margin-right:auto;font-size:20px;font-weight:500;opacity:0;transition:opacity .5s}nav.on a:first-child{opacity:1}
 nav a:not(:first-child){background:linear-gradient(currentColor,currentColor) 0 calc(50% + 13px)/0 1px no-repeat;transition:background-size .5s var(--e)}nav a:hover{background-size:100% 1px!important}
 /* Gesicht */
 .hero{height:210svh}.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;z-index:2}.stage canvas:active{cursor:grabbing}
-.stage h1{position:absolute;inset:auto var(--g) 53svh;display:flex;justify-content:space-between;font-weight:400;font-size:min(8.9vw,21svh);line-height:.8;height:.8em;letter-spacing:-.045em;z-index:1}
-.stage h1 span{display:block;will-change:transform}
-.foot{position:absolute;inset:auto var(--g) max(24px,3.4svh);z-index:3;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
-.foot p{font-size:18px;line-height:1.35}.foot a{pointer-events:auto}
+.stage h1{position:absolute;inset:auto 0 6svh;z-index:3;pointer-events:none;text-align:center;white-space:nowrap;font-weight:400;font-size:min(18vw,30svh);line-height:.94;letter-spacing:-.045em}
+.stage h1 span{display:inline-block;will-change:transform,opacity}
+.by{position:absolute;left:var(--g);top:12px;min-height:44px;display:flex;align-items:center;z-index:3;font-size:17px;pointer-events:none}
+@media(max-aspect-ratio:1/1){.stage h1{text-align:left;font-size:min(32vw,19svh);line-height:.8;padding:0 var(--g)}.stage h1 span{display:block}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:0;border-radius:99px;background:#fff;color:#000;font:500 18px Jost,sans-serif;cursor:pointer;transition:transform .5s var(--e)}.btn:hover{transform:scale(1.04)}
 .fall{position:absolute;inset:0;margin:auto;height:100%;object-fit:contain;display:none}
 /* Bilder */
@@ -47,14 +47,14 @@ textarea{resize:vertical;height:52px}.book .btn{margin-top:10px;justify-self:sta
 .ag{margin-top:40px;font-size:18px;line-height:1.6}.ag a{border-bottom:1px solid #ffffff73}
 footer{background:#000;padding:26px var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-size:16px;border-top:1px solid #ffffff33}
 @media(max-width:760px){nav a:not(:first-child):not(:last-child){display:none}
-.stage h1{display:block;height:auto;font-size:27vw;bottom:128px;z-index:3;pointer-events:none;line-height:.78}.stage h1 span+span{text-align:right}.foot p{font-size:16px}
+
 .set figure:nth-child(1){grid-column:1/12}.set figure:nth-child(2){grid-column:6/13}.set figure:nth-child(3){grid-column:1/8}.set figure:nth-child(4){grid-column:2/13}
 .size{display:block}.size .body{position:relative;width:100%;margin:0;height:86svh}.size .body img{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent);object-position:50% 100%}.size dl{padding:0 var(--g) 70px}.size dd{font-size:46px}
 .book{display:block}.book .pic{height:92svh}.book .pic img{-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}.book .in{padding:0 var(--g) 60px;margin-top:-60px;position:relative}}
 @media(max-width:430px){form{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<nav id="nav"><a href="#top">Denise Jost</a><a href="#bilder">Bilder</a><a href="#masse">Maße</a><a href="#buchen">Buchen</a></nav>
-<header class="hero" id="top"><div class="stage"><h1 aria-label="Denise Jost"><span>Denise</span><span>Jost</span></h1><canvas id="face" role="img" aria-label="Porträt von Denise Jost, lässt sich mit Maus oder Finger drehen"></canvas><img class="fall" src="@I:hero@" alt=""><div class="foot"><p>Model<br>Munich Models</p><a class="btn" href="#buchen">Buchen</a></div></div></header>
+<nav id="nav"><a href="#top">Denise Jost</a><a href="#bilder">Bilder</a><a href="#masse">Maße</a><a class="pill" href="#buchen">Buchen</a></nav>
+<header class="hero" id="top"><div class="stage"><h1><span>Denise</span> <span>Jost</span></h1><canvas id="face" role="img" aria-label="Porträt von Denise Jost, lässt sich mit Maus oder Finger drehen"></canvas><img class="fall" src="@I:hero@" alt=""><p class="by">Munich Models</p></div></header>
 <main>
 <section class="show" id="bilder" aria-label="Portfolio" tabindex="0"><canvas id="reel" role="img" aria-label="Portfolio von Denise Jost zum Wischen"></canvas><div class="bar"><output id="no">1 / 9</output><i id="line"></i><button id="prev" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></section>
 <section class="set" aria-label="Ausgewählte Aufnahmen"><figure><img src="@I:g16@" alt="Denise Jost in rotem gemustertem Kleid"></figure><figure><img src="@I:g26@" alt="Denise Jost in Lammfelljacke"></figure><figure><img src="@I:g09@" alt="Denise Jost im weiten Blazer, schwarz-weiß"></figure><figure><img src="@I:g08@" alt="Denise Jost in Anzug und weißem Hemd vor Hellblau"></figure></section>
@@ -85,21 +85,23 @@ async function face(){
  void main(){v=vec2(a.x/${A},a.y);vec3 q=vec3(a.x-.5,.36-a.y,a.z+.12);float s=sin(rot.x),k=cos(rot.x),t=sin(rot.y),m=cos(rot.y);
  q=vec3(k*q.x+s*q.z,q.y,-s*q.x+k*q.z);q=vec3(q.x,m*q.y-t*q.z,t*q.y+m*q.z);N=vec3(k*n.x+s*n.z,n.y,-s*n.x+k*n.z);
  float d=2.7,w=(d-q.z)/d;vec2 o=q.xy*sc*2./vec2(res.x/res.y,1.)+off*w;gl_Position=vec4(o,(-q.z)*w*.8,w);}`,
- `uniform sampler2D t;uniform vec3 L;uniform float on,dim,fb;varying vec2 v;varying vec3 N;void main(){vec4 c=texture2D(t,v);if(c.a<.015)discard;vec3 n=normalize(N);float l=dot(n,normalize(L));float soft=.80+.30*l;float key=smoothstep(.25,.95,l)*1.05;float b=mix(key,soft,on);
- float f=smoothstep(0.,.05,v.y)*(1.-smoothstep(1.-fb,1.,v.y));gl_FragColor=vec4(c.rgb*b*dim,c.a)*f;}`);
+ `uniform sampler2D t;uniform vec3 L;uniform float on,dim,hh,col,sh;varying vec2 v;varying vec3 N;void main(){vec4 c=texture2D(t,v);if(c.a<.015)discard;vec3 n=normalize(N);float l=dot(n,normalize(L));float soft=.58+.56*l;float key=smoothstep(.25,.95,l)*1.05;float b=mix(key,soft,on);
+ vec3 q=c.rgb/max(c.a,.001);float y=dot(q,vec3(.46,.42,.12));y=smoothstep(.02,.98,pow(y,.92));q=mix(vec3(y),q,col);
+ float s=gl_FragCoord.y/hh,r=fract(sin(dot(floor(gl_FragCoord.xy/1.5),vec2(12.9898,78.233)))*43758.5453)-.5;
+ float f=smoothstep(0.,.13,v.y)*(1.-smoothstep(.64,.9,v.y))*smoothstep(sh,sh+.34,s)*smoothstep(0.,.16,v.x);q=q*b*dim+r*.045*(1.-col);gl_FragColor=vec4(clamp(q,0.,1.)*c.a,c.a)*f;}`);
  buf(g,p,'a',pos,3);buf(g,p,'n',nor,3);const cnt=grid(g,W,H);tex(g,0,await load(document.querySelector('.fall').src));g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
- let rx=0,ry=0,drag=null,hx=0,hy=0,vx=0;const t0=performance.now(),[s1,s2]=document.querySelectorAll('.stage h1 span');
+ let rx=0,ry=0,drag=null,hx=0,hy=0,vx=0;const t0=performance.now(),[s1,s2]=document.querySelectorAll('.stage h1 span'),by=document.querySelector('.by');
  c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,hx,hy};c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag){hx=cl(drag.hx+(e.clientX-drag.x)/innerWidth*(innerWidth<760?1.5:1.1),-.34,.34);hy=cl(drag.hy+(e.clientY-drag.y)/innerHeight*.6,-.2,.2)}};c.onpointerup=c.onpointercancel=()=>drag=null;
- loops.push({el:c,f(now){const[w,h]=fit(c),mob=w<=760,T=(now-t0)/1000,P=cl(scrollY/(innerHeight*1.1)),intro=still?1:ss(.2,2.6,T);
+ loops.push({el:c,f(now){const[w,h]=fit(c),tall=h>w,T=(now-t0)/1000,P=cl(scrollY/(innerHeight*1.1)),intro=still?1:ss(.2,2.6,T);
   if(!drag){hx*=.965;hy*=.965}
   const sway=still?0:Math.sin(T*.55)*.075,tx=(drag?0:ptr.x*.2)+sway+hx-P*.07+(1-intro)*-.2,ty=(drag?0:ptr.y*.07)+hy+(still?0:Math.sin(T*.4)*.012);
   rx+=(tx-rx)*(drag?.22:.06);ry+=(ty-ry)*(drag?.22:.06);
-  const e=ss(0,1,P),sc=(mob?.86:1.12)*(1+e*.55);
+  const e=ss(0,1,P),base=tall?cl(w/h*1.6,.8,.93):1.06,sc=base*(1+e*.5);
   g.viewport(0,0,c.width,c.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
-  g.uniform2f(u.rot,rx>0?Math.tanh(rx/.11)*.11:Math.tanh(rx/.22)*.22,Math.tanh(ry/.13)*.13);g.uniform2f(u.res,w,h);g.uniform1f(u.sc,sc);g.uniform2f(u.off,mob?-.06:.035,(1-.72*(mob?.86:1.12))*(1-e)+e*.06+(mob?.02:.03));
-  const a=intro;g.uniform3f(u.L,-1.6+a*1.5+ptr.x*.7,.35-ptr.y*.4,.55+a*.6);g.uniform1f(u.on,ss(.45,1,intro));g.uniform1f(u.dim,ss(0,.35,intro)*(1-ss(.72,1,P)*.75));g.uniform1f(u.fb,mob?.34:.04);
+  g.uniform2f(u.rot,rx>0?Math.tanh(rx/.11)*.11:Math.tanh(rx/.22)*.22,Math.tanh(ry/.13)*.13);g.uniform2f(u.res,w,h);g.uniform1f(u.sc,sc);g.uniform2f(u.off,tall?-.035*h/w*base:-.02*h/w*base,(1-.72*base)*(1-e)+e*.02+.015);
+  const a=intro;g.uniform3f(u.L,-1.6+a*1.5+ptr.x*.7,.35-ptr.y*.4,.55+a*.6);g.uniform1f(u.on,ss(.45,1,intro));g.uniform1f(u.dim,ss(0,.35,intro)*(1-ss(.72,1,P)*.5));g.uniform1f(u.hh,c.height);g.uniform1f(u.col,ss(.25,.85,P));g.uniform1f(u.sh,tall?.2-e*.2:.1-e*.1);
   g.drawElements(g.TRIANGLES,cnt,g.UNSIGNED_SHORT,0);
-  const n=still?1:ss(1,2.8,T),sh=e*46;s1.style.transform=`translateX(${-(1-n)*4-sh}vw)`;s2.style.transform=`translateX(${(1-n)*4+sh}vw)`;s1.style.opacity=s2.style.opacity=n}})
+  [s1,s2].forEach((s,i)=>{const n=still?1:ss(1+i*.18,2.5+i*.18,T);s.style.transform=`translateY(${(1-n)*18-e*30}%)`;s.style.opacity=n*(1-ss(.1,.55,P))});by.style.opacity=1-ss(.2,.5,P)}})
 }
 
 /* Wischgalerie */
