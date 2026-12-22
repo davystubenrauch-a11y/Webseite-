@@ -42,9 +42,11 @@ export const Satz: React.FC<{
   readonly dunkel?: boolean;
   readonly weight?: number;
   readonly farbe?: string;
+  /** Farbe, in der ein neues Wort ankommt (Standard: Blau). */
+  readonly akzent?: string;
   /** Der letzte Punkt bleibt weg, weil er als Kreis weiterlebt. */
   readonly ohnePunkt?: boolean;
-}> = ({zeilen, zeit, out, size, y, x = 540, dunkel = false, weight = K.weight, farbe, ohnePunkt = false}) => {
+}> = ({zeilen, zeit, out, size, y, x = 540, dunkel = false, weight = K.weight, farbe, akzent: eigen, ohnePunkt = false}) => {
   const bereit = useFontReady();
   const erster = Math.min(...zeilen.flatMap((z) => z.starts));
   const weg = ramp(zeit, out, out + 13, 0, 1, EASE.in);
@@ -52,7 +54,7 @@ export const Satz: React.FC<{
     return null;
   }
   const ruhe = farbe ?? (dunkel ? COLOR.textOnDark : COLOR.obsidian);
-  const akzent = dunkel ? K.akzentDunkel : K.akzent;
+  const akzent = eigen ?? (dunkel ? K.akzentDunkel : K.akzent);
   const hoehe = size * K.zeile;
   return (
     <div style={{position: 'absolute', left: x, top: y - (zeilen.length * hoehe) / 2, fontFamily: TYPE.family, fontWeight: weight, fontSize: size, lineHeight: `${hoehe}px`, letterSpacing: K.spur, whiteSpace: 'pre', transform: `scale(${1 + 0.035 * ramp(zeit, erster, out, 0, 1, (t) => t) + 0.1 * weg})`, transformOrigin: '0px 50%', opacity: 1 - weg, filter: weg > 0 ? `blur(${weg * 16}px)` : undefined}}>

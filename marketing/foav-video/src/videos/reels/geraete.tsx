@@ -50,12 +50,18 @@ const useBilder = (srcs: readonly string[]) => {
   return tex;
 };
 
-const Licht: React.FC<{readonly dunkel?: boolean}> = ({dunkel}) => (
+const Licht: React.FC<{readonly dunkel?: boolean; readonly nacht?: boolean}> = ({dunkel, nacht}) => (
   <>
     <Studio />
     <ambientLight intensity={dunkel ? 0.35 : 0.55} />
     {/* Kantenlicht von hinten: zeichnet im Dunkeln den Rahmen nach */}
     {dunkel ? <directionalLight position={[5, 3, -6]} intensity={2.2} color={REEL.klar.akzentDunkel} /> : null}
+    {nacht ? (
+      <>
+        <directionalLight position={[-6, 4, -7]} intensity={2.6} color="#FFF1DC" />
+        <directionalLight position={[7, 2, -5]} intensity={1.6} color="#FFFFFF" />
+      </>
+    ) : null}
     <directionalLight position={dunkel ? [-4, 5, 6] : [3.2, 8, 5]} intensity={dunkel ? 1.2 : 1.5} castShadow={!dunkel} shadow-mapSize={[2048, 2048]} shadow-radius={16} shadow-bias={-0.0004} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={8} shadow-camera-bottom={-7} shadow-camera-far={40} />
   </>
 );
@@ -96,6 +102,12 @@ export type HellCfg = {
   readonly kamera: {readonly pos: Spur; readonly ziel: Spur; readonly fov: Spur};
   readonly laptop: {readonly pos: Spur; readonly rot: Spur; readonly auf: Spur; readonly hell: Spur; readonly mass: Spur};
   readonly handy: {readonly pos: Spur; readonly rot: Spur; readonly mass: Spur};
+  /** Schwarzes Studio: Kantenlicht von hinten. */
+  readonly nacht?: boolean;
+  /** Von/bis: In dieser Zeit steht die Kamera ohne Drift (Bild füllt den Bildschirm des Handys). */
+  readonly ruhe?: readonly [number, number];
+  /** Fotoabzüge in einer Reihe, an der die Kamera entlangfährt. */
+  readonly reihe?: {readonly von: number; readonly bis: number; readonly orte: readonly (readonly [number, number, number])[]; readonly mass: number};
   readonly karten?: {readonly von: number; readonly bis: number; readonly mitte: readonly [number, number, number]; readonly radius: number; readonly tempo: number; readonly mass: number};
 };
 
@@ -105,9 +117,10 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
   const {camera} = useThree();
   const tex = useBilder([laptop, ...bilder, ...karten]);
   const t = frame - cfg.start;
+  const d = cfg.ruhe ? ramp(frame, cfg.ruhe[0], cfg.ruhe[0] + 60, 0, 1, EASE.inOut) * (1 - ramp(frame, cfg.ruhe[1] - 60, cfg.ruhe[1], 0, 1, EASE.inOut)) : 1;
   const pos = bahn3(frame, cfg.kamera.pos);
   const ziel = bahn3(frame, cfg.kamera.ziel);
-  camera.position.set(pos[0] + Math.sin(t / 70) * 0.14, pos[1] + Math.sin(t / 53) * 0.06, pos[2] + Math.cos(t / 70) * 0.12);
+  camera.position.set(pos[0] + Math.sin(t / 70) * 0.14 * d, pos[1] + Math.sin(t / 53) * 0.06 * d, pos[2] + (Math.cos(t / 70) - 1) * 0.12 * d);
   camera.lookAt(ziel[0], ziel[1], ziel[2]);
   (camera as THREE.PerspectiveCamera).fov = bahn(frame, cfg.kamera.fov);
   camera.updateProjectionMatrix();
@@ -121,7 +134,7 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
   const K = cfg.karten;
   return (
     <>
-      <Licht />
+      <Licht nacht={cfg.nacht} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[80, 80]} />
         <shadowMaterial opacity={G.schatten} />
@@ -132,10 +145,25 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
         </group>
       ) : null}
       {hm > 0.001 && fn ? (
-        <group position={[hp[0], hp[1] + Math.sin(t / 41) * 0.015, hp[2]]} rotation={[hr[0] + Math.sin(t / 37) * 0.015, hr[1] + Math.sin(t / 45) * 0.035, hr[2]]} scale={hm * G.handy}>
+        <group position={[hp[0], hp[1] + Math.sin(t / 41) * 0.015 * d, hp[2]]} rotation={[hr[0] + Math.sin(t / 37) * 0.015 * d, hr[1] + Math.sin(t / 45) * 0.035 * d, hr[2]]} scale={hm * G.handy}>
           <IPhone zeichne={fn} />
         </group>
       ) : null}
+      {cfg.reihe && tex && frame >= cfg.reihe.von && frame < cfg.reihe.bis + 30
+        ? karten.map((src, i) => {
+            const R = cfg.reihe!;
+            const bild = tex[1 + bilder.length + i];
+            const img = bild.image as {width: number; height: number};
+            const p = ramp(frame, R.von + i * 26, R.von + 30 + i * 26, 0, 1, EASE.out);
+            const weg = ramp(frame, R.bis, R.bis + 24, 0, 1, EASE.in);
+            const o = R.orte[i];
+            return (
+              <group key={src} position={[o[0], o[1] + Math.sin(frame / 33 + i * 2) * 0.03 + (1 - p) * -0.5, o[2]]} rotation={[0, (i % 2 ? 0.22 : -0.22) + (1 - p) * 1.2 + Math.sin(frame / 51 + i) * 0.03, 0]} scale={R.mass * (0.6 + 0.4 * p) * Math.min(1, p * 3) * (1 - weg)}>
+                <Karte3D tex={bild} hoehe={img.height / img.width} />
+              </group>
+            );
+          })
+        : null}
       {K && tex && frame >= K.von && frame < K.bis + 30
         ? karten.map((src, i) => {
             const bild = tex[1 + bilder.length + i];
