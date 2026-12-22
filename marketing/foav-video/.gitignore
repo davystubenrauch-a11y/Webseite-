@@ -14,3 +14,4 @@ public/screens/spiruli/
 
 # Rohdateien aus Higgsfield (Kopien liegen umbenannt in public/photos und public/plates).
 eingang/
+__pycache__/

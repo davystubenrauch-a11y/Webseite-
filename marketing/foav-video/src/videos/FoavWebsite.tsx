@@ -31,6 +31,7 @@ const BILDER = ['screens/klar/alt.jpg', 'screens/klar/alt-lang.jpg', ...nr('raum
 /** Bilder der bewegten Laptop-Seite, Reihenfolge wie in `reels/morgenduft.ts`. */
 const SEITE = [...nr('strasse', CLIPS.strasse), ...nr('raum', CLIPS.raum), ...nr('platz', CLIPS.platz)];
 
+export {BILDER as webBilder, SEITE as webSeite};
 export type WebsiteHook = 'neugier' | 'these' | 'frage';
 type Paar = readonly [string, string];
 const HOOKS: Record<WebsiteHook, readonly [Paar, Paar]> = {

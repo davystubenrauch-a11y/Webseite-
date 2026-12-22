@@ -18,6 +18,9 @@ import type {HandyfotoHook} from './videos/FoavHandyfoto';
 import {FoavNfc, NfcCover} from './videos/FoavNfc';
 import {InseratDesktop, LAPTOP, SchirmNeu, SeiteDesktop} from './videos/reels/seiten';
 import type {NfcHook} from './videos/FoavNfc';
+import {SEITE} from './videos/reels/morgenduft';
+import {SCHIRM} from './videos/reels/schirme';
+import {TafelHandy, TafelLaptop} from './videos/reels/tafel';
 import {NfcZwischen, RenderingZwischen, WebsiteZwischen} from './videos/reels/zwischen';
 import {FoavWebsite, WebsiteCover} from './videos/FoavWebsite';
 import type {WebsiteHook} from './videos/FoavWebsite';
@@ -129,6 +132,9 @@ export const RemotionRoot: React.FC = () => {
         {NFC_VARIANTS.map(({id, hookVariant}) => (
           <Composition key={id} id={id} component={FoavNfc} durationInFrames={REEL.nfc.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} defaultProps={{hookVariant}} />
         ))}
+        {/* Nur der Bildschirminhalt des Website-Reels, für die Geräte aus Blender. */}
+        <Composition id="Tafel-Laptop" component={TafelLaptop} durationInFrames={REEL.web.frames} fps={CANVAS.fps} width={SEITE.w * SEITE.faktor} height={SEITE.h * SEITE.faktor} />
+        <Composition id="Tafel-Handy" component={TafelHandy} durationInFrames={REEL.web.frames} fps={CANVAS.fps} width={SCHIRM.w * SCHIRM.faktor} height={SCHIRM.h * SCHIRM.faktor} />
         <Still id="Schirm-Alt" component={SchirmAlt} width={ALTSEITE.w} height={ALTSEITE.h} />
         <Still id="Schirm-AltLang" component={SchirmAltLang} width={ALTSEITE.w} height={ALTSEITE.lang} />
         <Still id="Schirm-Neu" component={SchirmNeu} width={390} height={844} />
