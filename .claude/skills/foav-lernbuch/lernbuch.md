@@ -4,6 +4,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 
 ## Einträge
 
+### 2026-12-22 · Verkaufsentwurf Denise Jost (Model, @denisecarojo)
+- Kritik der Gründer: drei Konzepte aus Screenshot-Ausschnitten (Autobahnschild, Sedcard, Sonnenuntergang) „katastrophal“. Gewünscht: super clean, teuer, Person im Mittelpunkt, 3D-Gesicht zum Bewegen, Wischen auf höchstem Niveau. → Erst echte Profibilder besorgen, dann gestalten; bei Models keine Witz-Ideen, das Foto ist die Seite.
+- Bilderquelle bei Models: Agenturseite (Munich Models → Sedcard mit großen Fotos und Maßen). Instagram verlangt eine Anmeldung und geht nicht.
+- 3D-Gesicht ohne KI-Bild: MediaPipe-Gesichtspunkte + Personenmaske → Tiefenrelief aus dem Originalfoto, WebGL-Gitter. Foto vor Schwarz nehmen. Drehung auf etwa 6 bis 12 Grad begrenzen, darüber verzerrt das Gesicht. Quellen: `docs/entwuerfe/denise-jost/` (ohne Fotos).
+
 ### 2026-11-25 · Search Console nach Hosting-Wechsel
 - Prüfen: Canonical/Sitemap/robots zeigen auf dieselbe Adresse, auf die die Seite wirklich weiterleitet (bei foav.de war es apex vs. www). Google-Bestätigung per DNS-TXT beim Nameserver-Wechsel mit umziehen. Bei Kunden-Websites von Anfang an eine Adresse festlegen.
 - Parallel arbeitende Sitzungen: vor jedem Push `git fetch` + mergen; Website-Änderungen auf beide Zweige (sharp-cerf = Cloudflare-Build, hopeful-goodall = Standard).
