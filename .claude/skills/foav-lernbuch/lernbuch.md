@@ -338,3 +338,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Eine Beispielseite muss zeigen, was sie dem Betrieb bringt (Tisch aussuchen → reserviert). Ein schönes Produktbild allein überzeugt nicht.
 - Jedes Reel braucht einen eigenen Aufbau und je Satz eine andere Schrift-Bewegung.
 - Geschichte schließen: Der Verlust vom Anfang (leeres Buch) kommt am Ende als Gewinn zurück (dieselbe Ansicht, Buchung drin).
+
+### 22.12. nachts – Sechs Licht-Filme (eigener Glas- und Licht-Motor)
+- „Hochwertig“ heißt für die Gründer: Glas, das wirklich bricht und Licht fängt, wie bei Apple. CSS-Kacheln mit Weichzeichner reichen nicht; dafür gibt es `marketing/foav-video/src/licht/motor.ts`.
+- Ein Gegenstand trägt den ganzen Film und verwandelt sich. Jeder Film hat einen anderen Träger, andere Farben und eine andere Schrift-Bewegung.
+- Standbilder allein genügen nicht: Der Bogen aus der fertigen Datei hat einen vergessenen Glastropfen gezeigt, den kein Standbild getroffen hatte.

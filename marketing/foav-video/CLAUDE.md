@@ -4,6 +4,24 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
+## Aktueller Maßstab: Licht-Filme (22.12. nachts) – hier anfangen
+
+Gründer: „richtig beste Qualität … Liquid Glass … wie bei Apple … nicht nach einfachem Rendering“. Sechs Filme, stumm von Sprache, mit eigenem Ton, 60 fps. **Warten auf das Urteil der Gründer; nichts posten.** Geht allen älteren Stil-Abschnitten unten vor (feste Verbote bleiben).
+
+| Id | Angebot | Träger | Farbwelt |
+|---|---|---|---|
+| `Schalter` | Website | Glasschalter, Mond, Suchfeld, Sonne | Tag weiß, Nacht blau/grün |
+| `Linse` | Rendering | Glaslinse zeigt den Raum eingerichtet | hell, Foto |
+| `Platte` | NFC | echte 3D-Platte, Lichtring | Graphit, Glut |
+| `Laeuft` | Werbevideo | Play-Knopf, Zeitleiste | Creme, Orange |
+| `Fokus` | FOAV allgemein | Fokusring einer Kamera | Perlgrau, Türkis |
+| `Suche` | Website | leuchtende Suchleiste, Lupe, leere Zeile | Schwarz, vier Farben aus `SPIEL` |
+
+- **Aufbau:** ein Gegenstand trägt den Film und wird zu jedem nächsten, am Schluss zum O von FOAV, dann zurück in Bild 0. Je Film eine eigene Schrift-Bewegung (`werkzeug.ts`: `walze`, `schaerfe`, `glueh`, `schnitt`, `steigt` …). Neuer Film = neuer Träger, neue Farbwelt, neue Schrift-Bewegung.
+- **Technik:** `src/licht/motor.ts` (WebGL2, rechnet Licht linear: `raum`, `glas`, `scheibe` = 3D-Platte, `malen`, `scheine`, `kamera`), `Buehne.tsx` (Bewegungsunschärfe), Zeiten `LSCHALTER` … `LSUCHE` in den Tokens. Keine CSS-Glaskacheln mehr.
+- **Ablauf:** `node scripts/ueberblick.mjs <Id> --jedes=17` → `node scripts/stills.mjs <Id> <Bilder> --only --scale=0.4` → `python3 scripts/ton.py <Id>` → `node scripts/licht.mjs <Id>` (setzt fort; `--neu=480-482,510-512` rechnet nur diese Bilder neu) → `python3 scripts/ton.py <Id> ""`. Ein Film braucht hier rund eine Stunde.
+- **Typische Fehler:** Glas mit Mindestgröße (`Math.max(8, …)`) bleibt als Tropfen stehen, wenn das Ding noch nicht da ist → erst ab `p > 0.05` zeichnen. Lange Schwünge (`Math.sin(f / n)`) vor dem Loop ausklingen lassen. Nach jedem Render den Bogen aus der fertigen Datei ansehen, nicht nur Standbilder.
+
 ## Regeln (von den Gründern vorgegeben, Fassung 21.12.)
 
 MARKE
