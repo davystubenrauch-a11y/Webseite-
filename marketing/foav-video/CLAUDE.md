@@ -190,3 +190,8 @@ Alle Videos 1080×1920, ohne Ton. Neben jedem liegt die Fassung `-60.mp4` (60 fp
 - `FoavWebsite` und `FoavNfc`: Werte in `REEL`, gemeinsame Bausteine in `src/videos/reels/teile.tsx` (Kamera auf dem Handy, 3D-Platte, Schlusskarte, Kreisblende für den Loop).
 - 3D-Ebenen, die höher als das Bild (1920 px) sind, schneidet der Browser unten ab: Handy höchstens 1,4-fach zeigen, wenn die Unterkante im Bild ist.
 - Bildnummern bei `npm run stills` mit Leerzeichen trennen. Nicht zwei Remotion-Befehle in derselben Sekunde starten (Cache-Konflikt, einer liefert nichts).
+
+## Bewegung (Kritik der Gründer am 22.12.: „noch viel zu wenig Animation und Motion“)
+
+- Ursache war nicht die Zahl der Effekte, sondern der Stillstand dazwischen (NFC Fassung 1: 59 % der Zeit bewegten sich unter 8 % der Bildfläche). `FoavNfc` Fassung 2 liegt bei 9 %. **Richtwert für neue Reels: höchstens 10 % ruhige Zeit**, gemessen mit `python3 scripts/bewegung.py <datei.mp4>`.
+- Mittel: Kamera steht nie, jede Szene verwandelt sich in die nächste (Kacheln, Flug, Wirbel, Implosion, Sturz ins Handy, Sterne → Karussell), Schrift atmet weiter und fliegt am Ende auf die Kamera zu. Bausteine in `src/videos/reels/bewegung.tsx` (`Wort`, `Streifen`, `Splitter`, `Welle`, `Stern`, `stoss`).

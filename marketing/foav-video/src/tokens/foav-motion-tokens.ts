@@ -846,9 +846,12 @@ export const REEL = {
     frames: 720,
     t: {hook1: 6, hook2: 46, hookOut: 74, spots: [80, 120, 160], away: 200, question: 222, white: 308, land: 320, look: 330, lookOut: 390, typing: 338, typeStep: 1.6, button: 372, tapWord: 398, tapOut: 466, push: 396, tap: 432, note: 442, pull: 462, photo: 478, table: 486, tableOut: 552, card: 500, end: 560, end1: 576, end2: 590, credit: 606, endOut: 676, loop: 680},
   },
+  /** Fassung 2 (22.12.): eine durchgehende Fahrt ohne Pause. */
   nfc: {
-    frames: 760,
-    t: {hook1: 6, hook1Out: 46, hook2: 50, hook2Out: 94, steps: [98, 126, 152, 176, 198], question: 244, stepsOut: 226, white: 308, land: 320, so: 332, soOut: 388, phone: 396, hold: 398, holdOut: 458, tap: 440, rise: 456, rate: 470, rateOut: 548, stars: 486, starStep: 9, flip: 560, logo: 566, logoOut: 634, side: 584, end: 640, end1: 654, end2: 668, credit: 686, endOut: 716, loop: 720},
+    frames: 800,
+    t: {hook1: 4, hook1b: 18, hook1Out: 54, kachel: 50, hook2: 66, hook2b: 80, hook2Out: 116, steps: [122, 150, 177, 202, 226], ring: 258, question: 262, implode: 290, white: 306, land: 316, so: 324, soOut: 376, phone: 368, hold: 384, holdOut: 440, tap: 424, dive: 444, stars: 458, starStep: 9, rate: 466, swirl: 540, rateOut: 536, logo: 566, logoOut: 640, end: 650, end1: 662, end2: 676, credit: 692, endOut: 752, loop: 760},
+    gang: {abstand: 1500, seite: 520, dreh: 34},
+    kacheln: {x: 6, y: 11},
   },
   card: {top: 640, side: 84, radius: 48, swing: 7},
 } as const;

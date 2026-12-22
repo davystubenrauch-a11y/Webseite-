@@ -211,22 +211,38 @@ def website():
     return m.fertig(still=[(308, 320)])
 
 def nfc():
-    m = Mischung(760)
-    m.mus(flaeche([53, 57, 60, 64], 50 / FPS, 1300, .1, .05), 0, .24); m.fx(glocke(76, 1.6), 4, .16, raum=.9); m.text(6, .16)
-    m.fx(schlag(1.4), 50, .7, raum=.6); m.fx(brummen(.25), 48, .14); m.text(50, .16); m.mus(flaeche([45, 52, 57], 195 / FPS, 400, .1, .05), 50, .3); m.wisch(98, 26, .4, .8)
-    for i, f in enumerate((98, 126, 152, 176, 198)):
-        m.wisch(f + 3, 20, .4, .8 + .12 * i, pan=.5 if i % 2 else -.5); m.fx(klick(), f + 9, .6, raum=.2); m.fx(plopp(48 + 2 * i), f + 9, .4); m.mus(kick(), f + 9, .4, raum=.2)
-    m.wisch(238, 26, .5, .7); m.text(244, .2, 10); m.anstieg(230, 308, .7)
-    m.fx(schlag(2.4), 320, 1.05, raum=.5); m.fx(glocke(64, 2), 321, .22, raum=.6); m.fx(klick(), 321, .5); m.text(332, .16, 5)
-    m.beat(320, 440, HELL, melodie=False); m.wisch(404, 36, .4, .9, pan=.5); m.text(398, .12)
-    m.fx(klick(), 440, .8, raum=.3); m.fx(schlag(.9), 440, .5, raum=.4)
-    for k, n in enumerate((76, 83)): m.fx(glocke(n, 2), 441 + 7 * k, .34, raum=.8)
-    m.beat(440, 560, [HELL[1], HELL[2]]); m.wisch(470, 34, .4, .9); m.text(470, .14)
-    for i, n in enumerate((72, 74, 76, 79, 84)): m.fx(glocke(n, 1.2), 488 + 9 * i, .26, pan=-.4 + .2 * i, raum=.6); m.fx(plopp(n), 488 + 9 * i, .2)
-    m.wisch(556, 26, .4, .7); m.wisch(577, 34, .6, 1.2); m.fx(schlag(1), 578, .5, raum=.4); m.text(566, .12); m.wisch(592, 24, .3, .9, pan=.6); m.fx(klick(), 602, .4, pan=.4)
-    m.beat(560, 640, [HELL[3]]); m.anstieg(596, 640, .35); m.fx(schlag(2), 640, .9, raum=.5); m.beat(640, 736, HELL, g=.95); m.text(654, .14); m.text(668, .12); m.fx(glocke(84, 2), 686, .12, raum=.9)
-    m.wisch(738, 40, .5, .8)
-    return m.fertig(still=[(308, 320)])
+    m = Mischung(800)
+    m.mus(flaeche([53, 57, 60, 64], 70 / FPS, 1400, .1, .3), 0, .26); m.text(4, .16, 6); m.text(18, .16, 8); m.fx(glocke(76, 1.6), 22, .22, raum=.9); m.mus(kick(), 0, .4, raum=.2)
+    for k in range(8): m.fx(glocke(int(rng.choice([72, 76, 79, 84, 88])), .7), 23 + k * 2.6, .1, pan=rng.uniform(-.7, .7), raum=.7)
+    # Café zerbricht
+    m.fx(schlag(1.6), 52, .8, raum=.6); m.wisch(74, 56, .5, .5)
+    for k in range(46): f = 52 + 62 * rng.beta(1.6, 1.8); m.fx(hoch(tipp(), 900), f, rng.uniform(.15, .5), pan=rng.uniform(-.8, .8), raum=.35)
+    m.text(66, .14); m.text(80, .14); m.mus(flaeche([45, 52, 57], 60 / FPS, 420, .1, .05), 56, .3)
+    # Flug: der Beat zieht an, jeder Schritt schlägt ein
+    m.beat(120, 300, [DUNKEL[0], DUNKEL[1]], g=.8, melodie=False)
+    for i, f in enumerate((122, 150, 177, 202, 226)):
+        m.wisch(f + 2, 26, .6, .8 + .15 * i, pan=.6 if i % 2 else -.6); m.fx(schlag(.7), f + 9, .42, raum=.3); m.fx(klick(), f + 9, .5); m.fx(plopp(48 + 3 * i), f + 9, .35)
+        for k in range(8): m.fx(tipp(), f - 6 + k * 1.6, .14, raum=.05)
+    for k in range(5): m.wisch(262 + k * (9 - k), 16, .3 + .05 * k, .9 + .2 * k, pan=.8 if k % 2 else -.8)
+    m.text(262, .2, 10); m.anstieg(214, 306, .75)
+    # Einschlag, Platte kreiselt aus
+    m.fx(schlag(2.6), 316, 1.1, raum=.5); m.fx(glocke(64, 2), 317, .24, raum=.6)
+    f, d = 322., 13.
+    while f < 378: m.fx(klick(), f, .32 * min(1, d / 8), pan=.3 * np.sin(f), raum=.2); m.fx(plopp(55), f, .14); f += d; d = max(2.2, d * .8)
+    for k in range(24): m.fx(tipp(), 318 + rng.uniform(0, 44), rng.uniform(.08, .3), pan=rng.uniform(-.8, .8), raum=.4)
+    m.beat(316, 424, HELL, melodie=False); m.text(324, .16, 6); m.wisch(394, 44, .55, .9, pan=.5); m.text(384, .12); m.text(392, .12)
+    m.fx(klick(), 424, 1, raum=.3); m.fx(schlag(1.1), 424, .65, raum=.4)
+    for k, n in enumerate((76, 83)): m.fx(glocke(n, 2), 425 + 7 * k, .34, raum=.8)
+    # Sturz in den Bildschirm, fünf Sterne
+    m.anstieg(434, 464, .6); m.wisch(462, 34, .7, .7); m.fx(schlag(1), 464, .5, raum=.4); m.beat(424, 540, [HELL[1], HELL[2]]); m.text(466, .14); m.text(476, .14)
+    for i, n in enumerate((72, 74, 76, 79, 84)): f = 466 + 9 * i; m.fx(glocke(n, 1.3), f, .32, pan=-.5 + .25 * i, raum=.6); m.fx(plopp(n), f, .24); m.fx(schlag(.4), f, .2)
+    # Wirbel, Karussell
+    m.wisch(556, 50, .7, .9); m.wisch(566, 40, .4, 1.6, pan=-.6); m.fx(schlag(1.6), 566, .8, raum=.5); m.beat(566, 650, [HELL[3], HELL[0]]); m.text(566, .14); m.text(576, .14)
+    for k in range(5): m.wisch(584 + k * 12, 18, .2, 1.1, pan=.7 if k % 2 else -.7)
+    m.anstieg(606, 650, .5); m.fx(schlag(2.2), 650, 1, raum=.5); m.wisch(654, 30, .4, .8); m.beat(650, 780, HELL, g=.95); m.text(662, .14); m.text(676, .14); m.fx(glocke(84, 2), 692, .14, raum=.9)
+    for k in range(3): m.wisch(700 + k * 26, 24, .14, 1.4, pan=.6 if k % 2 else -.6)
+    m.wisch(778, 40, .55, .8)
+    return m.fertig(still=[(306, 315.5)])
 
 VIDEOS = {
     'FoavWebsite': website,

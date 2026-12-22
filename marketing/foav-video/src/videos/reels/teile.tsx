@@ -94,7 +94,8 @@ export const Kreisblende: React.FC<{readonly start: number; readonly children: R
 };
 
 /** NFC-Platte mit Dicke: Schichten hinter dem freigestellten Foto. */
-export const Platte: React.FC<{readonly src: string; readonly size: number; readonly x: number; readonly y: number; readonly rotateX?: number; readonly rotateY?: number; readonly rotateZ?: number; readonly scale?: number; readonly opacity?: number; readonly edge?: string; readonly glanz?: number}> = ({
+export const Platte: React.FC<{readonly src: string; readonly size: number; readonly x: number; readonly y: number; readonly rotateX?: number; readonly rotateY?: number; readonly rotateZ?: number; readonly scale?: number; readonly opacity?: number; readonly edge?: string; readonly glanz?: number; readonly schatten?: boolean}> = ({
+  schatten = true,
   src,
   size,
   x,
@@ -108,11 +109,11 @@ export const Platte: React.FC<{readonly src: string; readonly size: number; read
   glanz = 0.5,
 }) => (
   <div style={{position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, opacity, transformStyle: 'preserve-3d', transform: `scale3d(${scale}, ${scale}, ${scale}) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`}}>
-    <div style={{position: 'absolute', inset: '4%', borderRadius: '50%', transform: `translateZ(${-size * 0.12}px) translateY(${size * 0.09}px)`, backgroundColor: COLOR.obsidian, opacity: 0.42, filter: 'blur(46px)'}} />
+    {schatten ? <div style={{position: 'absolute', inset: '4%', borderRadius: '50%', transform: `translateZ(${-size * 0.12}px) translateY(${size * 0.09}px)`, backgroundColor: COLOR.obsidian, opacity: 0.42, filter: 'blur(46px)'}} /> : null}
     {Array.from({length: 9}, (_, i) => (
       <div key={i} style={{position: 'absolute', inset: 2, borderRadius: '50%', backgroundColor: edge, filter: `brightness(${0.62 + i * 0.035})`, transform: `translateZ(${-size * 0.045 * (1 - i / 9)}px)`}} />
     ))}
-    <Img src={staticFile(src)} style={{position: 'absolute', inset: 0, width: size, height: size}} />
+    <Img src={staticFile(src)} style={{position: 'absolute', inset: 0, width: size, height: size, borderRadius: '50%'}} />
     <div style={{position: 'absolute', inset: 4, borderRadius: '50%', backgroundImage: `linear-gradient(118deg, transparent ${glanz * 100 - 22}%, ${withAlpha(COLOR.studioWhite, 0.55)} ${glanz * 100}%, transparent ${glanz * 100 + 14}%)`, transform: 'translateZ(1px)'}} />
   </div>
 );
