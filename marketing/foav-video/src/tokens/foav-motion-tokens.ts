@@ -893,7 +893,54 @@ export const REEL = {
   /** Geräte-Reels (22.12. abends): realistisches Handy und Laptop im Studio. Einheit 1 = 10 cm. */
   geraete: {schatten: 0.17, handy: 0.49, laptop: {alu: '#C3C5CA', taste: '#17181B', feld: '#0D0E10', winkel: 1.92, spiegel: 0.06}},
   /** Farben der zwei eigenen Stile: Website im schwarzen Studio, Rendering in warmem Licht. */
-  stil: {nacht: '#050506', creme: '#F4F1EA', sand: '#E7DFD2', leise: '#8B8B90', warm: '#C98F5A', glanz: '#EBC79E', luecke: '#B9AD9C', kaffee: '#2A150B', butter: '#FBEBD3', ofen: '#E9B982'},
+  stil: {nacht: '#050506', creme: '#F4F1EA', sand: '#E7DFD2', leise: '#8B8B90', warm: '#C98F5A', glanz: '#EBC79E', luecke: '#8A3DFF', kaffee: '#2A150B', butter: '#FBEBD3', ofen: '#E9B982'},
+  /**
+   * Farblicht der Reels (22.12. nachmittags, Gründer: „mehr Farbe, es muss knallen wie bei der Referenz“). Gilt nur in den Videos.
+   * Website: `kalt` (alte Seite) → harter Umschnitt → `glut` (neue Seite). Rendering: `blass` (leer) → `flut` (eingerichtet).
+   */
+  farbe: {
+    kalt: {
+      grund: '#0A06B8',
+      lichter: [
+        {farbe: '#25D3FF', x: 50, y: 40, rx: 62, ry: 25, kraft: 0.95, weg: 7, runden: 2, phase: 0},
+        {farbe: '#1F5BFF', x: 50, y: 50, rx: 120, ry: 52, kraft: 0.95, weg: 5, runden: 1, phase: 1},
+        {farbe: '#7A2BFF', x: 8, y: 92, rx: 90, ry: 34, kraft: 0.75, weg: 10, runden: 1, phase: 2.4},
+        {farbe: '#02004A', x: 50, y: 0, rx: 130, ry: 30, kraft: 0.9, weg: 3, runden: 1, phase: 0},
+      ],
+    },
+    glut: {
+      grund: '#E5305F',
+      lichter: [
+        {farbe: '#FFB07A', x: 52, y: 50, rx: 80, ry: 28, kraft: 1, weg: 8, runden: 3, phase: 0},
+        {farbe: '#FF6A24', x: 50, y: 54, rx: 120, ry: 42, kraft: 1, weg: 5, runden: 2, phase: 1},
+        {farbe: '#FF35B4', x: 90, y: 96, rx: 130, ry: 42, kraft: 1, weg: 10, runden: 2, phase: 2.4},
+        {farbe: '#6B12B8', x: 40, y: 0, rx: 150, ry: 38, kraft: 1, weg: 6, runden: 1, phase: 0},
+      ],
+    },
+    blass: {
+      grund: '#C9D3E4',
+      lichter: [
+        {farbe: '#F5F8FD', x: 50, y: 34, rx: 110, ry: 42, kraft: 1, weg: 5, runden: 1, phase: 0},
+        {farbe: '#9DB2D6', x: 10, y: 100, rx: 110, ry: 36, kraft: 0.8, weg: 6, runden: 1, phase: 1},
+      ],
+    },
+    flut: {
+      grund: '#D9B4FF',
+      lichter: [
+        {farbe: '#FFF3FA', x: 50, y: 24, rx: 80, ry: 22, kraft: 0.9, weg: 6, runden: 1, phase: 0},
+        {farbe: '#FF7A59', x: 98, y: 60, rx: 80, ry: 34, kraft: 0.95, weg: 10, runden: 2, phase: 0.6},
+        {farbe: '#7B3DFF', x: 0, y: 74, rx: 92, ry: 38, kraft: 0.95, weg: 10, runden: 2, phase: 2.2},
+        {farbe: '#FF4FB0', x: 56, y: 100, rx: 110, ry: 34, kraft: 0.95, weg: 9, runden: 1, phase: 1},
+        {farbe: '#8A6BFF', x: 0, y: 0, rx: 80, ry: 26, kraft: 0.7, weg: 7, runden: 1, phase: 3},
+        {farbe: '#FFA58A', x: 100, y: 6, rx: 70, ry: 24, kraft: 0.7, weg: 7, runden: 1, phase: 1},
+      ],
+    },
+    /** Farbiges Kantenlicht an den Geräten: links, rechts. */
+    kante: {kalt: ['#22C8FF', '#7A3BFF'], glut: ['#FF8A3C', '#FF2F9A'], flut: ['#8A4BFF', '#FF6A5C']},
+    /** Zweitfarbe der Schrift und Farbwelle auf Wörtern. */
+    schrift: {kalt: '#A9C6FF', glut: '#FFD0B8', welleKalt: '#5FE3FF', welleGlut: '#FFC7A3', flut: '#6A21F0'},
+    fenster: ['#FF2F7D', '#1F5BFF', '#FF5A1F', '#7A2BFF', '#00A3E0'],
+  },
   /** Bewegte Schrift (`reels/schrift.tsx`): Ankunft, Abgang (Frames), Anlauf (Vielfaches der Schriftgröße), Unschärfe je px Tempo. */
   schrift: {ankunft: 26, abgang: 16, anlauf: 2.4, weit: 620, unschaerfe: 0.42, unschaerfeMax: 34, sperrung: 0.16},
   /**
@@ -902,7 +949,7 @@ export const REEL = {
    */
   web: {
     frames: 840,
-    t: {hookA: [-50, -44, -38, -32, -24, -16], hookAOut: 72, glanz: 10, wisch: 50, weg: 72, hookB: [84, 91, 98, 108], meldung: 128, hookBOut: 184, spots: [200, 240, 280], sturm: 290, spotsOut: 348, schnitt: 360, so: [378, 386], soOut: 430, worte: [440, 500, 580], tap: 540, worteOut: 634, end: [652, 660, 676], endGlanz: 700, marke: 700, endOut: 750, wechsel: 786},
+    t: {hookA: [-50, -44, -38, -32, -24, -16], hookAOut: 72, glanz: 10, wisch: 50, weg: 72, hookB: [84, 91, 98, 108], meldung: 128, hookBOut: 184, spots: [200, 240, 280], sturm: 290, spotsOut: 348, schnitt: 360, so: [378, 386], soOut: 430, zurueck: [752, 792], worte: [440, 500, 580], tap: 540, worteOut: 634, end: [652, 660, 676], endGlanz: 700, marke: 700, endOut: 750, wechsel: 786},
     wegflug: {dauer: 40, ziel: [1.9, 3.6, 2.6], dreh: [-0.7, 1.5, -0.5], mass: 0.86},
     gross: [230, 230, 128],
     /** Beispielseite „Morgenduft“ am Laptop: Auftritt, Flug ins Croissant, Raum, zurück zum Anfang. */
@@ -938,7 +985,7 @@ export const REEL = {
    */
   render: {
     frames: 840,
-    t: {hook: [-46, -40, -32, -25, -18], hookOut: 122, glanz: 4, lamellen: 40, lamelleStufe: 6, lamelleDauer: 34, back: 134, a: [172, 180, 188, 196], aOut: 240, wipe2: 252, wipeLen: 50, linien: 262, linienOut: 330, ring: 338, auch: [356, 362], sorten: [366, 410, 454], ringOut: 502, laptop: 506, e: [544, 551, 558], eOut: 614, end: [632, 640, 652, 660], endOut: 718, heim: 722, heimBis: 832},
+    t: {hook: [-46, -40, -32, -25, -18], hookOut: 122, glanz: 4, lamellen: 24, lamelleStufe: 6, lamelleDauer: 34, back: 134, a: [172, 180, 188, 196], aOut: 240, wipe2: 252, wipeLen: 50, linien: 262, linienOut: 330, ring: 338, auch: [356, 362], sorten: [366, 410, 454], ringOut: 502, laptop: 506, e: [544, 551, 558], eOut: 614, end: [632, 640, 652, 660], endOut: 718, heim: 722, heimBis: 832},
     lamellen: 9,
     ring: {mitte: [0, 1.5, 0], rx: 0.58, ry: 0.92, mass: 0.4, tempo: 0.013, schwung: 2.6},
     kamera: {

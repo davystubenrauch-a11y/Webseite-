@@ -41,9 +41,9 @@ export const webSchirm: Zeichner = (c, frame, [alt, neu, ...rest]) => {
       // Der Gast wischt die Seite weg: Sie wird zur Karte, dahinter liegt der Startbildschirm. Ab `weg` fliegt sie als 3D-Karte.
       const p = ramp(frame, WT.wisch, WT.weg, 0, 1, EASE.inOut);
       const g = c.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, '#5B4636');
-      g.addColorStop(0.5, '#1E1A1B');
-      g.addColorStop(1, '#3A2C24');
+      g.addColorStop(0, '#2B5BFF');
+      g.addColorStop(0.5, '#6A2BFF');
+      g.addColorStop(1, '#FF5FA8');
       c.fillStyle = g;
       c.fillRect(0, 0, W, H);
       text(c, 'Dienstag, 22. Dezember', W / 2, 150, 20, 500, 'rgba(244,241,234,0.8)', 'center');

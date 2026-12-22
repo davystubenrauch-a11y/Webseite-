@@ -51,13 +51,19 @@ export const useBilder = (srcs: readonly string[]) => {
   return tex;
 };
 
-export const Licht: React.FC<{readonly dunkel?: boolean; readonly nacht?: boolean}> = ({dunkel, nacht}) => (
+export const Licht: React.FC<{readonly dunkel?: boolean; readonly nacht?: boolean; /** Farbiges Kantenlicht von hinten links und rechts. */ readonly kante?: readonly string[]; readonly kraft?: number}> = ({dunkel, nacht, kante, kraft = 1}) => (
   <>
     <Studio />
     <ambientLight intensity={dunkel ? 0.35 : 0.55} />
     {/* Kantenlicht von hinten: zeichnet im Dunkeln den Rahmen nach */}
     {dunkel ? <directionalLight position={[5, 3, -6]} intensity={2.2} color={REEL.klar.akzentDunkel} /> : null}
-    {nacht ? (
+    {kante ? (
+      <>
+        <directionalLight position={[-7, 1.6, -5]} intensity={6 * kraft} color={kante[0]} />
+        <directionalLight position={[7, 1.4, -4.5]} intensity={6 * kraft} color={kante[1]} />
+        <directionalLight position={[0, -3, 5]} intensity={0.12 * kraft} color={kante[1]} />
+      </>
+    ) : nacht ? (
       <>
         <directionalLight position={[-6, 4, -7]} intensity={2.6} color="#FFF1DC" />
         <directionalLight position={[7, 2, -5]} intensity={1.6} color="#FFFFFF" />
@@ -105,6 +111,8 @@ export type HellCfg = {
   readonly handy: {readonly pos: Spur; readonly rot: Spur; readonly mass: Spur};
   /** Schwarzes Studio: Kantenlicht von hinten. */
   readonly nacht?: boolean;
+  /** Kantenlicht in Farbe: ab welchem Frame welches Farbpaar gilt. */
+  readonly kanten?: readonly (readonly [number, readonly string[]])[];
   /** Von/bis: In dieser Zeit steht die Kamera ohne Drift (Bild füllt den Bildschirm des Handys). */
   readonly ruhe?: readonly [number, number];
   /** Fotoabzüge in einer Reihe, an der die Kamera entlangfährt. */
@@ -135,7 +143,7 @@ const Hell: React.FC<{readonly cfg: HellCfg; readonly zeichne: Zeichner; readonl
   const K = cfg.karten;
   return (
     <>
-      <Licht nacht={cfg.nacht} />
+      <Licht nacht={cfg.nacht} kante={cfg.kanten?.reduce<readonly string[] | undefined>((k, [ab, farben]) => (frame >= ab ? farben : k), undefined)} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[80, 80]} />
         <shadowMaterial opacity={G.schatten} />

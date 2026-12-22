@@ -4,6 +4,7 @@ import {useFontReady} from '../components/font';
 import {SafeGuides} from '../components/SafeGuides';
 import {COLOR, EASE, REEL, withAlpha} from '../tokens/foav-motion-tokens';
 import {ramp} from './raum/rampe';
+import {Farbraum} from './reels/farbraum';
 import {RenderingBuehne} from './reels/rendering3d';
 import {Hilfslinien, Rolle, Schub} from './reels/schrift';
 import {Titel} from './reels/teile';
@@ -15,7 +16,6 @@ import {Titel} from './reels/teile';
  */
 const N = REEL.render;
 const T = N.t;
-const C = REEL.stil;
 
 export type WohnungHook = 'neugier' | 'these' | 'frage';
 const HOOKS: Record<WohnungHook, readonly [string, string]> = {
@@ -25,7 +25,20 @@ const HOOKS: Record<WohnungHook, readonly [string, string]> = {
 };
 const KARTEN = ['wohnung', 'haus-tag', 'bad', 'cafe', 'villa', 'haus-nacht', 'cafe-2', 'haus-abend'].map((n) => `photos/ring/${n}.jpg`);
 
-const Buehne: React.FC = () => <AbsoluteFill style={{backgroundColor: C.creme, backgroundImage: `linear-gradient(to bottom, ${withAlpha(C.sand, 0)} 45%, ${C.sand} 100%)`}} />;
+const F = REEL.farbe;
+/** Der leere Raum steht in blassem Licht. Die Lichtlinie, die einrichtet, flutet auch den Raum mit Farbe. */
+const Buehne: React.FC = () => {
+  const frame = useCurrentFrame();
+  const p = ramp(frame, T.wipe2 + 4, T.wipe2 + T.wipeLen + 16, 0, 1, EASE.inOut);
+  const x = p * 140;
+  const maske = `linear-gradient(100deg, black ${x - 40}%, transparent ${x}%)`;
+  return (
+    <AbsoluteFill>
+      {p < 1 ? <Farbraum raum={F.blass} dauer={N.frames} /> : null}
+      {p > 0 ? <Farbraum raum={F.flut} dauer={N.frames} style={p < 1 ? {maskImage: maske, WebkitMaskImage: maske} : undefined} /> : null}
+    </AbsoluteFill>
+  );
+};
 
 export const FoavRendering: React.FC<{readonly hookVariant: WohnungHook}> = ({hookVariant}) => {
   const frame = useCurrentFrame();
@@ -33,30 +46,30 @@ export const FoavRendering: React.FC<{readonly hookVariant: WohnungHook}> = ({ho
   if (!bereit) {
     return null;
   }
-  const hook = (zeit: number) => <Schub zeilen={HOOKS[hookVariant]} starts={T.hook} zeit={zeit} out={T.hookOut} size={132} y={800} farbe="#FFFFFF" glanz={T.glanz} akzent={C.glanz} weight={650} />;
+  const hook = (zeit: number) => <Schub zeilen={HOOKS[hookVariant]} starts={T.hook} zeit={zeit} out={T.hookOut} size={132} y={800} farbe="#FFFFFF" glanz={T.glanz} akzent="#FF9BD2" weight={650} />;
   // Abdunklung hinter dem Hook, damit die weiße Schrift auf dem Foto sicher lesbar ist; am Loop-Ende kommt sie wieder.
   const dunkel = 1 - ramp(frame, T.hookOut - 6, T.hookOut + 16, 0, 1, EASE.inOut) + ramp(frame, N.frames - 56, N.frames - 14, 0, 1, EASE.inOut);
   const ink = COLOR.obsidian;
   return (
-    <AbsoluteFill style={{backgroundColor: C.creme}}>
+    <AbsoluteFill style={{backgroundColor: F.flut.grund}}>
       <Buehne />
       <RenderingBuehne karten={KARTEN} />
-      {dunkel > 0 ? <AbsoluteFill style={{opacity: dunkel, backgroundImage: `linear-gradient(to bottom, ${withAlpha(COLOR.obsidian, 0.12)} 0%, ${withAlpha(COLOR.obsidian, 0.52)} 42%, ${withAlpha(COLOR.obsidian, 0.1)} 100%)`}} /> : null}
+      {dunkel > 0 ? <AbsoluteFill style={{opacity: dunkel, mixBlendMode: 'multiply', backgroundImage: `radial-gradient(ellipse 95% 27% at 50% 44%, ${withAlpha('#241428', 0.7)} 0%, ${withAlpha('#241428', 0.46)} 45%, ${withAlpha('#241428', 0)} 100%)`}} /> : null}
       {hook(frame)}
       {frame >= N.frames + T.hook[0] ? hook(frame - N.frames) : null}
       <Schub zeilen={['So sieht sie', 'wirklich aus.']} starts={T.a} zeit={frame} out={T.aOut} size={116} y={390} farbe={ink} />
-      <Hilfslinien wort="Eingerichtet." at={T.linien} zeit={frame} out={T.linienOut} size={132} y={400} farbe={ink} linie={C.leise} />
-      <Schub zeilen={['Auch für']} starts={T.auch} zeit={frame} out={T.ringOut - 8} size={76} y={800} farbe={C.leise} max={420} />
+      <Hilfslinien wort="Eingerichtet." at={T.linien} zeit={frame} out={T.linienOut} size={132} y={400} farbe={ink} linie={F.schrift.flut} />
+      <Schub zeilen={['Auch für']} starts={T.auch} zeit={frame} out={T.ringOut - 8} size={76} y={800} farbe={F.schrift.flut} max={420} />
       <Rolle worte={['Cafés.', 'Neubauten.', 'Bäder.']} ats={T.sorten} zeit={frame} out={T.ringOut - 6} size={94} y={892} farbe={ink} />
       <Schub zeilen={['Bereit fürs Inserat.']} starts={T.e} zeit={frame} out={T.eOut} size={104} y={430} farbe={ink} />
-      <Schub zeilen={['Virtuell eingerichtet', 'von FOAV.']} starts={T.end} zeit={frame} out={T.endOut} size={104} y={440} farbe={ink} farben={[ink, C.leise]} />
+      <Schub zeilen={['Virtuell eingerichtet', 'von FOAV.']} starts={T.end} zeit={frame} out={T.endOut} size={104} y={440} farbe={ink} farben={[ink, F.schrift.flut]} />
       <SafeGuides />
     </AbsoluteFill>
   );
 };
 
 export const RenderingCover: React.FC = () => (
-  <AbsoluteFill style={{backgroundColor: C.creme}}>
+  <AbsoluteFill style={{backgroundColor: F.flut.grund}}>
     <Freeze frame={0}>
       <RenderingBuehne karten={KARTEN} />
     </Freeze>

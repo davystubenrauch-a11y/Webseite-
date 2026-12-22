@@ -218,8 +218,8 @@ def website():
 def wohnung():
     """Stil Tageslicht (840 Frames): warm; die Lamellen klacken wie eine Anzeigetafel, der Ring rauscht, das Foto fliegt heim."""
     m = Mischung(840)
-    m.mus(flaeche([55, 62, 67, 71], 200 / FPS, 1300, .2, .4), 0, .28); m.fx(schlag(.8), 0, .3, raum=.5); m.anstieg(6, 44, .3)
-    for i in range(9): f = 40 + 6 * i; m.wisch(f + 17, 22, .16, 1.4, pan=-.6 + .15 * i); m.fx(klick(), f + 17, .55, pan=-.6 + .15 * i, raum=.3); m.fx(plopp(52 + i), f + 30, .22, pan=-.6 + .15 * i)
+    m.mus(flaeche([55, 62, 67, 71], 200 / FPS, 1300, .2, .4), 0, .28); m.fx(schlag(.8), 0, .3, raum=.5); m.anstieg(2, 30, .3)
+    for i in range(9): f = 24 + 6 * i; m.wisch(f + 17, 22, .16, 1.4, pan=-.6 + .15 * i); m.fx(klick(), f + 17, .55, pan=-.6 + .15 * i, raum=.3); m.fx(plopp(52 + i), f + 30, .22, pan=-.6 + .15 * i)
     m.wisch(150, 60, .5, .6); m.fx(schlag(1.8), 134, .7, raum=.6); m.text(172, .12, 6); m.text(188, .12, 6)
     m.beat(200, 336, [HELL[0]], hats=False, g=.75); m.anstieg(232, 252, .35); m.wisch(276, 50, .5, .6)
     for i, n in enumerate((67, 72, 76, 79, 84)): m.fx(glocke(n, 1.6), 258 + 10 * i, .22, pan=-.5 + .25 * i, raum=.8)

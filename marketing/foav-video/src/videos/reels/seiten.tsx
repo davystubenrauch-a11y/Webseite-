@@ -52,7 +52,7 @@ const Balken: React.FC<{readonly w: number}> = ({w}) => <div style={{height: 13,
 export const InseratDesktop: React.FC = () => (
   <AbsoluteFill style={seite}>
     <Leiste name="Wohnungen" punkte={['Mieten', 'Kaufen', 'Merkliste']} knopf="Anmelden" />
-    <Img src={staticFile('photos/wohnung-nachher.png')} style={{position: 'absolute', left: 72, top: 150, width: 800, height: 760, objectFit: 'cover', objectPosition: '50% 64%', borderRadius: 36}} />
+    <Img src={staticFile('photos/wohnung-nachher-licht.jpg')} style={{position: 'absolute', left: 72, top: 150, width: 800, height: 760, objectFit: 'cover', objectPosition: '50% 64%', borderRadius: 36}} />
     <div style={{position: 'absolute', left: 940, top: 190, width: 500}}>
       <div style={{fontSize: 18, fontWeight: 500, color: COLOR.mutedGray, marginBottom: 18}}>Altbau · 3 Zimmer</div>
       <div style={{fontSize: 60, lineHeight: 1.05, letterSpacing: '-0.04em', fontWeight: 600}}>

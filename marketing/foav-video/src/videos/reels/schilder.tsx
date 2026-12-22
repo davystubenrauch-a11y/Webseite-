@@ -9,7 +9,7 @@ import {kasten, text} from './schirme';
  * Kleine Oberflächen-Karten, die im Raum um das Handy stehen (nach ref2). Gezeichnet auf eine Textur mit weichem Schatten.
  * Koordinaten: System des Handys (Breite 1,46).
  */
-export type Schild = {readonly kopf: string; readonly zeile?: string; readonly knopf?: string; readonly hell: boolean; readonly ort: readonly [number, number, number]; readonly dreh?: number; readonly breite?: number; readonly at: number};
+export type Schild = {readonly kopf: string; readonly zeile?: string; readonly knopf?: string; readonly hell: boolean; readonly ort: readonly [number, number, number]; readonly dreh?: number; readonly breite?: number; /** Farbe des Knopfs bzw. des Haken-Kreises. */ readonly farbe?: string; readonly at: number};
 const PX = 440;
 const RAND = 40;
 
@@ -33,15 +33,15 @@ const Karte: React.FC<{readonly s: Schild; readonly bis: number; readonly flucht
       if (s.zeile) {
         text(x, s.zeile, RAND + 28, RAND + 80, 19, 400, s.hell ? COLOR.mutedGray : '#A9A9AE');
       }
-      kasten(x, RAND + 24, RAND + 112, PX - 48, 54, 14, s.hell ? COLOR.obsidian : COLOR.studioWhite);
-      text(x, s.knopf, RAND + PX / 2, RAND + 147, 21, 600, s.hell ? COLOR.studioWhite : COLOR.obsidian, 'center');
+      kasten(x, RAND + 24, RAND + 112, PX - 48, 54, 14, s.farbe ?? (s.hell ? COLOR.obsidian : COLOR.studioWhite));
+      text(x, s.knopf, RAND + PX / 2, RAND + 147, 21, 600, s.farbe || s.hell ? COLOR.studioWhite : COLOR.obsidian, 'center');
     } else {
       // Haken im Kreis, dann zwei Zeilen
-      x.fillStyle = f;
+      x.fillStyle = s.farbe ?? f;
       x.beginPath();
       x.arc(RAND + 60, RAND + 58, 29, 0, Math.PI * 2);
       x.fill();
-      x.strokeStyle = s.hell ? COLOR.studioWhite : COLOR.obsidian;
+      x.strokeStyle = s.farbe || s.hell ? COLOR.studioWhite : COLOR.obsidian;
       x.lineWidth = 4;
       x.lineCap = 'round';
       x.lineJoin = 'round';

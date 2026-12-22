@@ -62,7 +62,7 @@ const Lamellen: React.FC<{readonly voll: THREE.Texture; readonly leer: THREE.Tex
             {(p > 0 && p < 1 ? [-1, 1] : []).map((s) => (
               <mesh key={s} position={[(s * b) / 2, 0, 0]} rotation={[0, (s * Math.PI) / 2, 0]}>
                 <planeGeometry args={[0.006, SH]} />
-                <meshBasicMaterial color="#D9D2C6" />
+                <meshBasicMaterial color={s > 0 ? REEL.farbe.kante.flut[0] : '#FF4FB0'} toneMapped={false} />
               </mesh>
             ))}
           </group>
@@ -139,7 +139,7 @@ const Heimflug: React.FC<{readonly tex: THREE.Texture; readonly dreh: number}> =
 const Inhalt: React.FC<{readonly karten: readonly string[]}> = ({karten}) => {
   const frame = useCurrentFrame();
   const {camera} = useThree();
-  const tex = useBilder(['screens/klar/inserat.jpg', 'photos/wohnung-vorher.png', 'photos/wohnung-nachher.png', ...karten]);
+  const tex = useBilder(['screens/klar/inserat.jpg', 'photos/wohnung-vorher-licht.jpg', 'photos/wohnung-nachher-licht.jpg', ...karten]);
   const pos = bahn3(frame, N.kamera.pos);
   const ziel = bahn3(frame, N.kamera.ziel);
   const d = ramp(frame, T.back, T.back + 60, 0, 1, EASE.inOut) * (1 - ramp(frame, T.heim, T.heim + 60, 0, 1, EASE.inOut));
@@ -156,7 +156,7 @@ const Inhalt: React.FC<{readonly karten: readonly string[]}> = ({karten}) => {
   const lr = bahn3(frame, N.laptop.rot);
   return (
     <>
-      <Licht />
+      <Licht kante={REEL.farbe.kante.flut} kraft={ramp(frame, T.wipe2, T.wipe2 + T.wipeLen, 0, 1, EASE.inOut)} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[80, 80]} />
         <shadowMaterial opacity={REEL.geraete.schatten} />
