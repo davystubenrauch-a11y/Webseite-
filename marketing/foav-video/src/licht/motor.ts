@@ -34,6 +34,8 @@ export type Geraet = {readonly reihe: Reihe; readonly p: number; readonly x: num
   /** Malt den Bildschirm (Handy 1000 × 2170, Laptop 1600 × 1039). */ readonly schirm?: (c: Ctx, w: number, h: number) => void;
   /** Platte: Druck 1024 × 1024, je Name einmal gemalt. */ readonly druck?: {readonly name: string; readonly malt: (c: Ctx) => void; readonly koerper: string};
   readonly hell?: number; readonly spiegel?: number; readonly licht?: number; readonly alpha?: number};
+/** Farben des lebendigen Lichts, von der Tiefe bis zum Glutkern. */
+export type Lichtfarben = {readonly tief: string; readonly mitte: string; readonly warm: string; readonly weiss: string};
 export type Ctx = OffscreenCanvasRenderingContext2D;
 
 const MAX = 10;
@@ -201,6 +203,37 @@ void main(){ vec2 f = vec2(gl_FragCoord.x,uG.y-gl_FragCoord.y); vec2 u=f/uG; vec
   vec3 s = srgb(c); float k = h(f+uZeit*vec2(13.7,7.3))+h(f*1.7+uZeit*vec2(3.1,17.9)+91.)-1.;
   o = vec4(s+k*uKorn/255.,1.); }`;
 
+/** Lebendiges Licht: verwirbeltes Rauschen → Farbverlauf. Gemeinsam für Kugel und Lichtschrift. */
+const FLUT = `
+float hz(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float rausch(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(mix(hz(i),hz(i+vec3(1,0,0)),f.x),mix(hz(i+vec3(0,1,0)),hz(i+vec3(1,1,0)),f.x),f.y),mix(mix(hz(i+vec3(0,0,1)),hz(i+vec3(1,0,1)),f.x),mix(hz(i+vec3(0,1,1)),hz(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fb(vec3 p){ return rausch(p)*.56+rausch(p*2.03+7.1)*.29+rausch(p*4.1+3.7)*.15; }
+uniform vec3 uTief,uMitte2,uWarm,uWeiss;
+vec3 verlauf(float v){ vec3 c = mix(uTief*.55,uTief,smoothstep(.0,.2,v)); c = mix(c,uMitte2,smoothstep(.14,.46,v)); c = mix(c,uWeiss,smoothstep(.42,.72,v)); return mix(c,uWarm*1.15,smoothstep(.7,1.,v)); }
+float glatt(vec3 p){ return rausch(p)*.8+rausch(p*1.9+7.1)*.2; }`;
+const KUGEL = `${KOPF}
+uniform sampler2D uT; uniform vec2 uG; uniform vec4 uP; uniform float uZeit,uAlpha,uHof,uFlach; out vec4 o; ${FLUT}
+void main(){ vec2 q=(gl_FragCoord.xy-uP.xy)/uP.z; float d=length(q); float aa=1.2/uP.z; float in1=1.-smoothstep(1.-aa,1.+aa,d);
+  vec4 r=vec4(0.);
+  if(d<1.+aa){ float z=sqrt(max(0.,1.-d*d)); vec3 n=vec3(q,mix(z,.75,uFlach)); float t=uZeit;
+    vec3 p=n*mix(.85,.7,uFlach)+vec3(0.,-t*.3,t*.35); float w=glatt(p+vec3(t*.3,1.7,0.)), w2=glatt(p*1.1+vec3(5.2,t*.25,1.3));
+    float v=glatt(p*.9+vec3(w*1.9,w2*1.9,t*.2)); v=clamp((v-.24)*1.9,0.,1.); v=clamp(v+.26*smoothstep(-.6,1.,q.y*.7+q.x*.5)-.1,0.,1.); vec3 c=verlauf(v);
+    float rand=pow(1.-z,2.6)*(1.-uFlach); float oben=smoothstep(-.2,1.,-q.y*.8-q.x*.35);
+    c*=mix(.62+.5*z,1.,uFlach); c=mix(c,uWeiss,rand*.75*(.35+.65*oben)); float gl=exp(-dot(q-vec2(-.34,-.46),q-vec2(-.34,-.46))*16.); c+=uWeiss*gl*.55*(1.-uFlach);
+    r=vec4(c,1.)*in1; }
+  float hof=exp(-max(d-1.,0.)*2.6)*uHof*(1.-in1); r.rgb+=mix(uMitte2,uWarm,.35)*hof; o=r*uAlpha; }`;
+const LICHTSCHRIFT = `${KOPF}
+uniform sampler2D uT; uniform vec2 uG; uniform float uZeit,uAlpha,uSkala,uRand; out vec4 o; ${FLUT}
+void main(){ vec2 f=gl_FragCoord.xy; vec3 m=texture(uT,f/uG).rgb; if(m.r+m.b<.004){ o=vec4(0.); return; }
+  float a=m.r; float tief=clamp((m.g-.46)/.5,0.,1.); vec3 p=vec3(f/uSkala,uZeit*.45); float w=glatt(p+vec3(0.,uZeit*.35,0.)); float n=glatt(p+vec3(w*1.7,-uZeit*.5+w,2.));
+  float v=clamp((n-.25)*1.7,0.,1.)*.6+.3*tief; v=clamp(v,0.,1.);
+  vec3 c=verlauf(v); c=mix(c,uWeiss,.75*uRand*smoothstep(.34,.02,tief)*smoothstep(.42,.62,n)); float hof=m.b*(1.-a)*.17; o=(vec4(c,1.)*a+vec4(mix(uMitte2,uWarm,smoothstep(.4,.6,n))*hof,hof))*uAlpha; }`;
+const FLAECHE = `${KOPF}
+uniform sampler2D uT; uniform vec2 uG; uniform mat3 uM; uniform float uAlpha,uHell; uniform vec4 uNebel; out vec4 o; ${LIN}
+void main(){ vec3 h=uM*vec3(gl_FragCoord.xy,1.); vec2 q=h.xy/h.z; vec4 c=texture(uT,clamp(q,0.,1.),-.35); vec2 fw=max(fwidth(q),1e-5); vec2 k=smoothstep(vec2(0.),fw,q)*smoothstep(vec2(0.),fw,1.-q);
+  if(h.z<0.){ o=vec4(0.); return; } float a=max(c.a,1e-4); vec3 l=lin(min(c.rgb/a,1.))*c.a*uHell; float nb=smoothstep(uNebel.x,uNebel.y,gl_FragCoord.y); o=vec4(l,c.a)*k.x*k.y*uAlpha*nb; }`;
+
 type Ziel = {t: WebGLTexture; f: WebGLFramebuffer; w: number; h: number};
 const rgb = (c: string): [number, number, number] => {
   const m = c.startsWith('#') ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : (c.match(/[\d.]+/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
@@ -229,7 +262,7 @@ export class Motor {
     if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('Float-Puffer fehlen');
     gl.getExtension('OES_texture_float_linear');
     this.gl = gl;
-    for (const [n, q] of Object.entries({EBENE, GLAS, RAUM, SCHEIBE, GERAET, KIPP, HELL, WEICH, ENDE})) this.p[n] = this.programm(n, q);
+    for (const [n, q] of Object.entries({EBENE, GLAS, RAUM, SCHEIBE, GERAET, KIPP, HELL, WEICH, ENDE, KUGEL, LICHTSCHRIFT, FLAECHE})) this.p[n] = this.programm(n, q);
     gl.bindVertexArray(gl.createVertexArray());
     this.bild = this.ziel(w, h, true); this.kopie = this.ziel(w, h, true); this.summe = this.ziel(w, h, true); this.zweit = this.ziel(w, h, true);
     const [a, c] = [w / 4, h / 4];
@@ -365,6 +398,40 @@ export class Motor {
     const handy = q.reihe.startsWith('handy'); if (handy) { gl.uniform2f(u.uMass, 1, 2.1727); gl.uniform1f(u.uEck, 0.1644); gl.uniform4f(u.uInsel, 0, -1.0864 + 0.0747, 0.1578, 0.0462); } else { gl.uniform2f(u.uMass, 1, 0.6495); gl.uniform1f(u.uEck, 0.0115); gl.uniform4f(u.uInsel, 0, -0.3247, 0.0305, 0.0212); }
     gl.uniform1f(u.uP, t); gl.uniform1f(u.uAlpha, q.alpha ?? 1); gl.uniform1f(u.uHell, q.hell ?? 1); gl.uniform1f(u.uSpiegel, q.spiegel ?? 0.45); gl.uniform1f(u.uDruck, platte ? 1 : 0); gl.uniform1f(u.uAn, platte ? (q.druck ? 1 : 0) : q.schirm && flaeche > 0 ? 1 : 0); gl.uniform1f(u.uLicht, q.licht ?? 1); gl.uniform3fv(u.uKoerper, rgb(q.druck?.koerper ?? '#F4F4F3'));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND);
+  }
+
+  private farbstoff(u: Record<string, WebGLUniformLocation | null>, p: Lichtfarben) { const gl = this.gl; ([['uTief', p.tief], ['uMitte2', p.mitte], ['uWarm', p.warm], ['uWeiss', p.weiss]] as const).forEach(([n, v]) => gl.uniform3fv(u[n], rgb(v))); }
+  /** Lebendige Lichtkugel. flach 0 = Kugel, 1 = Farbfläche (wenn sie das Bild füllt). hof = Schein nach außen. */
+  kugel(q: {readonly x: number; readonly y: number; readonly r: number; readonly zeit: number; readonly farben: Lichtfarben; readonly alpha?: number; readonly hof?: number; readonly flach?: number}) {
+    const gl = this.gl; const r = q.r * this.kam.s; if (r < 0.6 || (q.alpha ?? 1) <= 0.003) return; const [x, y] = this.ort(q.x, q.y); const u = this.nimm('KUGEL', this.bild, this.tex);
+    gl.uniform4f(u.uP, x, y, r, 0); gl.uniform1f(u.uZeit, q.zeit); gl.uniform1f(u.uAlpha, q.alpha ?? 1); gl.uniform1f(u.uHof, q.hof ?? 0); gl.uniform1f(u.uFlach, q.flach ?? 0); this.farbstoff(u, q.farben);
+    const k = r * ((q.hof ?? 0) > 0 ? 3.4 : 1.02) + 2; const [x0, y0] = [Math.max(0, Math.floor(x - k)), Math.max(0, Math.floor(y - k))]; const [w, h] = [Math.min(this.w, Math.ceil(x + k)) - x0, Math.min(this.h, Math.ceil(y + k)) - y0]; if (w <= 0 || h <= 0) return;
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, w, h); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+  }
+  private readonly dunst = new OffscreenCanvas(270, 480);
+  /** Buchstaben voller Licht. `malt` malt die Form in Weiß; daraus entstehen Rand, Tiefe und Schein. */
+  lichtschrift(malt: (c: Ctx) => void, q: {readonly zeit: number; readonly farben: Lichtfarben; readonly alpha?: number; readonly skala?: number; readonly rand?: number; readonly tiefe?: number; readonly fest?: boolean}) {
+    const gl = this.gl; const c = this.ctx; const d = this.dunst.getContext('2d') as Ctx;
+    const stelle = (x: Ctx, k: number) => { x.reset(); x.imageSmoothingQuality = 'high'; x.scale(k, k); if (!q.fest) { const {x: kx, y: ky, s, dreh} = this.kam; x.translate(this.w / 2, this.h / 2); x.rotate(dreh); x.scale(s, s); x.translate(-kx, -ky); } };
+    // drei Fassungen in drei Farbkanälen: scharf, weich, sehr weich
+    const lage = (radius: number, farbe: string) => { stelle(d, 0.25); malt(d); d.resetTransform(); d.globalCompositeOperation = 'source-in'; d.fillStyle = farbe; d.fillRect(0, 0, 270, 480); c.save(); c.resetTransform(); c.globalCompositeOperation = 'lighter'; c.filter = `blur(${radius}px)`; c.drawImage(this.dunst, 0, 0, this.w, this.h); c.restore(); };
+    stelle(c, 1); malt(c); c.save(); c.resetTransform(); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#F00'; c.fillRect(0, 0, this.w, this.h); c.globalCompositeOperation = 'destination-over'; c.fillStyle = '#000'; c.fillRect(0, 0, this.w, this.h); c.restore();
+    lage(q.tiefe ?? 15, '#0F0'); lage(46, '#00F');
+    gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, this.blatt);
+    const u = this.nimm('LICHTSCHRIFT', this.bild, this.tex); gl.uniform1f(u.uZeit, q.zeit); gl.uniform1f(u.uAlpha, q.alpha ?? 1); gl.uniform1f(u.uSkala, q.skala ?? 420); gl.uniform1f(u.uRand, q.rand ?? 1); this.farbstoff(u, q.farben);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND);
+  }
+  private readonly blaetter = new Map<string, {b: OffscreenCanvas; t: WebGLTexture; stand: string}>();
+  /** Bemalte Fläche im Raum: vier Ecken auf der Bühne (oben links, oben rechts, unten rechts, unten links). `stand` gleich = nicht neu malen. */
+  flaeche(q: {readonly name: string; readonly w: number; readonly h: number; readonly stand: string; readonly ecken: readonly (readonly [number, number])[]; readonly malt: (c: Ctx) => void; readonly alpha?: number; readonly hell?: number; readonly nebel?: readonly [number, number]}) {
+    const gl = this.gl; if ((q.alpha ?? 1) <= 0.003) return; let v = this.blaetter.get(q.name);
+    if (!v) { v = {b: new OffscreenCanvas(q.w, q.h), t: gl.createTexture()!, stand: ''}; this.blaetter.set(q.name, v); }
+    if (v.stand !== q.stand) { v.stand = q.stand; const x = v.b.getContext('2d') as Ctx; x.reset(); x.imageSmoothingQuality = 'high'; q.malt(x); gl.bindTexture(gl.TEXTURE_2D, v.t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v.b); gl.generateMipmap(gl.TEXTURE_2D); this.filter(gl.LINEAR_MIPMAP_LINEAR); }
+    const e = q.ecken.map(([x, y]) => this.ort(x, y)); const m = umkehr(homografie(e)); const u = this.nimm('FLAECHE', this.bild, v.t);
+    const dir = m[6] * (e[0][0] + e[2][0]) / 2 + m[7] * (e[0][1] + e[2][1]) / 2 + m[8]; const k = dir < 0 ? -1 : 1; const n = m.map((z) => z * k); gl.uniformMatrix3fv(u.uM, false, [n[0], n[3], n[6], n[1], n[4], n[7], n[2], n[5], n[8]]);
+    gl.uniform1f(u.uAlpha, q.alpha ?? 1); gl.uniform1f(u.uHell, q.hell ?? 1); gl.uniform4f(u.uNebel, ...(q.nebel ?? [-2, -1]), 0, 0);
+    const xs = e.map((z) => z[0]); const ys = e.map((z) => z[1]); const [x0, y0] = [Math.max(0, Math.floor(Math.min(...xs))), Math.max(0, Math.floor(Math.min(...ys)))]; const [w, h] = [Math.min(this.w, Math.ceil(Math.max(...xs))) - x0, Math.min(this.h, Math.ceil(Math.max(...ys))) - y0]; if (w <= 0 || h <= 0) return;
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, w, h); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
   }
   /** Raum: Verlauf von oben nach unten mit weichen Farbwolken, stufenlos gerechnet. */
   raum(farben: readonly [string, string, string], wolken: readonly Lichtfleck[] = []) { this.lichter(wolken, false, farben); }

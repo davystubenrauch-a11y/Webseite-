@@ -1173,5 +1173,6 @@ export const LNEU = {
 
 /** Vorführ-Filme (23.12., zweiter Umbau): ruhige Fläche, ein kleines Ding, das sich immer weiter verwandelt. */
 export const LVOR = {
+  sonne: {frames: 1272, fall: 104, land: 128, deine: 134, nicht: 166, auf: 246, haus: 254, wort: 268, zeiger: 300, griff: 338, abend: 420, dunkel: 505, licht: [548, 562, 573, 583, 592, 600], nah: 640, weit: 716, raus: 756, teile: 786, satz: 806, zu: 900, geraete: 930, mac: 984, sog: 1112, marke: 1132, zurueck: 1204},
   entsteht: {frames: 1200, klein: 84, name: 92, leiste: 146, klick: 196, seite: 200, foto: 228, titel: 246, knopf: 268, schrift: [334, 362, 390], farbe: [432, 466, 500], nah: 540, tipp: 580, wahl: 584, dreh: [606, 656], ok: 676, nacht: 700, handy: 716, flug: [752, 780], roll: [806, 850], laptop: 872, breit: [900, 1000], sog: 1010, marke: 1032, zurueck: 1104},
 } as const;

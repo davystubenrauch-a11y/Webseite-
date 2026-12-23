@@ -182,6 +182,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)
 - 19.12.: Gründer: „Beispiel mit KI erstellt muss weg“ → in **keinem** Social-Video/-Bild mehr eingeblendet (auch nicht klein unten). KI-Kennzeichnung nur über die Plattform-Häkchen (IG `isAiGenerated`, TikTok `isAigc`) und den Satz in der Caption. `reel2.py` blendet standardmäßig nichts mehr ein. Schilder „Vorher/Nachher“ bleiben ohne Zusatz.
 
+### 23.12. nachmittags – Das Gezeigte muss selbst stark sein
+- Gründer zu `Entsteht`: nichts Besonderes, amateurhaft, „AI-Slop“. Weiche Bewegung rettet kein schwaches Motiv.
+- Vor dem Animieren fragen: Würde jemand dieses Standbild teilen? Wenn nicht, Motiv wechseln.
+- Vorhandenes Material zuerst komplett als Bogen ansehen. Das stärkste (Villa bei Tag, Abend, Nacht in gleicher Ansicht) lag ungenutzt da.
+
 ### 23.12. mittags – Vorführung statt Werbung
 - Gründer: gut, aber zu sehr Werbung. Es soll etwas vorgeführt werden, mit Wow wie in den Referenzen.
 - Vor dem Bauen Referenz und eigenen Film als Bildbogen nebeneinanderlegen. Der Unterschied war sofort zu sehen: ruhige Fläche und ein Ding, das sich verwandelt, gegen Farbflächen und Slogans.

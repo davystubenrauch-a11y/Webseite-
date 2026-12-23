@@ -4,19 +4,17 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Aktueller Maßstab: Vorführ-Filme (23.12. mittags) – hier anfangen
+## Aktueller Maßstab: „Sonne“ (23.12. nachmittags) – hier anfangen
 
-Gründer zu `Laeuft2` und `Linse2`: „schon sehr gut, aber noch zu stark nach Werbung … muss eine Präsentation von etwas sein … richtig so wow … wie bei der Referenz“. Vergleich mit den vier Referenzen ergab:
+Verlauf: `Laeuft2`/`Linse2` = „zu stark Werbung“. `Entsteht` (kleine Café-Karte) = „nichts Besonderes, amateurhaft, AI-Slop“, verworfen, nicht wieder aufgreifen, auch den Namen Morgenrot nicht. Daraus:
 
-| Referenzen (so machen) | unsere Umbauten (so nicht mehr) |
-|---|---|
-| fast leere, ruhige Fläche (Weiß oder fast Schwarz) | knallige Farbräume über das ganze Bild |
-| ein kleines Ding in der Mitte, das sich ohne Schnitt weiter verwandelt | jede Szene ein neues Bild mit hartem Wechsel |
-| Schrift klein bis mittel (bis 100 px), sagt nur, was man sieht | Plakatschrift, laufende Wortreihen, Slogans |
-| führt vor, wie etwas entsteht oder funktioniert (Zeiger, Knopf, Rad) | behauptet („Dein Laden. Als Film.“) |
-| Farbe lebt im Ding oder als weicher Hof dahinter | Farbe als Hintergrund |
+1. **Das Gezeigte selbst muss beeindrucken.** Eine bildschirmfüllende, außergewöhnliche Website, Wohnung oder Platte. Nie eine kleine Karte mit Foto, Titel und Knopf, keine Buchungs-Oberfläche.
+2. **Aus den Referenzen fehlte uns:** riesige Buchstaben voller lebendigem Licht, ein leuchtender Körper als Hauptfigur, große Farbverläufe, echte Tiefe und Kamerafahrt. „Klein und ruhig“ allein war falsch gelesen.
+3. **Eine Figur trägt den ganzen Film** (hier die Lichtkugel: Punkt, Füllung, Sonne, das O in FOAV). Kein Schnitt.
+4. Höchstens vier sehr kurze Texte, kein Aufruf.
 
-Erster Film: `Entsteht` (Website, 20 s): Foto → Zeichen im Namen → Leiste → Seite → Schrift → Farbe → Knopf → Uhrzeitrad → Zusage → Handy → MacBook → FOAV. Bausteine in `src/licht/neu/vor.ts`: `lage` (Ding mit Zuständen), `koerper` (zwei Schatten), `inhalt`, `zeiger`, `zeile`, `hof`. Zeiten `LVOR`. Erst sein Urteil abwarten, dann die anderen Angebote in dieser Machart (jeweils ein anderes Ding und ein anderer Ablauf). `Schalter2`, `Platte2`, `Fokus2`, `Suche2` werden nicht mehr fertig gerechnet.
+`Sonne` (Website, 21 s): „Alle gleich.“ vor einer Wand gleicher Seiten → Kugel fällt → „Deine nicht.“ aus Licht → Villa-Website, Sonne wird gezogen: Tag, Abend, Nacht → Lichter gehen einzeln an → Seite fächert sich im Raum auf („Kein Baukasten.“) → Handy und MacBook → FOAV.
+Bausteine in `motor.ts`: `kugel`, `lichtschrift`, `flaeche` (bemalte Fläche im Raum). `scripts/himmel.py` stellt das Haus frei. Zeiten `LVOR.sonne`. Weitere Angebote erst nach dem Urteil der Gründer, je mit eigener Figur.
 
 ## Vorletzte Fassung: umgebaute Filme (23.12. morgens)
 

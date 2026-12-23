@@ -796,7 +796,29 @@ def entsteht():
     m.wisch(T['roll'][0] + 20, 40, .24, 1.2); m.wisch(T['laptop'] + 20, 50, .42, .7, pan=-.3); m.fx(klick(), T['laptop'] + 12, .5, pan=-.2, raum=.4); m.fx(schlag(2), T['laptop'] + 58, .7, raum=.7); m.fx(glocke(84, 2.2), T['laptop'] + 60, .18, raum=.8)
     m.wisch(T['sog'] + 18, 36, .5, .8); m.schluss(T['marke'] + 6, H[0]); m.wisch(T['zurueck'] + 24, 50, .36, 1.); m.mus(flaeche(H[0][1:], 1.4, 900, .3, .1), T['zurueck'] + 10, .3); return m.fertig()
 
+def sonne():
+    """Lichtkugel: trocken und gleichförmig bei der Wand, voller Klang beim Licht, nachts still, dann Lampe für Lampe eine Glocke."""
+    m = Neu('sonne'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    for i in range(6): m.fx(tipp(), 6 + i * 16, .34, pan=-.4 + .16 * i, raum=.1)
+    m.mus(flaeche(H[3][1:], 1.9, 500, .05, .5), 0, .26); m.wisch(T['fall'] + 12, 34, .44, .7); m.fx(schlag(2.2), T['land'], .95, raum=.6); m.fx(plopp(48), T['land'] + 1, .5, raum=.4)
+    m.wechsel(T['land'] + 4, .7, 79, 0.); m.mus(flaeche(H[0][1:], 2.6, 1400, .15, .5), T['land'], .46)
+    for i in range(5): m.fx(glocke((67, 71, 74, 79, 83)[i], 1.6), T['deine'] + 20 + i * 3, .13, pan=-.4 + .2 * i, raum=.7); m.fx(tipp(), T['nicht'] + 10 + i * 3, .4, pan=-.3 + .15 * i, raum=.15)
+    b(T['land'] + 32, T['auf'] - 20, [H[0], H[2]], .8)
+    m.anstieg(T['auf'] - 34, T['auf'] + 14, .36); m.wisch(T['auf'] - 8, 40, .42, .9); m.drop(T['auf'] + 18, H[1], 1.05); m.wisch(T['haus'] + 14, 46, .5, .6); m.fx(schlag(1.6), T['haus'] + 24, .5, raum=.5)
+    for i in range(3): m.fx(plopp(55 + 4 * i), T['wort'] + 8 + i * 4, .34, pan=-.3 + .3 * i, raum=.4)
+    b(T['auf'] + 18, T['abend'], [H[1], H[2], H[0], H[3]], .95); m.druck(T['griff'])
+    m.wisch(T['griff'] + 45, 90, .26, .8, pan=-.2); m.wisch(384, 30, .3, 1.1); m.mus(flaeche(D[1][1:], 3.4, 700, .3, 1.2), T['abend'] - 20, .5); m.wisch(T['abend'] + 50, 96, .36, .5, pan=.3); m.wisch(476, 30, .3, .9)
+    m.mus(flaeche(D[0][1:], 2.4, 380, .4, .4), T['dunkel'] - 20, .4)
+    for i, f in enumerate(T['licht']): m.fx(klick(), f, .55, pan=(-.3, .4, -.1, .3, -.5, 0)[i], raum=.3); m.fx(glocke((67, 71, 74, 78, 79, 86)[i], 2.4), f + 6, .22, pan=(-.3, .4, -.1, .3, -.5, 0)[i], raum=.8)
+    m.drop(T['licht'][5] + 6, H[0], 1.1); b(T['licht'][5] + 6, T['raus'], [H[0], H[1], H[2], H[3]], 1.05); m.wisch(T['nah'] + 36, 60, .4, .6); m.wisch(T['weit'] + 18, 36, .4, .9)
+    m.wisch(T['raus'] + 16, 34, .46, .8); m.fx(schlag(1.4), T['raus'] + 22, .5, raum=.5); b(T['raus'] + 24, T['sog'], [H[2], H[0], H[1], H[3]], 1.05)
+    for i in range(4): m.fx(plopp(50 + 5 * i), T['teile'] + 4 + i * 5, .42, pan=.4 - .27 * i, raum=.4); m.wisch(T['teile'] + 10 + i * 5, 22, .2, 1.2, pan=.4 - .27 * i)
+    for i in range(4): m.fx(klick(), T['zu'] + 14 + i * 3, .4, pan=.4 - .27 * i, raum=.3)
+    m.wisch(T['zu'] + 10, 30, .4, .9); m.fx(schlag(1.8), T['zu'] + 26, .7, raum=.6); m.wisch(T['mac'] + 20, 50, .42, .7, pan=-.3); m.fx(klick(), T['mac'] + 10, .5, pan=-.2, raum=.4); m.fx(schlag(2), T['mac'] + 56, .7, raum=.7)
+    m.wisch(T['sog'] + 18, 36, .5, .8); m.schluss(T['marke'] + 4, H[0]); m.wisch(T['zurueck'] + 16, 40, .4, 1.); m.mus(flaeche(H[3][1:], 1.1, 500, .3, .1), T['zurueck'] + 10, .26); return m.fertig()
+
 VIDEOS = {
+    'Sonne': sonne,
     'Entsteht': entsteht,
     'Schalter2': schalter2,
     'Linse2': linse2,

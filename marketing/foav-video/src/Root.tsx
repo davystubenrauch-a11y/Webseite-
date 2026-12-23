@@ -38,6 +38,7 @@ import {Laeuft2} from './licht/neu/Laeuft2';
 import {Fokus2} from './licht/neu/Fokus2';
 import {Suche2} from './licht/neu/Suche2';
 import {Entsteht} from './licht/neu/Entsteht';
+import {Sonne} from './licht/neu/Sonne';
 import {Linse2} from './licht/neu/Linse2';
 import {Platte2} from './licht/neu/Platte2';
 import {LichtProbe} from './licht/probe';
@@ -151,6 +152,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Fokus2" component={Fokus2} durationInFrames={LNEU.fokus.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Suche2" component={Suche2} durationInFrames={LNEU.suche.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Entsteht" component={Entsteht} durationInFrames={LVOR.entsteht.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+        <Composition id="Sonne" component={Sonne} durationInFrames={LVOR.sonne.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Linse2" component={Linse2} durationInFrames={LNEU.linse.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Platte2" component={Platte2} durationInFrames={LNEU.platte.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Schalter" component={Schalter} durationInFrames={LSCHALTER.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
