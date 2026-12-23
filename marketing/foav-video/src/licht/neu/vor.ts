@@ -1,5 +1,5 @@
 import {EASE} from '../../tokens/foav-motion-tokens';
-import type {Ctx, Motor} from '../motor';
+import type {Ctx, Lichtfarben, Motor} from '../motor';
 import {breite, deck, feder, kasten, klemme, lauf, misch, passend, schein, wort} from '../werkzeug';
 
 /** Gemeinsames der Vorführ-Filme: helle Fläche, weiche Schatten, Zeiger, ein Ding mit Zuständen. */
@@ -52,3 +52,21 @@ export const zeile = (c: Ctx, f: number, zeilen: readonly string[], o: {at: numb
 export const druck = (f: number, at: number) => lauf(f, at - 7, at) * (1 - feder(f - at, 20, 0.6));
 export const tint = (hex: string, a = 1): [number, number, number, number] => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16), a];
 export {deck, misch};
+
+// ── Raum, Licht und Schluss (ab „Sonne“) ──
+export const LICHT: Lichtfarben = {tief: '#1B46D8', mitte: '#4F8DFF', warm: '#FF7A45', weiss: '#EAF3FF'};
+/** Heller für dunklen Grund. */
+export const LICHT_NACHT: Lichtfarben = {tief: '#3E6DF5', mitte: '#86B2FF', warm: '#FF8A55', weiss: '#F2F7FF'};
+/** Sehr hell: für Lichtschrift auf Fotos und dunklem Grund. */
+export const LICHT_HELL: Lichtfarben = {tief: '#79A3FF', mitte: '#B4CEFF', warm: '#FFB48C', weiss: '#FFFFFF'};
+export type P3 = readonly [number, number, number];
+/** Punkt im Raum → Bühne. Drehung um y, dann x, Kamera im Abstand 2600. */
+export const raumPunkt = ([x, y, z]: P3, dy: number, dx: number, ox = 540, oy = 960, s = 1): [number, number] => { const a = x * Math.cos(dy) + z * Math.sin(dy); const b = -x * Math.sin(dy) + z * Math.cos(dy); const c = y * Math.cos(dx) - b * Math.sin(dx); const d = y * Math.sin(dx) + b * Math.cos(dx); const k = (2600 / Math.max(120, 2600 - d)) * s; return [ox + a * k, oy + c * k]; };
+export const tafel = (w: number, h: number, z: number, dy: number, dx: number, o: {x?: number; y?: number; ox?: number; oy?: number; s?: number; eigen?: number} = {}) => ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([i, j]) => { const e = o.eigen ?? 0; const u = (i * w) / 2; return raumPunkt([(o.x ?? 0) + u * Math.cos(e), (o.y ?? 0) + (j * h) / 2, z - u * Math.sin(e)], dy, dx, o.ox, o.oy, o.s); });
+/** Zeilen aus lebendigem Licht, Buchstaben steigen nacheinander auf. */
+export const lichtzeilen = (m: Motor, f: number, zeilen: readonly string[], o: {at: number; out?: number; y: number; size: number; farben?: Lichtfarben; max?: number; hoehe?: number}) => { const out = o.out ?? 1e6; if (f < o.at || f > out + 24) return; const size = passend(zeilen, o.size, o.max ?? 900, 800); const q = lauf(f, out, out + 18, EASE.in);
+  m.lichtschrift((c) => { let n = 0; zeilen.forEach((z, r) => { const x0 = 540 - breite(z, size, 800, -0.045) / 2; [...z].forEach((k, i) => { const t = f - o.at - n++ * 1.6; const p = feder(t, 12.5, 0.7); if (t <= 0) return; c.save(); c.globalAlpha = klemme(p * 1.5) * (1 - q); wort(c, k, x0 + breite(z.slice(0, i), size, 800, -0.045), o.y + r * size * (o.hoehe ?? 0.98) + (1 - p) * size - q * 160, size, '#FFF', {aus: 'left', w: 800, spur: -0.045}); c.restore(); }); }); }, {zeit: f / 40, farben: o.farben ?? LICHT_HELL, skala: size * 1.25, tiefe: size / 17}); };
+/** FOAV aus Licht. `zeichen` malt einen Buchstaben als Figur (Mitte 0/0, Höhe 1); an: Buchstabe der Figur, p: Auftritt 0…1. */
+export const lichtMarke = (m: Motor, f: number, at: number, ab: number, figur?: {readonly i: number; readonly malt: (c: Ctx, p: number) => void; readonly b: number}, size = 210) => { if (f < at || f > ab + 24) return; const q = lauf(f, ab, ab + 20, EASE.in); const ks = [...'FOAV']; const b = ks.map((k, i) => (figur?.i === i ? figur.b * size : breite(k, size, 800, -0.02))); const l = size * 0.09; const x0 = 540 - (b.reduce((a, v) => a + v, 0) + l * 3) / 2;
+  m.lichtschrift((c) => { let x = x0; ks.forEach((k, i) => { const p = feder(f - at - i * 4, 11.5, 0.72); const mx = x + b[i] / 2; x += b[i] + l; if (p <= 0) return; c.save(); c.globalAlpha = klemme(p * 1.5) * (1 - q); c.translate(misch(540, mx, p), 960 + (1 - p) * 60); if (figur?.i === i) { c.scale(size, size); c.fillStyle = '#FFF'; figur.malt(c, klemme(p)); } else wort(c, k, 0, 0, size, '#FFF', {w: 800, spur: -0.02}); c.restore(); }); }, {zeit: f / 42, farben: LICHT_NACHT, skala: 260, tiefe: 11}); };
+export const kreisfrei = (c: Ctx, x: number, y: number, r: number) => { c.beginPath(); c.rect(-60, -60, 1200, 2040); if (r > 0) { c.moveTo(x + r, y); c.arc(x, y, r, 0, Math.PI * 2, true); } c.fill('evenodd'); };

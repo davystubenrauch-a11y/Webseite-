@@ -1,0 +1,58 @@
+import React from 'react';
+import {EASE, LVOR} from '../../tokens/foav-motion-tokens';
+import {Buehne, LichtFilm, type Bilder} from '../Buehne';
+import type {Ctx, Geraet, Motor} from '../motor';
+import {deck, feder, fenster, kasten, klemme, kurve, lauf, misch, wort} from '../werkzeug';
+import {LICHT, LICHT_NACHT, TIEF, kreisfrei, lichtMarke, lichtzeilen, zeile} from './vor';
+import {D, M, W, bahnBilder, druckpunkt, griff, schatten, status, type Bahn} from './welt';
+
+/** Vorführung „NFC-Platte“: echte 3D-Platte mit lebendigem Lichtkranz. Handy tippt, Lichtwelle, Sterne füllen sich, drei Sorten, ein Feld aus Platten. */
+const T = LVOR.tippen; const GOOGLE = 'photos/nfc-google.png';
+type Druck = NonNullable<Geraet['druck']>;
+const google = (bild: Bilder): Druck => ({name: 'g', koerper: '#F4F4F3', malt: (c) => { c.fillStyle = '#F2F2F3'; c.fillRect(0, 0, 1024, 1024); c.imageSmoothingQuality = 'high'; const z = 1.03; c.drawImage(bild(GOOGLE), 512 - 512 * z, 512 - 512 * z, 1024 * z, 1024 * z); }});
+const funk = (c: Ctx, x: number, y: number, r: number, farbe: string) => { c.strokeStyle = farbe; c.lineCap = 'round'; c.lineWidth = r * 0.16; [0.35, 0.68, 1].forEach((k) => { c.beginPath(); c.arc(x - r * 0.5, y, r * k, -0.75, 0.75); c.stroke(); }); };
+const eigen = (name: string, grund: string, farbe: string): Druck => ({name, koerper: grund, malt: (c) => { c.fillStyle = grund; c.fillRect(0, 0, 1024, 1024); wort(c, 'Dein', 512, 350, 210, farbe, {w: 800}); wort(c, 'Logo', 512, 535, 210, farbe, {w: 800}); funk(c, 512, 712, 58, farbe); wort(c, 'Tippen für Bewertung', 512, 838, 50, farbe, {w: 500, spur: 0}); }});
+const WEISS = eigen('ew', '#F5F5F4', '#15161A'); const SCHWARZ = eigen('es', '#17171A', '#F4F4F6');
+const leer = (k: string): Druck => ({name: `leer${k}`, koerper: k, malt: (c) => { c.fillStyle = k; c.fillRect(0, 0, 1024, 1024); }});
+const seite = (w: number) => { const v = ((w + Math.PI / 2) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); return v < Math.PI ? {p: v / Math.PI, vorn: true} : {p: v / Math.PI - 1, vorn: false}; };
+const platte = (m: Motor, bild: Bilder, d: Druck, x: number, y: number, r: number, w: number, a = 1, licht = 1.12) => { const s = seite(w); m.geraet({reihe: 'platte', p: s.p, x, y, h: (2 * r) / 0.945, bild, druck: s.vorn ? d : leer(d.koerper), alpha: a, licht}); };
+const stern = (c: Ctx, x: number, y: number, r: number, w = 0) => { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5 + w; const q = i % 2 ? r * 0.52 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); };
+/** Winkel der Platte: steht leicht bewegt, dreht zwischen den Sorten je eine Runde. */
+const winkel = (f: number) => 0.26 * Math.sin(f / 26) * (1 - lauf(f, T.handy, T.kontakt - 20)) + T.sorten.reduce((a, at) => a + Math.PI * 2 * lauf(f, at - 24, at + 26, EASE.inOut), 0) + 0.2 * Math.sin((f - T.platten) / 22) * lauf(f, T.platten, T.platten + 30);
+const handy = (f: number): Bahn => ({reihe: 'handy-lieg', p: kurve(f, [[T.handy, 0.15], [T.kontakt, 0.72], [T.kontakt + 38, 1], [T.los + 60, 0.9]]), x: kurve(f, [[T.handy, 800], [T.kontakt, 570], [T.kontakt + 38, M]]), y: kurve(f, [[T.handy, 2700], [T.kontakt, 1500], [T.kontakt + 38, 1060], [T.los + 6, 1060], [T.los + 60, 2900]]) - 30 * fenster(f, T.kontakt - 8, T.kontakt + 6, 8, 16), h: 1560, da: f > T.handy - 2 && f < T.los + 62});
+const sternOrt = (i: number) => 500 + (i - 2) * 168;
+const schirm = (c: Ctx, f: number, bild: Bilder) => { c.fillStyle = '#0E1016'; c.fillRect(0, 0, 1000, 2170); const auf = lauf(f, T.kontakt + 8, T.kontakt + 30); status(c, W); if (auf < 1) { wort(c, '14:32', 500, 470, 230, W, {w: 600}); }
+  c.save(); c.beginPath(); c.roundRect(0, 2170 * (1 - auf), 1000, 2300, 120); c.clip(); c.translate(0, 2170 * (1 - auf)); c.fillStyle = W; c.fillRect(0, 0, 1000, 2170); status(c, D); c.save(); c.beginPath(); c.arc(500, 440, 140, 0, 7); c.clip(); c.drawImage(bild(GOOGLE), 360, 300, 280, 280); c.restore(); wort(c, 'Dein Laden', 500, 670, 96, D, {w: 700}); wort(c, 'Wie war’s bei uns?', 500, 780, 56, deck(D, 0.6), {w: 500});
+  T.sterne.forEach((at, i) => { stern(c, sternOrt(i), 990, 80); c.fillStyle = '#E3E6EC'; c.fill(); const p = feder(f - at, 20, 0.45); if (p > 0 && f < T.los + 4) { stern(c, sternOrt(i), 990, 82 * p, (1 - p) * 1.2); const g = c.createLinearGradient(0, 900, 0, 1080); g.addColorStop(0, '#6FA2FF'); g.addColorStop(0.55, '#2257E8'); g.addColorStop(1, '#FF8A55'); c.fillStyle = g; c.fill(); } });
+  c.fillStyle = '#F1F3F7'; kasten(c, 500, 1290, 840, 300, 40); c.fill(); wort(c, 'Schreib, was dir gefallen hat', 130, 1200, 44, deck(D, 0.42), {aus: 'left', w: 450, spur: -0.01}); const an = lauf(f, T.sterne[4], T.sterne[4] + 12); c.fillStyle = deck(D, 0.15 + 0.85 * an); kasten(c, 500, 1560, 840, 160, 80); c.fill(); wort(c, 'Senden', 500, 1560, 58, W); griff(c, D); T.sterne.forEach((at, i) => druckpunkt(c, sternOrt(i), 1000, f, at, '#8EA3C8', 70)); c.restore(); };
+const ring = (c: Ctx, x: number, y: number, r: number, dick: number, farbe: string, a: number) => { if (r < 2 || a <= 0) return; const g = c.createRadialGradient(x, y, Math.max(0, r - dick), x, y, r + dick * 0.45); g.addColorStop(0, deck(farbe, 0)); g.addColorStop(0.69, deck(farbe, a)); g.addColorStop(1, deck(farbe, 0)); c.fillStyle = g; c.fillRect(-60, -60, 1200, 2040); };
+
+const zeichne: LichtFilm['zeichne'] = (m, f0, bild) => {
+  const end = f0 > T.zurueck - 1; const f = end ? f0 - T.frames : f0; const zeit = f0 / 60; m.stil({gluehen: 0.6, vignette: 0.12, korn: 1.3}); m.grund(TIEF);
+  m.scheine([{x: 540 + 260 * Math.sin(f / 60), y: 1100, r: 1050, farbe: '#234FE0', a: 0.3}, {x: 540 - 420 * Math.sin(f / 60), y: 1700, r: 560, farbe: '#FF7A45', a: 0.1}]);
+  // ── 1 Platte mit Lichtkranz ──
+  if (f < T.los + 6) { const an = end ? lauf(f, -(T.frames - T.zurueck), -20, EASE.out) : 1; const tief = lauf(f, T.kontakt + 6, T.kontakt + 40); const y = 1130 - 330 * lauf(f, T.handy, T.kontakt); const stups = Math.exp(-Math.max(0, f - T.kontakt) / 9) * (f >= T.kontakt ? Math.sin((f - T.kontakt) / 3.4) : 0); const r = (372 - 60 * lauf(f, T.handy, T.kontakt) - 14 * stups) * (0.9 + 0.1 * an);
+    if (tief < 1) { m.kugel({x: M, y, r: r * 1.075 + 5 * Math.sin(f / 15), zeit: zeit * 1.8, farben: LICHT_NACHT, hof: 0.6, hofWarm: 0, flach: 1, alpha: 1 - tief}); platte(m, bild, google(bild), M, y, r, winkel(f), 1 - tief); }
+    // Lichtwelle nach dem Tippen
+    const u = f - T.kontakt; if (u > 0 && u < 60) m.leuchten((c) => [0, 9, 18].forEach((v, i) => { const q = lauf(u, v, v + 38, EASE.out); ring(c, M, y, r + 1250 * q, 190 - 40 * i, ['#7FA9FF', '#FFFFFF', '#FF9A6B'][i], 0.5 * (1 - q)); }), 2.2); }
+  // ── 2 Handy mit Bewertung ──
+  const h = handy(f); if (h.da && !end) { const nach = lauf(f, T.kontakt + 10, T.kontakt + 50) * (1 - lauf(f, T.los, T.los + 30)); if (nach > 0) m.kugel({x: M, y: 1000, r: 480, zeit: zeit * 1.4, farben: LICHT, hof: 0.4, hofWarm: 0, flach: 1, alpha: 0.85 * nach}); schatten(m, h, {a: 0.55, weich: 60, dx: 10, dy: 70}); m.geraet({...h, bild, spiegel: 0.18, licht: 1.15, schirm: (c) => schirm(c, f, bild)}); }
+  // ── 3 Sterne fliegen heraus, werden ein großer, der dreht sich zur Platte ──
+  if (f > T.los - 2 && f < T.platten + 30 && !end) { const e = m.ecken(handy(T.los)); const w = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]) / 1000; const sx = (i: number) => M + (sternOrt(i) - 500) * w; const sy = e[0][1] + 990 * w; const zu = feder(f - T.gross, 9, 0.74); const weg = lauf(f, T.platten - 8, T.platten + 18, EASE.in);
+    m.lichtschrift((c) => { c.fillStyle = W; for (let i = 0; i < 5; i++) { const p = feder(f - T.los - i * 2, 10, 0.68); const x = misch(misch(sx(i), M + (i - 2) * 204, p), M, zu); const y = misch(misch(sy, 700 + 46 * Math.abs(i - 2) ** 1.6, p), 760, zu); const r = misch(misch(82 * w, 112, p), 400, zu) * (1 - weg); if (r < 2) continue; stern(c, x, y, r, 0.55 * (1 - p) + 0.05 * Math.sin(f / 18) + weg * 2 + (1 - klemme(zu)) * zu * i * 0.2); c.fill(); } }, {zeit: zeit * 1.6, farben: LICHT_NACHT, skala: misch(180, 420, klemme(zu)), tiefe: misch(9, 24, klemme(zu))}); }
+  // ── 5 Feld aus Platten, die Lichtwelle läuft hindurch ──
+  if (f > T.feld && f < T.sog + 30 && !end) { const zug = lauf(f, T.sog, T.sog + 26, EASE.in); for (let r = 0; r < 4; r++) for (let s = 0; s < 3; s++) { const mitte = r === 1 && s === 1; if (mitte && f < T.feld + 27) continue; const ab = Math.hypot(s - 1, r - 1); const p = mitte ? 1 : feder(f - T.feld - 6 - ab * 8, 11, 0.7); if (p <= 0.02) continue; const x = misch(misch(M, M + (s - 1) * 345, p), M, zug); const y = misch(misch(1120, 790 + r * 330, p), 960, zug); const phase = (f - T.feld - 60 - ab * 16) % 96; const wel = f > T.feld + 60 + ab * 16 ? Math.exp(-(((phase - 14) / 9) ** 2)) : 0; const rr = 146 * p * (1 + 0.09 * wel) * (1 - 0.95 * zug); const dreh = Math.PI * 2 * lauf(f, T.feld + 96 + ab * 12, T.feld + 146 + ab * 12, EASE.inOut) + 0.12 * Math.sin(f / 24 + s + r); if (wel > 0.03) m.kugel({x, y, r: rr * (1.03 + 0.09 * wel), zeit: zeit * 2 + s + r, farben: LICHT_NACHT, hof: 0.6 * wel, hofWarm: 0, flach: 1, alpha: wel}); platte(m, bild, [google(bild), WEISS, SCHWARZ][(s + r) % 3], x, y, rr, dreh); } }
+  // ── 4 Drei Sorten ──
+  if (f > T.platten - 6 && f < T.feld + 27 && !end) { const an = feder(f - T.platten, 9, 0.76); const weg = lauf(f, T.feld, T.feld + 26, EASE.inOut); const n = T.sorten.filter((a) => f >= a).length; const d = n < 2 ? google(bild) : n < 3 ? WEISS : SCHWARZ; const r = 400 * an * misch(1, 0.365, weg); if (r > 4) { m.kugel({x: M, y: 1120, r: r * 1.07, zeit: zeit * 1.8, farben: LICHT_NACHT, hof: 0.6, hofWarm: 0, flach: 1, alpha: 1 - weg}); platte(m, bild, d, M, 1120, r, winkel(f) * (1 - weg)); } }
+  // ── Schrift ──
+  if (!end) { m.malen((c) => { zeile(c, f + 60, ['Eine Bewertung', 'auf Google?'], {at: 0, out: T.handy + 6, y: 330, size: 140, farbe: W, w: 700}); }); lichtzeilen(m, f, ['Antippen.'], {at: T.handy + 18, out: T.kontakt + 4, y: 330, size: 200});
+    m.malen((c) => zeile(c, f, ['Ohne App.'], {at: T.satz2, out: T.platten - 12, y: 1330, size: 150, farbe: W, w: 700})); m.malen((c) => zeile(c, f, ['Ohne Suchen.'], {at: T.satz2 + 18, out: T.platten - 9, y: 1490, size: 150, farbe: W, w: 700}));
+    ([['Fertig für Google.'], ['Mit deinem Logo.'], ['Auch in Schwarz.']] as const).forEach((z, i) => lichtzeilen(m, f, z, {at: T.sorten[i] - (i ? 2 : 8), out: (i < 2 ? T.sorten[i + 1] - 24 : T.feld - 4), y: 400, size: 150})); m.malen((c) => zeile(c, f, ['Für jeden Tisch.'], {at: T.satz3, out: T.sog - 6, y: 400, size: 140, farbe: W, w: 700})); }
+  else m.malen((c) => zeile(c, f0, ['Eine Bewertung', 'auf Google?'], {at: T.zurueck + 20, y: 330, size: 140, farbe: W, w: 700}));
+  if (f0 > T.sog + 6 && f0 < T.zurueck + 40) { const d = lauf(f0, T.sog + 6, T.sog + 26); m.malen((c) => { c.globalAlpha = d; c.fillStyle = TIEF; kreisfrei(c, M, 960, 1300 * lauf(f0, T.zurueck, T.zurueck + 36, EASE.inOut)); }); }
+  lichtMarke(m, f0, T.marke, T.zurueck - 14, {i: 1, b: 0.78, malt: (c) => { c.beginPath(); c.arc(0, 0, 0.385, 0, 7); c.moveTo(0.2, 0); c.arc(0, 0, 0.2, 0, Math.PI * 2, true); c.fill('evenodd'); }});
+};
+const Pl = (f: number): Bahn => ({reihe: 'platte', p: 0, x: 0, y: 0, h: 1, da: f < T.los + 8 || (f > T.platten - 8 && f < T.sog + 32) || f > T.zurueck - 3});
+const alle = (r: string) => Array.from({length: 31}, (_, i) => `studio/pose/${r}/${String(i).padStart(2, '0')}.webp`);
+export const tippen: LichtFilm = {zeichne, bilder: (f) => [GOOGLE, ...(Pl(f).da ? [...alle('platte-weiss'), ...alle('platte-schwarz')] : []), ...bahnBilder(handy(f))]};
+export const Tippen: React.FC = () => <Buehne film={tippen} />;

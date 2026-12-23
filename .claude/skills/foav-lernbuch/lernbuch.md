@@ -182,6 +182,10 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)
 - 19.12.: Gründer: „Beispiel mit KI erstellt muss weg“ → in **keinem** Social-Video/-Bild mehr eingeblendet (auch nicht klein unten). KI-Kennzeichnung nur über die Plattform-Häkchen (IG `isAiGenerated`, TikTok `isAigc`) und den Satz in der Caption. `reel2.py` blendet standardmäßig nichts mehr ein. Schilder „Vorher/Nachher“ bleiben ohne Zusatz.
 
+### 23.12. abends – Thema muss sofort klar sein
+- Gründer zu `Sonne`: Bewegung sehr gut, aber man versteht nicht, dass es um Websites geht. Das Thema gehört als Wort und als erkennbares Bild an den Anfang.
+- Platzhalter-Kästen wirken nicht wie Websites. Echte Fotos, Menü, Knopf und Farbe zeigen.
+
 ### 23.12. nachmittags – Das Gezeigte muss selbst stark sein
 - Gründer zu `Entsteht`: nichts Besonderes, amateurhaft, „AI-Slop“. Weiche Bewegung rettet kein schwaches Motiv.
 - Vor dem Animieren fragen: Würde jemand dieses Standbild teilen? Wenn nicht, Motiv wechseln.

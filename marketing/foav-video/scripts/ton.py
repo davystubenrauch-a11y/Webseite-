@@ -817,7 +817,58 @@ def sonne():
     m.wisch(T['zu'] + 10, 30, .4, .9); m.fx(schlag(1.8), T['zu'] + 26, .7, raum=.6); m.wisch(T['mac'] + 20, 50, .42, .7, pan=-.3); m.fx(klick(), T['mac'] + 10, .5, pan=-.2, raum=.4); m.fx(schlag(2), T['mac'] + 56, .7, raum=.7)
     m.wisch(T['sog'] + 18, 36, .5, .8); m.schluss(T['marke'] + 4, H[0]); m.wisch(T['zurueck'] + 16, 40, .4, 1.); m.mus(flaeche(H[3][1:], 1.1, 500, .3, .1), T['zurueck'] + 10, .26); return m.fertig()
 
+def linien():
+    """Rendering: muffiger Laden, dann nur Glasklang bei den Linien, voller Akkord wenn der Raum entsteht."""
+    m = Neu('linien'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    m.mus(flaeche(D[0][1:], 2.0, 420, .05, .6), 0, .3)
+    for i in range(3): m.fx(klick(), 12 + i * 26, .2, pan=-.3 + .3 * i, raum=.4)
+    m.wisch(T['linien'] + 26, 60, .5, .6); m.fx(schlag(2.2), T['linien'] + 6, .8, raum=.7); m.mus(flaeche(H[3][1:], 2.6, 900, .3, .8), T['linien'] + 10, .4)
+    for i in range(9): m.fx(glocke((67, 71, 74, 78, 79, 83, 86, 90, 91)[i], 1.6), T['linien'] + 14 + i * 12, .15, pan=-.5 + .12 * i, raum=.8)
+    m.anstieg(T['voll'] - 40, T['voll'] + 4, .36); m.drop(T['voll'] + 8, H[0], 1.1); m.wisch(T['voll'] + 30, 70, .5, .8)
+    b(T['voll'] + 8, T['raus'], [H[0], H[2], H[1], H[3]], .95)
+    for i in range(3): m.fx(plopp(55 + 4 * i), T['nach'] + 12 + i * 6, .3, pan=-.3 + .3 * i, raum=.4); m.fx(plopp(59 + 3 * i), T['gebaut'] + 18 + i * 6, .3, pan=.3 - .3 * i, raum=.4)
+    m.wisch(T['raus'] + 16, 34, .46, .8); m.fx(schlag(1.4), T['raus'] + 24, .55, raum=.5); b(T['raus'] + 24, T['sog'], [H[2], H[0], H[1], H[3]], 1.05)
+    for i in range(3): m.fx(plopp(50 + 5 * i), T['raus'] + 30 + i * 7, .42, pan=-.4 + .4 * i, raum=.4)
+    m.wisch(T['zu'] + 22, 44, .46, .9)
+    for i, k in enumerate(('r1', 'r2', 'r3')): m.wisch(T[k] - 14, 40, .4, .8, pan=(-.4, .4, -.4)[i]); m.fx(schlag(1.4), T[k] + 4, .6, raum=.5); m.wisch(T[k] + 30, 40, .3, 1.3); m.fx(glocke((79, 83, 86)[i], 2.2), T[k] + 46, .22, raum=.8)
+    m.wisch(T['r3'] + 74, 36, .3, 1.1); m.fx(glocke(91, 2.2), T['r3'] + 90, .2, raum=.8)
+    m.wisch(T['sog'] + 12, 36, .5, .8); m.schluss(T['marke'] + 4, H[0]); m.wisch(T['zurueck'] + 18, 40, .4, 1.); m.mus(flaeche(D[0][1:], 1.2, 420, .3, .1), T['zurueck'] + 14, .3); return m.fertig()
+
+def tippen():
+    """NFC: ruhiger Puls, ein satter Tipp mit Welle, fünf steigende Glocken für fünf Sterne."""
+    m = Neu('tippen'); T = m.T; H = HELL; b = m.gruppe(0)
+    m.mus(flaeche(H[3][1:], 2.4, 700, .05, .5), 0, .34); b(0, T['kontakt'] - 16, [H[3], H[1]], .6)
+    m.wisch(T['handy'] + 40, 66, .4, .7, pan=.4); m.anstieg(T['kontakt'] - 34, T['kontakt'], .3); m.druck(T['kontakt']); m.drop(T['kontakt'], H[0], 1.15); m.wisch(T['kontakt'] + 16, 50, .5, .9); m.fx(glocke(79, 2.4), T['kontakt'] + 6, .3, raum=.8); m.fx(glocke(86, 2.4), T['kontakt'] + 14, .26, raum=.8)
+    b(T['kontakt'], T['los'], [H[0], H[2]], .9)
+    for i, f in enumerate(T['sterne']): m.fx(tipp(), f, .6, pan=-.4 + .2 * i, raum=.15); m.fx(glocke((67, 71, 74, 79, 83)[i], 2.), f + 3, .3, pan=-.4 + .2 * i, raum=.7)
+    m.wisch(T['los'] + 10, 34, .46, 1.); m.wisch(T['gross'] + 4, 30, .4, .8); m.fx(schlag(2), T['gross'] + 10, .8, raum=.6); b(T['los'], T['platten'], [H[1], H[3], H[2]], 1.)
+    m.wisch(T['platten'], 32, .46, .9); m.drop(T['platten'] + 12, H[0], 1.); b(T['platten'] + 12, T['sog'], [H[0], H[1], H[2], H[3]], 1.05)
+    for i, f in enumerate(T['sorten']): m.wisch(f, 40, .34, 1.1, pan=(-.3, .3, -.3)[i]); m.fx(plopp((50, 55, 45)[i]), f + 16, .5, raum=.4); m.fx(klick(), f + 20, .4, raum=.3)
+    for i in range(11): m.fx(plopp(50 + (i * 5) % 17), T['feld'] + 10 + i * 4, .3, pan=-.5 + .1 * i, raum=.4)
+    for k in (60, 156): m.wisch(T['feld'] + k + 30, 60, .3, 1.2)
+    m.wisch(T['feld'] + 124, 60, .36, .7)
+    m.wisch(T['sog'] + 14, 36, .5, .8); m.schluss(T['marke'] + 4, H[0]); m.wisch(T['zurueck'] + 16, 40, .4, 1.); m.mus(flaeche(H[3][1:], 1.2, 600, .3, .1), T['zurueck'] + 12, .3); return m.fertig()
+
+def spiel():
+    """Werbevideo: fast still, ein Druck, dann Beat; echte Geräusche für Milch und Kruste."""
+    m = Neu('spiel'); T = m.T; H = HELL; b = m.gruppe(0)
+    m.mus(flaeche(H[3][1:], 1.7, 480, .05, .3), 0, .26)
+    for i in range(4): m.fx(plopp(45), 8 + i * 20, .2, raum=.3)
+    m.druck(T['druck']); m.drop(T['druck'] + 6, H[0], 1.15); m.wisch(T['druck'] + 26, 44, .46, .9); b(T['druck'] + 6, T['band'], [H[0], H[2], H[1], H[3]], 1.)
+    for i in range(3): m.fx(plopp(55 + 4 * i), T['satz2'] + 10 + i * 6, .3, pan=-.3 + .3 * i, raum=.4)
+    m.wisch(T['milch'] + 22, 44, .46, .9); m.fx(schlag(1.4), T['milch'] + 10, .6, raum=.5); m.fx(giessen(1.6), T['milch'] + 20, .5, raum=.2)
+    m.wisch(T['makro'] + 22, 44, .46, .9); m.fx(schlag(1.4), T['makro'] + 10, .6, raum=.5)
+    for i in range(5): m.fx(krume(), T['makro'] + 34 + i * 13, .4, pan=-.3 + .15 * i, raum=.1)
+    m.anstieg(T['band'] - 34, T['band'] + 6, .34); m.drop(T['band'] + 10, H[1], 1.1); b(T['band'] + 10, T['sog'], [H[1], H[3], H[0], H[2]], 1.1)
+    for i in range(6): m.wisch(T['band'] + 30 + i * 46, 40, .24, .8 + .08 * i, pan=.5 if i % 2 else -.5)
+    m.wisch(T['handy'] + 6, 40, .46, .7); m.fx(schlag(1.8), T['handy'] + 22, .7, raum=.6); m.fx(klick(), T['handy'] + 26, .5, raum=.3)
+    for i in range(3): m.fx(glocke((79, 83, 86)[i], 2.), T['satz4'] + 14 + i * 7, .2, pan=-.3 + .3 * i, raum=.8)
+    m.wisch(T['sog'] + 14, 36, .5, .8); m.schluss(T['marke'] + 4, H[0]); m.wisch(T['zurueck'] + 18, 40, .4, 1.); m.mus(flaeche(H[3][1:], 1.2, 480, .3, .1), T['zurueck'] + 14, .26); return m.fertig()
+
 VIDEOS = {
+    'Linien': linien,
+    'Tippen': tippen,
+    'Spiel': spiel,
     'Sonne': sonne,
     'Entsteht': entsteht,
     'Schalter2': schalter2,

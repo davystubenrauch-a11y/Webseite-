@@ -14,7 +14,15 @@ Verlauf: `Laeuft2`/`Linse2` = „zu stark Werbung“. `Entsteht` (kleine Café-K
 4. Höchstens vier sehr kurze Texte, kein Aufruf.
 
 `Sonne` (Website, 21 s): „Alle gleich.“ vor einer Wand gleicher Seiten → Kugel fällt → „Deine nicht.“ aus Licht → Villa-Website, Sonne wird gezogen: Tag, Abend, Nacht → Lichter gehen einzeln an → Seite fächert sich im Raum auf („Kein Baukasten.“) → Handy und MacBook → FOAV.
-Bausteine in `motor.ts`: `kugel`, `lichtschrift`, `flaeche` (bemalte Fläche im Raum). `scripts/himmel.py` stellt das Haus frei. Zeiten `LVOR.sonne`. Weitere Angebote erst nach dem Urteil der Gründer, je mit eigener Figur.
+Bausteine in `motor.ts`: `kugel`, `lichtschrift`, `flaeche` (bemalte Fläche im Raum). `scripts/himmel.py` stellt das Haus frei. Zeiten `LVOR.sonne`. 
+
+**Urteil 23.12. abends:** Bewegung „gefällt mir schon sehr gut“. Aber: Der Anfang muss echte, erkennbare Websites zeigen (keine grauen Kästen), und das Wort „Website“ muss im Bild stehen; „Deine nicht.“ allein versteht niemand. Gilt für alle: **Ohne Vorwissen muss in den ersten Sekunden klar sein, worum es geht.** Daher jetzt „Alle Websites sehen gleich aus.“ / „Deine Website nicht.“
+
+Auf demselben Niveau, je eigene Figur (Helfer in `vor.ts`: `lichtzeilen`, `lichtMarke`, `tafel`, `LICHT_HELL` für Schrift auf Fotos):
+- `Linien` (Rendering): alter Laden → leuchtende Linien → neuer Raum → Foto, Linien, Rendering als drei Tafeln → Wohnung, Haus, Bad (Hänge-Toilette, wechselt zu Schiefer).
+- `Tippen` (NFC): 3D-Platte mit Lichtkranz → Tipp → Sterne → drei Sorten → Feld.
+- `Spiel` (Werbevideo): Play-Zeichen auf Handyfoto → Szenen öffnen sich als Dreieck → Filmband → Handy; am Ende wird es das A in FOAV.
+Kein Lila: bei `kugel` auf dunklem Grund `hofWarm: 0`.
 
 ## Vorletzte Fassung: umgebaute Filme (23.12. morgens)
 

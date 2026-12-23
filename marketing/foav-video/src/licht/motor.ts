@@ -213,7 +213,7 @@ uniform vec3 uTief,uMitte2,uWarm,uWeiss;
 vec3 verlauf(float v){ vec3 c = mix(uTief*.55,uTief,smoothstep(.0,.2,v)); c = mix(c,uMitte2,smoothstep(.14,.46,v)); c = mix(c,uWeiss,smoothstep(.42,.72,v)); return mix(c,uWarm*1.15,smoothstep(.7,1.,v)); }
 float glatt(vec3 p){ return rausch(p)*.8+rausch(p*1.9+7.1)*.2; }`;
 const KUGEL = `${KOPF}
-uniform sampler2D uT; uniform vec2 uG; uniform vec4 uP; uniform float uZeit,uAlpha,uHof,uFlach; out vec4 o; ${FLUT}
+uniform sampler2D uT; uniform vec2 uG; uniform vec4 uP; uniform float uZeit,uAlpha,uHof,uFlach,uHofW; out vec4 o; ${FLUT}
 void main(){ vec2 q=(gl_FragCoord.xy-uP.xy)/uP.z; float d=length(q); float aa=1.2/uP.z; float in1=1.-smoothstep(1.-aa,1.+aa,d);
   vec4 r=vec4(0.);
   if(d<1.+aa){ float z=sqrt(max(0.,1.-d*d)); vec3 n=vec3(q,mix(z,.75,uFlach)); float t=uZeit;
@@ -222,7 +222,7 @@ void main(){ vec2 q=(gl_FragCoord.xy-uP.xy)/uP.z; float d=length(q); float aa=1.
     float rand=pow(1.-z,2.6)*(1.-uFlach); float oben=smoothstep(-.2,1.,-q.y*.8-q.x*.35);
     c*=mix(.62+.5*z,1.,uFlach); c=mix(c,uWeiss,rand*.75*(.35+.65*oben)); float gl=exp(-dot(q-vec2(-.34,-.46),q-vec2(-.34,-.46))*16.); c+=uWeiss*gl*.55*(1.-uFlach);
     r=vec4(c,1.)*in1; }
-  float hof=exp(-max(d-1.,0.)*2.6)*uHof*(1.-in1); r.rgb+=mix(uMitte2,uWarm,.35)*hof; o=r*uAlpha; }`;
+  float hof=exp(-max(d-1.,0.)*2.6)*uHof*(1.-in1); r.rgb+=mix(uMitte2,uWarm,uHofW)*hof; o=r*uAlpha; }`;
 const LICHTSCHRIFT = `${KOPF}
 uniform sampler2D uT; uniform vec2 uG; uniform float uZeit,uAlpha,uSkala,uRand; out vec4 o; ${FLUT}
 void main(){ vec2 f=gl_FragCoord.xy; vec3 m=texture(uT,f/uG).rgb; if(m.r+m.b<.004){ o=vec4(0.); return; }
@@ -402,9 +402,9 @@ export class Motor {
 
   private farbstoff(u: Record<string, WebGLUniformLocation | null>, p: Lichtfarben) { const gl = this.gl; ([['uTief', p.tief], ['uMitte2', p.mitte], ['uWarm', p.warm], ['uWeiss', p.weiss]] as const).forEach(([n, v]) => gl.uniform3fv(u[n], rgb(v))); }
   /** Lebendige Lichtkugel. flach 0 = Kugel, 1 = Farbfläche (wenn sie das Bild füllt). hof = Schein nach außen. */
-  kugel(q: {readonly x: number; readonly y: number; readonly r: number; readonly zeit: number; readonly farben: Lichtfarben; readonly alpha?: number; readonly hof?: number; readonly flach?: number}) {
+  kugel(q: {readonly x: number; readonly y: number; readonly r: number; readonly zeit: number; readonly farben: Lichtfarben; readonly alpha?: number; readonly hof?: number; readonly hofWarm?: number; readonly flach?: number}) {
     const gl = this.gl; const r = q.r * this.kam.s; if (r < 0.6 || (q.alpha ?? 1) <= 0.003) return; const [x, y] = this.ort(q.x, q.y); const u = this.nimm('KUGEL', this.bild, this.tex);
-    gl.uniform4f(u.uP, x, y, r, 0); gl.uniform1f(u.uZeit, q.zeit); gl.uniform1f(u.uAlpha, q.alpha ?? 1); gl.uniform1f(u.uHof, q.hof ?? 0); gl.uniform1f(u.uFlach, q.flach ?? 0); this.farbstoff(u, q.farben);
+    gl.uniform4f(u.uP, x, y, r, 0); gl.uniform1f(u.uZeit, q.zeit); gl.uniform1f(u.uAlpha, q.alpha ?? 1); gl.uniform1f(u.uHof, q.hof ?? 0); gl.uniform1f(u.uHofW, q.hofWarm ?? 0.35); gl.uniform1f(u.uFlach, q.flach ?? 0); this.farbstoff(u, q.farben);
     const k = r * ((q.hof ?? 0) > 0 ? 3.4 : 1.02) + 2; const [x0, y0] = [Math.max(0, Math.floor(x - k)), Math.max(0, Math.floor(y - k))]; const [w, h] = [Math.min(this.w, Math.ceil(x + k)) - x0, Math.min(this.h, Math.ceil(y + k)) - y0]; if (w <= 0 || h <= 0) return;
     gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, w, h); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
   }

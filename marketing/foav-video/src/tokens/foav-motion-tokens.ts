@@ -1173,6 +1173,9 @@ export const LNEU = {
 
 /** Vorführ-Filme (23.12., zweiter Umbau): ruhige Fläche, ein kleines Ding, das sich immer weiter verwandelt. */
 export const LVOR = {
+  linien: {frames: 1200, linien: 96, satz: 0, voll: 236, nach: 268, gebaut: 384, raus: 486, satz3: 520, zu: 640, gang: 664, r1: 700, r2: 804, r3: 908, sog: 1010, marke: 1030, zurueck: 1112},
+  tippen: {frames: 1190, handy: 118, kontakt: 196, sterne: [266, 279, 292, 305, 318], los: 344, gross: 396, satz2: 408, platten: 510, sorten: [530, 618, 706], feld: 798, satz3: 836, sog: 984, marke: 1004, zurueck: 1086},
+  spiel: {frames: 1190, druck: 88, satz2: 124, milch: 262, makro: 372, band: 476, satz3: 520, handy: 770, satz4: 812, sog: 984, marke: 1004, zurueck: 1086},
   sonne: {frames: 1272, fall: 104, land: 128, deine: 134, nicht: 166, auf: 246, haus: 254, wort: 268, zeiger: 300, griff: 338, abend: 420, dunkel: 505, licht: [548, 562, 573, 583, 592, 600], nah: 640, weit: 716, raus: 756, teile: 786, satz: 806, zu: 900, geraete: 930, mac: 984, sog: 1112, marke: 1132, zurueck: 1204},
   entsteht: {frames: 1200, klein: 84, name: 92, leiste: 146, klick: 196, seite: 200, foto: 228, titel: 246, knopf: 268, schrift: [334, 362, 390], farbe: [432, 466, 500], nah: 540, tipp: 580, wahl: 584, dreh: [606, 656], ok: 676, nacht: 700, handy: 716, flug: [752, 780], roll: [806, 850], laptop: 872, breit: [900, 1000], sog: 1010, marke: 1032, zurueck: 1104},
 } as const;
