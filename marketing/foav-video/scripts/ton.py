@@ -865,7 +865,33 @@ def spiel():
     for i in range(3): m.fx(glocke((79, 83, 86)[i], 2.), T['satz4'] + 14 + i * 7, .2, pan=-.3 + .3 * i, raum=.8)
     m.wisch(T['sog'] + 14, 36, .5, .8); m.schluss(T['marke'] + 4, H[0]); m.wisch(T['zurueck'] + 18, 40, .4, 1.); m.mus(flaeche(H[3][1:], 1.2, 480, .3, .1), T['zurueck'] + 14, .26); return m.fertig()
 
+def weich(m, s=.5, g=1.):
+    """Runder, kurzer Ton ohne Schärfe (wie ein Holzplättchen)."""
+    t = t_(s); f = hz(m); return g * (np.sin(2 * np.pi * f * t) + .22 * np.sin(4 * np.pi * f * t) * np.exp(-t * 14)) * np.exp(-t * 9) * np.minimum(1, t * 260)
+def tupfer():
+    t = t_(.045); return tief(rng.standard_normal(len(t)) * np.exp(-t * 190), 2600) + .5 * np.sin(2 * np.pi * 620 * t) * np.exp(-t * 120)
+def hauch(s=.5):
+    n = int(s * SR); p = np.arange(n) / n; return tief(rng.standard_normal(n), 1100) * np.sin(np.pi * p) ** 2
+def klar():
+    """Klarer Stil: ruhiges, warmes Bett und wenige leise, runde Töne. Keine Zischer, keine Schläge, keine Glocken."""
+    m = Neu('klar'); T = m.T; A = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]]
+    for j in range(8):  # weiches Bett, alle 2 Sekunden ein Akkord
+        m.mus(flaeche(A[j % 4][1:], 2.5, 620, .7, .8), j * 120 - 12, .5, raum=.5); m.mus(weich(A[j % 4][0], 1.6), j * 120, .5, raum=.3)
+    for k in range(30):  # ruhige Zupfer darüber
+        a = A[(k // 4) % 4]; m.mus(weich(a[1 + (k * 2) % 3] + 12, .7), k * 30, .13, pan=-.25 if k % 2 else .25, raum=.7)
+    for i in range(3): m.fx(tupfer(), 2 + i * 7, .1, raum=.2)
+    m.fx(weich(69, .3), T['punkt'], .2, raum=.5); m.fx(hauch(.4), T['leiste'] - 6, .1)
+    for i in range(13): m.fx(tupfer(), T['tippt'] + i * 3.4, .1, pan=-.2 + .03 * i, raum=.1)
+    m.fx(weich(57, .4), T['karte'] - 10, .3, raum=.4); m.fx(hauch(.6), T['karte'] - 4, .14)
+    for i in range(6): m.fx(weich((64, 67, 69, 72, 76, 79)[i], .4), T['echt'] + i * 5, .16, pan=-.3 + .12 * i, raum=.6)
+    m.fx(tupfer(), T['tipp'] + 4, .22, raum=.2); m.fx(weich(72, .5), T['meldung'], .22, raum=.6); m.fx(weich(79, .7), T['meldung'] + 9, .2, raum=.6)
+    m.fx(hauch(.6), T['handy'] - 4, .14); m.fx(weich(60, .4), T['handy'] + 12, .22, raum=.4)
+    m.fx(hauch(.4), T['zu'], .1); m.fx(weich(64, .3), T['zu'] + 24, .2, raum=.4)
+    for i in range(4): m.fx(weich((57, 60, 64, 69)[i], .9), T['marke'] + i * 5, .2, raum=.7)
+    return m.fertig()
+
 VIDEOS = {
+    'Klar': klar,
     'Linien': linien,
     'Tippen': tippen,
     'Spiel': spiel,
