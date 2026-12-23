@@ -59,8 +59,8 @@ const zeichne: LichtFilm['zeichne'] = (m, f, bild) => {
     WORTE.forEach(([, k], i) => { const at = T.schnitte[i]; if (f < at) return; const b = bild(k(f)); const p = lauf(f, at, at + 12, EASE.out); const z = 1.3 - 0.2 * p + (f - at) * 0.0012; const farbe = [APRIKOSE, HELLBLAU, TEAL, BLAU, D][i];
       if (i === 0) fuelle(c, b, M, 960, 1080, 1920, {z});
       if (i === 1) { c.fillStyle = farbe; c.fillRect(-60, -60, 1200, 2100); c.save(); c.beginPath(); c.arc(M, 1110, 470 * feder(f - at + 5, 17, 0.6), 0, 7); c.clip(); fuelle(c, b, M, 1110, 960, 960, {z: z * 1.05, oy: 0.6}); c.restore(); }
-      if (i === 2) for (let s = 0; s < 4; s++) { const q = lauf(f, at + s * 2, at + 13 + s * 2); c.save(); c.beginPath(); c.rect(s * 270, s % 2 ? 1920 * (1 - q) : 0, 271, 1920 * q); c.clip(); fuelle(c, b, M + (s % 2 ? 26 : -26), 960, 1080, 1920, {z: z * 1.08}); c.restore(); }
-      if (i === 3) { c.fillStyle = farbe; c.fillRect(-60, -60, 1200, 2100); for (let s = 0; s < 3; s++) { const q = feder(f - at + 5 - s * 2, 17, 0.7); c.save(); kasten(c, M + (s % 2 ? 1 : -1) * (1 - q) * 1100, 800 + s * 400, 900, 372, 60); c.clip(); fuelle(c, b, M, 1200, 900, 1172, {z: 1.12}); c.restore(); } }
+      if (i === 2) for (let s = 0; s < 4; s++) { const q = lauf(f, at + s * 2, at + 13 + s * 2); c.save(); c.beginPath(); c.rect(s * 270, s % 2 ? 1920 * (1 - q) : 0, 271, 1920 * q); c.clip(); fuelle(c, b, M + (s % 2 ? 90 : -90) * (1 - q), 960, 1080, 1920, {z: z * 1.08}); c.restore(); }
+      if (i === 3) { c.fillStyle = farbe; c.fillRect(-60, -60, 1200, 2100); for (let s = 0; s < 3; s++) { const q = feder(f - at + 5 - s * 2, 17, 0.7); c.save(); kasten(c, M + (s % 2 ? 1 : -1) * (1 - q) * 1100, 800 + s * 400, 900, 372, 60); c.clip(); fuelle(c, b, M + (s % 2 ? 1 : -1) * (1 - q) * 1100, 1200, 900, 1172, {z: 1.12}); c.restore(); } }
       if (i === 4) fuelle(c, b, M, 960, 1080, 1920, {z: z * 1.25});
     });
     const g = c.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); const i = T.schnitte.filter((at) => f >= at).length - 1; if (i !== 1 && i !== 3) { c.fillStyle = g; c.fillRect(-60, -60, 1200, 860); }
