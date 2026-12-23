@@ -10,7 +10,7 @@ import {POSEN, homografie, type Reihe} from '../licht/posen';
  * Alles HTML und Vektor; die Kamera steht nie still.
  */
 const T = LVOR.klar;
-const INK = '#1D1D1F'; const GRAU = '#86868B'; const HELL = '#F5F5F7'; const BLAU = '#2F6BEA';
+const INK = '#141416'; const GRAU = '#6E6E73'; const HELL = '#FAFAFA'; const OBS = '#0A0B0E'; const BLAU = INK;
 const SERIF = 'Instrument Serif';
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const kl = (v: number) => Math.min(1, Math.max(0, v));
@@ -46,7 +46,7 @@ const Schild: React.FC<{f: number; at: number; out: number; x: number; y: number
 
 /** Die alte Seite: eine ganz normale Baukasten-Seite. Nicht kaputt, nur austauschbar. */
 const AlteSeite: React.FC<{f: number}> = ({f}) => {
-  const ruck = lauf(f, 156, 204) * 250; const G = '#8A8F98'; const SANS = '"DejaVu Sans", sans-serif';
+  const ruck = lauf(f, 270, 320) * 250; const G = '#8A8F98'; const SANS = '"DejaVu Sans", sans-serif';
   const spalte = (t: string, i: number) => (
     <div key={t} style={{flex: 1, textAlign: 'center'}}>
       <div style={{width: 84, height: 84, borderRadius: 42, background: '#EEF1F5', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5B7CB8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{i === 0 ? <path d="M20 5l4.6 9.6 10.4 1.4-7.6 7.2 1.9 10.3L20 28.6l-9.3 4.9 1.9-10.3L5 16l10.4-1.4z" /> : i === 1 ? <><circle cx="20" cy="20" r="14" /><path d="M20 11v9l6 4" /></> : <path d="M20 34S6 25.5 6 15.5A7.5 7.5 0 0120 11a7.5 7.5 0 0114 4.5C34 25.5 20 34 20 34z" />}</svg></div>
@@ -80,7 +80,7 @@ const AlteSeite: React.FC<{f: number}> = ({f}) => {
         <div style={{display: 'flex', gap: 12, padding: '30px 50px'}}>{['gleich/kuchen.jpg', 'clip-makro.jpg', 'handyfoto.png'].map((n) => <Img key={n} src={foto(n)} style={{flex: 1, minWidth: 0, height: 170, objectFit: 'cover', filter: 'saturate(.75)'}} />)}</div>
         <div style={{background: '#2D3748', color: '#B8C0CC', textAlign: 'center', fontSize: 16, padding: '26px 0 300px'}}>© Café Morgenduft · Impressum · Datenschutz<br /><span style={{opacity: 0.7}}>Erstellt mit einem Website-Baukasten</span></div>
       </div>
-      <div style={{position: 'absolute', left: 30, right: 30, bottom: 24, background: '#fff', border: '1px solid #D8DCE2', borderRadius: 8, boxShadow: '0 8px 30px rgba(0,0,0,.18)', padding: '18px 22px', display: 'flex', alignItems: 'center', gap: 18, fontFamily: SANS, fontSize: 16, color: '#555', opacity: 1 - lauf(f, 140, 152)}}><div style={{flex: 1}}>Diese Website verwendet Cookies, um Ihnen das beste Erlebnis zu bieten.</div><div style={{padding: '10px 22px', background: '#5B7CB8', color: '#fff', borderRadius: 6, fontWeight: 700}}>Akzeptieren</div></div>
+      <div style={{position: 'absolute', left: 30, right: 30, bottom: 24, background: '#fff', border: '1px solid #D8DCE2', borderRadius: 8, boxShadow: '0 8px 30px rgba(0,0,0,.18)', padding: '18px 22px', display: 'flex', alignItems: 'center', gap: 18, fontFamily: SANS, fontSize: 16, color: '#555', opacity: 1 - lauf(f, 250, 262)}}><div style={{flex: 1}}>Diese Website verwendet Cookies, um Ihnen das beste Erlebnis zu bieten.</div><div style={{padding: '10px 22px', background: '#5B7CB8', color: '#fff', borderRadius: 6, fontWeight: 700}}>Akzeptieren</div></div>
     </div>
   );
 };
@@ -119,14 +119,13 @@ const NeueSeite: React.FC<{f: number; W: number; roll: number; druck: number; fe
       <div style={{margin: `20px ${rand}px 0`, height: 380, borderRadius: 38, background: INK, color: '#fff', padding: '40px 40px 0', boxSizing: 'border-box'}}>
         <div style={{fontFamily: SERIF, fontSize: 54, lineHeight: 1}}>Tisch reservieren</div>
         <div style={{display: 'flex', gap: 12, marginTop: 26}}>{['Heute', '19:30 Uhr', '2 Personen'].map((c) => <div key={c} style={{padding: '14px 22px', borderRadius: 32, border: '2px solid rgba(255,255,255,.28)', fontSize: mix(24, 20, m), fontWeight: 500, whiteSpace: 'nowrap'}}>{c}</div>)}</div>
-        <div style={{marginTop: 30, height: 96, borderRadius: 48, background: fertig ? '#fff' : BLAU, color: fertig ? INK : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 31, fontWeight: 650, letterSpacing: '-0.015em', transform: `scale(${1 - 0.06 * druck})`}}>{fertig ? 'Angefragt ✓' : 'Anfragen'}</div>
+        <div style={{marginTop: 30, height: 96, borderRadius: 48, background: fertig ? 'transparent' : '#fff', border: '2px solid #fff', boxSizing: 'border-box', color: fertig ? '#fff' : INK, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 31, fontWeight: 650, letterSpacing: '-0.015em', transform: `scale(${1 - 0.06 * druck})`}}>{fertig ? 'Angefragt ✓' : 'Anfragen'}</div>
       </div>
       <div style={{padding: `34px ${rand}px 300px`, fontSize: 22, color: GRAU}}>Mo–Sa 7–18 Uhr · So 8–16 Uhr · Am Markt 4</div>
     </div>
   );
 };
 
-const TEAL = '#1FA79B'; const MEER = '#3F74D9'; const PFIRSICH = '#F29A66';
 type P2 = readonly [number, number];
 const viereck = (reihe: Reihe, p: number, x: number, y: number, breite: number): {q: P2[]; s: number; i: number; t: number; l: number; o: number} => {
   const b = POSEN[reihe]; const n = b.ecken.length; const pp = kl(p) * (n - 1); const i = Math.min(n - 2, Math.floor(pp)); const t = pp - i; const s = breite / b.w; const l = x - (b.w * s) / 2; const o = y - (b.h * s) / 2;
@@ -148,16 +147,16 @@ const LW = 1100; const LH = 688; const HW = 440; const HH = 952;
 
 export const Klar: React.FC = () => {
   const f = useCurrentFrame(); const bereit = useFontReady(); if (!bereit) return <AbsoluteFill style={{background: HELL}} />;
-  const fo = f >= T.zurueck ? f - T.frames : f;
+  const fo = f >= T.zurueck ? f - T.frames : f; const L = T.liste; const aktiv = f < L[1] ? 0 : f < L[2] ? 1 : 2;
   // ── Farbräume: Kreis öffnet sich von der Mitte ──
-  const raeume = [[T.dreh + 8, TEAL, 540, 1000], [T.handy, MEER, 760, 1500], [T.beide, PFIRSICH, 300, 1100], [T.zu, HELL, 540, 960]] as const;
-  const raum = (i: number) => lauf(f, raeume[i][0], raeume[i][0] + 34, EASE.inOut); const aufFarbe = f >= T.dreh + 24 && f < T.beide + 16; const schrift = aufFarbe ? '#FFFFFF' : INK;
+  const raeume = [[T.dreh + 8, OBS, 540, 1000], [T.beide, HELL, 540, 1200]] as const;
+  const raum = (i: number) => lauf(f, raeume[i][0], raeume[i][0] + 34, EASE.inOut); const aufFarbe = f >= T.dreh + 24 && f < T.beide + 16; void aktiv; const schrift = aufFarbe ? '#FFFFFF' : INK;
   // ── Laptop ──
-  const klappe = lauf(fo, T.auf, T.auf + 62, EASE.out); const lp = f < T.dreh + 16 ? 0 : 0.22 + 0.5 * lauf(f, T.raus, T.handy, EASE.inOut) + 0.02 * Math.sin(f / 40);
-  const lWeg = fed(f, T.handy - 6, 20, 90); const lDa = fed(f, T.beide, 18, 90, 1.1); const lZu = lauf(f, T.zu, T.zu + 26, EASE.in);
-  const lx = mix(mix(500, -700, lWeg), 470, lDa); const ly = mix(mix(1060, 1500, lWeg), 800, lDa) + lZu * 1400 + Math.sin(f / 50) * 8; const lb = mix(1320, 1120, lDa); const lNeig = mix(0, -14, lWeg) * (1 - lDa);
+  const klappe = lauf(f, T.auf, T.auf + 62, EASE.out); const lp = f < T.dreh + 16 ? 0 : 0.22 + 0.5 * lauf(f, T.raus, T.handy, EASE.inOut) + 0.02 * Math.sin(f / 40);
+  const lWeg = fed(f, T.handy - 6, 20, 90); const lDa = fed(f, T.beide, 18, 90, 1.1); const pb = fed(fo, T.leiste, 16, 130); const pWeg = lauf(f, T.auf - 6, T.auf + 22, EASE.inOut); const getippt = 'dein-laden.de'.slice(0, Math.max(0, Math.floor((f - T.tippt) / 4))); const lZu = lauf(f, T.zu, T.zu + 26, EASE.in);
+  const lx = mix(mix(500, -700, lWeg), 470, lDa); const ly = mix(mix(1060, 1500, lWeg), 960, lDa) + lZu * 1400 + Math.sin(f / 50) * 8; const lb = mix(1320, 1120, lDa); const lNeig = mix(0, -14, lWeg) * (1 - lDa);
   const stoss = T.fehler.reduce((a, t) => a + huegel(f, t, t + 12) * 14, 0);
-  const lRoll = lauf(f, T.roll1, T.roll1 + 56) * 520 * (1 - lauf(f, T.beide - 10, T.beide + 30));
+  const lRoll = (lauf(f, L[1] - 6, L[1] + 46) * 520 + lauf(f, L[2] - 6, L[2] + 46) * 470) * (1 - lauf(f, T.beide - 10, T.beide + 30));
   // ── Szene: die neue Seite bricht aus dem Bildschirm und füllt das Bild ──
   const eRein = lauf(f, T.dreh, T.dreh + 22, EASE.inOut); const eRaus = f < T.raus ? 0 : fed(f, T.raus, 20, 100, 1.1); const e = eRein * (1 - kl(eRaus));
   const lq = viereck('laptop-fahrt', f < T.dreh + 16 ? 0.22 : lp, lx, ly, lb); const qa = f < T.dreh + 16 ? viereck('laptop-auf', 1, 440, 1060 - stoss, 1300) : lq;
@@ -166,7 +165,7 @@ export const Klar: React.FC = () => {
   let n = 0;
   // ── Handy ──
   const hDa = fed(f, T.handy + 4, 17, 85, 1.1); const hKlein = fed(f, T.beide, 18, 90, 1.1); const hp = mix(0.62, 0.4, kl(hDa)) + 0.035 * Math.sin(f / 46) + 0.08 * hKlein;
-  const hx = mix(mix(1500, 540, hDa), 790, hKlein); const hy = mix(mix(1600, 1230, hDa), 1330, hKlein) + lZu * 1500 + Math.cos(f / 44) * 8; const hb = mix(mix(700, 900, hDa), 640, hKlein);
+  const hx = mix(mix(1500, 540, hDa), 790, hKlein); const hy = mix(mix(1600, 1230, hDa), 1420, hKlein) + lZu * 1500 + Math.cos(f / 44) * 8; const hb = mix(mix(700, 900, hDa), 640, hKlein);
   const hRoll = lauf(f, T.roll3, T.roll3 + 80) * 770 * (1 - lauf(f, T.beide - 6, T.beide + 34)); const druck = huegel(f, T.tipp, T.tipp + 16); const fertig = f >= T.tipp + 8;
   const zp = lauf(f, T.zeiger, T.tipp - 2, EASE.inOut); const zweg = lauf(f, T.tipp + 18, T.tipp + 36, EASE.in);
   const me = fed(f, T.meldung, 14, 150) * (1 - lauf(f, T.beide - 26, T.beide - 10, EASE.in));
@@ -176,24 +175,24 @@ export const Klar: React.FC = () => {
       <div style={{position: 'absolute', inset: 0, background: `radial-gradient(900px 900px at ${50 + 14 * Math.sin(f / 90)}% ${44 + 8 * Math.cos(f / 70)}%, #FFFFFF 0%, rgba(255,255,255,0) 70%)`}} />
       {raeume.map(([at, farbe, cx, cy], i) => f >= at && (i === raeume.length - 1 || f < raeume[i + 1][0] + 40) && (
         <div key={i} style={{position: 'absolute', inset: 0, background: farbe, clipPath: `circle(${raum(i) * 2300}px at ${cx}px ${cy}px)`}}>
-          <div style={{position: 'absolute', inset: 0, background: `radial-gradient(1100px 1100px at ${50 + 20 * Math.sin(f / 80 + i)}% ${40 + 10 * Math.cos(f / 60)}%, rgba(255,255,255,${farbe === HELL ? 1 : 0.22}) 0%, rgba(255,255,255,0) 70%)`}} />
+          <div style={{position: 'absolute', inset: 0, background: `radial-gradient(1100px 1100px at ${50 + 20 * Math.sin(f / 80 + i)}% ${40 + 10 * Math.cos(f / 60)}%, rgba(${farbe === HELL ? '255,255,255,1' : '70,80,110,.38'}) 0%, rgba(255,255,255,0) 70%)`}} />
           <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(10,20,50,.16))', opacity: farbe === HELL ? 0 : 1}} />
         </div>))}
       <div style={{position: 'absolute', inset: 0, transformOrigin: '540px 1060px', transform: `scale(${cam})`}}>
         {/* Laptop: klappt auf mit der alten Seite, später mit der neuen */}
-        {fo < T.dreh + 16 && fo >= -74 && (
-          <Geraet reihe="laptop-auf" p={klappe} x={440} y={1060 - stoss + (1 - fed(fo, -70, 18, 90)) * 900} breite={1300} W={LW} H={LH} an={kl((klappe - 0.72) * 5)}><AlteSeite f={fo} /></Geraet>
+        {f < T.dreh + 16 && f >= T.auf - 14 && (
+          <Geraet reihe="laptop-auf" p={klappe} x={440} y={1060 - stoss + (1 - fed(f, T.auf - 12, 18, 90)) * 900} breite={1300} W={LW} H={LH} an={kl((klappe - 0.72) * 5)}><AlteSeite f={f} /></Geraet>
         )}
         {f >= T.dreh + 16 && f < T.zu + 30 && (lWeg < 0.98 || f >= T.beide) && (
           <Geraet reihe="laptop-fahrt" p={lp} x={lx} y={ly} breite={lb} W={LW} H={LH} neig={lNeig}><NeueSeite f={f} W={LW} roll={lRoll} druck={0} fertig={false} voll={0} /></Geraet>
         )}
-        {fo < T.dreh && fo > 0 && <>
+        {f < T.dreh && f > T.auf && <>
           <Schild f={f} at={T.fehler[0]} out={T.dreh - 20} x={640} y={760} text="Vorlage wie tausend andere" dreh={4} farbe={INK} kreuz />
           <Schild f={f} at={T.fehler[1]} out={T.dreh - 16} x={330} y={1010} text="Hier steht Ihr Text" dreh={-4} farbe={INK} kreuz />
           <Schild f={f} at={T.fehler[2]} out={T.dreh - 12} x={640} y={1290} text="Reservieren? Nur per Anruf" dreh={3} farbe={INK} kreuz />
         </>}
         {/* Fotokarten springen aus dem Bildschirm */}
-        {f >= T.karten && f < T.handy + 30 && KARTEN.map(([b, a], i) => { const p = fed(f, T.karten + i * 8, 13, 120); const weg = lauf(f, T.handy - 14 + i * 3, T.handy + 12 + i * 3, EASE.in); const ziel = [[215, 640, -8], [865, 690, 7], [560, 1560, -3]][i];
+        {f >= T.karten && f < L[2] + 40 && KARTEN.map(([b, a], i) => { const p = fed(f, T.karten + i * 8, 13, 120); const weg = lauf(f, L[2] - 14 + i * 3, L[2] + 12 + i * 3, EASE.in); const ziel = [[205, 760, -8], [875, 800, 7], [560, 1580, -3]][i];
           return <div key={a} style={{position: 'absolute', left: mix(540, ziel[0], p) - 150, top: mix(1000, ziel[1], p) - 190 + Math.sin(f / 30 + i * 2) * 12 + weg * 1400, width: 300, borderRadius: 30, background: '#fff', padding: 12, boxSizing: 'border-box', boxShadow: '0 40px 80px rgba(6,30,40,.35)', opacity: kl(p * 2.2), transform: `rotate(${ziel[2] * p + weg * 30 * (i - 1)}deg) scale(${0.3 + 0.7 * p})`}}>
             <Img src={foto(b)} style={{width: '100%', height: 290, objectFit: 'cover', borderRadius: 20}} /><div style={{fontSize: 27, fontWeight: 650, color: INK, padding: '12px 8px 6px', letterSpacing: '-0.02em'}}>{a}</div></div>; })}
         {/* Handy */}
@@ -217,12 +216,27 @@ export const Klar: React.FC = () => {
         </div>
       </div>}
       {/* Sätze stehen fest über allem */}
-      <Worte f={fo} zeilen={['Deine Website?']} at={-40} out={T.satz2 - 12} y={330} size={120} />
+      {/* Hook: Punkt wird zur Adressleiste, die Adresse tippt sich */}
+      {fo >= -60 && f < T.auf + 24 && <div style={{position: 'absolute', left: mix(540 - mix(36, 440, pb), 300, pWeg), top: mix(960, 860, pWeg) - 72, width: mix(mix(72, 880, pb), 280, pWeg), height: mix(mix(72, 144, pb), 40, pWeg), marginTop: mix(36, 0, pb), borderRadius: 80, background: pb < 0.3 ? INK : '#fff', boxShadow: '0 30px 70px rgba(10,11,14,.16), 0 2px 6px rgba(10,11,14,.08)', opacity: (1 - lauf(f, T.auf + 6, T.auf + 22)) * kl(fed(fo, -50, 12, 160) * 2), transform: `scale(${0.4 + 0.6 * kl(fed(fo, -50, 12, 160)) + 0.05 * Math.sin(f / 14) * (1 - kl(pb))})`, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: 56, top: 0, lineHeight: '144px', fontSize: 62, fontWeight: 550, color: INK, letterSpacing: '-0.02em', whiteSpace: 'nowrap', opacity: kl(pb * 2 - 1) * (1 - pWeg)}}>{getippt}<span style={{opacity: Math.floor(f / 16) % 2 ? 0 : 1, fontWeight: 300, color: GRAU}}>|</span></div>
+        <div style={{position: 'absolute', right: 18, top: 18, width: 108, height: 108, borderRadius: 54, background: INK, opacity: kl(pb * 2 - 1) * (1 - pWeg), transform: `scale(${0.6 + 0.4 * fed(f, T.tippt + 56, 10, 220)})`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><svg width="36" height="36" viewBox="0 0 36 36"><path d="M8 18h20M19 9l9 9-9 9" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
+      </div>}
+      <Worte f={fo} zeilen={['Deine Website?']} at={-34} out={T.satz2 - 12} y={330} size={120} />
       <Worte f={f} zeilen={['Sieht aus wie', 'jede andere.']} at={T.satz2} out={T.dreh - 10} y={330} size={98} />
-      <Worte f={f} zeilen={['Neu gebaut.', 'Für deinen Laden.']} at={T.satz3} out={T.handy - 12} y={330} size={98} farbe={schrift} />
+      <Worte f={f} zeilen={['Neu gebaut.']} at={T.satz3} out={L[0] - 8} y={330} size={110} farbe={schrift} />
+      {/* Laufende Liste: das aktive Wort ist hell */}
+      {f >= L[0] - 4 && f < T.handy + 10 && <div style={{position: 'absolute', left: 0, width: 1080, top: 150, height: 372, overflow: 'hidden', opacity: (1 - lauf(f, T.handy - 22, T.handy - 6, EASE.in)), WebkitMaskImage: 'linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent)', maskImage: 'linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent)'}}>
+        <div style={{position: 'absolute', left: 0, width: 1080, top: 124 - (fed(f, L[1] - 4, 17, 130) + fed(f, L[2] - 4, 17, 130)) * 124 + (1 - fed(f, L[0] - 4, 16, 120)) * 160}}>
+          {['Dein Stil.', 'Deine Fotos.', 'Deine Reservierung.'].map((t, i) => { const a = fed(f, L[i] - 4, 16, 150) * (i < 2 ? 1 - fed(f, L[i + 1] - 4, 16, 150) : 1); return <div key={t} style={{height: 124, lineHeight: '124px', textAlign: 'center', fontSize: 100, whiteSpace: 'nowrap', fontWeight: 700, letterSpacing: '-0.035em', color: '#F4F5F7', opacity: 0.26 + 0.74 * a, transform: `scale(${0.8 + 0.2 * a})`, filter: a < 0.5 ? `blur(${(1 - a) * 2.5}px)` : undefined}}>{t}</div>; })}
+        </div>
+      </div>}
       <Worte f={f} zeilen={['Auch am Handy.']} at={T.satz5} out={T.satz4 - 12} y={300} size={104} farbe={schrift} />
       <Worte f={f} zeilen={['Und sie arbeitet', 'für dich.']} at={T.satz4} out={T.beide - 12} y={300} size={98} farbe={schrift} />
-      <Worte f={f} zeilen={['Auf jedem Gerät.']} at={T.satz6} out={T.zu - 8} y={330} size={104} farbe={INK} />
+      {/* Zahl zählt hoch */}
+      {f >= T.zahl - 2 && f < T.zu + 20 && <div style={{position: 'absolute', left: 0, width: 1080, top: 250, textAlign: 'center', opacity: 1 - lauf(f, T.zu - 14, T.zu + 4, EASE.in), transform: `translateY(${-60 * lauf(f, T.zu - 14, T.zu + 4, EASE.in)}px)`}}>
+        <div style={{fontSize: 250, fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 1, color: INK, transform: `scale(${0.7 + 0.3 * fed(f, T.zahl, 12, 170) + 0.05 * huegel(f, T.zahl + 40, T.zahl + 54)})`, opacity: kl(fed(f, T.zahl, 12, 170) * 2)}}>{Math.min(7, 1 + Math.floor(Math.max(0, f - T.zahl) / 7))}</div>
+        <div style={{fontSize: 50, fontWeight: 600, letterSpacing: '-0.025em', color: GRAU, marginTop: 6, opacity: ruhig(f, T.zahl + 30), transform: `translateY(${(1 - ruhig(f, T.zahl + 30)) * 30}px)`}}>Tage bis zum ersten Entwurf</div>
+      </div>}
       {me > 0.01 && <div style={{position: 'absolute', left: 150, top: mix(420, 600, me), width: 780, height: 136, borderRadius: 42, background: '#fff', boxShadow: '0 30px 80px rgba(6,20,60,.45)', opacity: kl(me * 1.6), transform: `scale(${0.8 + 0.2 * me}) rotate(${-2 * me}deg)`}}>
         <div style={{position: 'absolute', left: 24, top: 24, width: 88, height: 88, borderRadius: 24, background: BLAU, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><svg width="46" height="46" viewBox="0 0 46 46"><rect x="6" y="11" width="34" height="26" rx="5" fill="none" stroke="#fff" strokeWidth="3.5" /><path d="M7 14l16 13 16-13" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinejoin="round" /></svg></div>
         <div style={{position: 'absolute', left: 136, top: 26, fontSize: 34, fontWeight: 650, color: INK, letterSpacing: '-0.015em'}}>Neue Reservierung</div>
@@ -230,7 +244,7 @@ export const Klar: React.FC = () => {
         <div style={{position: 'absolute', right: 32, top: 30, fontSize: 24, color: GRAU}}>jetzt</div>
       </div>}
       {f >= T.marke - 2 && f < T.zurueck + 24 && <div style={{position: 'absolute', left: 0, width: 1080, top: 860, textAlign: 'center', opacity: 1 - lauf(f, T.zurueck - 22, T.zurueck - 2, EASE.in), transform: `scale(${1 + 0.05 * kl((f - T.marke) / 140)})`}}>
-        <div style={{fontSize: 176, fontWeight: 800, letterSpacing: '0.04em', color: INK, lineHeight: 1}}>{[...'FOAV'].map((b, i) => { const p = fed(f, T.marke + i * 5, 13, 180); return <span key={i} style={{display: 'inline-block', opacity: kl(p * 1.6), transform: `translateY(${(1 - p) * 90}px) scale(${0.6 + 0.4 * p})`, filter: p < 0.95 ? `blur(${(1 - kl(p)) * 16}px)` : undefined}}>{b}</span>; })}</div>
+        <div style={{fontSize: 176, fontWeight: 800, letterSpacing: '0.04em', color: INK, lineHeight: 1}}>{[...'FOAV'].map((b, i) => { const p = i === 1 ? fed(f, T.marke - 10, 10, 150) : fed(f, T.marke + i * 5, 13, 180); return <span key={i} style={{display: 'inline-block', opacity: kl(p * 1.6), transform: `translateY(${i === 1 ? 0 : (1 - p) * 90}px) scale(${(i === 1 ? 0.08 : 0.6) + (i === 1 ? 0.92 : 0.4) * p})`, filter: p < 0.95 ? `blur(${(1 - kl(p)) * 16}px)` : undefined}}>{b}</span>; })}</div>
         <div style={{marginTop: 26, fontSize: 46, fontWeight: 500, color: GRAU, letterSpacing: '-0.02em', opacity: ruhig(f, T.marke + 26), transform: `translateY(${(1 - ruhig(f, T.marke + 26)) * 30}px)`}}>Websites für deinen Laden.</div>
       </div>}
     </AbsoluteFill>
