@@ -6,7 +6,7 @@ Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspri
 
 ## Aktueller Maßstab: Licht-Filme (22.12. nachts) – hier anfangen
 
-Gründer: „richtig beste Qualität … Liquid Glass … wie bei Apple … nicht nach einfachem Rendering“. Sechs Filme, stumm von Sprache, mit eigenem Ton, 60 fps. **Warten auf das Urteil der Gründer; nichts posten.** Geht allen älteren Stil-Abschnitten unten vor (feste Verbote bleiben).
+Gründer: „richtig beste Qualität … Liquid Glass … wie bei Apple … nicht nach einfachem Rendering“. Sechs Filme, stumm von Sprache, mit eigenem Ton, 60 fps. **Alle sechs sind fertig gerechnet, geprüft und verschickt (23.12. nachts), warten auf das Urteil der Gründer; nichts posten.** Danach: Stimme, Hook-Varianten, Titelbilder. Geht allen älteren Stil-Abschnitten unten vor (feste Verbote bleiben).
 
 | Id | Angebot | Träger | Farbwelt |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Gründer: „richtig beste Qualität … Liquid Glass … wie bei Apple … nich
 - **Aufbau:** ein Gegenstand trägt den Film und wird zu jedem nächsten, am Schluss zum O von FOAV, dann zurück in Bild 0. Je Film eine eigene Schrift-Bewegung (`werkzeug.ts`: `walze`, `schaerfe`, `glueh`, `schnitt`, `steigt` …). Neuer Film = neuer Träger, neue Farbwelt, neue Schrift-Bewegung.
 - **Technik:** `src/licht/motor.ts` (WebGL2, rechnet Licht linear: `raum`, `glas`, `scheibe` = 3D-Platte, `malen`, `scheine`, `kamera`), `Buehne.tsx` (Bewegungsunschärfe), Zeiten `LSCHALTER` … `LSUCHE` in den Tokens. Keine CSS-Glaskacheln mehr.
 - **Ablauf:** `node scripts/ueberblick.mjs <Id> --jedes=17` → `node scripts/stills.mjs <Id> <Bilder> --only --scale=0.4` → `python3 scripts/ton.py <Id>` → `node scripts/licht.mjs <Id>` (setzt fort; `--neu=480-482,510-512` rechnet nur diese Bilder neu) → `python3 scripts/ton.py <Id> ""`. Ein Film braucht hier rund eine Stunde.
-- **Typische Fehler:** Glas mit Mindestgröße (`Math.max(8, …)`) bleibt als Tropfen stehen, wenn das Ding noch nicht da ist → erst ab `p > 0.05` zeichnen. Lange Schwünge (`Math.sin(f / n)`) vor dem Loop ausklingen lassen. Nach jedem Render den Bogen aus der fertigen Datei ansehen, nicht nur Standbilder.
+- **Typische Fehler:** Glas mit Mindestgröße (`Math.max(8, …)`) bleibt als Tropfen stehen, wenn das Ding noch nicht da ist → erst ab `p > 0.05` zeichnen. Lange Schwünge (`Math.sin(f / n)`) vor dem Loop ausklingen lassen. Nach jedem Render den Bogen aus der fertigen Datei ansehen, nicht nur Standbilder. Schrift auf einem Knopf muss mit ihm wachsen und schrumpfen (`um` in `Suche.tsx`), Knöpfe wandern mit ihrer Karte. Bild 0 und letztes Bild vor dem großen Rechnen vergleichen (Abweichung unter 0,8), auch Schriftgröße und Fotoausschnitt.
 
 ## Regeln (von den Gründern vorgegeben, Fassung 21.12.)
 
