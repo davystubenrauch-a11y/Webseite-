@@ -42,7 +42,9 @@ export const Buehne: React.FC<{readonly film: LichtFilm}> = ({film}) => {
     let gilt = true;
     (async () => {
       try {
-        const pfade = [...new Set([...(film.bilder?.(f) ?? []), ...(film.bilder?.(Math.max(0, f - 1)) ?? []), ...(film.bilder?.(f + 1) ?? [])])];
+        // auch alle Zwischenzeiten: Beim schnellen Spulen liegen zwischen zwei Frames mehrere Clip-Bilder
+        const zeiten = [Math.max(0, f - 1), f + 1, ...Array.from({length: 49}, (_, i) => Math.max(0, f - 0.6 + i / 40))];
+        const pfade = [...new Set(zeiten.flatMap((t) => [...(film.bilder?.(t) ?? [])]))];
         for (const p of pfade) if (lager.has(p)) { const b = lager.get(p)!; lager.delete(p); lager.set(p, b); }
         await Promise.all(pfade.map(lade));
         if (!gilt) return;
