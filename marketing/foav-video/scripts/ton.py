@@ -895,7 +895,22 @@ def klar():
     for i in range(4): m.fx(weich((57, 60, 64, 69)[i], .9), T['marke'] + i * 5, .22, raum=.7)
     return m.fertig()
 
+def taste():
+    t = t_(.05); return tief(rng.standard_normal(len(t)) * np.exp(-t * 160), 3400) * .8 + .35 * np.sin(2 * np.pi * (520 + rng.uniform(-40, 40)) * t) * np.exp(-t * 110)
+def eins():
+    """Ein Objekt: nur Tasten, Klicks und weiche Hauche bei jeder Verwandlung. Darunter ein kaum hörbarer warmer Grund."""
+    m = Neu('eins'); T = m.T; n = T['frames']
+    for j in range(n // 240 + 1): m.mus(flaeche([45, 52, 57], 4.6, 420, 1.2, 1.), j * 240 - 20, .2, raum=.6)
+    for i in range(19): m.fx(taste(), T['tipp1'] + i * 3, .2, pan=-.25 + .026 * i, raum=.08)
+    m.fx(hauch(.35), T['satz2'] - 4, .12); m.fx(weich(64, .3), T['satz2'] + 8, .1, raum=.4)
+    m.fx(taste(), T['klick'], .42, raum=.1); m.fx(weich(52, .3), T['klick'] + 1, .2, raum=.3)
+    m.fx(hauch(.7), T['fenster'] - 4, .26); m.fx(weich(45, .9), T['fenster'] + 14, .22, raum=.5)
+    m.fx(hauch(.6), T['nah'] - 2, .12); m.fx(hauch(.4), T['markiert'], .07)
+    m.fx(taste(), T['loescht'], .4, raum=.1)
+    return m.fertig()
+
 VIDEOS = {
+    'Eins': eins,
     'Klar': klar,
     'Linien': linien,
     'Tippen': tippen,

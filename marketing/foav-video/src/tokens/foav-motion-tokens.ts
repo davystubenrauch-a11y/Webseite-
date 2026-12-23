@@ -1174,6 +1174,7 @@ export const LNEU = {
 /** Vorführ-Filme (23.12., zweiter Umbau): ruhige Fläche, ein kleines Ding, das sich immer weiter verwandelt. */
 export const LVOR = {
   klar: {frames: 1500, punkt: 6, leiste: 30, tippt: 46, auf: 120, fehler: [180, 210, 240], satz2: 252, dreh: 330, neu: 338, raus: 450, satz3: 480, liste: [510, 590, 700], bilder: 600, karten: 620, handy: 780, satz5: 800, roll3: 850, zeiger: 910, tipp: 960, meldung: 990, satz4: 1000, beide: 1080, zahl: 1100, zu: 1260, marke: 1290, zurueck: 1462},
+  eins: {frames: 300, tipp1: 0, satz2: 90, zeiger: 112, klick: 162, fenster: 180, nah: 208, markiert: 246, loescht: 284},
   linien: {frames: 1200, linien: 96, satz: 0, voll: 236, nach: 268, gebaut: 384, raus: 486, satz3: 520, zu: 640, gang: 664, r1: 700, r2: 804, r3: 908, sog: 1010, marke: 1030, zurueck: 1112},
   tippen: {frames: 1190, handy: 118, kontakt: 196, sterne: [266, 279, 292, 305, 318], los: 344, gross: 396, satz2: 408, platten: 510, sorten: [530, 618, 706], feld: 798, satz3: 836, sog: 984, marke: 1004, zurueck: 1086},
   spiel: {frames: 1190, druck: 88, satz2: 124, milch: 262, makro: 372, band: 476, satz3: 520, handy: 770, satz4: 812, sog: 984, marke: 1004, zurueck: 1086},
