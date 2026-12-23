@@ -2,7 +2,7 @@
 // Fertige Bilder bleiben liegen: Ein Neustart setzt fort. Nach Änderungen --neu=von-bis (oder --neu=alles). Danach `python3 scripts/ton.py <Id> ""`.
 import {renderFrames, selectComposition, openBrowser} from '@remotion/renderer';
 import {execFileSync, spawn} from 'node:child_process';
-import {existsSync, mkdirSync, readdirSync, renameSync, rmSync} from 'node:fs';
+import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {ROOT, browserExecutable, chromiumOptions, ensureDir, parseArgs, prepare} from './lib.mjs';
 
@@ -23,18 +23,27 @@ if (flags.kind !== undefined) {
     try { mkdirSync(path.join(ziel, `belegt-${a}`)); } catch { continue; }
     const b = Math.min(a + 14, composition.durationInFrames - 1); let von = a;
     while (von <= b && fertig(von)) von++;
-    if (von > b) continue;
+    const ok = () => writeFileSync(path.join(ziel, `belegt-${a}`, 'ok'), '');
+    if (von > b) { ok(); continue; }
     const tmp = path.join(ziel, `teil-${k}`); rmSync(tmp, {recursive: true, force: true});
     await renderFrames({composition, serveUrl, outputDir: ensureDir(tmp), inputProps: {}, imageFormat: 'jpeg', jpegQuality: 97, frameRange: [von, b], concurrency: 1, puppeteerInstance: browser, browserExecutable, chromiumOptions, logLevel: 'error', onStart: () => undefined, onFrameUpdate: () => undefined});
     for (const f of readdirSync(tmp)) renameSync(path.join(tmp, f), datei(Number(f.match(/(\d+)\.jpeg$/)[1])));
-    rmSync(tmp, {recursive: true, force: true});
+    rmSync(tmp, {recursive: true, force: true}); ok();
   }
   await browser.close({silent: true}); process.exit(0);
 }
 const {serveUrl, composition, close} = await prepare(id); await close();
 for (const f of readdirSync(ziel)) if (/^(belegt|teil)-/.test(f)) rmSync(path.join(ziel, f), {recursive: true, force: true});
 const start = Date.now();
-const codes = await Promise.all(Array.from({length: n}, (_, k) => new Promise((ok) => spawn(process.execPath, [process.argv[1], id, `--kind=${k}`, `--teile=${n}`, `--url=${serveUrl}`, ...(flags.neu ? [`--neu=${flags.neu}`] : [])], {stdio: 'inherit'}).on('exit', ok))));
+// Stürzt ein Prozess ab (Zeitüberschreitung unter Last), wird sein Block wieder frei und bis zu dreimal nachgeholt
+let codes = [];
+for (let versuch = 0; versuch < 4; versuch++) {
+  codes = await Promise.all(Array.from({length: n}, (_, k) => new Promise((ok) => spawn(process.execPath, [process.argv[1], id, `--kind=${k}`, `--teile=${n}`, `--url=${serveUrl}`, ...(flags.neu ? [`--neu=${flags.neu}`] : [])], {stdio: 'inherit'}).on('exit', ok))));
+  const offen = readdirSync(ziel).filter((f) => f.startsWith('belegt-') && !existsSync(path.join(ziel, f, 'ok')));
+  if (!offen.length && !codes.every(Boolean)) { codes = []; break; }
+  for (const f of offen) rmSync(path.join(ziel, f), {recursive: true, force: true});
+  console.log(`Nachholen: ${offen.join(', ')}`);
+}
 rmSync(serveUrl, {recursive: true, force: true});
 const da = readdirSync(ziel).filter((f) => /^\d+\.jpeg$/.test(f)).length;
 console.log(`${da}/${composition.durationInFrames} Bilder, ${Math.round((Date.now() - start) / 1000)} s`);
