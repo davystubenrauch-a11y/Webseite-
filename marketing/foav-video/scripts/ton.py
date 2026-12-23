@@ -775,7 +775,29 @@ def suche2():
     m.fx(glocke(84, 2), T['wort'][3] + 18, .3, raum=.6); m.wechsel(T['macbook'] - 4, .9); m.drop(T['macbook'] + 6, H[0], .9); b(T['macbook'] + 6, T['satz'][1] + 6, [H[0], H[1]], 1.); m.fx(glocke(79, 2.4), T['satz'][0] + 8, .22, raum=.9)
     m.wisch(T['marke'] + 2, 28, .44, .7); m.schluss(T['marke'] + 8, H[0]); m.wisch(T['zurueck'] + 14, 40, .36, 1.1); m.fx(plopp(60), T['zurueck'] + 10, .36, raum=.4); m.mus(flaeche(D[0][1:], .9, 800, .3, .1), T['zurueck'] + 6, .32); return m.fertig()
 
+def entsteht():
+    """Vorführung: leicht und neugierig, jede Verwandlung hat ein eigenes Geräusch. Kein Werbe-Beat, erst im Dunkeln wird es groß."""
+    m = Neu('entsteht'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    m.mus(flaeche(H[0][1:], 3.2, 900, .08, .6), 0, .34); m.wisch(16, 34, .38, .8); m.fx(plopp(55), 22, .4, raum=.5)
+    m.wisch(T['klein'] + 4, 26, .34, 1.2); m.fx(plopp(64), T['klein'] + 12, .5, raum=.4)
+    for i in range(9): m.fx(tipp(), T['name'] + 2 + i * 1.8, .42, pan=-.2 + .05 * i, raum=.15)
+    m.wisch(T['leiste'] + 5, 24, .3, 1.3); m.fx(plopp(67), T['leiste'] + 10, .46, raum=.4); m.fx(glocke(79, 1.4), T['leiste'] + 14, .12, raum=.7); m.druck(T['klick'])
+    b(T['klick'] + 4, T['farbe'][0], [H[0], H[2]], .62); m.wisch(T['seite'] + 10, 32, .42, .8); m.fx(schlag(1.6), T['seite'] + 12, .6, raum=.5)
+    for i in range(5): m.fx(plopp(52 + 3 * i), T['seite'] + 6 + i * 3, .24, pan=-.3 + .15 * i, raum=.3)
+    m.fx(plopp(60), T['seite'] + 24, .4); m.fx(plopp(64), T['titel'] + 4, .36); m.fx(plopp(67), T['knopf'] + 4, .36); m.wisch(T['schrift'][0] - 28, 20, .22, 1.3)
+    for i, f in enumerate(T['schrift']): m.druck(f); m.wisch(f + 5, 18, .22, 1.5); m.fx(glocke(74 + 3 * i, 1.2), f + 4, .12, raum=.6)
+    b(T['farbe'][0], T['nah'], [H[1], H[3]], .8)
+    for i, f in enumerate(T['farbe']): m.druck(f); m.wechsel(f, .5, (76, 79, 83)[i], (-.25, 0, .25)[i])
+    m.wisch(T['nah'] + 12, 44, .4, .7); m.druck(T['tipp']); m.wisch(T['wahl'] + 5, 24, .36, .9); m.fx(schlag(1.4), T['wahl'] + 6, .5, raum=.5); m.mus(flaeche(D[0][1:], 2.2, 600, .08, .6), T['wahl'], .38)
+    for i in range(12): m.fx(tipp(), T['dreh'][0] + 50 * (.5 - .5 * np.cos(np.pi * (i + .5) / 12)), .55, pan=.1, raum=.12)
+    m.druck(T['ok'] - 2); m.wisch(T['ok'] + 4, 20, .3, 1.3); m.fx(glocke(79, 1.8), T['ok'] + 12, .24, raum=.6); m.fx(glocke(86, 2.2), T['ok'] + 18, .24, raum=.7)
+    m.anstieg(T['nacht'] - 22, T['nacht'] + 10, .34); m.drop(T['nacht'] + 12, D[1], 1.); m.wisch(T['handy'] + 18, 46, .4, .7); b(T['nacht'] + 12, T['sog'], [D[1], H[0], H[1], H[2]], 1.05)
+    m.wisch(T['flug'][0] + 14, 30, .32, 1.1); m.fx(brummen(.25), T['flug'][1], .3); m.fx(glocke(83, 1.8), T['flug'][1] + 2, .2, raum=.7)
+    m.wisch(T['roll'][0] + 20, 40, .24, 1.2); m.wisch(T['laptop'] + 20, 50, .42, .7, pan=-.3); m.fx(klick(), T['laptop'] + 12, .5, pan=-.2, raum=.4); m.fx(schlag(2), T['laptop'] + 58, .7, raum=.7); m.fx(glocke(84, 2.2), T['laptop'] + 60, .18, raum=.8)
+    m.wisch(T['sog'] + 18, 36, .5, .8); m.schluss(T['marke'] + 6, H[0]); m.wisch(T['zurueck'] + 24, 50, .36, 1.); m.mus(flaeche(H[0][1:], 1.4, 900, .3, .1), T['zurueck'] + 10, .3); return m.fertig()
+
 VIDEOS = {
+    'Entsteht': entsteht,
     'Schalter2': schalter2,
     'Linse2': linse2,
     'Platte2': platte2,

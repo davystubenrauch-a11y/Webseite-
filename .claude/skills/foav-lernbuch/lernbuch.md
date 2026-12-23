@@ -182,6 +182,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)
 - 19.12.: Gründer: „Beispiel mit KI erstellt muss weg“ → in **keinem** Social-Video/-Bild mehr eingeblendet (auch nicht klein unten). KI-Kennzeichnung nur über die Plattform-Häkchen (IG `isAiGenerated`, TikTok `isAigc`) und den Satz in der Caption. `reel2.py` blendet standardmäßig nichts mehr ein. Schilder „Vorher/Nachher“ bleiben ohne Zusatz.
 
+### 23.12. mittags – Vorführung statt Werbung
+- Gründer: gut, aber zu sehr Werbung. Es soll etwas vorgeführt werden, mit Wow wie in den Referenzen.
+- Vor dem Bauen Referenz und eigenen Film als Bildbogen nebeneinanderlegen. Der Unterschied war sofort zu sehen: ruhige Fläche und ein Ding, das sich verwandelt, gegen Farbflächen und Slogans.
+- Schrift benennt nur, was man sieht. Das Können zeigt sich im Ablauf (Zeiger drückt, Farbe wächst, Rad dreht), nicht im Satz.
+
 ### 23.12. – Umbau der sechs Filme
 - Gründer: nicht jeden Film aus Glas bauen. Glas nur, wo es passt und echt aussieht. Die ganze Breite der Vorlagen nutzen (Wortreihen, Farbräume, Listen, Filmstreifen, wandelnde Karten).
 - Realistisch heißt: Gerät und Platte kommen aus dem Blender-Studio, freigestellt, und nur der Bildschirm wird gezeichnet. Das war bei Handy, MacBook und Platte der größte Sprung.

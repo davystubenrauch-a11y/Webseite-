@@ -1170,3 +1170,8 @@ export const LNEU = {
   fokus: {frames: 1110, frage: [0, 92], kreis: 96, liste: 126, punkte: [150, 330, 520, 700], familie: 880, marke: 960, zurueck: 1062},
   suche: {frames: 1034, tipp: [14, 62], los: 92, liste: 98, luecke: 196, nur: 206, neu: 300, voll: [330, 372], fund: 420, klick: 476, seite: 484, wand: 590, wort: [608, 650, 692, 734], macbook: 778, satz: [802, 876], marke: 890, zurueck: 974},
 } as const;
+
+/** Vorführ-Filme (23.12., zweiter Umbau): ruhige Fläche, ein kleines Ding, das sich immer weiter verwandelt. */
+export const LVOR = {
+  entsteht: {frames: 1200, klein: 84, name: 92, leiste: 146, klick: 196, seite: 200, foto: 228, titel: 246, knopf: 268, schrift: [334, 362, 390], farbe: [432, 466, 500], nah: 540, tipp: 580, wahl: 584, dreh: [606, 656], ok: 676, nacht: 700, handy: 716, flug: [752, 780], roll: [806, 850], laptop: 872, breit: [900, 1000], sog: 1010, marke: 1032, zurueck: 1104},
+} as const;

@@ -2,7 +2,7 @@ import {ALTSEITE, SchirmAlt, SchirmAltLang} from './videos/reels/altseite';
 import React from 'react';
 import {Composition, Folder, Still, staticFile} from 'remotion';
 import {Cover} from './components/Cover';
-import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, GROSS, FAHRT, KURZ, LFOKUS, LLAEUFT, LLINSE, LPLATTE, LSCHALTER, LSUCHE, LNEU, PUNKT, MREND, MWEB, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
+import {CAFE, CANVAS, FILM2, HANDYFOTO, FILMED, GROSS, FAHRT, KURZ, LFOKUS, LLAEUFT, LLINSE, LPLATTE, LSCHALTER, LSUCHE, LNEU, LVOR, PUNKT, MREND, MWEB, MOTIONFILM, REEL, SCREENFILM} from './tokens/foav-motion-tokens';
 import {BildschirmFilm, calculateBildschirmFilmMetadata} from './videos/BildschirmFilm';
 import {T as BILDSCHIRMFILM_T} from './videos/bildschirmfilm-plan';
 import {Demo} from './videos/Demo';
@@ -37,6 +37,7 @@ import {Schalter2} from './licht/neu/Schalter2';
 import {Laeuft2} from './licht/neu/Laeuft2';
 import {Fokus2} from './licht/neu/Fokus2';
 import {Suche2} from './licht/neu/Suche2';
+import {Entsteht} from './licht/neu/Entsteht';
 import {Linse2} from './licht/neu/Linse2';
 import {Platte2} from './licht/neu/Platte2';
 import {LichtProbe} from './licht/probe';
@@ -149,6 +150,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Laeuft2" component={Laeuft2} durationInFrames={LNEU.laeuft.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Fokus2" component={Fokus2} durationInFrames={LNEU.fokus.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Suche2" component={Suche2} durationInFrames={LNEU.suche.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+        <Composition id="Entsteht" component={Entsteht} durationInFrames={LVOR.entsteht.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Linse2" component={Linse2} durationInFrames={LNEU.linse.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Platte2" component={Platte2} durationInFrames={LNEU.platte.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Schalter" component={Schalter} durationInFrames={LSCHALTER.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
