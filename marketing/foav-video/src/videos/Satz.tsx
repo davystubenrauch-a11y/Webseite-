@@ -14,7 +14,7 @@ export const F = {hell: '#F3F3F5', weiss: '#FAFAFA', grau: '#6E6E73', karte: '#1
 export const INHALT = {
   satz1: [['Dein', 'Laden'], ['ist', 'gut.']], pille: ['Und', 'online?'], uhr: '22:47', uhrVor: '22:46', tag: 'Samstag', satz2: [['Jemand', 'sucht'], ['dich.']],
   suche: 'Frühstück morgen', treffer: [['Café nebenan', '200 m'], ['Café gegenüber', '350 m']], satz3: ['Du', 'fehlst.'],
-  satz4: [['Das', 'ändern'], ['wir']], pille2: ['Neue', 'Website'], adresse: 'cafe-morgenduft.de', marke: 'Morgenduft', unter: 'Café & Bäckerei', titel: ['Frisch', 'gebacken.'], knopf: 'Tisch reservieren',
+  satz4: [['Das', 'ändern'], ['wir']], pille2: ['Neue', 'Website'], adresse: 'dein-café.de', marke: 'Morgenduft', unter: 'Café & Bäckerei', titel: ['Frisch', 'gebacken.'], knopf: 'Tisch reservieren',
   produkte: [['Croissant', 'photos/satz-croissant.jpg'], ['Cappuccino', 'photos/satz-cappuccino.jpg'], ['Apfelkuchen', 'photos/satz-kuchen.jpg']], bereich: 'Reservierung', bereichTitel: 'Ihr Tisch wartet.',
   zeiten: ['7:00', '7:30', '8:00', '8:30', '9:00', '9:30', '10:00', '10:30'], zeit: 5, frage: [['Tisch', 'für', '2,'], ['morgen', '9:30?']], antwort: ['Ist', 'reserviert.'],
   meldung: 'Neue Reservierung', meldungen: ['9:30 Uhr · Tisch für 2', '10:00 Uhr · Tisch für 4', '12:30 Uhr · Tisch für 2'], nacht: '22:49', satz5: [['Auch', 'wenn'], ['du', 'schläfst.']], logo: 'FOAV', claim: [['Websites', 'für'], ['deinen', 'Laden.']], netz: 'foav.de',
@@ -42,7 +42,8 @@ const kamera = (f: number) => {
   let [, x, y, s] = KAMERA[0]; let weiter = 0.0013 * f;
   for (let i = 1; i < KAMERA.length; i++) { const [at, kx, ky, ks, fe] = KAMERA[i]; const p = fe.stiffness >= 2000 ? (f >= at ? 1 : 0) : fed(f, at, fe); x = mix(x, kx, p); y = mix(y, ky, p); s = mix(s, ks, p); weiter -= 0.0013 * (at - Math.max(0, KAMERA[i - 1][0])) * fed(f, at, {stiffness: 200, damping: 26}); }
   if (f >= T.hell2) weiter = 0.00035 * (f - T.hell2); else if (f >= T.hell) weiter = Math.min(weiter, 0.05);
-  return {x: x + 4 * Math.sin(f / 70), y: y + 8 * Math.sin(f / 21), s: s * (1 + Math.max(0, weiter))};
+  const lese = 0.036 * interpolate(f, [T.schlaf + 12, T.faellt], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * (f < T.hell2 ? 1 : 0);
+  return {x: x + (f >= T.hell2 ? 0 : 4 * Math.sin(f / 70)), y: y + 8 * Math.sin(f / 21), s: s * (1 + Math.max(0, weiter) + lese)};
 };
 
 /** Freies Wort: kommt abwechselnd von oben und unten, kurzer Blur, leichtes Überschwingen. */
@@ -88,12 +89,13 @@ export const Satz: React.FC = () => {
   const stoss = 18 * (kipp(f, T.stapel[0] + 5, 1) + kipp(f, T.stapel[1] + 5, 1)); const tf = Math.max(0, f - T.faellt); const fallY = 6.5 * tf * tf; const fallR = 0.9 * tf;
   const drehen = fed(f, T.rastet, {stiffness: 130, damping: 17}); const ZH = 136; const rolle = mix(0, INHALT.zeit, drehen); const haken = fed(f, T.haken, POP) * (1 - lauf(f, T.blase, T.blase + 5, EASE.in));
   const za = lauf(f, T.zeiger, T.klick, EASE.out); const zx = mix(820, 548, za) + Math.sin(za * Math.PI) * 40; const zy = mix(RY + 330, RY + 6, za); const zDa = fed(f, T.zeiger, KLEIN) * (1 - lauf(f, T.klick + 6, T.klick + 14));
-  const GS = (940 / breite(INHALT.logo, 100, '800', '-0.04em')) * 100; const BL = 830; const STRECK = [2.2, 0.55, 1.7, 2.8]; const pP3 = fed(f, T.pille3);
+  const GS = (800 / breite(INHALT.logo, 100, '800', '-0.04em')) * 100; const BL = 830; const STRECK = [2.2, 0.55, 1.7, 2.8]; const pP3 = fed(f, T.pille3);
   const bgW = (a: number, b: number) => Math.round(mix(a, b, dunkel)); const bg = `rgb(${bgW(243, 10)},${bgW(243, 11)},${bgW(245, 14)})`;
   return (
     <AbsoluteFill style={{background: bg, fontFamily: FONT.family, overflow: 'hidden'}}>
       <div style={{position: 'absolute', inset: 0, opacity: 1 - dunkel, background: `radial-gradient(1000px 1000px at ${50 + 10 * Math.sin(f / 110)}% ${46 + 6 * Math.cos(f / 80)}%, ${F.weiss} 0%, rgba(250,250,250,0) 72%)`}} />
       <div style={{position: 'absolute', inset: 0, opacity: dunkel, background: `radial-gradient(900px 900px at ${50 + 8 * Math.sin(f / 90)}% 46%, rgba(70,78,104,.3) 0%, rgba(10,11,14,0) 70%)`}} />
+      {dunkel > 0.02 && <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, opacity: 0.075 * dunkel, zIndex: 5, pointerEvents: 'none'}}><filter id="korn"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={f} /><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncR type="linear" slope="3" intercept="-1" /><feFuncG type="linear" slope="3" intercept="-1" /><feFuncB type="linear" slope="3" intercept="-1" /></feComponentTransfer></filter><rect width="1080" height="1920" filter="url(#korn)" /></svg>}
       <div style={{position: 'absolute', inset: 0, filter: tempo > 0.01 && !(f >= T.hell && f < T.hell + 3) && !(f >= T.hell2 && f < T.hell2 + 3) ? `blur(${Math.min(9, tempo * 110)}px)` : undefined}}>
         <Camera scale={K.s} x={K.x} y={K.y}>
           {!teil2 && <div style={{position: 'absolute', inset: 0, opacity: 1 - aus1, filter: aus1 > 0 ? `blur(${aus1 * 16}px)` : undefined}}>
@@ -173,7 +175,7 @@ export const Satz: React.FC = () => {
             {f >= T.zeiger && zDa > 0.01 && <Zeiger x={zx} y={zy} s={1.3 / K.s} da={zDa} druck={druck} />}
           </>}
           {f >= T.hell2 && <>
-            <div style={{position: 'absolute', left: 0, width: 1080, top: BL - 0.84 * GS, height: GS, lineHeight: `${GS}px`, textAlign: 'center', fontSize: GS, fontWeight: 800, letterSpacing: '-0.04em', color: F.karte, whiteSpace: 'nowrap'}}>
+            <div style={{position: 'absolute', left: -14, width: 1080, top: BL - 0.84 * GS, height: GS, lineHeight: `${GS}px`, textAlign: 'center', fontSize: GS, fontWeight: 800, letterSpacing: '-0.04em', color: F.karte, whiteSpace: 'nowrap'}}>
               {INHALT.logo.split('').map((b, i) => { const p = fed(f, T.hell2 + i * 5, {stiffness: 210, damping: 12}); return <span key={b} style={{display: 'inline-block', transformOrigin: '50% 84%', transform: `scaleY(${mix(STRECK[i], 1, p)})`, opacity: kl((f - (T.hell2 + i * 5) + 1) / 3)}}>{b}</span>; })}
             </div>
             <Zeilen f={f} zeilen={INHALT.claim} at={[T.claim, T.claim + 4, T.claim + 8, T.claim + 12]} y={BL + 80} size={130} farbe={F.karte} />
@@ -211,8 +213,8 @@ const Fenster: React.FC<{f: number; scroll: number; druck: number}> = ({f, scrol
           <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(12,11,10,.5) 0%, rgba(12,11,10,0) 20%, rgba(12,11,10,0) 36%, rgba(12,11,10,.88) 66%, rgba(12,11,10,.97) 100%)'}} />
           <div style={{position: 'absolute', left: 48, top: 30, fontFamily: SERIF, fontSize: 60, color: '#fff', opacity: a(10), transform: `translateY(${(1 - a(10)) * -16}px)`}}>{INHALT.marke}</div>
           <div style={{position: 'absolute', right: 48, top: 52, width: 54, opacity: a(10)}}><div style={{height: 4, borderRadius: 2, background: '#fff'}} /><div style={{height: 4, borderRadius: 2, background: '#fff', marginTop: 12, marginLeft: 18}} /></div>
-          <div style={{position: 'absolute', left: 58, top: 652, fontSize: 26, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,.72)', opacity: a(13)}}>{INHALT.unter}</div>
-          <div style={{position: 'absolute', left: 52, top: 694, fontFamily: SERIF, fontSize: 184, lineHeight: 0.94, letterSpacing: '-0.02em', color: '#fff', whiteSpace: 'nowrap'}}>{INHALT.titel.map((t, i) => <div key={t}><Wort f={f} at={T.fenster + 14 + i * 4} i={i}>{t}</Wort></div>)}</div>
+          <div style={{position: 'absolute', left: 58, top: 598, fontSize: 26, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,.72)', opacity: a(13)}}>{INHALT.unter}</div>
+          <div style={{position: 'absolute', left: 52, top: 640, fontFamily: SERIF, fontSize: 184, lineHeight: 0.94, letterSpacing: '-0.02em', color: '#fff', whiteSpace: 'nowrap'}}>{INHALT.titel.map((t, i) => <div key={t}><Wort f={f} at={T.fenster + 14 + i * 4} i={i}>{t}</Wort></div>)}</div>
           <div style={{position: 'absolute', left: 56, top: 1052, width: 640, height: 124, borderRadius: 62, background: '#fff', transform: `translateY(${(1 - kn) * 46}px) scale(${0.9 + 0.1 * kn})`, opacity: kl(kn * 2)}}><div style={{position: 'absolute', left: 44, top: 0, lineHeight: '122px', fontSize: 56, fontWeight: 700, letterSpacing: '-0.035em', color: F.karte, whiteSpace: 'nowrap'}}>{INHALT.knopf}</div><Pfeil g={96} /></div>
         </div>
         {INHALT.produkte.map(([name, bild], i) => (<div key={name} style={{position: 'absolute', left: 24 + i * 312, top: 1296, width: 288}}>

@@ -911,7 +911,61 @@ def eins():
     m.fx(hauch(.9), T['foto'] - 2, .2); m.fx(weich(57, 1.2), T['foto'] + 4, .26, raum=.6); m.fx(weich(64, 1.2), T['foto'] + 10, .2, raum=.6); m.fx(weich(69, 1.4), T['foto'] + 18, .16, raum=.7)
     return m.fertig()
 
+def satz():
+    """Satz: Taps, Pops, weiche Hauche und wenige tiefe Akzente über den Frame-Konstanten; darunter eigene, leise Musik (rund 11 dB unter den Effekten).
+    Takt: 33 Frames pro Schlag bis zum Wechsel auf Hell, danach 17 Schläge bis zum Logo. Dunkel, Hell und Logo liegen auf betonten Schlägen."""
+    m = Neu('satz'); T = m.T; n = T['frames']; A = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]]
+    b1 = T['dunkel'] / 6; b2 = (T['hell2'] - T['hell']) / 17; tap = lambda mm=45: weich(mm, .22) + .5 * np.pad(tupfer(), (0, int(.22 * SR) - int(.045 * SR)))[:int(.22 * SR)]
+    pop = lambda mm, f, g=.3, pan=0: (m.fx(plopp(mm), f, g, pan, raum=.3), m.fx(tupfer(), f, g * .5, pan))
+    runter = lambda s_: farbe(int(s_ * SR), lambda q: 2600 * np.exp(-q * 2.6) + 140, lambda q: .8) * np.sin(np.pi * np.arange(int(s_ * SR)) / int(s_ * SR)) ** 1.5
+    # ── Musik ──
+    for k in range(6):  # hell, ruhig: Fläche und ein runder Grundton pro Schlag
+        f = k * b1; a = A[0] if k < 3 else A[1]; m.mus(weich(a[0], .9), f, .5, raum=.3); m.mus(zupf(a[1 + k % 3] + 12), f + b1 / 2, .1, pan=.3 if k % 2 else -.3, raum=.6)
+    m.mus(flaeche(A[0][1:], 3 * b1 / FPS + .3, 900, .5, .4), -6, .34, raum=.4); m.mus(flaeche(A[1][1:], 3 * b1 / FPS + .3, 900, .3, .3), 3 * b1 - 6, .34, raum=.4)
+    for k in range(6):  # dunkel: tiefer Puls, alles gedämpft
+        f = T['dunkel'] + k * b1; m.mus(kick(), f, .3, raum=.1); m.mus(weich(33, 1.), f, .5, raum=.2)
+        if k % 2: m.mus(weich(57 + (0, 3, 0)[k // 2], .7), f + b1 / 2, .12, raum=.7)
+    m.mus(flaeche([45, 52, 57], 6 * b1 / FPS + .2, 420, .3, .25), T['dunkel'], .5, raum=.5)
+    m.beat(T['hell'], T['hell'] + 12 * b2 - 2, A, g=.8, achtel=b2 / 2)  # voll ab „Das ändern wir.“
+    m.beat(T['hell'] + 12 * b2, T['hell2'] - 4, [[45, 57, 60, 64], [41, 57, 60, 65]], g=.55, hats=False, voll=False, achtel=b2 / 2)  # Nacht: nur Bass und Zupfer
+    m.beat(T['hell2'], n - 70, [A[2], A[3], A[0]], g=.8, achtel=b2 / 2); m.mus(flaeche(A[2][1:], 2.6, 1300, .05, 1.6), n - 110, .3, raum=.6)
+    i, j = int(T['dunkel'] / FPS * SR), int(T['hell'] / FPS * SR); m.musik[i:j] = tief(m.musik[i:j], 520)
+    i, j = int(T['dunkel2'] / FPS * SR), int(T['hell2'] / FPS * SR); m.musik[i:j] = tief(m.musik[i:j], 1400)
+    # ── Effekte ──
+    for f in (0, 2, 17, 21): m.fx(tap(45 if f < 10 else 48), f, .34, raum=.2)
+    pop(72, T['foto'], .32, -.3); pop(76, T['pille'] + 2, .3, .2); m.fx(hauch(.35), T['zu'], .12)
+    m.fx(hauch(.55), T['karte'] - 4, .26); m.fx(weich(50, .5), T['karte'] + 8, .2, raum=.4)
+    for k in range(3): m.fx(tap(52), T['karte'] + 20 + k * 4, .16, raum=.2)
+    m.fx(tupfer(), T['minute'] + 4, .4, raum=.15); m.fx(weich(88, .09), T['minute'] + 4, .16, raum=.3)
+    m.fx(schlag(1.8), T['dunkel'], .62, raum=.5); m.fx(hauch(.5), T['dunkel'] - 8, .2)
+    for k in range(16): m.fx(taste(), T['tippt'] + k * 2.3, .16, pan=-.2 + .025 * k, raum=.08)
+    m.wisch(T['nah'] + 8, 28, .3, .8); m.fx(hauch(.7), T['schwenk'] - 6, .1)
+    for k, f in enumerate(T['treffer']): pop(69 + 2 * k, f + 2, .22, (-.25, .25)[k])
+    m.fx(weich(38, 1.4), T['fehlst'], .5, raum=.5); m.fx(bass(33, 1.1), T['fehlst'], .3, raum=.2); m.fx(tap(40), T['fehlst'] + 5, .2); m.fx(weich(45, .6), T['puls'] + 4, .16, raum=.6)
+    m.fx(glocke(81, 1.5), T['hell'], .15, raum=.8); m.fx(weich(69, .5), T['hell'], .26, raum=.6); m.fx(weich(76, .6), T['hell'] + 3, .2, raum=.6)
+    for k, f in enumerate((T['hell'] - 3, T['hell'] + 1, T['hell'] + 5)): m.fx(tap(50), max(f, T['hell']) + k, .22, raum=.2)
+    pop(74, T['punkt'] + 2, .3); m.fx(hauch(.4), T['pille2'] - 4, .16); pop(71, T['pille2'] + 6, .22)
+    m.fx(hauch(1.0), T['fenster'] - 8, .34); m.wisch(T['fenster'] + 10, 40, .2, .55); m.fx(weich(45, .9), T['fenster'] + 12, .22, raum=.6); m.fx(weich(57, .5), T['fenster'] + 26, .12, raum=.6)
+    m.fx(hauch(.85), T['scroll'], .085); [m.fx(tupfer(), T['scroll'] + 6 + k * 7, .05) for k in range(5)]
+    m.fx(hauch(.45), T['nah2'] - 4, .12); m.fx(klick(), T['klick'], .34, raum=.12); m.fx(taste(), T['klick'], .3, raum=.1)
+    m.fx(hauch(.5), T['rad'], .2)
+    w, z = np.sqrt(130.), 17 / (2 * np.sqrt(130.)); wd = w * np.sqrt(1 - z * z); tt = np.arange(0, 1.2, 1 / 600); x = 1 - np.exp(-z * w * tt) * (np.cos(wd * tt) + z * w / wd * np.sin(wd * tt))
+    for k in range(1, 6): f = T['rastet'] + tt[np.argmax(x >= k / 5 - .02)] * FPS; m.fx(tupfer(), f, .26 if k < 5 else .4, raum=.1); m.fx(weich(84 if k < 5 else 79, .07), f, .1 if k < 5 else .18, raum=.2)
+    m.fx(weich(76, .5), T['haken'] + 2, .26, raum=.7); m.fx(weich(83, .8), T['haken'] + 7, .24, raum=.7)
+    m.fx(hauch(.45), T['blase'] - 3, .2); pop(67, T['blase'] + 6, .28, .3); pop(72, T['blase2'] + 2, .28, -.3)
+    m.fx(schlag(1.4), T['dunkel2'], .4, raum=.5); m.fx(hauch(.5), T['dunkel2'] - 6, .18)
+    for k, f in enumerate((T['dunkel2'] + 8, T['stapel'][0] + 6, T['stapel'][1] + 6)): m.fx(weich(72 + 2 * k, .45), f, .26, raum=.7); m.fx(weich(79 + 2 * k, .7), f + 5, .22, raum=.7); m.fx(tupfer(), f, .2) if k else None
+    for k in range(4): m.fx(tap(45), T['schlaf'] + k * 4, .16, raum=.25)
+    m.fx(runter(.55), T['faellt'], .32, raum=.3); m.fx(hauch(.5), T['faellt'], .14)
+    for k in range(4): m.fx(kick(), T['hell2'] + k * 5, .5, pan=-.3 + .2 * k, raum=.2); m.fx(weich((45, 52, 57, 64)[k], .5), T['hell2'] + k * 5, .3, raum=.5)
+    m.fx(schlag(2.0), T['hell2'], .5, raum=.7)
+    for k in range(4): m.fx(tap(52), T['claim'] + k * 4, .16, raum=.25)
+    pop(79, T['pille3'] + 4, .32); m.fx(weich(72, .9), T['pille3'] + 10, .16, raum=.8)
+    fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-11 / 20) / mup; print('Musik %.1f dB unter den Effekten (Spitzen)' % (20 * np.log10(fxp / np.abs(m.musik).max())))
+    mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
+
 VIDEOS = {
+    'Satz': satz,
     'Eins': eins,
     'Klar': klar,
     'Linien': linien,

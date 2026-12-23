@@ -1,4 +1,4 @@
-// npm run final -- <CompositionId> [--range=0-119] [--scale=4/3] [--name=probe]
+// npm run final -- <CompositionId> [--range=0-119] [--scale=4/3] [--name=probe] [--crf=14]
 // --scale rendert größer (oder für Proben kleiner), --name legt die Datei unter anderem Namen ab.
 // Rendert nach out/final/<CompositionId>.mp4: H.264, CRF 16, yuv420p, AAC 320 kbit/s.
 // Erst ausführen, wenn die Standbilder freigegeben sind.
@@ -19,6 +19,7 @@ await renderMedia({
   serveUrl,
   outputLocation,
   ...RENDER,
+  crf: flags.crf ? Number(flags.crf) : RENDER.crf,
   frameRange: range,
   concurrency: flags.kerne ? Number(flags.kerne) : undefined,
   scale: flags.scale === '4/3' ? 4 / 3 : flags.scale ? Number(flags.scale) : 1, // 4/3 = 2560×1600 beim Film im Querformat
