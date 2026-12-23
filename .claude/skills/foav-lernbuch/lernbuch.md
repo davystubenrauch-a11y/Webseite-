@@ -362,3 +362,4 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - „Hochwertig“ heißt für die Gründer: Glas, das wirklich bricht und Licht fängt, wie bei Apple. CSS-Kacheln mit Weichzeichner reichen nicht; dafür gibt es `marketing/foav-video/src/licht/motor.ts`.
 - Ein Gegenstand trägt den ganzen Film und verwandelt sich. Jeder Film hat einen anderen Träger, andere Farben und eine andere Schrift-Bewegung.
 - Standbilder allein genügen nicht: Der Bogen aus der fertigen Datei hat einen vergessenen Glastropfen gezeigt, den kein Standbild getroffen hatte.
+- 23.12. (Film-Technik): Drehende Platten fast von der Kante zogen graue Schlieren (nur im Kontaktbogen der **Drehbilder** sichtbar, nicht in den Standbildern). Behoben in `motor.ts` `geraet`. Vor der Übergabe immer ein paar Bilder mitten in jeder Drehung ansehen. Schwere Stellen (viele Geräte) mit `--teile=2` rechnen, nie zwei Filme gleichzeitig.

@@ -376,7 +376,10 @@ export class Motor {
     const k = (q.h / P.h) * s; const w = (q.dreh ?? 0) + dreh; const [mx, my] = this.ort(q.x, q.y); const [c, d] = [Math.cos(w) / k, Math.sin(w) / k];
     const auf = [c, d, P.w / 2 - mx * c - my * d, -d, c, P.h / 2 + mx * d - my * c, 0, 0, 1];
     const teil = (E: readonly (readonly (readonly number[])[])[]) => { const m = zw(E[i], E[i + 1]); const inv = umkehr(homografie(m)); return [mal(homografie(E[i]), mal(inv, auf)), mal(homografie(E[i + 1]), mal(inv, auf)), mal(inv, auf), m] as const; };
-    const [ma, mb, sch, eck] = teil(P.ecken); const [na, nb, , bo] = P.boden.length ? teil(P.boden) : [ma, mb, sch, eck];
+    // Fast von der Kante gesehen lässt sich die Fläche nicht mehr verziehen (Schlieren): dort nur überblenden
+    const offen = (e: readonly (readonly number[])[]) => ((e[1][0] - e[0][0]) * (e[3][1] - e[0][1]) - (e[1][1] - e[0][1]) * (e[3][0] - e[0][0])) / Math.max(1, Math.hypot(e[3][0] - e[0][0], e[3][1] - e[0][1]) ** 2);
+    const [oa, ob] = [offen(P.ecken[i]), offen(P.ecken[i + 1])]; const kante = q.reihe === 'platte' && (oa * ob <= 0 || Math.min(Math.abs(oa), Math.abs(ob)) < 0.18);
+    const [ma, mb, sch, eck] = ((r) => (kante ? [auf, auf, r[2], r[3]] as const : r))(teil(P.ecken)); const [na, nb, , bo] = P.boden.length ? teil(P.boden) : [ma, mb, sch, eck];
     const spalten = (m: readonly number[]) => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]];
     const platte = q.reihe === 'platte'; const [A, B] = platte ? [datei('platte-weiss', i), datei('platte-weiss', i + 1)] : [datei(q.reihe, i), datei(q.reihe, i + 1)];
     const [K, L] = platte ? [datei('platte-schwarz', i), datei('platte-schwarz', i + 1)] : [A, B];
@@ -397,7 +400,8 @@ export class Motor {
     if (P.boden.length) { const r = (v: readonly number[]) => { const [vx, vy] = [v[0] - P.w / 2, v[1] - P.h / 2]; return [mx + (vx * Math.cos(w) - vy * Math.sin(w)) * k, my + (vx * Math.sin(w) + vy * Math.cos(w)) * k]; }; const [a, b] = [r(bo[0]), r(bo[1])]; const nx = -(b[1] - a[1]); const ny = b[0] - a[0]; gl.uniform4f(u.uTeil, nx, ny, -(nx * a[0] + ny * a[1]), 0); } else gl.uniform4f(u.uTeil, 0, 0, -1, 0);
     const handy = q.reihe.startsWith('handy'); if (handy) { gl.uniform2f(u.uMass, 1, 2.1727); gl.uniform1f(u.uEck, 0.1644); gl.uniform4f(u.uInsel, 0, -1.0864 + 0.0747, 0.1578, 0.0462); } else { gl.uniform2f(u.uMass, 1, 0.6495); gl.uniform1f(u.uEck, 0.0115); gl.uniform4f(u.uInsel, 0, -0.3247, 0.0305, 0.0212); }
     gl.uniform1f(u.uP, t); gl.uniform1f(u.uAlpha, q.alpha ?? 1); gl.uniform1f(u.uHell, q.hell ?? 1); gl.uniform1f(u.uSpiegel, q.spiegel ?? 0.45); gl.uniform1f(u.uDruck, platte ? 1 : 0); gl.uniform1f(u.uAn, platte ? (q.druck ? 1 : 0) : q.schirm && flaeche > 0 ? 1 : 0); gl.uniform1f(u.uLicht, q.licht ?? 1); gl.uniform3fv(u.uKoerper, rgb(q.druck?.koerper ?? '#F4F4F3'));
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND);
+    const ra = (Math.hypot(P.w, P.h) / 2) * k * 1.04; const [x0, y0] = [Math.max(0, Math.floor(mx - ra)), Math.max(0, Math.floor(my - ra))]; const [bw, bh] = [Math.min(this.w, Math.ceil(mx + ra)) - x0, Math.min(this.h, Math.ceil(my + ra)) - y0]; if (bw <= 0 || bh <= 0) return;
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, bw, bh); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
   }
 
   private farbstoff(u: Record<string, WebGLUniformLocation | null>, p: Lichtfarben) { const gl = this.gl; ([['uTief', p.tief], ['uMitte2', p.mitte], ['uWarm', p.warm], ['uWeiss', p.weiss]] as const).forEach(([n, v]) => gl.uniform3fv(u[n], rgb(v))); }
