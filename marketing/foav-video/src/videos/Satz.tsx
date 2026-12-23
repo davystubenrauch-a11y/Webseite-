@@ -36,7 +36,7 @@ const KAMERA: [number, number, number, number, Feder][] = [
   [-99, 470, 800, 1.1, FORM], [1, 540, 880, 1.02, {stiffness: 40, damping: 14}], [T.foto, 507, 900, 1.04, {stiffness: 120, damping: 20}], [T.karte, 540, 905, 0.98, {stiffness: 120, damping: 20}],
   [T.dunkel, 540, 760, 0.95, FORM], [T.nah, 540, 760, 2.15, {stiffness: 250, damping: 27}], [T.schwenk, 540, 1085, 1.75, {stiffness: 60, damping: 15}],
   [T.hell, 540, 890, 0.98, {stiffness: 2400, damping: 100}], [T.punkt, 540, 900, 1.55, {stiffness: 150, damping: 21}], [T.pille2, 540, 900, 1.2, {stiffness: 150, damping: 21}], [T.fenster, 540, 910, 1, {stiffness: 140, damping: 21}],
-  [T.nah2, 540, RY, 1.33, {stiffness: 150, damping: 22}], [T.rad, 540, RY, 1.3, {stiffness: 130, damping: 21}], [T.blase, 540, RY - 45, 1.1, {stiffness: 130, damping: 21}], [T.dunkel2, 540, NY + 90, 0.98, {stiffness: 130, damping: 21}], [T.hell2, 540, 960, 0.97, {stiffness: 2400, damping: 100}],
+  [T.nah2, 540, RY - 110, 1.33, {stiffness: 150, damping: 22}], [T.rad, 540, RY, 1.3, {stiffness: 130, damping: 21}], [T.blase, 540, RY - 45, 1.1, {stiffness: 130, damping: 21}], [T.dunkel2, 540, NY + 90, 0.98, {stiffness: 130, damping: 21}], [T.hell2, 540, 960, 0.97, {stiffness: 2400, damping: 100}],
 ];
 const kamera = (f: number) => {
   let [, x, y, s] = KAMERA[0]; let weiter = 0.0013 * f;
