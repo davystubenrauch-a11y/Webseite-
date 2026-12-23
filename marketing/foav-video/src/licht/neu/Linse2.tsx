@@ -95,7 +95,7 @@ const zeichne: LichtFilm['zeichne'] = (m, f, bild) => {
     hops(c, f, ['Ein Zuhause.'], {at: T.satz[0], out: T.um[0] - 6, size: 190, y: 470, farbe: W, max: 830}, 6);
     walze(c, f, [[T.wiese + 14, 'Hier ist nichts.'], [T.dein, 'Hier ist dein Haus.']], {out: T.zeit[0] - 6, size: 170, y: 420, farbe: W, max: 840});
     walze(c, f, [[T.zeit[0], 'Mittags.'], [T.zeit[1], 'Abends.'], [T.zeit[2], 'Nachts.']], {out: T.ring - 6, size: 230, y: 440, farbe: W});
-    schnitt(c, f, ['Alles aus', 'einem Foto.'], {at: T.ring + 14, out: T.marke - 12, size: 170, y: 380, farbe: D});
+    schnitt(c, f, ['Alles nur', 'aus Fotos.'], {at: T.ring + 14, out: T.marke - 12, size: 170, y: 380, farbe: D});
     marke(c, f, T.marke + 8, T.zurueck - 6, D);
     if (f > T.zurueck) schaerfe(c, f, ['Vier Wände.'], {at: T.zurueck + 8, size: 190, y: 470, farbe: farbmix(D, W, lauf(f, T.zurueck + 8, T.zurueck + 28)), max: 840}, 0.8);
   });
