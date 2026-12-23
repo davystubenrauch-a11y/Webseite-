@@ -7,6 +7,8 @@ import {Motor} from './motor';
 export type Bilder = (pfad: string) => ImageBitmap;
 export type LichtFilm = {
   readonly zeichne: (m: Motor, f: number, bild: Bilder) => void;
+  /** Zweite Ebene ohne Kippen der Kamera (Schrift über gekippten Flächen). */
+  readonly oben?: (m: Motor, f: number, bild: Bilder) => void;
   /** Bilder, die in Frame f gebraucht werden (Pfade unter public/). */
   readonly bilder?: (f: number) => readonly string[];
   /** Teilbelichtungen in schnellen Stellen. 1 schaltet die Bewegungsunschärfe aus. */
@@ -17,9 +19,9 @@ const schnell = Boolean((getInputProps() as {schnell?: boolean}).schnell);
 const lager = new Map<string, ImageBitmap>();
 const lade = async (p: string) => {
   if (lager.has(p)) return;
-  const b = await createImageBitmap(await (await fetch(staticFile(p))).blob());
+  const b = await createImageBitmap(await (await fetch(staticFile(schnell ? p.replace('studio/pose/', 'studio/pose-entwurf/') : p))).blob());
   lager.set(p, b);
-  if (lager.size > 60) { const [k, alt] = lager.entries().next().value!; lager.delete(k); alt.close(); }
+  if (lager.size > 110) { const [k, alt] = lager.entries().next().value!; lager.delete(k); alt.close(); }
 };
 const hol: Bilder = (p) => {
   const b = lager.get(p);
@@ -50,6 +52,7 @@ export const Buehne: React.FC<{readonly film: LichtFilm}> = ({film}) => {
         if (!gilt) return;
         const m = (motor.current ??= new Motor(ref.current!));
         const z = (mm: Motor, t: number) => film.zeichne(mm, t, hol);
+        m.oben = film.oben ? (mm, t) => film.oben!(mm, t, hol) : undefined;
         let teile = 1;
         if (!schnell && (film.teile ?? 10) > 1) {
           const a = m.probe(z, f - 0.3); const b = m.probe(z, f + 0.3); let s = 0; let n = 0;

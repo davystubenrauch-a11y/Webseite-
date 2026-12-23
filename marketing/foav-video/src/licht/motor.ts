@@ -4,6 +4,8 @@
  * Lichtbrechung am runden Rand, Farbsaum, Mattierung, Spiegelung eines Studios, Lichtkante, Schatten mit Lichtfleck.
  * Danach Glühen, weiche Lichter und Korn. Alles ist eine reine Funktion der Zeit.
  */
+import {POSEN, homografie, mal, umkehr, type Reihe} from './posen';
+
 export type Form = {readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly r?: number; readonly dreh?: number};
 export type Glas = {
   readonly formen: readonly Form[];
@@ -27,6 +29,11 @@ export type Glas = {
 export type Kamera = {readonly x?: number; readonly y?: number; readonly s?: number; readonly dreh?: number; readonly kippX?: number; readonly kippY?: number; /** false: beim Kippen nicht heranrücken (Film „Schalter“ ist so gerechnet) */ readonly eng?: boolean};
 export type Lichtfleck = {readonly x: number; readonly y: number; readonly r: number; readonly farbe: string; readonly a: number};
 export type Look = {readonly licht?: number; readonly himmel?: string; readonly boden?: string; readonly gluehen?: number; readonly vignette?: number; readonly korn?: number};
+/** Gerät aus dem Studio (studio/posen.py): `p` 0…1 ist die Stelle auf der Bahn der Reihe, `h` die Bildhöhe der Aufnahme in px. */
+export type Geraet = {readonly reihe: Reihe; readonly p: number; readonly x: number; readonly y: number; readonly h: number; readonly dreh?: number; readonly bild: (pfad: string) => ImageBitmap;
+  /** Malt den Bildschirm (Handy 1000 × 2170, Laptop 1600 × 1039). */ readonly schirm?: (c: Ctx, w: number, h: number) => void;
+  /** Platte: Druck 1024 × 1024, je Name einmal gemalt. */ readonly druck?: {readonly name: string; readonly malt: (c: Ctx) => void; readonly koerper: string};
+  readonly hell?: number; readonly spiegel?: number; readonly licht?: number; readonly alpha?: number};
 export type Ctx = OffscreenCanvasRenderingContext2D;
 
 const MAX = 10;
@@ -168,6 +175,16 @@ void main(){ vec2 q = (gl_FragCoord.xy-uP.xy)/uP.z; if(dot(q,q)>1.9) discard;
   vec3 c = alb*(.05+uKey*(.78*df+.16*ff)); float nv = max(dot(N,V),0.); float F = .045+.955*pow(1.-nv,5.);
   c += studio(reflect(rd,N))*F*(1.+.6*(1.-vorn)); c += alb*uKante*uKl*.16*pow(1.-nv,2.)*smoothstep(-.6,.8,-N.y);
   o = vec4(c,1.)*deck*uAlpha; }`;
+const GERAET = `${KOPF}
+uniform sampler2D uT,uB,uK,uL,uS; uniform vec2 uG,uBild,uMass; uniform mat3 uMa,uMb,uNa,uNb,uSchirm; uniform vec3 uKoerper; uniform vec4 uInsel,uTeil; uniform float uP,uAlpha,uHell,uSpiegel,uEck,uDruck,uAn,uLicht; out vec4 o; ${LIN}
+vec4 hol(sampler2D t, mat3 m){ vec3 q = m*vec3(gl_FragCoord.xy,1.); vec2 u = q.xy/q.z/uBild; if(q.z<=0.||any(lessThan(u,vec2(.001)))||any(greaterThan(u,vec2(.999)))) return vec4(0.); vec4 c = texture(t,u,-.6); float a = max(c.a,1e-4); return vec4(lin(min(c.rgb/a,1.))*c.a,c.a); }
+float eckig(vec2 p, vec2 h, float r){ vec2 q = abs(p)-h+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
+void main(){ bool u = dot(uTeil.xy,gl_FragCoord.xy)+uTeil.z>0.; vec4 c = u ? mix(hol(uT,uNa),hol(uB,uNb),uP) : mix(hol(uT,uMa),hol(uB,uMb),uP);
+  vec3 s = uSchirm*vec3(gl_FragCoord.xy,1.); vec2 v = s.xy/s.z;
+  if(uDruck>.5){ vec4 k = mix(hol(uK,uMa),hol(uL,uMb),uP); vec2 e = v*2.-1.; float w = max(length(fwidth(e)),1e-4); float r = smoothstep(.955+w,.955-w,length(e))*uAn; vec4 d = texture(uS,clamp(v,0.,1.),-.5); vec3 al = mix(uKoerper,lin(clamp(d.rgb/max(d.a,1e-3),0.,1.)),r*d.a); c.rgb = k.rgb+max(c.rgb-k.rgb,0.)*al/.9; }
+  else if(uAn>.5&&!u&&s.z>0.){ vec2 p = (v-.5)*uMass; float w = max(length(fwidth(p))*.7,1e-4); float in1 = smoothstep(w,-w,eckig(p,uMass*.5,uEck)); if(uInsel.z>0.) in1 *= smoothstep(-w,w,eckig(p-uInsel.xy,uInsel.zw,uInsel.w));
+    vec3 b = lin(texture(uS,clamp(v,0.,1.),-.4).rgb); c.rgb = mix(c.rgb,c.rgb*uSpiegel+b*uHell,in1); }
+  c.rgb *= uLicht; o = c*uAlpha; }`;
 const HELL = `${KOPF}
 uniform sampler2D uT; uniform vec2 uG; out vec4 o;
 void main(){ vec3 c = textureLod(uT,gl_FragCoord.xy/uG,2.).rgb; float m = max(c.r,max(c.g,c.b)); o = vec4(c*smoothstep(1.02,1.9,m),1.); }`;
@@ -212,7 +229,7 @@ export class Motor {
     if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('Float-Puffer fehlen');
     gl.getExtension('OES_texture_float_linear');
     this.gl = gl;
-    for (const [n, q] of Object.entries({EBENE, GLAS, RAUM, SCHEIBE, KIPP, HELL, WEICH, ENDE})) this.p[n] = this.programm(n, q);
+    for (const [n, q] of Object.entries({EBENE, GLAS, RAUM, SCHEIBE, GERAET, KIPP, HELL, WEICH, ENDE})) this.p[n] = this.programm(n, q);
     gl.bindVertexArray(gl.createVertexArray());
     this.bild = this.ziel(w, h, true); this.kopie = this.ziel(w, h, true); this.summe = this.ziel(w, h, true); this.zweit = this.ziel(w, h, true);
     const [a, c] = [w / 4, h / 4];
@@ -303,6 +320,52 @@ export class Motor {
     const k = r * 1.4; const [x0, y0] = [Math.max(0, Math.floor(x - k)), Math.max(0, Math.floor(y - k))]; const [w, h] = [Math.min(this.w, Math.ceil(x + k)) - x0, Math.min(this.h, Math.ceil(y + k)) - y0]; if (w <= 0 || h <= 0) return;
     gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, w, h); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
   }
+  private stellungen = new Map<string, WebGLTexture>();
+  private stellung(pfad: string, bild: Geraet['bild']) {
+    const gl = this.gl; let t = this.stellungen.get(pfad); if (t) { this.stellungen.delete(pfad); this.stellungen.set(pfad, t); return t; }
+    t = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bild(pfad)); gl.generateMipmap(gl.TEXTURE_2D); this.filter(gl.LINEAR_MIPMAP_LINEAR); this.stellungen.set(pfad, t);
+    if (this.stellungen.size > 70) { const [k, alt] = this.stellungen.entries().next().value!; gl.deleteTexture(alt); this.stellungen.delete(k); }
+    return t;
+  }
+  private readonly tafeln = new Map<string, {b: OffscreenCanvas; t: WebGLTexture}>();
+  /** Vier Ecken des Bildschirms (oder der Platte) auf der Bühne, für Schatten, Licht und Anschlüsse. */
+  ecken(q: Pick<Geraet, 'reihe' | 'p' | 'x' | 'y' | 'h' | 'dreh'>): [number, number][] {
+    const P = POSEN[q.reihe]; const k = q.h / P.h; const l = Math.min(1, Math.max(0, q.p)) * (P.ecken.length - 1); const i = Math.min(P.ecken.length - 2, Math.floor(l)); const [c, s] = [Math.cos(q.dreh ?? 0) * k, Math.sin(q.dreh ?? 0) * k];
+    return P.ecken[i].map(([x, y], j) => { const [u, v] = [x + (P.ecken[i + 1][j][0] - x) * (l - i) - P.w / 2, y + (P.ecken[i + 1][j][1] - y) * (l - i) - P.h / 2]; return [q.x + u * c - v * s, q.y + u * s + v * c]; });
+  }
+  /** Echtes Gerät aus dem Studio: zwei gerechnete Stellungen werden auf die Zwischenstellung gezogen und gemischt, der Bildschirm perspektivisch eingesetzt. */
+  geraet(q: Geraet) {
+    const gl = this.gl; const {s, dreh} = this.kam; if ((q.alpha ?? 1) <= 0.002 || q.h * s < 4) return;
+    const P = POSEN[q.reihe]; const n = P.ecken.length; const l = Math.min(1, Math.max(0, q.p)) * (n - 1); const i = Math.min(n - 2, Math.floor(l)); const t = l - i;
+    const datei = (r: string, j: number) => this.stellung(`studio/pose/${r}/${String(j).padStart(2, '0')}.webp`, q.bild);
+    const zw = (a: readonly (readonly number[])[], b: readonly (readonly number[])[]) => a.map((v, j) => [v[0] + (b[j][0] - v[0]) * t, v[1] + (b[j][1] - v[1]) * t]);
+    // Bühne → Aufnahme
+    const k = (q.h / P.h) * s; const w = (q.dreh ?? 0) + dreh; const [mx, my] = this.ort(q.x, q.y); const [c, d] = [Math.cos(w) / k, Math.sin(w) / k];
+    const auf = [c, d, P.w / 2 - mx * c - my * d, -d, c, P.h / 2 + mx * d - my * c, 0, 0, 1];
+    const teil = (E: readonly (readonly (readonly number[])[])[]) => { const m = zw(E[i], E[i + 1]); const inv = umkehr(homografie(m)); return [mal(homografie(E[i]), mal(inv, auf)), mal(homografie(E[i + 1]), mal(inv, auf)), mal(inv, auf), m] as const; };
+    const [ma, mb, sch, eck] = teil(P.ecken); const [na, nb, , bo] = P.boden.length ? teil(P.boden) : [ma, mb, sch, eck];
+    const spalten = (m: readonly number[]) => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]];
+    const platte = q.reihe === 'platte'; const [A, B] = platte ? [datei('platte-weiss', i), datei('platte-weiss', i + 1)] : [datei(q.reihe, i), datei(q.reihe, i + 1)];
+    const [K, L] = platte ? [datei('platte-schwarz', i), datei('platte-schwarz', i + 1)] : [A, B];
+    const flaeche = (eck[1][0] - eck[0][0]) * (eck[3][1] - eck[0][1]) - (eck[1][1] - eck[0][1]) * (eck[3][0] - eck[0][0]); let S = A;
+    if (platte && q.druck) {
+      let v = this.drucke.get(`g-${q.druck.name}`);
+      if (!v) { const b = new OffscreenCanvas(1024, 1024); const x = b.getContext('2d')!; q.druck.malt(x as unknown as Ctx); v = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, v); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D); this.filter(gl.LINEAR_MIPMAP_LINEAR); this.drucke.set(`g-${q.druck.name}`, v); }
+      S = v;
+    } else if (q.schirm && flaeche > 0) {
+      const [tw, th] = q.reihe.startsWith('handy') ? [1000, 2170] : [1600, 1039]; const art = `${tw}`; let v = this.tafeln.get(art);
+      if (!v) { v = {b: new OffscreenCanvas(tw, th), t: gl.createTexture()!}; this.tafeln.set(art, v); }
+      const x = v.b.getContext('2d')! as unknown as Ctx; x.reset(); x.imageSmoothingQuality = 'high'; q.schirm(x, tw, th);
+      gl.bindTexture(gl.TEXTURE_2D, v.t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v.b); gl.generateMipmap(gl.TEXTURE_2D); this.filter(gl.LINEAR_MIPMAP_LINEAR); S = v.t;
+    }
+    const u = this.nimm('GERAET', this.bild, A); ([['uB', B], ['uK', K], ['uL', L], ['uS', S]] as const).forEach(([name, tx], j) => { gl.activeTexture(gl.TEXTURE1 + j); gl.bindTexture(gl.TEXTURE_2D, tx); gl.uniform1i(u[name], 1 + j); }); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform2f(u.uBild, P.w, P.h); for (const [name, m] of [['uMa', ma], ['uMb', mb], ['uNa', na], ['uNb', nb], ['uSchirm', sch]] as const) gl.uniformMatrix3fv(u[name], false, spalten(m));
+    // Trennlinie Deckel / Unterteil am Scharnier (hintere Kante des Unterteils)
+    if (P.boden.length) { const r = (v: readonly number[]) => { const [vx, vy] = [v[0] - P.w / 2, v[1] - P.h / 2]; return [mx + (vx * Math.cos(w) - vy * Math.sin(w)) * k, my + (vx * Math.sin(w) + vy * Math.cos(w)) * k]; }; const [a, b] = [r(bo[0]), r(bo[1])]; const nx = -(b[1] - a[1]); const ny = b[0] - a[0]; gl.uniform4f(u.uTeil, nx, ny, -(nx * a[0] + ny * a[1]), 0); } else gl.uniform4f(u.uTeil, 0, 0, -1, 0);
+    const handy = q.reihe.startsWith('handy'); if (handy) { gl.uniform2f(u.uMass, 1, 2.1727); gl.uniform1f(u.uEck, 0.1644); gl.uniform4f(u.uInsel, 0, -1.0864 + 0.0747, 0.1578, 0.0462); } else { gl.uniform2f(u.uMass, 1, 0.6495); gl.uniform1f(u.uEck, 0.0115); gl.uniform4f(u.uInsel, 0, -0.3247, 0.0305, 0.0212); }
+    gl.uniform1f(u.uP, t); gl.uniform1f(u.uAlpha, q.alpha ?? 1); gl.uniform1f(u.uHell, q.hell ?? 1); gl.uniform1f(u.uSpiegel, q.spiegel ?? 0.45); gl.uniform1f(u.uDruck, platte ? 1 : 0); gl.uniform1f(u.uAn, platte ? (q.druck ? 1 : 0) : q.schirm && flaeche > 0 ? 1 : 0); gl.uniform1f(u.uLicht, q.licht ?? 1); gl.uniform3fv(u.uKoerper, rgb(q.druck?.koerper ?? '#F4F4F3'));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.los(); gl.disable(gl.BLEND);
+  }
   /** Raum: Verlauf von oben nach unten mit weichen Farbwolken, stufenlos gerechnet. */
   raum(farben: readonly [string, string, string], wolken: readonly Lichtfleck[] = []) { this.lichter(wolken, false, farben); }
   /** Weiche Lichtscheine, die sich addieren. a > 1 glüht. */
@@ -341,12 +404,17 @@ export class Motor {
   }
 
   /** Ein Bild: `zeichne` wird je Teilbelichtung mit eigener Zeit aufgerufen. */
+  oben?: (m: Motor, f: number) => void;
   aufnahme(zeichne: (m: Motor, f: number) => void, f: number, teile: number, verschluss = 0.6) {
     const gl = this.gl;
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.summe.f); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     for (let i = 0; i < teile; i++) {
       this.kamera({}); this.look = {};
-      zeichne(this, f + (teile > 1 ? ((i + 0.5) / teile - 0.5) * verschluss : 0));
+      const t = f + (teile > 1 ? ((i + 0.5) / teile - 0.5) * verschluss : 0); zeichne(this, t);
+      if (this.oben) { // erst kippen, dann die gerade Ebene darüber
+        const k = this.kam; if (Math.abs(k.kippX) + Math.abs(k.kippY) > 1e-5) { const u = this.nimm('KIPP', this.zweit, this.bild.t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.uniform2f(u.uK, k.kippX, k.kippY); gl.uniform1f(u.uAnteil, 1); gl.uniform1f(u.uEng, !k.eng ? 1 : eng(k.kippX, k.kippY, this.w, this.h)); this.los(); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.zweit.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.bild.f); gl.blitFramebuffer(0, 0, this.w, this.h, 0, 0, this.w, this.h, gl.COLOR_BUFFER_BIT, gl.NEAREST); }
+        this.kamera({}); this.oben(this, t);
+      }
       const u = this.nimm('KIPP', this.summe, this.bild.t);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.uniform2f(u.uK, this.kam.kippX, this.kam.kippY); gl.uniform1f(u.uAnteil, 1 / teile); gl.uniform1f(u.uEng, !this.kam.eng ? 1 : eng(this.kam.kippX, this.kam.kippY, this.w, this.h));

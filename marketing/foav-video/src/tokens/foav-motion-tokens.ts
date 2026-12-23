@@ -1160,3 +1160,13 @@ export const LFOKUS = {
 export const LSUCHE = {
   frames: 1020, tippen: [16, 70], senden: 86, liste: 96, scroll: 196, luecke: 262, licht: 350, voll: 390, tipp: 468, seite: 480, schau: 570, buch: 660, ok: 684, marke: 780, los: 930,
 } as const;
+
+/** Umgebaute Filme (23.12.): echte Geräte aus dem Studio, Bewegungen der Vorlagen. */
+export const LNEU = {
+  schalter: {frames: 1050, zu: [30, 54], nicht: [100, 204], handy: 104, reihen: 212, tipp: 268, wann: 274, dreh: [288, 332], ok: 346, post: [378, 402, 426, 450, 474], kopf: [382, 418, 454], sog: 506, laptop: 508, auf: [530, 582], morgen: [566, 664], voll: [668, 712], wand: 706, nie: [796, 884], runter: [884, 906], marke: 908, hoch: [966, 1008]},
+  linse: {frames: 1080, linien: [40, 92], weg: 84, handy: [84, 132], leer: 126, klick: 196, buch: 210, durch: [282, 330], satz: [336, 398], um: [392, 452], teile: [474, 520, 566], wiese: 612, plan: [640, 700], bau: [704, 744], dein: 726, zeit: [782, 816, 850], ring: 884, marke: 984, zurueck: 1032},
+  platte: {frames: 1050, blasen: [6, 20, 34, 48, 62, 76], still: 100, platte: 164, tipp: 170, handy: 262, kontakt: 316, sterne: [352, 366, 380, 394, 408], senden: 436, danke: 450, sorten: [516, 586, 656], feld: 730, tisch: [764, 838], marke: 860, zurueck: 960},
+  laeuft: {frames: 1014, wisch: [22, 74, 118], weg: 122, frage: 176, play: 252, los: 262, gross: [292, 330], schnitte: [356, 390, 424, 458, 492], spur: 528, kopf: [544, 624], stapel: 634, karte: [644, 684, 724], handys: 766, satz: [782, 850], marke: 866, zurueck: 960},
+  fokus: {frames: 1110, frage: [0, 92], kreis: 96, liste: 126, punkte: [150, 330, 520, 700], familie: 880, marke: 960, zurueck: 1062},
+  suche: {frames: 1034, tipp: [14, 62], los: 92, liste: 98, luecke: 196, nur: 206, neu: 300, voll: [330, 372], fund: 420, klick: 476, seite: 484, wand: 590, wort: [608, 650, 692, 734], macbook: 778, satz: [802, 876], marke: 890, zurueck: 974},
+} as const;

@@ -4,9 +4,28 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Aktueller Maßstab: Licht-Filme (22.12. nachts) – hier anfangen
+## Aktueller Maßstab: umgebaute Filme (23.12.) – hier anfangen
 
-Gründer: „richtig beste Qualität … Liquid Glass … wie bei Apple … nicht nach einfachem Rendering“. Sechs Filme, stumm von Sprache, mit eigenem Ton, 60 fps. **Alle sechs sind fertig gerechnet, geprüft und verschickt (23.12. nachts), warten auf das Urteil der Gründer; nichts posten.** Danach: Stimme, Hook-Varianten, Titelbilder. Geht allen älteren Stil-Abschnitten unten vor (feste Verbote bleiben).
+Gründer am 23.12.: „besser, hochwertiger, stärker, als wären sie richtig realistisch“, „nicht alles in Liquid Glass“, „mit Glas nur, wo es passt und realistisch aussieht“, „alle Vorlagen nutzen“. Sechs neue Fassungen in `src/licht/neu/` (`Schalter2` … `Suche2`, Zeiten `LNEU`). Nichts posten, erst Urteil der Gründer abwarten. Danach Stimme, Hook-Varianten, Titelbilder.
+
+| Id | Angebot | Hook | Träger |
+|---|---|---|---|
+| `Schalter2` | Website | Dein Laden hat offen. / zu. | Rollladen, Handy bucht, MacBook geht auf |
+| `Linse2` | Rendering | Vier Wände. | Messlinien, Raum in Buchstaben, Streifen, Glaslupe |
+| `Platte2` | NFC | Alle reden. Keiner schreibt. | Sprechblasen, echte Platte, Tipp, Feld |
+| `Laeuft2` | Werbevideo | Schönes Foto. Weg. | Handy-Strom, Play, Schnitt, Filmstreifen |
+| `Fokus2` | FOAV allgemein | Guter Laden. Sieht keiner. | Punkt springt durch die Liste |
+| `Suche2` | Website | Such dich mal. | Glas-Suchleiste, Lücke in der Liste, wandelnde Karte |
+
+- **Machart:** kräftige Farbräume mit hartem Wechsel, riesige laufende Wortreihen hinter dem Gegenstand, ein bis zwei Wörter pro Szene. Glas nur in `Linse2` (Lupe) und `Suche2` (Suchleiste).
+- **Geräte kommen aus dem Studio, nie aus Canvas oder three.js:** `studio/posen.py` rechnet Handy, MacBook und Platte freigestellt in vielen Stellungen nach `public/studio/pose/` (nicht im Repo, rund 90 min; Befehl steht oben im Skript). Eckdaten liegen in `src/licht/posen/*.json`. Im Film `m.geraet({reihe, p, x, y, h, schirm})`, der Bildschirm ist eine normale Zeichenfläche (Handy 1000 × 2170, MacBook 1600 × 1039). `p = 0.5` ist frontal.
+- **Entwurf:** kleine Stellungen nach `public/studio/pose-entwurf/` (6 Strahlen, 22 %), genutzt von `ueberblick.mjs` und `stills.mjs --entwurf`.
+- **Gekippte Kamera:** Schrift und Logo in `oben` zeichnen, sonst kippen sie mit.
+- Clips über `pendel` laufen lassen, `klip` friert am Ende ein und eine Nummer über der letzten Datei bricht den Render ab.
+
+## Vorherige Fassung: Licht-Filme (22.12. nachts)
+
+Gründer: „richtig beste Qualität … Liquid Glass … wie bei Apple … nicht nach einfachem Rendering“. Sechs Filme, stumm von Sprache, mit eigenem Ton, 60 fps. Durch die Umbauten oben ersetzt. Technik und Ablauf hier gelten weiter, ebenso der Vorrang vor allen älteren Stil-Abschnitten unten (feste Verbote bleiben).
 
 | Id | Angebot | Träger | Farbwelt |
 |---|---|---|---|

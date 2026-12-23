@@ -28,7 +28,7 @@ for (const frame of frames) {
     puppeteerInstance: browser,
     browserExecutable,
     chromiumOptions,
-    overwrite: true, logLevel: 'error',
+    overwrite: true, logLevel: 'error', ...(flags.entwurf ? {inputProps: {schnell: true}} : {}),
   });
   console.log(path.relative(ROOT, output));
 }

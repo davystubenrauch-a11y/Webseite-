@@ -1,7 +1,7 @@
 """Eigener Ton für die Reels: alles hier berechnet, nichts aus dem Netz, keine fremden Aufnahmen.
 python3 scripts/ton.py <Video> [<Endung> …]   legt out/ton/<Video>.wav an und den Ton in out/final/<Video><Endung>.mp4.
 Zeiten sind Frames bei 60 fps, 90 BPM (ein Schlag = 40 Frames). Werte passend zu src/tokens/foav-motion-tokens.ts."""
-import os, re, subprocess, sys
+import json, os, re, subprocess, sys
 import numpy as np
 SR = 48000; FPS = 60
 rng = np.random.default_rng(7)
@@ -645,7 +645,143 @@ def kurz_wand():
     m.fx(schlag(1.4), 440, .65, raum=.5); m.text(440, .12, 7); m.text(454, .12, 6); m.mus(flaeche(HELL[3][1:], 1.35, 1500, .05, .5), 440, .28)
     return m.fertig()
 
+# ── Umgebaute Filme vom 23.12. (src/licht/neu): Zeiten kommen aus LNEU in den Tokens ──
+def lneu(name):
+    z = [l for l in open('src/tokens/foav-motion-tokens.ts') if re.match(rf'  {name}: \{{frames', l)][-1].strip().rstrip(',')
+    return json.loads(re.sub(r'(\w+):', r'"\1":', z.split(': ', 1)[1]))
+class Neu(Mischung):
+    def __init__(s, name): s.T = lneu(name); super().__init__(s.T['frames'])
+    def wechsel(s, f, g=.8, m=None, pan=0):  # ganzer Raum wechselt die Farbe
+        s.wisch(f + 6, 30, .42 * g, .9, pan=pan); s.fx(schlag(1.6), f + 8, .8 * g, raum=.45)
+        if m: s.fx(glocke(m, 1.6), f + 9, .2 * g, raum=.7)
+    def drop(s, f, a, g=1.): s.fx(schlag(2.4), f, g, raum=.6); s.mus(flaeche(a[1:], 1.8, 1500, .04, .7), f, .44)
+    def druck(s, f): s.fx(klick(), f, .95, raum=.15)
+    def gruppe(s, b, achtel=15): return lambda a, e, ak, g=1., **k: s.beat(a, e, ak, g=g, achtel=achtel, **k)
+    def schluss(s, f, a): s.fx(schlag(2.2), f, .8, raum=.8); [s.fx(glocke(n, 2.4), f + 4 * i, .2, raum=.95) for i, n in enumerate((72, 79, 84))]; s.mus(flaeche(a[1:], 2.2, 1000, .06, .8), f - 4, .4)
+
+def schalter2():
+    """Rollladen rattert zu, Nacht. Das Handy schaltet das Licht an, ab da läuft der Laden."""
+    m = Neu('schalter'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    m.mus(flaeche(H[0][1:], 1.2, 1100, .05, .3), 0, .36); m.fx(glocke(76, 1.4), 2, .14, raum=.7)
+    for i in range(10): m.fx(klick(), T['zu'][0] + 2 + i * 2.3, .3 + .04 * i, pan=-.3 + .06 * i, raum=.3)
+    m.fx(schlag(2.2), T['zu'][1], 1., raum=.8); m.mus(flaeche(D[0][1:], 2.6, 420, .08, .7), T['zu'][1] + 6, .44); m.wisch(T['handy'] + 26, 44, .4, .8); m.fx(brummen(.3), T['handy'] + 60, .26); m.fx(glocke(74, 1.8), T['handy'] + 62, .2, raum=.8)
+    m.anstieg(T['reihen'] - 40, T['reihen'], .46); m.drop(T['reihen'], H[0]); m.wisch(T['reihen'] + 6, 30, .5); b(T['reihen'], T['sog'], [H[0], H[1], D[1], H[3]], 1.1)
+    m.druck(T['tipp']); m.wechsel(T['wann'], .7, pan=.3)
+    for i in range(14): m.fx(tipp(), T['dreh'][0] + 44 * (1 - (1 - i / 14) ** 2), .5, pan=.2, raum=.1)
+    m.druck(T['ok']); m.wechsel(T['ok'] + 2, .9, 79); m.fx(glocke(86, 2), T['ok'] + 14, .26, raum=.6)
+    for i, f in enumerate(T['post']): m.fx(plopp(60 + 3 * i), f + 3, .42, pan=(-.25, .25)[i % 2]); m.fx(glocke(79 + 2 * i, 1.2), f + 5, .16, raum=.5)
+    for f in T['kopf'][1:]: m.wechsel(f - 6, .6)
+    m.wisch(T['sog'] + 8, 34, .55, .6); m.fx(schlag(2.4), T['sog'] + 12, .8, raum=.9); m.mus(flaeche(D[1][1:], 1.1, 420, .1, .5), T['sog'] + 10, .36)
+    m.anstieg(T['auf'][0], T['auf'][1], .4); m.drop(T['auf'][1] - 2, H[1], .9); m.fx(glocke(79, 2.6), T['morgen'][0], .24, raum=.9); m.fx(glocke(86, 2.6), T['morgen'][0] + 10, .2, raum=.9); b(T['auf'][1] - 2, T['voll'][0], [H[1]], .8)
+    for i in range(6): m.fx(plopp(57 + 2 * i), T['auf'][1] + 10 + i * 7, .3, pan=-.3 + .12 * i)
+    m.anstieg(T['voll'][0] - 10, T['voll'][1], .5); m.wisch(T['voll'][1] - 4, 50, .55, .9); m.drop(T['voll'][1], H[0]); b(T['voll'][1], T['runter'][0], [H[0], H[1], D[1]], 1.12)
+    for i in range(3): m.wisch(T['wand'] + 14 + i * 22, 30, .2, 1.3, pan=(-.4, .4)[i % 2])
+    m.fx(glocke(84, 2), T['nie'][0] + 8, .2, raum=.9)
+    for i in range(9): m.fx(klick(), T['runter'][0] + i * 2.4, .34 + .04 * i, raum=.3)
+    m.fx(schlag(2.4), T['runter'][1], 1., raum=.9); m.schluss(T['marke'] + 6, H[0])
+    for i in range(11): m.fx(klick(), T['hoch'][0] + 4 + i * 3.4, .42 - .02 * i, raum=.3)
+    m.wisch(T['hoch'][1] - 12, 44, .36, 1.1); m.mus(flaeche(H[0][1:], 1., 1100, .2, .2), T['hoch'][0] + 6, .34); return m.fertig()
+
+def linse2():
+    """Leerer Raum mit Hall, Linien ticken, Kamera klickt. Beim Durchflug wird es warm."""
+    m = Neu('linse'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    m.mus(flaeche(D[1][1:], 2.8, 520, .06, .6), 0, .42); m.fx(plopp(48), 3, .26, raum=1.)
+    for i in range(14): m.fx(tipp(), T['linien'][0] + i * 3.6, .46, pan=-.4 + .06 * i, raum=.6)
+    m.anstieg(T['weg'] - 4, T['handy'][1] - 8, .42); m.wisch(T['handy'][1] - 14, 40, .46, .9); m.drop(T['handy'][1] - 8, D[0], .9); b(T['handy'][1] - 8, T['klick'], [D[0]], .95)
+    m.fx(ausloeser(), T['klick'], 1., raum=.25); m.wechsel(T['buch'] - 4, .9)
+    for i in range(3): m.wisch(T['buch'] + 12 + i * 7, 22, .34, 1.1, pan=(-.4, .4)[i % 2]); m.fx(schlag(1.2), T['buch'] + 16 + i * 7, .5, raum=.3)
+    b(T['buch'] + 6, T['durch'][0], [H[0]], 1.); m.anstieg(T['durch'][0] - 14, T['durch'][1] - 6, .5); m.wisch(T['durch'][1] - 12, 56, .55, .8); m.drop(T['durch'][1] - 4, H[1]); m.fx(glocke(79, 2.6), T['satz'][0] + 6, .24, raum=.9); m.fx(glocke(86, 2.6), T['satz'][0] + 12, .2, raum=.9)
+    b(T['durch'][1] - 4, T['teile'][0], [H[1], H[0]], .85)
+    for f in (T['um'][0], T['um'][1] - 16):
+        for i in range(6): m.fx(klatsch(), f + 8 + i * 3, .16, pan=-.4 + .16 * i, raum=.3); m.wisch(f + 10 + i * 3, 14, .16, 1.4)
+    for i, f in enumerate(T['teile']): m.wechsel(f, .85, (76, 79, 84)[i], (-.3, .3)[i % 2]); m.fx(glocke((88, 91, 93)[i], 1.2), f + 12, .14, raum=.8)
+    b(T['teile'][0], T['wiese'], [H[0], D[1]], 1.12)
+    m.wechsel(T['wiese'], .7); m.mus(flaeche(D[1][1:], 2.2, 600, .1, .6), T['wiese'] + 4, .4)
+    for i in range(16): m.fx(tipp(), T['plan'][0] + i * 3.6, .5, pan=-.4 + .05 * i, raum=.4)
+    m.anstieg(T['plan'][1] - 30, T['bau'][1] - 14, .5); m.wisch(T['bau'][0] + 20, 52, .5, .7); m.drop(T['bau'][1] - 16, H[0]); b(T['bau'][1] - 16, T['marke'], [H[0], H[1], D[1], H[3]], 1.1)
+    for i, f in enumerate(T['zeit']): m.wisch(f + 6, 30, .32, 1. - .15 * i, pan=(-.3, .3)[i % 2]); m.fx(glocke((84, 79, 72)[i], 2), f + 6, .22, raum=.8)
+    m.wechsel(T['ring'], .8)
+    for i in range(4): m.wisch(T['ring'] + 18 + i * 20, 24, .22, 1.2, pan=(-.5, .5)[i % 2])
+    m.wisch(T['marke'] + 4, 26, .4, .7); m.schluss(T['marke'] + 10, H[0]); m.wisch(T['zurueck'] + 20, 44, .36, .8); return m.fertig()
+
+def platte2():
+    """Stimmengewirr aus Plopps, dann Stille. Die Platte wirbelt herein, ein Tipp, fünf Sterne steigen als Tonleiter."""
+    m = Neu('platte'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    m.mus(flaeche(H[3][1:], 1.6, 1000, .06, .3), 0, .34); b(0, T['still'] - 6, [H[3]], .55, melodie=False, voll=False)
+    for i, f in enumerate(T['blasen']): m.fx(plopp(55 + (i * 5) % 12), f + 2, .5, pan=(-.35, .35)[i % 2], raum=.3)
+    m.wisch(T['still'] - 2, 24, .4, .6); m.fx(schlag(2.2), T['still'] + 4, .8, raum=1.)
+    for i in range(5): m.fx(tipp(), T['still'] + 22 + i * 4, .6, raum=.9)
+    m.anstieg(T['platte'] - 34, T['platte'], .4)
+    for i in range(5): m.wisch(T['platte'] + 6 + i * (6 + 2 * i), 14 + 3 * i, .4 - .05 * i, 1.3 - .12 * i, pan=(-.5, .5)[i % 2])
+    m.drop(T['platte'], H[0]); b(T['platte'], T['kontakt'] - 16, [H[0], H[1]], 1.1); m.wisch(T['handy'] + 24, 50, .42, .8)
+    k = T['kontakt']; m.fx(brummen(.16), k, .6, raum=.3); m.fx(glocke(79, 2.2), k + 3, .36, raum=.7); m.fx(glocke(86, 2.4), k + 10, .32, raum=.8); m.drop(k, H[1], .9)
+    for i in range(4): m.wisch(k + 14 + i * 9, 30, .28, .8 + .12 * i)
+    for i, f in enumerate(T['sterne']): m.fx(glocke((72, 74, 76, 79, 84)[i], 1.6), f + 1, .34, pan=-.3 + .15 * i, raum=.5); m.fx(plopp(60 + 2 * i), f, .3)
+    b(k + 14, T['senden'], [H[1]], .8, melodie=False); m.druck(T['senden']); m.wechsel(T['danke'], 1., 84); m.drop(T['danke'] + 14, H[0], .8); b(T['danke'] + 14, T['sorten'][0] - 14, [H[0]], .9)
+    for i, f in enumerate(T['sorten']): m.wechsel(f - 8, .85, (76, 79, 72)[i], (-.3, .3)[i % 2]); m.wisch(f, 40, .34, 1.2)
+    b(T['sorten'][0], T['marke'], [H[0], D[1], H[1], H[3]], 1.12); m.wechsel(T['feld'], .8)
+    for i in range(12): m.fx(plopp(50 + (i * 7) % 24), T['feld'] + 2 + i * 3, .2, pan=-.5 + .09 * i); m.fx(klatsch(), T['feld'] + 60 + i * 5, .08, pan=.5 - .09 * i, raum=.4)
+    m.schluss(T['marke'] + 8, H[0]); m.wisch(T['marke'] + 66, 40, .3, 1.2); m.wisch(T['zurueck'] + 10, 40, .4, .8); m.mus(flaeche(H[3][1:], 1.3, 1000, .2, .2), T['zurueck'] + 6, .32); return m.fertig()
+
+def laeuft2():
+    """Drei Wische, das Handy wirbelt weg. Ein Druck auf Play, ab da Schnitt auf Schlag."""
+    m = Neu('laeuft'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    b(0, T['weg'], [D[0]], .6, melodie=False, voll=False); m.fx(ausloeser(), 2, .4)
+    for i, f in enumerate(T['wisch']): m.wisch(f + 3, 18, .46, 1.2 + .1 * i, pan=.2)
+    m.anstieg(T['weg'], T['frage'] - 4, .4)
+    for i in range(3): m.wisch(T['weg'] + 14 + i * 15, 20, .36, 1. + .2 * i, pan=(-.5, .5)[i % 2])
+    m.wechsel(T['frage'] - 4, .8); m.mus(flaeche(D[1][1:], 1.5, 500, .08, .4), T['frage'], .4); m.fx(plopp(64), T['frage'] + 24, .4)
+    m.druck(T['play']); m.drop(T['los'] - 4, H[0], .95); b(T['los'] - 4, T['schnitte'][0], [H[0]], .95); m.anstieg(T['gross'][0] - 14, T['gross'][1] - 6, .4); m.wisch(T['gross'][1] - 14, 44, .5, .8); m.fx(schlag(2), T['gross'][1] - 8, .7)
+    b(T['schnitte'][0], T['spur'], [H[1], D[1]], 1.2)
+    for i, f in enumerate(T['schnitte']): m.fx(schlag(1.4), f, .8, raum=.35); m.fx(krume() if i % 2 == 0 else giessen(.7), f + 2, .6, raum=.2); m.wisch(f, 14, .3, 1.4, pan=(-.3, .3)[i % 2])
+    m.wechsel(T['spur'], .8)
+    for i in range(24): m.fx(tipp(), T['spur'] + 6 + i * 4.2, .3, pan=(-.4, .4)[i % 2], raum=.05)
+    b(T['spur'], T['stapel'], [H[0]], .95); 
+    for i, f in enumerate(T['karte']): m.wechsel(f, .7, (76, 79, 84)[i]); m.fx(plopp(52 + 4 * i), f + 9, .4)
+    b(T['stapel'], T['satz'][1], [H[1], D[1], H[3], H[0]], 1.12); m.wechsel(T['handys'], .9)
+    for i in range(3): m.wisch(T['handys'] + 14 + 6 * i, 28, .3, .9 + .2 * i, pan=-.4 + .4 * i)
+    m.schluss(T['marke'] + 8, H[0]); m.wisch(T['zurueck'] - 14, 34, .4, .8); m.wisch(T['zurueck'] + 14, 34, .32, 1.1); return m.fertig()
+
+def fokus2():
+    """Ein Punkt springt durch die Liste, jeder Sprung ein Ton höher, jeder Raum mit eigenem Akkord."""
+    m = Neu('fokus'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    m.mus(flaeche(H[0][1:], 1., 1300, .05, .5), 0, .38); m.fx(ausloeser(), 26, .3); m.mus(flaeche(D[0][1:], 1.6, 380, .2, .4), 34, .42); m.wisch(44, 40, .3, .5)
+    m.anstieg(T['kreis'] - 26, T['kreis'] + 24, .36); m.wisch(T['kreis'] + 18, 34, .42, 1.1); m.fx(plopp(60), T['kreis'] + 34, .6, raum=.4)
+    for i in range(4): m.fx(tipp(), T['liste'] + 3 + i * 3, .5, pan=-.2 + .1 * i)
+    ak = [H[0], H[1], D[1], H[3]]
+    for i, f in enumerate(T['punkte']):
+        if i: m.wechsel(f - 34, .5); m.fx(plopp(60 + 3 * i), f - 4, .55, raum=.4); [m.fx(tipp(), f - 28 + 3 * k, .4) for k in range(4)]
+        m.fx(klick(), f + 4, .6); m.wisch(f + 20, 34, .5, .9); m.drop(f + 22, ak[i], .9); ende = T['punkte'][i + 1] - 34 if i < 3 else T['familie'] - 6; b(f + 22, ende, [ak[i], ak[(i + 1) % 4]], 1.08); m.wisch(f + 36, 40, .3, .7, pan=.3)
+    f = T['punkte'][0]; m.wisch(f + 120, 50, .2, 1.4); f = T['punkte'][1]; m.fx(giessen(1.4), f + 50, .5); f = T['punkte'][2]; m.wisch(f + 70, 44, .3, 1.2, pan=-.3); m.wisch(f + 104, 26, .2, 1.4); m.fx(glocke(84, 2), f + 90, .24, raum=.8)
+    f = T['punkte'][3]
+    for i in range(4): m.wisch(f + 34 + i * 13, 18, .3, 1.2, pan=(-.4, .4)[i % 2])
+    for i in range(5): m.fx(glocke((72, 74, 76, 79, 84)[i], 1.4), f + 86 + i * 7, .2, raum=.6)
+    m.wechsel(T['familie'] - 4, .9); m.drop(T['familie'] + 8, H[0]); b(T['familie'] + 8, T['marke'], [H[0]], 1.1)
+    for i in range(4): m.fx(plopp((55, 59, 62, 67)[i]), T['familie'] + 12 + i * 8, .44, pan=-.3 + .2 * i)
+    m.wisch(T['marke'] + 4, 28, .44, .8); m.schluss(T['marke'] + 10, H[0]); m.fx(plopp(60), T['zurueck'] - 2, .4, raum=.5); m.wisch(T['zurueck'] + 18, 40, .36, 1.); return m.fertig()
+
+def suche2():
+    """Tippen, Eingabe, alle da. Beim Heranfahren an die Lücke fällt die Musik weg. Mit der Karte kommt sie zurück."""
+    m = Neu('suche'); T = m.T; H, D = HELL, DUNKEL; b = m.gruppe(0)
+    m.mus(flaeche(D[0][1:], 1.7, 900, .06, .4), 0, .4)
+    for i in range(16): m.fx(tipp(), T['tipp'][0] + i * 3., .55 + .1 * (i % 3), pan=-.25 + .03 * i, raum=.15)
+    m.anstieg(66, T['los'], .3); m.druck(T['los']); m.wechsel(T['los'] + 2, .9, 79); b(T['los'] + 8, T['luecke'] - 4, [H[0]], 1.1); m.wisch(T['liste'] + 14, 40, .4, .8)
+    for i in range(7): m.fx(plopp(55 + 2 * i), T['liste'] + 18 + i * 5, .3, pan=-.2 + .06 * i)
+    m.wisch(T['luecke'] + 10, 44, .44, .5); m.fx(schlag(2.4), T['luecke'] + 6, .9, raum=1.); m.mus(flaeche(D[1][1:], 1.7, 380, .08, .5), T['luecke'] + 8, .44); m.fx(plopp(43), T['nur'] + 4, .5, raum=1.)
+    m.anstieg(T['neu'] - 50, T['neu'], .46); m.wechsel(T['neu'], .8); m.drop(T['neu'] + 4, H[1], .9); m.fx(schlag(1.6), T['voll'][0] + 4, .8); m.fx(glocke(79, 2.4), T['voll'][0] + 5, .34, raum=.7); m.fx(glocke(86, 2.4), T['voll'][0] + 12, .3, raum=.8)
+    b(T['neu'] + 4, T['seite'], [H[1], H[0], D[1]], 1.12); m.druck(T['klick']); m.wisch(T['seite'] + 6, 34, .5, .7); m.fx(schlag(2), T['seite'] + 10, .8, raum=.6); b(T['seite'] + 10, T['wand'] - 8, [H[3]], .75, melodie=False)
+    ak = [H[0], H[1], D[1], H[0]]; b(T['wort'][0], T['macbook'], [H[0], H[1]], 1.2)
+    for i, f in enumerate(T['wort']): m.wechsel(f - (4 if i else 14), .75, (76, 79, 81, 84)[i], (-.3, .3)[i % 2]); [m.fx(tipp(), f + 12 + 3 * k, .36, raum=.1) for k in range((5, 4, 6, 2)[i])]
+    m.fx(glocke(84, 2), T['wort'][3] + 18, .3, raum=.6); m.wechsel(T['macbook'] - 4, .9); m.drop(T['macbook'] + 6, H[0], .9); b(T['macbook'] + 6, T['satz'][1] + 6, [H[0], H[1]], 1.); m.fx(glocke(79, 2.4), T['satz'][0] + 8, .22, raum=.9)
+    m.wisch(T['marke'] + 2, 28, .44, .7); m.schluss(T['marke'] + 8, H[0]); m.wisch(T['zurueck'] + 14, 40, .36, 1.1); m.fx(plopp(60), T['zurueck'] + 10, .36, raum=.4); m.mus(flaeche(D[0][1:], .9, 800, .3, .1), T['zurueck'] + 6, .32); return m.fertig()
+
 VIDEOS = {
+    'Schalter2': schalter2,
+    'Linse2': linse2,
+    'Platte2': platte2,
+    'Laeuft2': laeuft2,
+    'Fokus2': fokus2,
+    'Suche2': suche2,
     'Suche': suche,
     'Fokus': fokus,
     'Laeuft': laeuft,

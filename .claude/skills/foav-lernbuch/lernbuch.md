@@ -182,6 +182,11 @@ Neueste Einträge oben. Regeln, die immer gelten, stehen ganz unten.
 - (Einträge nach Skill `foav-video-lernen`: Datum, Quelle, Regeln)
 - 19.12.: Gründer: „Beispiel mit KI erstellt muss weg“ → in **keinem** Social-Video/-Bild mehr eingeblendet (auch nicht klein unten). KI-Kennzeichnung nur über die Plattform-Häkchen (IG `isAiGenerated`, TikTok `isAigc`) und den Satz in der Caption. `reel2.py` blendet standardmäßig nichts mehr ein. Schilder „Vorher/Nachher“ bleiben ohne Zusatz.
 
+### 23.12. – Umbau der sechs Filme
+- Gründer: nicht jeden Film aus Glas bauen. Glas nur, wo es passt und echt aussieht. Die ganze Breite der Vorlagen nutzen (Wortreihen, Farbräume, Listen, Filmstreifen, wandelnde Karten).
+- Realistisch heißt: Gerät und Platte kommen aus dem Blender-Studio, freigestellt, und nur der Bildschirm wird gezeichnet. Das war bei Handy, MacBook und Platte der größte Sprung.
+- Große Geräte füllen das Bild, ein Wort reicht dazu. Helle Farbräume wirken teurer als schwarzer Hintergrund mit Licht.
+
 ### 22.12. – Vier Morph-Filme (Dateien vom Gründer: Bézier für ElevenLabs, Opal, „Morphing“ im Apple-Stil, holo)
 Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in dem Stil.“
 - Ein Ding trägt den ganzen Film und verwandelt sich (Punkt wird Buchstabe, Knopf wird Karte). In 16 bis 24 s kaum ein Schnitt.
