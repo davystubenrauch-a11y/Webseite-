@@ -15,6 +15,8 @@ const raumclip = (f: number) => `screens/morgenduft/raum-${String(klemme(1 + Mat
 const farblauf = (m: Motor, form: Form, staerke: number, winkel: number, dick = 2) => { if (staerke <= 0.01) return; SPIEL.forEach((k, i) => m.glas({formen: [form], ring: dick, rand: dick, deckt: 0, schatten: 0, glanz: 0, kante: k, kantenlicht: staerke, kantenwinkel: winkel + (i * Math.PI) / 2, kantenlaenge: 0.52})); };
 /** Läuft in der Schleife ohne Sprung weiter. */
 const kreis = (f: number) => (f * 24 * Math.PI) / T.frames;
+/** Schrift wächst und schrumpft mit ihrem Knopf. */
+const um = (c: Ctx, y: number, s: number) => { c.translate(M, y); c.scale(s, s); c.translate(-M, -y); };
 const PITCH = 172; const RH = 146; const RW = 880;
 
 export const zeichneSuche: LichtFilm['zeichne'] = (m, f, bild) => {
@@ -85,12 +87,14 @@ export const zeichneSuche: LichtFilm['zeichne'] = (m, f, bild) => {
     farblauf(m, form, 4 * fenster(f, T.licht, T.voll, 16, 12), -1.57 + f / 10);
     // Tag-Wahl und Knopf schweben über der Seite
     const kn = feder(f - T.seite - 34, 13, 0.62) * (1 - lauf(f, T.marke - 14, T.marke + 2, EASE.in));
+    // schrumpft die Seite, wandern die Knöpfe mit zu ihrer Mitte
+    const mit = f > T.marke - 14 ? klemme(form.w / 860) : 1; const yt = misch(form.y, 1310, mit); const yk = misch(form.y, 1474, mit);
     if (kn > 0.02) {
       const tage = ['Heute', 'Morgen', 'Samstag']; const wahl = zug(f, [[0, 0], [T.schau + 26, 1], [T.schau + 58, 2]], 13, 0.72); const ta = feder(f - T.schau - 4, 13, 0.68) * (1 - lauf(f, T.marke - 14, T.marke + 2, EASE.in));
-      if (ta > 0.02) { m.glas({formen: [{x: M, y: 1310, w: 760 * ta, h: 118 * ta}], rand: 34, dicke: 110, matt: 9, saum: 0.5, farbe: W, deckt: 0.12, hoch: 40, schatten: 0.5, glanz: 1.1}); m.glas({formen: [{x: M + (wahl - 1) * 246, y: 1310, w: 244 * ta, h: 94 * ta}], rand: 24, farbe: W, deckt: 0.95, hoch: 12, schatten: 0.4}); m.malen((c) => tage.forEach((t, i) => wort(c, t, M + (i - 1) * 246, 1310, 42, klemme(1 - Math.abs(wahl - i)) > 0.5 ? '#17130F' : W, {w: 550, spur: -0.03})), {alpha: klemme(ta * 2 - 1)}); }
-      const ok = feder(f - T.ok, 14, 0.7); const d2 = 1 - 0.07 * fenster(f, T.ok - 5, T.ok, 5, 9); const kf: Form = {x: M, y: 1474, w: misch(760, 520, ok) * kn * d2, h: 132 * kn * d2};
+      if (ta > 0.02) { m.glas({formen: [{x: M, y: yt, w: 760 * ta, h: 118 * ta}], rand: 34, dicke: 110, matt: 9, saum: 0.5, farbe: W, deckt: 0.12, hoch: 40, schatten: 0.5, glanz: 1.1}); m.glas({formen: [{x: M + (wahl - 1) * 246 * ta, y: yt, w: 244 * ta, h: 94 * ta}], rand: 24, farbe: W, deckt: 0.95, hoch: 12, schatten: 0.4}); m.malen((c) => { um(c, yt, ta); tage.forEach((t, i) => wort(c, t, M + (i - 1) * 246, yt, 42, klemme(1 - Math.abs(wahl - i)) > 0.5 ? '#17130F' : W, {w: 550, spur: -0.03})); }, {alpha: klemme(ta * 2 - 1)}); }
+      const ok = feder(f - T.ok, 14, 0.7); const d2 = 1 - 0.07 * fenster(f, T.ok - 5, T.ok, 5, 9); const kf: Form = {x: M, y: yk, w: misch(760, 520, ok) * kn * d2, h: 132 * kn * d2};
       m.glas({formen: [kf], rand: 36, dicke: 90, saum: 0.4, farbe: ok > 0.5 ? SPIEL[0] : '#FFFFFF', deckt: 0.93, hoch: 46, schatten: 0.55, glanz: 1.1}); farblauf(m, kf, 3 * fenster(f, T.ok, T.ok + 30, 6, 40), f / 10);
-      m.malen((c) => { if (ok > 0.5) { haken(c, M - 160, 1474, 58, W, lauf(f, T.ok + 8, T.ok + 26, EASE.out), 0.14); wort(c, 'Bis Samstag', M + 38, 1474, 50, W, {w: 600, spur: -0.035}); } else wort(c, 'Platz reservieren', M, 1474, 52, '#17130F', {w: 600, spur: -0.035}); }, {alpha: klemme(kn * 2 - 1)});
+      m.malen((c) => { um(c, yk, kn * d2); if (ok > 0.5) { haken(c, M - 160, yk, 58, W, lauf(f, T.ok + 8, T.ok + 26, EASE.out), 0.14); wort(c, 'Bis Samstag', M + 38, yk, 50, W, {w: 600, spur: -0.035}); } else wort(c, 'Platz reservieren', M, yk, 52, '#17130F', {w: 600, spur: -0.035}); }, {alpha: klemme(kn * 2 - 1)});
     }
     // Finger
     for (const [at, fx, fy] of [[T.tipp, M + 120, y4], [T.ok, M + 90, 1474]] as const) { const tp = rein(f, at - 13, 12); const tq = rein(f, at, 22); if (f > at - 13 && tq < 1) m.malen((c) => { const d = 112 * (1.4 - 0.5 * tp + 0.9 * tq); const k = '#6F7C8C'; c.lineWidth = 5; c.strokeStyle = deck(k, 0.95 * tp * (1 - tq)); c.fillStyle = deck(k, 0.4 * tp * (1 - tq)); kasten(c, fx, fy, d, d, 200); c.fill(); c.stroke(); }); }
