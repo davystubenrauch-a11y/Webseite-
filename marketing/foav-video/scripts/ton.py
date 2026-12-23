@@ -873,21 +873,24 @@ def tupfer():
 def hauch(s=.5):
     n = int(s * SR); p = np.arange(n) / n; return tief(rng.standard_normal(n), 1100) * np.sin(np.pi * p) ** 2
 def klar():
-    """Klarer Stil: ruhiges, warmes Bett und wenige leise, runde Töne. Keine Zischer, keine Schläge, keine Glocken."""
-    m = Neu('klar'); T = m.T; A = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]]
-    for j in range(8):  # weiches Bett, alle 2 Sekunden ein Akkord
+    """Klarer Stil: ruhiges, warmes Bett, leiser Puls und wenige runde Töne. Keine Zischer, keine Schläge, keine Glocken."""
+    m = Neu('klar'); T = m.T; n = T['frames']; A = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]]
+    for j in range(n // 120 + 1):  # weiches Bett, alle 2 Sekunden ein Akkord
         m.mus(flaeche(A[j % 4][1:], 2.5, 620, .7, .8), j * 120 - 12, .5, raum=.5); m.mus(weich(A[j % 4][0], 1.6), j * 120, .5, raum=.3)
-    for k in range(30):  # ruhige Zupfer darüber
-        a = A[(k // 4) % 4]; m.mus(weich(a[1 + (k * 2) % 3] + 12, .7), k * 30, .13, pan=-.25 if k % 2 else .25, raum=.7)
-    for i in range(3): m.fx(tupfer(), 2 + i * 7, .1, raum=.2)
-    m.fx(weich(69, .3), T['punkt'], .2, raum=.5); m.fx(hauch(.4), T['leiste'] - 6, .1)
-    for i in range(13): m.fx(tupfer(), T['tippt'] + i * 3.4, .1, pan=-.2 + .03 * i, raum=.1)
-    m.fx(weich(57, .4), T['karte'] - 10, .3, raum=.4); m.fx(hauch(.6), T['karte'] - 4, .14)
-    for i in range(6): m.fx(weich((64, 67, 69, 72, 76, 79)[i], .4), T['echt'] + i * 5, .16, pan=-.3 + .12 * i, raum=.6)
-    m.fx(tupfer(), T['tipp'] + 4, .22, raum=.2); m.fx(weich(72, .5), T['meldung'], .22, raum=.6); m.fx(weich(79, .7), T['meldung'] + 9, .2, raum=.6)
-    m.fx(hauch(.6), T['handy'] - 4, .14); m.fx(weich(60, .4), T['handy'] + 12, .22, raum=.4)
-    m.fx(hauch(.4), T['zu'], .1); m.fx(weich(64, .3), T['zu'] + 24, .2, raum=.4)
-    for i in range(4): m.fx(weich((57, 60, 64, 69)[i], .9), T['marke'] + i * 5, .2, raum=.7)
+    for k in range((n - T['dreh']) // 30):  # leiser Puls ab der neuen Seite
+        f = T['dreh'] + 30 + k * 30; a = A[(f // 120) % 4]; m.mus(weich(a[1 + (k * 2) % 3] + 12, .6), f, .14, pan=-.25 if k % 2 else .25, raum=.7); m.mus(tupfer(), f + 15, .05)
+    m.fx(hauch(.5), 0, .12); m.fx(weich(57, .4), 8, .2, raum=.4)
+    for i, f in enumerate(T['fehler']): m.fx(tupfer(), f, .3, raum=.2); m.fx(weich(62 - i * 2, .35), f + 1, .22, pan=(-.3, .3, 0)[i], raum=.4)
+    m.fx(hauch(.5), T['dreh'] - 4, .2); m.fx(weich(45, .8), T['dreh'] + 16, .34, raum=.5); m.fx(weich(69, .8), T['neu'], .2, raum=.7)
+    for i in range(3): m.fx(weich((64, 67, 72)[i], .4), T['bilder'] + i * 7, .16, pan=-.3 + .3 * i, raum=.6)
+    m.fx(hauch(.3), T['zoom'] - 2, .16); m.fx(hauch(.4), T['roll1'], .08); m.fx(hauch(.4), T['roll2'], .1)
+    m.fx(hauch(.3), T['tipp'] - 34, .14); m.fx(tupfer(), T['tipp'] + 4, .3, raum=.2)
+    m.fx(weich(72, .5), T['meldung'], .26, raum=.6); m.fx(weich(79, .8), T['meldung'] + 9, .24, raum=.6)
+    m.fx(hauch(.6), T['handy'] - 4, .18); m.fx(weich(60, .5), T['handy'] + 14, .24, raum=.4); m.fx(hauch(.8), T['roll3'], .07)
+    m.fx(weich(57, .4), T['vergleich'] + 6, .2, pan=-.4, raum=.4); m.fx(weich(64, .4), T['vergleich'] + 18, .2, pan=.4, raum=.4)
+    m.fx(hauch(.5), T['faellt'], .14); m.fx(weich(69, .6), T['faellt'] + 8, .24, raum=.6)
+    m.fx(hauch(.4), T['zu'], .1)
+    for i in range(4): m.fx(weich((57, 60, 64, 69)[i], .9), T['marke'] + i * 5, .22, raum=.7)
     return m.fertig()
 
 VIDEOS = {
