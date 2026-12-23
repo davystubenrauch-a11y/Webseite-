@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, Loop, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
 import {useFontReady} from '../components/font';
 import {EASE, FONT, LVOR} from '../tokens/foav-motion-tokens';
+import {POSEN, homografie, type Reihe} from '../licht/posen';
 
 /**
  * Website-Film im klaren Stil. Erst eine echte, veraltete Seite mit ihren Fehlern, dann dreht sich die Karte zur neuen Seite:
@@ -9,8 +10,8 @@ import {EASE, FONT, LVOR} from '../tokens/foav-motion-tokens';
  * Alles HTML und Vektor; die Kamera steht nie still.
  */
 const T = LVOR.klar;
-const INK = '#1D1D1F'; const GRAU = '#86868B'; const HELL = '#F5F5F7'; const NACHT = '#0B0B0E'; const BLAU = '#2F6BEA';
-const SERIF = 'Instrument Serif'; const ALT2 = '"DejaVu Sans", sans-serif';
+const INK = '#1D1D1F'; const GRAU = '#86868B'; const HELL = '#F5F5F7'; const BLAU = '#2F6BEA';
+const SERIF = 'Instrument Serif';
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const kl = (v: number) => Math.min(1, Math.max(0, v));
 const lauf = (f: number, a: number, b: number, e: (n: number) => number = EASE.inOut) => interpolate(f, [a, b], [0, 1], {easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -45,7 +46,7 @@ const Schild: React.FC<{f: number; at: number; out: number; x: number; y: number
 
 /** Die alte Seite: eine ganz normale Baukasten-Seite. Nicht kaputt, nur austauschbar. */
 const AlteSeite: React.FC<{f: number}> = ({f}) => {
-  const ruck = lauf(f, 104, 150) * 250; const G = '#8A8F98'; const SANS = '"DejaVu Sans", sans-serif';
+  const ruck = lauf(f, 156, 204) * 250; const G = '#8A8F98'; const SANS = '"DejaVu Sans", sans-serif';
   const spalte = (t: string, i: number) => (
     <div key={t} style={{flex: 1, textAlign: 'center'}}>
       <div style={{width: 84, height: 84, borderRadius: 42, background: '#EEF1F5', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5B7CB8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{i === 0 ? <path d="M20 5l4.6 9.6 10.4 1.4-7.6 7.2 1.9 10.3L20 28.6l-9.3 4.9 1.9-10.3L5 16l10.4-1.4z" /> : i === 1 ? <><circle cx="20" cy="20" r="14" /><path d="M20 11v9l6 4" /></> : <path d="M20 34S6 25.5 6 15.5A7.5 7.5 0 0120 11a7.5 7.5 0 0114 4.5C34 25.5 20 34 20 34z" />}</svg></div>
@@ -79,7 +80,7 @@ const AlteSeite: React.FC<{f: number}> = ({f}) => {
         <div style={{display: 'flex', gap: 12, padding: '30px 50px'}}>{['gleich/kuchen.jpg', 'clip-makro.jpg', 'handyfoto.png'].map((n) => <Img key={n} src={foto(n)} style={{flex: 1, minWidth: 0, height: 170, objectFit: 'cover', filter: 'saturate(.75)'}} />)}</div>
         <div style={{background: '#2D3748', color: '#B8C0CC', textAlign: 'center', fontSize: 16, padding: '26px 0 300px'}}>© Café Morgenduft · Impressum · Datenschutz<br /><span style={{opacity: 0.7}}>Erstellt mit einem Website-Baukasten</span></div>
       </div>
-      <div style={{position: 'absolute', left: 30, right: 30, bottom: 24, background: '#fff', border: '1px solid #D8DCE2', borderRadius: 8, boxShadow: '0 8px 30px rgba(0,0,0,.18)', padding: '18px 22px', display: 'flex', alignItems: 'center', gap: 18, fontFamily: SANS, fontSize: 16, color: '#555', opacity: 1 - lauf(f, 92, 104)}}><div style={{flex: 1}}>Diese Website verwendet Cookies, um Ihnen das beste Erlebnis zu bieten.</div><div style={{padding: '10px 22px', background: '#5B7CB8', color: '#fff', borderRadius: 6, fontWeight: 700}}>Akzeptieren</div></div>
+      <div style={{position: 'absolute', left: 30, right: 30, bottom: 24, background: '#fff', border: '1px solid #D8DCE2', borderRadius: 8, boxShadow: '0 8px 30px rgba(0,0,0,.18)', padding: '18px 22px', display: 'flex', alignItems: 'center', gap: 18, fontFamily: SANS, fontSize: 16, color: '#555', opacity: 1 - lauf(f, 140, 152)}}><div style={{flex: 1}}>Diese Website verwendet Cookies, um Ihnen das beste Erlebnis zu bieten.</div><div style={{padding: '10px 22px', background: '#5B7CB8', color: '#fff', borderRadius: 6, fontWeight: 700}}>Akzeptieren</div></div>
     </div>
   );
 };
@@ -88,7 +89,7 @@ const VLEN = 360;
 const KARTEN = [['clip-makro.jpg', 'Buttercroissant', 'Jeden Morgen frisch'], ['handyfoto.png', 'Frühstück', 'Croissant und Flat White'], ['gleich/kuchen.jpg', 'Apfelkuchen', 'Nach Hausrezept']] as const;
 /** Die neue Seite. Fließt mit der Breite (Desktop → Handy), scrollt über `roll`. */
 const NeueSeite: React.FC<{f: number; W: number; roll: number; druck: number; fertig: boolean; voll: number}> = ({f, W, roll, druck, fertig, voll}) => {
-  const m = kl((760 - W) / 240); const rand = mix(44, 28, m); const hero = mix(mix(600, 640, m), 1090, voll); const kw = mix((W - 88 - 40) / 3, 290, m); let n = 0;
+  const m = kl((760 - W) / 240); const rand = mix(44, 28, m); const hero = mix(mix(W > 1000 ? 560 : 600, 640, m), 1090, voll); const kw = mix((W - 88 - 40) / 3, 290, m); let n = 0;
   const bau = ruhig(f, T.neu + 2); const titel = ['Frisch gebacken.', 'Jeden Morgen.'];
   return (
     <div style={{position: 'absolute', left: 0, top: -roll, width: W, background: '#fff', fontFamily: FONT.family, color: INK}}>
@@ -125,72 +126,104 @@ const NeueSeite: React.FC<{f: number; W: number; roll: number; druck: number; fe
   );
 };
 
+const TEAL = '#1FA79B'; const MEER = '#3F74D9'; const PFIRSICH = '#F29A66';
+type P2 = readonly [number, number];
+const viereck = (reihe: Reihe, p: number, x: number, y: number, breite: number): {q: P2[]; s: number; i: number; t: number; l: number; o: number} => {
+  const b = POSEN[reihe]; const n = b.ecken.length; const pp = kl(p) * (n - 1); const i = Math.min(n - 2, Math.floor(pp)); const t = pp - i; const s = breite / b.w; const l = x - (b.w * s) / 2; const o = y - (b.h * s) / 2;
+  return {q: b.ecken[i].map((e, k) => [mix(e[0], b.ecken[i + 1][k][0], t) * s, mix(e[1], b.ecken[i + 1][k][1], t) * s] as const), s, i, t, l, o};
+};
+/** Gerät aus dem Studio (freigestellt gerechnet); nur der Bildschirm wird gezeichnet und liegt per Homografie auf dem Glas. */
+const Geraet: React.FC<{reihe: Reihe; p: number; x: number; y: number; breite: number; W: number; H: number; radius?: number; an?: number; opacity?: number; neig?: number; children: React.ReactNode}> = ({reihe, p, x, y, breite, W, H, radius = 0, an = 1, opacity = 1, neig = 0, children}) => {
+  const b = POSEN[reihe]; const v = viereck(reihe, p, x, y, breite); const h = homografie(v.q); const bild = (j: number) => staticFile(`studio/pose/${reihe}/${String(j).padStart(2, '0')}.webp`);
+  const m = `matrix3d(${h[0] / W},${h[3] / W},0,${h[6] / W}, ${h[1] / H},${h[4] / H},0,${h[7] / H}, 0,0,1,0, ${h[2]},${h[5]},0,${h[8]})`;
+  return (
+    <div style={{position: 'absolute', left: v.l, top: v.o, width: b.w * v.s, height: b.h * v.s, opacity, transform: `rotate(${neig}deg)`, filter: 'drop-shadow(0 46px 50px rgba(8,12,30,.34))'}}>
+      <Img src={bild(v.i)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+      {v.t > 0.02 && <Img src={bild(v.i + 1)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: v.t}} />}
+      {an > 0.01 && <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: m, overflow: 'hidden', borderRadius: radius, mixBlendMode: 'screen', opacity: an, background: '#000'}}>{children}</div>}
+    </div>
+  );
+};
+const LW = 1100; const LH = 688; const HW = 440; const HH = 952;
+
 export const Klar: React.FC = () => {
   const f = useCurrentFrame(); const bereit = useFontReady(); if (!bereit) return <AbsoluteFill style={{background: HELL}} />;
-  const fo = f >= T.zurueck ? f - T.frames : f; // alte Seite: Ende läuft in den Anfang
-  // ── Grund: hell → Nacht (Kreis öffnet sich bei der Drehung) → hell ──
-  const nacht = lauf(f, T.dreh + 12, T.dreh + 50, EASE.inOut); const tag = lauf(f, T.handy - 8, T.handy + 32, EASE.inOut); const dunkel = nacht > 0.5 && tag < 0.5; const schrift = dunkel ? '#FFFFFF' : INK;
-  // ── Kamera: schiebt immer, zwei schnelle Züge auf Details ──
-  const zug1 = lauf(f, T.zoom, T.zoom + 9, EASE.in) * (1 - lauf(f, T.roll2 - 14, T.roll2 + 12)); const zug2 = lauf(f, T.tipp - 34, T.tipp - 22, EASE.in) * (1 - lauf(f, T.tipp + 12, T.tipp + 34));
-  const schub = 0.05 * kl((fo + 40) / 240) + 0.04 * kl((f - T.neu) / 340) * (1 - tag) + 0.05 * kl((f - T.handy) / 260) * (f >= T.handy ? 1 : 0);
-  const cam = 1 + schub + 0.36 * zug1 + 0.3 * zug2 - 0.05 * huegel(f, T.dreh - 6, T.dreh + 34) + 0.06 * fed(f, T.faellt + 6, 13, 160) * (1 - lauf(f, T.zu, T.zu + 20));
-  const cx = 540; const cyK = mix(mix(960, 1180, zug1), 1290, zug2);
-  // ── Alte Karte ──
-  const altDa = fo >= -44 && fo < T.dreh + 16; const altRein = fed(fo, -40, 17, 120); const dreh = lauf(f, T.dreh, T.dreh + 15, EASE.in); const stoss = T.fehler.reduce((a, t) => a + huegel(f, t, t + 12) * 0.018, 0);
-  // ── Neue Form: Karte → Handy → Punkt ──
-  const neuDa = f >= T.dreh + 14 && f < T.marke + 16; const auf = fed(f, T.dreh + 15, 15, 120); const p3 = fed(f, T.handy, 17, 105, 1.1); const p4 = lauf(f, T.zu, T.zu + 24, EASE.inOut);
-  const w = mix(mix(920, 500, p3), 46, p4); const h = mix(mix(1080, 1060, p3), 46, p4); const rad = mix(mix(44, 82, p3), 23, p4); const rand = 12 * kl(p3) * (1 - p4); const voll = f < T.raus ? 1 : 1 - fed(f, T.raus, 19, 95, 1.1); const kopf = 70 * (1 - kl(p3 * 1.5)) * (1 - kl(voll));
-  const vgl = fed(f, T.vergleich, 18, 110) * (1 - fed(f, T.faellt + 4, 15, 130)); const fx = 540 + 205 * vgl; const fs = 1 - 0.2 * vgl; const fy = mix(1010, 960, p4);
-  const yaw = -90 * (1 - auf) + Math.sin(f / 44) * 3.2 * (1 - kl(voll)) + huegel(f, T.handy, T.handy + 50) * -16 + 7 * vgl; const pitch = Math.cos(f / 58) * 2 + huegel(f, T.handy, T.handy + 50) * 5;
-  const zurueck = lauf(f, T.handy - 12, T.handy + 26); const roll = (lauf(f, T.roll1, T.roll1 + 52) * 520 + lauf(f, T.roll2, T.roll2 + 50) * 170) * (1 - zurueck) + lauf(f, T.roll3, T.roll3 + 84) * 760 - lauf(f, T.vergleich - 10, T.vergleich + 40) * 760;
-  const druck = huegel(f, T.tipp, T.tipp + 16); const fertig = f >= T.tipp + 8;
-  const zp = lauf(f, T.zeiger, T.tipp - 2, EASE.inOut); const zweg = lauf(f, T.tipp + 20, T.tipp + 40, EASE.in); const zx = mix(960, 610, zp) + 60 * Math.sin(zp * Math.PI); const zy = mix(1700, 1318, zp);
-  const me = fed(f, T.meldung, 15, 150) * (1 - lauf(f, T.handy - 30, T.handy - 14, EASE.in));
-  // Alte Karte im Vergleich (klein, links), fällt dann weg
-  const fall = lauf(f, T.faellt, T.faellt + 30, EASE.in); const altKlein = f >= T.vergleich - 2 && f < T.faellt + 32; const ak = fed(f, T.vergleich + 4, 16, 120);
+  const fo = f >= T.zurueck ? f - T.frames : f;
+  // ── Farbräume: Kreis öffnet sich von der Mitte ──
+  const raeume = [[T.dreh + 8, TEAL, 540, 1000], [T.handy, MEER, 760, 1500], [T.beide, PFIRSICH, 300, 1100], [T.zu, HELL, 540, 960]] as const;
+  const raum = (i: number) => lauf(f, raeume[i][0], raeume[i][0] + 34, EASE.inOut); const aufFarbe = f >= T.dreh + 24 && f < T.beide + 16; const schrift = aufFarbe ? '#FFFFFF' : INK;
+  // ── Laptop ──
+  const klappe = lauf(fo, T.auf, T.auf + 62, EASE.out); const lp = f < T.dreh + 16 ? 0 : 0.22 + 0.5 * lauf(f, T.raus, T.handy, EASE.inOut) + 0.02 * Math.sin(f / 40);
+  const lWeg = fed(f, T.handy - 6, 20, 90); const lDa = fed(f, T.beide, 18, 90, 1.1); const lZu = lauf(f, T.zu, T.zu + 26, EASE.in);
+  const lx = mix(mix(500, -700, lWeg), 470, lDa); const ly = mix(mix(1060, 1500, lWeg), 800, lDa) + lZu * 1400 + Math.sin(f / 50) * 8; const lb = mix(1320, 1120, lDa); const lNeig = mix(0, -14, lWeg) * (1 - lDa);
+  const stoss = T.fehler.reduce((a, t) => a + huegel(f, t, t + 12) * 14, 0);
+  const lRoll = lauf(f, T.roll1, T.roll1 + 56) * 520 * (1 - lauf(f, T.beide - 10, T.beide + 30));
+  // ── Szene: die neue Seite bricht aus dem Bildschirm und füllt das Bild ──
+  const eRein = lauf(f, T.dreh, T.dreh + 22, EASE.inOut); const eRaus = f < T.raus ? 0 : fed(f, T.raus, 20, 100, 1.1); const e = eRein * (1 - kl(eRaus));
+  const lq = viereck('laptop-fahrt', f < T.dreh + 16 ? 0.22 : lp, lx, ly, lb); const qa = f < T.dreh + 16 ? viereck('laptop-auf', 1, 440, 1060 - stoss, 1300) : lq;
+  const xs = qa.q.map((c) => c[0] + qa.l); const ys = qa.q.map((c) => c[1] + qa.o); const bx = Math.min(...xs); const by = Math.min(...ys); const bw = Math.max(...xs) - bx; const bh = Math.max(...ys) - by;
+  const sx = mix(bx, 0, e); const sy = mix(by, 0, e); const sw = mix(bw, 1080, e); const sh = mix(bh, 1920, e); const szene = f >= T.dreh && (e > 0.004 || f < T.raus);
+  let n = 0;
+  // ── Handy ──
+  const hDa = fed(f, T.handy + 4, 17, 85, 1.1); const hKlein = fed(f, T.beide, 18, 90, 1.1); const hp = mix(0.62, 0.4, kl(hDa)) + 0.035 * Math.sin(f / 46) + 0.08 * hKlein;
+  const hx = mix(mix(1500, 540, hDa), 790, hKlein); const hy = mix(mix(1600, 1230, hDa), 1330, hKlein) + lZu * 1500 + Math.cos(f / 44) * 8; const hb = mix(mix(700, 900, hDa), 640, hKlein);
+  const hRoll = lauf(f, T.roll3, T.roll3 + 80) * 770 * (1 - lauf(f, T.beide - 6, T.beide + 34)); const druck = huegel(f, T.tipp, T.tipp + 16); const fertig = f >= T.tipp + 8;
+  const zp = lauf(f, T.zeiger, T.tipp - 2, EASE.inOut); const zweg = lauf(f, T.tipp + 18, T.tipp + 36, EASE.in);
+  const me = fed(f, T.meldung, 14, 150) * (1 - lauf(f, T.beide - 26, T.beide - 10, EASE.in));
+  const cam = 1 + 0.03 * kl((fo + 30) / 200) + 0.05 * huegel(f, T.tipp - 30, T.beide - 10) + 0.03 * kl((f - T.beide) / 110) * (1 - lZu);
   return (
     <AbsoluteFill style={{background: HELL, fontFamily: FONT.family, overflow: 'hidden'}}>
       <div style={{position: 'absolute', inset: 0, background: `radial-gradient(900px 900px at ${50 + 14 * Math.sin(f / 90)}% ${44 + 8 * Math.cos(f / 70)}%, #FFFFFF 0%, rgba(255,255,255,0) 70%)`}} />
-      {nacht > 0 && tag < 1 && <div style={{position: 'absolute', inset: 0, background: NACHT, clipPath: tag > 0 ? `circle(${(1 - tag) * 1300}px at 540px 1010px)` : `circle(${nacht * 1300}px at 540px 1010px)`}}><div style={{position: 'absolute', inset: 0, background: `radial-gradient(1000px 1000px at ${50 + 18 * Math.sin(f / 80)}% ${52 + 8 * Math.cos(f / 60)}%, #1B2238 0%, rgba(11,11,14,0) 70%)`}} /></div>}
-      <div style={{position: 'absolute', inset: 0, transformOrigin: `${cx}px ${cyK}px`, transform: `scale(${cam})`}}>
-        {altDa && (
-          <div style={{position: 'absolute', left: 80, top: 480, width: 920, height: 1060, borderRadius: 14, overflow: 'hidden', background: '#fff', boxShadow: '0 50px 110px rgba(20,22,40,.22), 0 2px 8px rgba(20,22,40,.1)', opacity: kl(altRein * 2), transform: `perspective(2200px) translateY(${(1 - altRein) * 620}px) rotateY(${-7 + Math.sin(fo / 46) * 3 + dreh * 96}deg) rotateX(${(1 - altRein) * 24 + Math.cos(fo / 52) * 1.8}deg) scale(${(1 + stoss) * (1 - 0.2 * dreh)})`, filter: dreh > 0.04 ? `blur(${dreh * 7}px)` : undefined}}>
-            <div style={{height: 54, background: '#F1F3F5', borderBottom: '1px solid #DDE0E4', display: 'flex', alignItems: 'center', gap: 9, padding: '0 18px'}}>{[0, 1, 2].map((i) => <div key={i} style={{width: 14, height: 14, borderRadius: 7, background: '#CDD1D7'}} />)}<div style={{flex: 1, marginLeft: 16, height: 32, borderRadius: 16, background: '#fff', fontFamily: ALT2, fontSize: 17, lineHeight: '32px', paddingLeft: 16, color: '#777'}}>cafe-morgenduft.baukasten-seite.de</div></div>
-            <div style={{position: 'absolute', left: 0, right: 0, top: 54, bottom: 0}}><AlteSeite f={fo} /></div>
-          </div>
+      {raeume.map(([at, farbe, cx, cy], i) => f >= at && (i === raeume.length - 1 || f < raeume[i + 1][0] + 40) && (
+        <div key={i} style={{position: 'absolute', inset: 0, background: farbe, clipPath: `circle(${raum(i) * 2300}px at ${cx}px ${cy}px)`}}>
+          <div style={{position: 'absolute', inset: 0, background: `radial-gradient(1100px 1100px at ${50 + 20 * Math.sin(f / 80 + i)}% ${40 + 10 * Math.cos(f / 60)}%, rgba(255,255,255,${farbe === HELL ? 1 : 0.22}) 0%, rgba(255,255,255,0) 70%)`}} />
+          <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(10,20,50,.16))', opacity: farbe === HELL ? 0 : 1}} />
+        </div>))}
+      <div style={{position: 'absolute', inset: 0, transformOrigin: '540px 1060px', transform: `scale(${cam})`}}>
+        {/* Laptop: klappt auf mit der alten Seite, später mit der neuen */}
+        {fo < T.dreh + 16 && fo >= -74 && (
+          <Geraet reihe="laptop-auf" p={klappe} x={440} y={1060 - stoss + (1 - fed(fo, -70, 18, 90)) * 900} breite={1300} W={LW} H={LH} an={kl((klappe - 0.72) * 5)}><AlteSeite f={fo} /></Geraet>
         )}
-        {altDa && <>
-          <Schild f={f} at={T.fehler[0]} out={T.dreh - 22} x={640} y={640} text="Vorlage wie tausend andere" dreh={5} farbe={INK} kreuz />
-          <Schild f={f} at={T.fehler[1]} out={T.dreh - 18} x={330} y={1010} text="Hier steht Ihr Text" dreh={-4} farbe={INK} kreuz />
-          <Schild f={f} at={T.fehler[2]} out={T.dreh - 14} x={700} y={1370} text="Reservieren? Nur per Anruf" dreh={3} farbe={INK} kreuz />
+        {f >= T.dreh + 16 && f < T.zu + 30 && (lWeg < 0.98 || f >= T.beide) && (
+          <Geraet reihe="laptop-fahrt" p={lp} x={lx} y={ly} breite={lb} W={LW} H={LH} neig={lNeig}><NeueSeite f={f} W={LW} roll={lRoll} druck={0} fertig={false} voll={0} /></Geraet>
+        )}
+        {fo < T.dreh && fo > 0 && <>
+          <Schild f={f} at={T.fehler[0]} out={T.dreh - 20} x={640} y={760} text="Vorlage wie tausend andere" dreh={4} farbe={INK} kreuz />
+          <Schild f={f} at={T.fehler[1]} out={T.dreh - 16} x={330} y={1010} text="Hier steht Ihr Text" dreh={-4} farbe={INK} kreuz />
+          <Schild f={f} at={T.fehler[2]} out={T.dreh - 12} x={640} y={1290} text="Reservieren? Nur per Anruf" dreh={3} farbe={INK} kreuz />
         </>}
-        {altKlein && (
-          <div style={{position: 'absolute', left: 80, top: 480, width: 920, height: 1060, borderRadius: 14, overflow: 'hidden', background: '#fff', boxShadow: '0 40px 90px rgba(20,22,40,.2)', opacity: kl(ak * 2), transform: `translate(${mix(-900, -262, ak)}px, ${fall * 1500 - 20}px) perspective(2200px) rotateY(${12 - 6 * ak}deg) rotate(${-4 - fall * 26}deg) scale(0.46)`, filter: 'saturate(.8)'}}><AlteSeite f={f - T.vergleich} /></div>
+        {/* Fotokarten springen aus dem Bildschirm */}
+        {f >= T.karten && f < T.handy + 30 && KARTEN.map(([b, a], i) => { const p = fed(f, T.karten + i * 8, 13, 120); const weg = lauf(f, T.handy - 14 + i * 3, T.handy + 12 + i * 3, EASE.in); const ziel = [[215, 640, -8], [865, 690, 7], [560, 1560, -3]][i];
+          return <div key={a} style={{position: 'absolute', left: mix(540, ziel[0], p) - 150, top: mix(1000, ziel[1], p) - 190 + Math.sin(f / 30 + i * 2) * 12 + weg * 1400, width: 300, borderRadius: 30, background: '#fff', padding: 12, boxSizing: 'border-box', boxShadow: '0 40px 80px rgba(6,30,40,.35)', opacity: kl(p * 2.2), transform: `rotate(${ziel[2] * p + weg * 30 * (i - 1)}deg) scale(${0.3 + 0.7 * p})`}}>
+            <Img src={foto(b)} style={{width: '100%', height: 290, objectFit: 'cover', borderRadius: 20}} /><div style={{fontSize: 27, fontWeight: 650, color: INK, padding: '12px 8px 6px', letterSpacing: '-0.02em'}}>{a}</div></div>; })}
+        {/* Handy */}
+        {f >= T.handy && f < T.zu + 30 && (
+          <Geraet reihe="handy-dreh" p={hp} x={hx} y={hy} breite={hb} W={HW} H={HH} radius={56}>
+            <NeueSeite f={f} W={HW} roll={hRoll} druck={druck} fertig={fertig} voll={0} />
+            {f >= T.zeiger && zweg < 1 && <div style={{position: 'absolute', left: mix(380, 220, zp) - 26, top: mix(900, 742, zp) - 26, width: 52, height: 52, borderRadius: 26, background: 'rgba(255,255,255,.35)', border: '3px solid #fff', boxShadow: '0 4px 12px rgba(0,0,0,.4)', opacity: kl((f - T.zeiger) / 10) * (1 - zweg), transform: `scale(${1 - 0.25 * druck})`}} />}
+          </Geraet>
         )}
-        {neuDa && (
-          <div style={{position: 'absolute', left: fx - w / 2, top: fy - h / 2, width: w, height: h, borderRadius: rad + rand, background: rand > 0.5 ? '#141416' : p4 > 0.75 ? BLAU : '#fff', opacity: 1 - lauf(f, T.marke - 4, T.marke + 12), transform: `perspective(2200px) rotateY(${yaw}deg) rotateX(${pitch}deg) scale(${(0.8 + 0.2 * kl(auf)) * fs * mix(1, 1.98, voll)})`, filter: auf < 0.9 ? `blur(${(1 - kl(auf)) * 8}px)` : undefined, boxShadow: dunkel ? '0 60px 140px rgba(0,0,0,.6), 0 0 0 1.5px rgba(255,255,255,.08)' : '0 50px 120px rgba(20,22,40,.2), 0 2px 8px rgba(20,22,40,.08)'}}>
-            <div style={{position: 'absolute', left: rand, top: rand, width: w - 2 * rand, height: h - 2 * rand, borderRadius: rad, background: p4 > 0.75 ? BLAU : '#fff', overflow: 'hidden'}}>
-              <div style={{position: 'absolute', left: 0, top: kopf, width: w - 2 * rand, height: h - 2 * rand - kopf, overflow: 'hidden', opacity: 1 - kl(p4 * 2.4)}}><NeueSeite f={f} W={w - 2 * rand} roll={roll} druck={druck} fertig={fertig} voll={kl(voll)} /></div>
-              {kopf > 1 && <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: kopf, background: '#FBFBFD', borderBottom: '1.5px solid #E8E8ED'}}>{[0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 28 + i * 26, top: kopf / 2 - 8, width: 16, height: 16, borderRadius: 8, background: '#D9D9DE'}} />)}<div style={{position: 'absolute', left: '50%', marginLeft: -180, top: kopf / 2 - 21, width: 360, height: 42, borderRadius: 21, background: '#F0F0F3', textAlign: 'center', lineHeight: '42px', fontSize: 22, fontWeight: 500, color: GRAU}}>morgenduft.de</div></div>}
-              {p3 > 0.3 && <div style={{position: 'absolute', left: '50%', marginLeft: -62, top: 18, width: 124, height: 36, borderRadius: 18, background: '#141416', opacity: kl(p3 * 2 - 1) * (1 - kl(p4 * 3))}} />}
-            </div>
-          </div>
-        )}
-        {neuDa && <>
-          <Schild f={f} at={T.satz3 + 34} out={T.roll1 - 6} x={770} y={640} text="Dein Stil" dreh={4} farbe={BLAU} />
-          <Schild f={f} at={T.bilder + 34} out={T.roll2 - 16} x={690} y={830} text="Deine Fotos" dreh={-3} farbe={BLAU} />
-        </>}
-        {f >= T.zeiger && zweg < 1 && <div style={{position: 'absolute', left: zx - 34, top: zy - 34, width: 68, height: 68, borderRadius: 34, background: 'rgba(255,255,255,.3)', border: '3px solid rgba(255,255,255,.95)', boxShadow: '0 6px 18px rgba(0,0,0,.3)', opacity: kl((f - T.zeiger) / 10) * (1 - zweg), transform: `scale(${1 - 0.24 * druck})`}} />}
       </div>
-      {/* Sätze und Meldung stehen fest über der Kamera */}
-      <Worte f={fo} zeilen={['Deine Website?']} at={-34} out={T.satz2 - 12} y={330} size={120} />
-      <Worte f={f} zeilen={['Sieht aus wie', 'jede andere.']} at={T.satz2} out={T.dreh - 8} y={330} size={98} />
-      <Worte f={f} zeilen={['Neu gebaut.', 'Für deinen Laden.']} at={T.satz3} out={T.zoom - 8} y={330} size={98} farbe={schrift} />
-      <Worte f={f} zeilen={['Und sie arbeitet', 'für dich.']} at={T.satz4} out={T.handy - 16} y={330} size={98} farbe={schrift} />
-      <Worte f={f} zeilen={['Auch am Handy.']} at={T.satz5} out={T.vergleich - 12} y={330} size={104} farbe={schrift} />
-      <Worte f={f} zeilen={['Vorher.']} at={T.vergleich + 4} out={T.faellt - 6} y={420} size={84} x={292} farbe={GRAU} />
-      <Worte f={f} zeilen={['Nachher.']} at={T.vergleich + 16} out={T.zu - 10} y={mix(420, 330, fed(f, T.faellt + 4, 16, 130))} size={mix(84, 110, fed(f, T.faellt + 4, 16, 130))} x={mix(745, 540, fed(f, T.faellt + 4, 16, 130))} />
-      {me > 0.01 && <div style={{position: 'absolute', left: 150, top: mix(300, 500, me), width: 780, height: 136, borderRadius: 42, background: '#fff', boxShadow: '0 30px 80px rgba(0,0,0,.45)', opacity: kl(me * 1.6), transform: `scale(${0.8 + 0.2 * me})`}}>
+      {/* Szene: bildschirmfüllender Einstieg der neuen Seite */}
+      {szene && <div style={{position: 'absolute', left: sx, top: sy, width: sw, height: sh, borderRadius: mix(10, 0, kl(e * 1.5)), overflow: 'hidden', background: '#1a1410', opacity: f >= T.raus ? kl(e * 6) : 1, boxShadow: e < 0.98 ? '0 40px 120px rgba(0,0,0,.4)' : undefined}}>
+        <Sequence from={T.neu - 8} layout="none"><OffthreadVideo muted src={staticFile('plates/foto-milch-60.mp4')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.16 - 0.1 * lauf(f, T.dreh, T.raus)})`}} /></Sequence>
+        <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 45%, rgba(0,0,0,.6))'}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: '50%', textAlign: 'center', color: '#fff', opacity: kl(e * 4 - 3), transform: `translateY(-10%) scale(${sw / 1080})`}}>
+          <div style={{width: 1080, marginLeft: (sw - 1080) / 2}}>
+            <div style={{fontFamily: SERIF, fontSize: 60, opacity: ruhig(f, T.neu + 6)}}>Morgenduft</div>
+            <div style={{fontFamily: SERIF, fontSize: 138, lineHeight: 1, letterSpacing: '-0.015em', marginTop: 20}}>{['Frisch gebacken.', 'Jeden Morgen.'].map((z, i) => <div key={i} style={{overflow: 'hidden', paddingBottom: 12}}>{z.split(' ').map((w, j) => { const p = ruhig(f, T.neu + 12 + n++ * 7); return <span key={j} style={{display: 'inline-block', margin: '0 0.11em', transform: `translateY(${(1 - p) * 110}%)`}}>{w}</span>; })}</div>)}</div>
+            <div style={{display: 'inline-block', marginTop: 34, padding: '26px 50px', borderRadius: 50, background: '#fff', color: INK, fontSize: 36, fontWeight: 650, letterSpacing: '-0.015em', transform: `scale(${fed(f, T.neu + 46, 12, 200)})`}}>Tisch reservieren</div>
+          </div>
+        </div>
+      </div>}
+      {/* Sätze stehen fest über allem */}
+      <Worte f={fo} zeilen={['Deine Website?']} at={-40} out={T.satz2 - 12} y={330} size={120} />
+      <Worte f={f} zeilen={['Sieht aus wie', 'jede andere.']} at={T.satz2} out={T.dreh - 10} y={330} size={98} />
+      <Worte f={f} zeilen={['Neu gebaut.', 'Für deinen Laden.']} at={T.satz3} out={T.handy - 12} y={330} size={98} farbe={schrift} />
+      <Worte f={f} zeilen={['Auch am Handy.']} at={T.satz5} out={T.satz4 - 12} y={300} size={104} farbe={schrift} />
+      <Worte f={f} zeilen={['Und sie arbeitet', 'für dich.']} at={T.satz4} out={T.beide - 12} y={300} size={98} farbe={schrift} />
+      <Worte f={f} zeilen={['Auf jedem Gerät.']} at={T.satz6} out={T.zu - 8} y={330} size={104} farbe={INK} />
+      {me > 0.01 && <div style={{position: 'absolute', left: 150, top: mix(420, 600, me), width: 780, height: 136, borderRadius: 42, background: '#fff', boxShadow: '0 30px 80px rgba(6,20,60,.45)', opacity: kl(me * 1.6), transform: `scale(${0.8 + 0.2 * me}) rotate(${-2 * me}deg)`}}>
         <div style={{position: 'absolute', left: 24, top: 24, width: 88, height: 88, borderRadius: 24, background: BLAU, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><svg width="46" height="46" viewBox="0 0 46 46"><rect x="6" y="11" width="34" height="26" rx="5" fill="none" stroke="#fff" strokeWidth="3.5" /><path d="M7 14l16 13 16-13" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinejoin="round" /></svg></div>
         <div style={{position: 'absolute', left: 136, top: 26, fontSize: 34, fontWeight: 650, color: INK, letterSpacing: '-0.015em'}}>Neue Reservierung</div>
         <div style={{position: 'absolute', left: 136, top: 74, fontSize: 29, fontWeight: 450, color: GRAU}}>Heute, 19:30 Uhr · 2 Personen</div>

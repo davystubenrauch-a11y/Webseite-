@@ -1173,7 +1173,7 @@ export const LNEU = {
 
 /** Vorführ-Filme (23.12., zweiter Umbau): ruhige Fläche, ein kleines Ding, das sich immer weiter verwandelt. */
 export const LVOR = {
-  klar: {frames: 1164, fehler: [46, 72, 98], satz2: 124, dreh: 196, neu: 222, raus: 300, satz3: 308, roll1: 376, bilder: 388, zoom: 402, roll2: 494, zeiger: 508, tipp: 556, meldung: 572, satz4: 582, handy: 658, satz5: 676, roll3: 704, vergleich: 802, faellt: 886, zu: 924, marke: 950, zurueck: 1084},
+  klar: {frames: 1170, auf: 4, fehler: [84, 108, 132], satz2: 150, dreh: 214, neu: 222, raus: 316, satz3: 344, roll1: 404, bilder: 416, karten: 450, handy: 548, satz5: 570, roll3: 612, zeiger: 660, tipp: 706, meldung: 722, satz4: 738, beide: 826, satz6: 846, zu: 936, marke: 960, zurueck: 1096},
   linien: {frames: 1200, linien: 96, satz: 0, voll: 236, nach: 268, gebaut: 384, raus: 486, satz3: 520, zu: 640, gang: 664, r1: 700, r2: 804, r3: 908, sog: 1010, marke: 1030, zurueck: 1112},
   tippen: {frames: 1190, handy: 118, kontakt: 196, sterne: [266, 279, 292, 305, 318], los: 344, gross: 396, satz2: 408, platten: 510, sorten: [530, 618, 706], feld: 798, satz3: 836, sog: 984, marke: 1004, zurueck: 1086},
   spiel: {frames: 1190, druck: 88, satz2: 124, milch: 262, makro: 372, band: 476, satz3: 520, handy: 770, satz4: 812, sog: 984, marke: 1004, zurueck: 1086},
