@@ -901,12 +901,14 @@ def eins():
     """Ein Objekt: nur Tasten, Klicks und weiche Hauche bei jeder Verwandlung. Darunter ein kaum hörbarer warmer Grund."""
     m = Neu('eins'); T = m.T; n = T['frames']
     for j in range(n // 240 + 1): m.mus(flaeche([45, 52, 57], 4.6, 420, 1.2, 1.), j * 240 - 20, .2, raum=.6)
-    for i in range(19): m.fx(taste(), T['tipp1'] + i * 3, .2, pan=-.25 + .026 * i, raum=.08)
-    m.fx(hauch(.35), T['satz2'] - 4, .12); m.fx(weich(64, .3), T['satz2'] + 8, .1, raum=.4)
+    for i in range(19): m.fx(taste(), T['tipp1'] + round(i * T['tipp1Ende'] / 19), .2, pan=-.25 + .026 * i, raum=.08)
+    m.fx(hauch(.3), T['satz2'] - 2, .12); m.fx(weich(64, .3), T['satz2'] + 8, .1, raum=.4)
     m.fx(taste(), T['klick'], .42, raum=.1); m.fx(weich(52, .3), T['klick'] + 1, .2, raum=.3)
-    m.fx(hauch(.7), T['fenster'] - 4, .26); m.fx(weich(45, .9), T['fenster'] + 14, .22, raum=.5)
-    m.fx(hauch(.6), T['nah'] - 2, .12); m.fx(hauch(.4), T['markiert'], .07)
+    m.fx(hauch(.6), T['fenster'] + 2, .26); m.fx(weich(45, .9), T['banner'] + 10, .22, raum=.5)
+    m.fx(hauch(.45), T['nah'] - 2, .14); m.fx(hauch(.4), T['markiert'], .07)
     m.fx(taste(), T['loescht'], .4, raum=.1)
+    for i in range(16): m.fx(taste(), T['tipp2'] + i * 3, .2, pan=-.2 + .025 * i, raum=.08)
+    m.fx(hauch(.9), T['foto'] - 2, .2); m.fx(weich(57, 1.2), T['foto'] + 4, .26, raum=.6); m.fx(weich(64, 1.2), T['foto'] + 10, .2, raum=.6); m.fx(weich(69, 1.4), T['foto'] + 18, .16, raum=.7)
     return m.fertig()
 
 VIDEOS = {
