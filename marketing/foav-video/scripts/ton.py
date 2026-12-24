@@ -1036,36 +1036,33 @@ def zeig():
     mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
 
 def raum():
-    """Raum: zu jeder Aktion ein eigener Ton, keiner zweimal gleich. Musik: Fläche mit leisem, ruhigem Puls ab dem Klick."""
+    """Raum: zu jeder Aktion ein eigener Ton, keiner zweimal gleich. Musik: Fläche mit leisem Puls ab dem Klick, im dunklen Abschnitt tiefer."""
     m = Neu('raum'); T = m.T; n = T['frames']; st = T['schritt']; K = T['klick']
     A = [[45, 52, 57, 60], [41, 53, 57, 60], [48, 55, 60, 64], [43, 55, 59, 62]]; d = n / FPS / 4
     for k, a in enumerate(A): m.mus(flaeche(a, d + 1.2, 1000, 1.0, 1.4), k * d * FPS, .5, raum=.6)
-    m.beat(K, T['handy'], A, g=.3, achtel=30.0)
-    # Anfang: ein tiefer Einschlag für das Wort, Sog in den Punkt, Ankommen
+    m.beat(K, T['fertig'], A, g=.3, achtel=30.0); m.beat(T['reihe'], T['handy'], [A[2], A[3], A[0]], g=.38, achtel=25.0)
     m.fx(tief(kick(), 300), 4, .3, raum=.3); m.fx(anstieg((T['da'] - T['rein']) / FPS), T['rein'], .2, raum=.3); m.fx(hauch(1.0), T['rein'] + 8, .26); m.fx(tief(schlag(1.6), 500), T['da'] - 2, .34, raum=.5)
     m.fx(klick(), K, .36); m.fx(glocke(84, 1.2), K + 2, .08, raum=.8)
-    # Möbel: jedes mit eigenem Klang
-    an = lambda i: K + T['moebel'] + i * T['moebelSchritt']
-    m.fx(tief(hauch(.6), 1800), an(0), .22, pan=-.2)                      # Teppich rollt aus
-    m.fx(hauch(.35), an(1), .16, pan=-.5); m.fx(tief(schlag(.9), 260), an(1) + 13, .3, pan=-.3, raum=.3)   # Sofa schiebt herein
-    m.fx(plopp(60), an(2) + 11, .3, raum=.3)                               # Tisch fällt
-    m.fx(hauch(.3), an(3), .14, pan=.5); m.fx(zupf(62, .4), an(3) + 12, .2, pan=.3, raum=.3)               # Sessel
-    m.fx(tief(kick(), 200), an(4) + 13, .3, pan=.4, raum=.25)              # Sideboard
-    m.fx(klick(), an(5) + 10, .2, pan=.4); m.fx(weich(69, .3), an(5) + 10, .14, pan=.4)                    # Bild
-    m.fx(weich(81, .5), an(6) + 6, .14, pan=-.2, raum=.6)                  # Pflanze
-    m.fx(weich(88, .4), an(7) + 6, .12, pan=-.3, raum=.6)                  # Lampe
-    m.fx(tief(hauch(1.0), 3500), an(8), .18)                               # Vorhänge
-    m.fx(glocke(72, 2.2), K + T['licht'], .16, raum=.9); m.fx(weich(64, 1.2), K + T['licht'], .2, raum=.8)  # Licht an
-    m.fx(plopp(72), T['fertig'], .22)
-    # Reihe: Rückfahrt, dann je Raum Schwenk und eigener Effekt
-    m.fx(hauch(.8), T['reihe'] + 2, .26)
-    for i in (1, 2, 3): m.fx(tief(hauch(.45), 5000 - i * 900), T['reihe'] + i * st - 84 + (0 if i > 1 else 26), .26, pan=(-.4 if i % 2 else .4))
-    for k in range(5): m.fx(klick(), T['reihe'] + st - 52 + k * 11, .12 + .02 * k, pan=(-.4 + k * .2))       # Kacheln
+    an = lambda b: K + 4 + b / 1.4
+    m.fx(tief(hauch(.9), 1800), an(20), .2, pan=-.2)                       # Teppich rollt aus
+    m.fx(tief(schlag(.9), 260), an(108), .26, pan=-.3, raum=.3)            # Sofa
+    m.fx(plopp(60), an(136), .24, raum=.3)                                 # Tisch
+    m.fx(zupf(62, .4), an(162), .18, pan=.3, raum=.3)                      # Sessel
+    m.fx(tief(hauch(1.0), 3500), an(198), .16)                             # Vorhänge
+    m.fx(glocke(76, 1.8), an(240), .12, pan=-.3, raum=.9)                  # Licht
+    m.fx(tief(kick(), 200), an(294), .24, pan=.4, raum=.25)                # Sideboard und Bild
+    m.fx(plopp(72), T['fertig'], .2)
+    # dunkle Fläche wächst
+    m.fx(tief(hauch(1.1), 900), T['fertig'] + 6, .34); m.fx(tief(schlag(2.2), 350), T['fertig'] + 22, .4, raum=.6)
+    for k in range(2): m.fx(weich(57 + k * 7, .5), T['fertig'] + 20 + k * 8, .14, raum=.5)
+    for i in range(3): m.fx(zupf(52 + i * 3, .5), T['reihe'] + 8 + i * 6, .14, pan=(-.4 + .4 * i), raum=.4)   # Karten steigen ein
+    for i in (2, 3): m.fx(tief(hauch(.45), 5000 - i * 900), T['reihe'] + i * st - 76, .26, pan=(-.4 if i % 2 else .4))
+    for k in range(5): m.fx(klick(), T['reihe'] + st - 52 + k * 11, .12 + .02 * k, pan=(-.4 + k * .2))        # Kacheln
     m.fx(weich(72, .6), T['reihe'] + st + 12, .16, raum=.7)
     for k in range(3): m.fx(tief(schlag(.5), 700), T['reihe'] + 2 * st - 50 + k * 18, .2, pan=(-.3 + k * .3), raum=.3)   # Lamellen
     m.fx(weich(76, .6), T['reihe'] + 2 * st + 12, .16, raum=.7)
-    m.fx(anstieg(1.1), T['reihe'] + 3 * st - 62, .2, raum=.4); m.fx(weich(79, .9), T['handy'] - 4, .18, raum=.7)        # Café verwandelt sich
-    m.fx(hauch(.7), T['handy'] + 2, .24); m.fx(tief(schlag(1.8), 450), T['handy'] + 18, .36, raum=.6); m.fx(zupf(57, .8), T['handy'] + 30, .16, raum=.5)
+    m.fx(anstieg(1.1), T['reihe'] + 3 * st - 62, .2, raum=.4)                                               # Café verwandelt sich
+    m.fx(hauch(.9), T['handy'] + 2, .28); m.fx(glocke(79, 1.6), T['handy'] + 8, .1, raum=.9); m.fx(tief(schlag(1.8), 450), T['handy'] + 20, .34, raum=.6)   # heller Kreis, Handy
     for k in range(len('foav.de')): m.fx(taste(), T['ende'] + 14 + k * 4.3, .1, raum=.08)
     fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-9 / 20) / mup
     mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix

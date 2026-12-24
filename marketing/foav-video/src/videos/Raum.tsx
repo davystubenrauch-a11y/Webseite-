@@ -17,7 +17,7 @@ const T = LVOR.raum;
 export const VERLAUF_RAUM = 'linear-gradient(115deg, #1A2BFF 0%, #2F5BFF 55%, #6E9BFF 100%)';
 export const INHALT = {
   wort: 'Leer', clip: 'plates/wohnung-verwandlung-60.mp4', start: 'plates/wohnung-verwandlung-0.jpg', tempo: 1.4,
-  knopf: ['Einrichten', 'Eingerichtet'], ende: 'plates/wohnung-verwandlung-ende.jpg',
+  knopf: ['Einrichten', 'Eingerichtet'], worte: [['Teppich', 30], ['Sofa', 104], ['Tisch', 134], ['Sessel', 160], ['Vorhänge', 198], ['Licht', 240], ['Kunst', 292]] as const, jeder: ['Jeder', 'Raum'], ende: 'plates/wohnung-verwandlung-ende.jpg',
   // Möbel in der Reihenfolge ihres Auftritts: [Datei, x, y, Breite, Höhe, Art, Ebene]
   teile: [['teppich', 70, 1160, 815, 255, 'roll', 1], ['sofa', 40, 1035, 335, 335, 'links', 6], ['tisch', 385, 1125, 250, 165, 'fall', 8], ['sessel', 600, 1020, 210, 200, 'rechts', 7], ['board', 790, 1060, 250, 275, 'rechts', 4], ['bild', 765, 785, 240, 335, 'fall', 3], ['pflanze', 280, 905, 150, 250, 'wachs', 5], ['lampe', 200, 885, 100, 195, 'wachs', 5], ['vorhang-l', 215, 630, 180, 455, 'vorhang', 0], ['vorhang-r', 645, 630, 190, 465, 'vorhang', 0]] as const,
   // Schildchen: [Text, x, y, Bild im Clip (bei Tempo 1)]
@@ -33,9 +33,8 @@ const FS = 5400; // Schriftgröße des Riesenworts: sein Punkt ist so groß wie 
 /** Kamera: [Bild, Mitte x, Mitte y, Zoom, Drehung]. Dazwischen weich; Zoom wird logarithmisch gemischt. */
 const AN = (i: number) => T.reihe + i * T.schritt;
 const KAMERA: readonly (readonly [number, number, number, number, number])[] = [
-  [0, -5200, -700, 0.16, -4], [T.rein, -4700, -500, 0.082, 0], [T.da, 540, 960, 1, 0], [T.klick, 540, 1010, 1.06, 0.6], [T.klick + 8, 540, 1010, 1.0, 0], [T.fertig, 540, 950, 1.1, -0.6],
-  [T.reihe + 26, 540, 800, 0.7, 1.2],
-  [AN(1) - 62, 540 + AB, 800, 0.74, 0], [AN(1) + 26, 540 + AB, 790, 0.79, -0.8],
+  [0, -5200, -700, 0.16, -4], [T.rein, -4700, -500, 0.082, 0], [T.da, 540, 960, 1, 0], [T.klick, 540, 1010, 1.06, 0.6], [T.klick + 8, 540, 1010, 1.0, 0], [T.fertig, 540, 950, 1.1, -0.6], [T.reihe - 1, 540, 950, 1.16, -0.6],
+  [T.reihe, 540 + AB, 860, 0.62, 2], [AN(1) - 62, 540 + AB, 800, 0.74, 0], [AN(1) + 26, 540 + AB, 790, 0.79, -0.8],
   [AN(2) - 62, 540 + 2 * AB, 800, 0.74, 0], [AN(2) + 26, 540 + 2 * AB, 790, 0.79, 0.8],
   [AN(3) - 62, 540 + 3 * AB, 800, 0.74, 0], [T.handy, 540 + 3 * AB, 800, 0.8, 0],
   [T.ende, 540 + 3 * AB, 1790, 0.47, -2.5], [T.frames, 540 + 3 * AB, 1830, 0.44, 0],
@@ -76,7 +75,9 @@ export const Raum: React.FC = () => {
   const bezel = fed(f, T.handy, {stiffness: 110, damping: 20}); const eng = lauf(f, T.handy, T.handy + 14, EASE.inOut);
   const kipp = lauf(f, T.handy + 22, T.frames, EASE.out); const da = fed(f, T.handy + 6, {stiffness: 200, damping: 20});
   return (
-    <AbsoluteFill style={{background: F.hell, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: f >= T.reihe ? F.tinte : F.hell, overflow: 'hidden'}}>
+      {/* zurück ins Helle: heller Kreis wächst hinter dem Handy */}
+      {f >= T.handy && <AbsoluteFill style={{background: F.hell, clipPath: `circle(${lauf(f, T.handy + 2, T.handy + 34, EASE.inOut) * 2300}px at 540px 960px)`}} />}
       <div style={{position: 'absolute', left: 0, top: 0, width: 0, height: 0, transformOrigin: '0 0', transform: `translate(540px, 960px) scale(${k.z}) rotate(${k.r}deg) translate(${-k.x}px, ${-k.y}px)`, filter: unscharf > 0.3 ? `blur(${unscharf / k.z}px)` : undefined}}>
         {/* Riesenwort; sein Punkt ist das Raumbild */}
         {f < T.da + 6 && <div style={{position: 'absolute', left: -20300, width: 20000, top: 1500 - 0.77 * FS, textAlign: 'right', ...SCHRIFT, fontWeight: 800, fontSize: FS, color: F.tinte}}>
@@ -84,8 +85,8 @@ export const Raum: React.FC = () => {
         </div>}
         {/* Reihe: drei weitere Räume, rechts vom Raumbild */}
         {f >= T.reihe - 10 && INHALT.reihe.map(([name, vor, nach, bw, bh, sp, ze], i) => { const an = T.reihe + (i + 1) * T.schritt; const w = lauf(f, an - 50, an + 4, EASE.inOut); const letzte = i === 2; const weg = letzte ? 0 : bezel; return (
-          <div key={i} style={{position: 'absolute', left: AB * (i + 1), top: 0, width: 1080, height: 1920, opacity: 1 - weg, perspective: 3000}}>
-            <div style={{position: 'absolute', left: 0, top: -330, ...SCHRIFT, fontWeight: 800, fontSize: 230, color: F.tinte, opacity: (1 - bezel) * kl(fed(f, an - 70, POP) * 3), transform: `translateY(${(1 - fed(f, an - 70, POP)) * 120}px)`}}>{name}</div>
+          <div key={i} style={{position: 'absolute', left: AB * (i + 1), top: (1 - fed(f, T.reihe + 6 + i * 6, {stiffness: 120, damping: 17})) * 900, width: 1080, height: 1920, opacity: 1 - weg, perspective: 3000}}>
+            <div style={{position: 'absolute', left: 0, top: -330, ...SCHRIFT, fontWeight: 800, fontSize: 230, color: '#fff', opacity: (1 - bezel) * kl(fed(f, an - 70, POP) * 3), transform: `translateY(${(1 - fed(f, an - 70, POP)) * 120}px)`}}>{name}</div>
             <div style={{position: 'absolute', inset: 0, transform: `rotateY(${Math.max(-26, Math.min(26, ((AB * (i + 1) + 540 - k.x) / AB) * -22)) * (1 - (letzte ? eng : 0))}deg) scale(${1 - 0.06 * Math.min(1, Math.abs(AB * (i + 1) + 540 - k.x) / AB)})`, borderRadius: 80 + (letzte ? 40 * eng : 0), overflow: 'hidden', background: F.tinte, boxShadow: letzte ? undefined : '0 50px 120px rgba(10,11,14,.22)', clipPath: letzte ? `inset(0 ${98 * eng}px round ${80 + 40 * eng}px)` : undefined, opacity: letzte && f >= T.handy + 16 ? 0 : 1}}>
               {letzte ? (<>
                 <Img src={staticFile(f < an - 62 ? vor : nach)} style={voll} />
@@ -96,14 +97,14 @@ export const Raum: React.FC = () => {
           </div>); })}
         {/* das Raumbild: Punkt des Worts, dann Vollbild, dann erste Karte der Reihe */}
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: 1 - bezel}}>
-          {f >= T.reihe - 10 && <div style={{position: 'absolute', left: 0, top: -330, ...SCHRIFT, fontWeight: 800, fontSize: 230, color: F.tinte, opacity: kl(fed(f, T.reihe + 4, POP) * 3), transform: `translateY(${(1 - fed(f, T.reihe + 4, POP)) * 120}px)`}}>{INHALT.erste}</div>}
+          {f >= T.reihe - 10 && <div style={{position: 'absolute', left: 0, top: -330, ...SCHRIFT, fontWeight: 800, fontSize: 230, color: '#fff', opacity: kl(fed(f, T.reihe + 4, POP) * 3), transform: `translateY(${(1 - fed(f, T.reihe + 4, POP)) * 120}px)`}}>{INHALT.erste}</div>}
           <div style={{position: 'absolute', inset: 0, clipPath: offen < 1 ? `inset(${(1 - offen) * 420}px 0px round ${(1 - offen) * 540}px)` : undefined, borderRadius: eck, overflow: 'hidden', boxShadow: eck > 1 ? '0 50px 120px rgba(10,11,14,.22)' : undefined}}>
             <Img src={staticFile(INHALT.start)} style={voll} />
-            {f >= T.klick && f < T.klick + T.licht + 30 && INHALT.teile.map(([n, x, y, w, h, art, eb], i) => { const an = T.klick + T.moebel + i * T.moebelSchritt - (art === 'vorhang' && i === 9 ? T.moebelSchritt - 5 : 0); if (f < an) return null;
-              const e = fed(f, an, art === 'fall' ? {stiffness: 230, damping: 13} : {stiffness: 150, damping: 15}); const g = lauf(f, an, an + 30, EASE.inOut);
-              const st: React.CSSProperties = art === 'roll' ? {clipPath: `inset(${(1 - g) * 100}% 0 0 0)`} : art === 'vorhang' ? {clipPath: `inset(0 0 ${(1 - g) * 100}% 0)`} : art === 'links' ? {transform: `translateX(${(e - 1) * 620}px) rotate(${(e - 1) * 5}deg)`, opacity: kl(e * 5)} : art === 'rechts' ? {transform: `translateX(${(1 - e) * 620}px) rotate(${(1 - e) * 6}deg)`, opacity: kl(e * 5)} : art === 'fall' ? {transform: `translateY(${(e - 1) * 760}px) rotate(${(1 - e) * -8}deg)`, opacity: kl(e * 6)} : {transform: `scale(${e})`, transformOrigin: '50% 92%', opacity: kl(e * 5)};
-              return <Img key={n} src={staticFile(`photos/raum-teile/${n}.png`)} style={{position: 'absolute', left: x, top: y, width: w, height: h, zIndex: eb, ...st}} />; })}
-            {f >= T.klick + T.licht && <Img src={staticFile(INHALT.ende)} style={{...voll, zIndex: 9, opacity: lauf(f, T.klick + T.licht, T.klick + T.licht + 26, EASE.inOut)}} />}
+            {f >= T.klick + 4 && f < T.klick + 4 + 356 / INHALT.tempo && <Sequence from={T.klick + 4} layout="none"><OffthreadVideo muted src={staticFile(INHALT.clip)} playbackRate={INHALT.tempo} style={voll} /></Sequence>}
+            {f >= T.klick + 4 + 356 / INHALT.tempo && <Img src={staticFile(INHALT.ende)} style={voll} />}
+            {/* ein großes Wort je Möbelstück; Wechsel mit Unschärfe von unten nach oben */}
+            {INHALT.worte.map(([w, b0], i) => { const an = T.klick + 4 + b0 / INHALT.tempo; const ab = i + 1 < INHALT.worte.length ? T.klick + 4 + INHALT.worte[i + 1][1] / INHALT.tempo : T.fertig - 6; if (f < an - 2 || f > ab + 14) return null; const e = fed(f, an, {stiffness: 200, damping: 20}); const w0 = lauf(f, ab, ab + 12, EASE.in);
+              return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', zIndex: 10, ...SCHRIFT, fontWeight: 800, fontSize: 170, color: F.tinte, opacity: kl(e * 2.5) * (1 - w0), filter: `blur(${(1 - Math.min(1, e)) * 18 + w0 * 18}px)`, transform: `translateY(${(1 - e) * 90 - w0 * 90}px)`}}>{w}<span style={{color: '#2F5BFF'}}>.</span></div>; })}
             {/* Ring beim Klick */}
             {f >= T.klick && f < T.klick + 40 && <div style={{position: 'absolute', left: 540 - 80, top: 1710 - 80, width: 160, height: 160, borderRadius: 80, border: '10px solid #2F5BFF', zIndex: 10, opacity: 1 - lauf(f, T.klick, T.klick + 40, EASE.out), transform: `scale(${1 + 9 * lauf(f, T.klick, T.klick + 40, EASE.out)})`}} />}
             {/* Knopf und Zeiger */}
@@ -119,11 +120,14 @@ export const Raum: React.FC = () => {
           <Geraet reihe="handy-lieg" p={1 - 0.42 * Math.sin(Math.min(1, kipp * 1.5) * Math.PI) * (1 - 0.35 * kipp) - 0.22 * kipp} x={AB * 3 + 540} y={960} breite={2237} W={884} H={1920} radius={120}><Img src={staticFile(INHALT.reihe[2][2])} style={{...voll, transform: `scale(${1.02 + 0.0004 * (f - T.handy)})`}} /></Geraet>
         </div>}
         {/* Schluss: unter dem Handy */}
-        {f >= T.handy + 10 && <div style={{position: 'absolute', left: AB * 3 - 600, top: 2190, width: 2280, textAlign: 'center', ...SCHRIFT, fontWeight: 800, fontSize: 290, lineHeight: 1.06}}>
-          {INHALT.schluss.map((z, i) => { const e = fed(f, T.handy + 16 + i * 10, {stiffness: 220, damping: 19}); return <div key={i} style={{opacity: kl(e * 3), transform: `translateY(${(1 - e) * 200}px)`, ...(i ? {backgroundImage: VERLAUF_RAUM, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'} : {color: F.tinte})}}>{z}</div>; })}
+        {f >= T.handy + 24 && <div style={{position: 'absolute', left: AB * 3 - 600, top: 2190, width: 2280, textAlign: 'center', ...SCHRIFT, fontWeight: 800, fontSize: 290, lineHeight: 1.06}}>
+          {INHALT.schluss.map((z, i) => { const e = fed(f, T.handy + 28 + i * 10, {stiffness: 220, damping: 19}); return <div key={i} style={{opacity: kl(e * 3), transform: `translateY(${(1 - e) * 200}px)`, ...(i ? {backgroundImage: VERLAUF_RAUM, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'} : {color: F.tinte})}}>{z}</div>; })}
           <div style={{display: 'flex', justifyContent: 'center', marginTop: 90}}><div style={{background: F.tinte, color: '#fff', borderRadius: 120, padding: '40px 90px', fontSize: 130, fontWeight: 700, transform: `scale(${fed(f, T.ende + 6, POP)})`}}>{INHALT.netz.slice(0, Math.round(INHALT.netz.length * lauf(f, T.ende + 14, T.ende + 44, (x) => x)))}</div></div>
         </div>}
       </div>
+      {f >= T.fertig + 6 && f < T.reihe + 16 && <AbsoluteFill style={{background: F.tinte, clipPath: `circle(${lauf(f, T.fertig + 6, T.fertig + 26, EASE.inOut) * 2300}px at 540px 1840px)`, opacity: 1 - lauf(f, T.reihe, T.reihe + 14, EASE.inOut), alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{...SCHRIFT, fontWeight: 800, fontSize: 150, color: '#fff', display: 'flex', gap: 36}}>{INHALT.jeder.map((w, i) => { const e = fed(f, T.fertig + 20 + i * 8, {stiffness: 210, damping: 19}); return <span key={i} style={{display: 'inline-block', opacity: kl(e * 2.5), filter: `blur(${(1 - Math.min(1, e)) * 16}px)`, transform: `translateY(${(1 - e) * 110}px)`}}>{w}{i === 1 && <span style={{color: '#2F5BFF'}}>.</span>}</span>; })}</div>
+      </AbsoluteFill>}
     </AbsoluteFill>
   );
 };
