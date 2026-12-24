@@ -25,7 +25,7 @@ export const Kugel: React.FC<{d: number; f?: number}> = ({d, f = 0}) => {
     <div style={{width: d, height: d, borderRadius: '50%', overflow: 'hidden', position: 'relative', background: F.blauTief, boxShadow: `0 ${d * 0.1}px ${d * 0.28}px rgba(37,99,235,.38)`}}>
       <div style={fleck(-8 + 6 * Math.sin(w), 34 + 5 * Math.cos(w), 82, F.blau)} />
       <div style={fleck(34 + 8 * Math.cos(w * 0.8), -18 + 6 * Math.sin(w * 1.2), 70, F.blauHell, 0.95)} />
-      <div style={fleck(52 + 5 * Math.sin(w * 1.3), 50 + 6 * Math.cos(w * 0.7), 56, F.warm, 0.92)} />
+      <div style={{...fleck(50 + 5 * Math.sin(w * 1.3), 52 + 6 * Math.cos(w * 0.7), 62, F.warm, 0.8), filter: `blur(${d * 0.16}px)`}} />
       <div style={fleck(8, 62, 44, '#061089', 0.9)} />
       <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle at 32% 24%, rgba(255,255,255,.75), rgba(255,255,255,0) 30%), radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 58%, rgba(3,8,60,.55) 100%)'}} />
     </div>
@@ -38,7 +38,7 @@ const Wort: React.FC<{teile: readonly string[]; size: number; farbe: string; gro
   return (
     <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT.family, fontWeight: 800, fontSize: size, letterSpacing: '-0.045em', lineHeight: 1, color: farbe, whiteSpace: 'nowrap'}}>
       <span>{teile[0]}</span>
-      <span style={{width: size * 0.8, height: size * 0.76, margin: `0 ${size * 0.012}px`, position: 'relative', display: 'inline-block'}}>
+      <span style={{width: size * 0.8 * Math.max(1, gross * 0.92), height: size * 0.76, margin: `0 ${size * 0.012}px`, position: 'relative', display: 'inline-block'}}>
         <span style={{position: 'absolute', left: '50%', top: '50%', width: d, height: d, marginLeft: -d / 2, marginTop: -d / 2, display: 'block'}}>{children(d)}</span>
       </span>
       <span>{teile[2]}</span>
@@ -60,7 +60,7 @@ export const Kreis: React.FC = () => {
     return (
       <AbsoluteFill style={{background: F.hell}}>
         <Mitte>
-          <Wort teile={INHALT.wort1} size={300} farbe={F.tinte} gross={1.72}>
+          <Wort teile={INHALT.wort1} size={232} farbe={F.tinte} gross={1.9}>
             {(d) => <div style={{width: d, height: d, borderRadius: '50%', overflow: 'hidden', boxShadow: '0 40px 90px rgba(60,35,10,.32), 0 6px 18px rgba(0,0,0,.14)'}}><Img src={staticFile(INHALT.foto)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div>}
           </Wort>
           <Unter farbe={F.grau}>{INHALT.unter1}</Unter>
@@ -72,7 +72,7 @@ export const Kreis: React.FC = () => {
       <AbsoluteFill style={{background: F.tinte}}>
         <div style={{position: 'absolute', left: 190, top: 560, width: 700, height: 700, borderRadius: '50%', background: 'radial-gradient(circle, rgba(37,99,235,.20), rgba(37,99,235,0) 68%)', transform: 'translateX(-300px)'}} />
         <Mitte>
-          <Wort teile={INHALT.wort2} size={236} farbe={F.hellText} gross={1.08}>
+          <Wort teile={INHALT.wort2} size={226} farbe={F.hellText} gross={1.0}>
             {(d) => <div style={{width: d, height: d, borderRadius: '50%', border: `${d * 0.045}px dashed rgba(244,245,247,.5)`, boxSizing: 'border-box', background: 'rgba(255,255,255,.03)'}} />}
           </Wort>
           <Unter farbe="rgba(244,245,247,.55)">{INHALT.unter2}</Unter>
