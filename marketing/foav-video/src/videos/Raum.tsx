@@ -6,7 +6,7 @@ import {F} from './Kreis';
 import {Clip, Farbfeld, POP, SCHRIFT, Szene, WEICH, Woerter, fed, kl, lauf, mix} from './Zeig';
 
 /**
- * „Raum“: Film nur über Renderings. Spricht den an, der einen leeren Raum zeigen muss; FOAV steht erst am Schluss.
+ * „Raum“: Film nur über Renderings. Zeigt nur, was passiert (leerer Raum wird eingerichtet); kein Verkaufssatz, keine Aufforderung, FOAV nur als kleine Adresse am Schluss.
  * Bausteine aus Zeig.tsx, eigene Farben (VERLAUF_RAUM). Texte in INHALT, Zeiten in LVOR.raum.
  */
 const T = LVOR.raum;
@@ -15,17 +15,17 @@ const GRUND = '#12A594';
 export const INHALT = {
   gross1: 'Leer.', leer: 'photos/wohnung-vorher.png', frage: ['Wer', 'zieht', 'hier', 'ein?'],
   kacheln: ['photos/wohnung-vorher.png', 'photos/haus/bad-vorher.jpg', 'photos/haus/haus-vorher.jpg', 'photos/haus/cafe-vorher.jpg'],
-  titel2: ['Leere', 'Räume'], titel2b: ['verkauft', 'niemand', 'gern.'],
-  gross3: 'Bis jetzt.',
+  titel2: ['Leere', 'Räume'], titel2b: ['schwer', 'vorstellbar.'],
+  gross3: 'Schau.',
   clip: 'plates/wohnung-verwandlung-60.mp4', titel4: ['Dasselbe', 'Foto.'], titel4b: ['Eingerichtet.'],
   liste: ['Bad', 'Haus', 'Café'],
   paare: [['photos/haus/bad-vorher.jpg', 'photos/haus/bad-nachher.jpg'], ['photos/haus/haus-vorher.jpg', 'photos/haus/haus-nachher.jpg'], ['photos/haus/cafe-vorher.jpg', 'photos/haus/cafe-nachher.jpg']],
   marken: ['Vorher', 'Nachher'],
   titel6: ['Aus', 'einem', 'Handyfoto.'],
-  schluss: ['Welchen', 'Raum', 'zeigst', 'du?'], netz: 'foav.de',
+  schluss: ['Mehr', 'braucht', 'es nicht.'], netz: 'foav.de',
 } as const;
 const vt: React.CSSProperties = {backgroundImage: VERLAUF_RAUM, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'};
-const ORTE: readonly [number, number, number, number][] = [[60, 190, 400, -5], [620, 250, 380, 5], [90, 1160, 420, 4], [600, 1200, 400, -4]];
+const ORTE: readonly [number, number, number, number][] = [[40, 120, 470, -5], [570, 190, 460, 5], [60, 1180, 480, 4], [560, 1230, 470, -4]];
 const bild: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'};
 
 export const Raum: React.FC = () => {
@@ -50,7 +50,7 @@ export const Raum: React.FC = () => {
         <div style={{position: 'absolute', left: 0, width: 1080, top: 970, color: F.grau}}><Woerter f={l} an={56} w={INHALT.titel2b} stil={{fontSize: 104}} takt={5} /></div>
       </>)}</Szene>
       {/* 3 Wende */}
-      <Szene f={f} von={T.s3} bis={T.s4}>{(l) => { const a = fed(l, 0, {stiffness: 160, damping: 15}); return <div style={{position: 'absolute', left: 0, width: 1080, top: 760, textAlign: 'center', ...SCHRIFT, fontWeight: 800, fontSize: 200, ...vt, backgroundSize: '180% 180%', backgroundPosition: `${l * 1.6}% 50%`, opacity: kl(a * 2), transform: `translateX(${(1 - a) * -500}px) skewX(${(1 - a) * -14}deg) scale(${1 + 0.0014 * l})`, filter: `blur(${(1 - kl(a * 1.4)) * 26}px)`}}>{INHALT.gross3}</div>; }}</Szene>
+      <Szene f={f} von={T.s3} bis={T.s4}>{(l) => { const a = fed(l, 0, {stiffness: 160, damping: 15}); return <div style={{position: 'absolute', left: 0, width: 1080, top: 760, textAlign: 'center', ...SCHRIFT, fontWeight: 800, fontSize: 260, ...vt, backgroundSize: '180% 180%', backgroundPosition: `${l * 1.6}% 50%`, opacity: kl(a * 2), transform: `translateX(${(1 - a) * -500}px) skewX(${(1 - a) * -14}deg) scale(${1 + 0.0014 * l})`, filter: `blur(${(1 - kl(a * 1.4)) * 26}px)`}}>{INHALT.gross3}</div>; }}</Szene>
       {/* 4 der Raum richtet sich ein, fast bildfüllend */}
       <Szene f={f} von={T.s4} bis={T.s5}>{(l) => { const k = fed(l, 6, {stiffness: 130, damping: 18}); const gross = lauf(l, 150, 210); return (<>
         <Farbfeld f={l + 90} v={VERLAUF_RAUM} grund={GRUND} stil={{inset: 0, transform: `scale(${mix(0.3, 1, lauf(l, 0, 12, EASE.out))})`, borderRadius: mix(300, 0, lauf(l, 0, 12))}} />
@@ -83,7 +83,7 @@ export const Raum: React.FC = () => {
       {f >= T.s7 && (() => { const l = f - T.s7; const n = Math.round(INHALT.netz.length * lauf(l, 70, 100, (x) => x)); const p = fed(l, 60, POP); return (<>
         <Farbfeld f={l} v={VERLAUF_RAUM} grund={GRUND} stil={{left: 0, width: 1080, top: 1920 - fed(l, 10, WEICH) * 700, height: 900, filter: 'blur(30px)'}} />
         <div style={{position: 'absolute', left: 0, width: 1080, top: 620, color: F.tinte, transform: `scale(${1 + 0.0005 * l})`}}>
-          <Woerter f={l} an={2} w={INHALT.schluss.slice(0, 2)} stil={{fontSize: 124, fontWeight: 800}} /><div style={{height: 20}} /><Woerter f={l} an={14} w={INHALT.schluss.slice(2)} stil={{fontSize: 124, fontWeight: 800}} />
+          <Woerter f={l} an={2} w={INHALT.schluss.slice(0, 2)} stil={{fontSize: 134, fontWeight: 800}} /><div style={{height: 20}} /><Woerter f={l} an={14} w={INHALT.schluss.slice(2)} stil={{fontSize: 134, fontWeight: 800}} />
         </div>
         <div style={{position: 'absolute', left: 340, top: 1130, width: 400, height: 130, borderRadius: 65, background: F.tinte, transform: `scale(${p})`, display: 'flex', alignItems: 'center', justifyContent: 'center', ...SCHRIFT, fontSize: 76, color: '#fff'}}>{INHALT.netz.slice(0, n)}</div>
       </>); })()}
