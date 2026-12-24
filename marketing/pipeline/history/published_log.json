@@ -44,6 +44,51 @@
       "vor_master_prompt": true
     },
     {
+      "date": "2026-12-21",
+      "slot_cet": "10:13",
+      "slug": "oeffnungszeiten-checken",
+      "pillar": "websites",
+      "format": "unbekannt (vor dem Master-Prompt eingeplant)",
+      "hook_mechanik": "Alltagssituation „Du willst nur kurz die Öffnungszeiten checken … und dann das.“",
+      "einstieg": "schlechte Website am Handy",
+      "platforms": {
+        "instagram": "https://www.instagram.com/reel/DhNIWgRNBhS/",
+        "tiktok": "https://www.tiktok.com/@foav.de/video/7721683001469324566"
+      },
+      "vor_master_prompt": true,
+      "hinweis": "Am 24.12. aus Metricool nachgetragen."
+    },
+    {
+      "date": "2026-12-22",
+      "slot_cet": "18:13",
+      "slug": "neubau-grundstueck",
+      "pillar": "renderings",
+      "format": "unbekannt (vor dem Master-Prompt eingeplant)",
+      "hook_mechanik": "Aussage „Hier steht noch nichts. Und trotzdem sieht man schon das fertige Haus“",
+      "einstieg": "leeres Grundstück",
+      "platforms": {
+        "instagram": "https://www.instagram.com/reel/DhQkIFLuxFr/",
+        "tiktok": "fehlt in den Metricool-Daten"
+      },
+      "vor_master_prompt": true,
+      "hinweis": "Am 24.12. aus Metricool nachgetragen."
+    },
+    {
+      "date": "2026-12-23",
+      "slot_cet": "18:13",
+      "slug": "passt-doch-3-fehler",
+      "pillar": "websites",
+      "format": "unbekannt (vor dem Master-Prompt eingeplant)",
+      "hook_mechanik": "Zitat „Passt doch“ + Liste (3 Fehler)",
+      "einstieg": "Website",
+      "platforms": {
+        "instagram": "https://www.instagram.com/reel/DhTI-3Uhc6K/",
+        "tiktok": "fehlt in den Metricool-Daten"
+      },
+      "vor_master_prompt": true,
+      "hinweis": "Am 24.12. aus Metricool nachgetragen."
+    },
+    {
       "date": "2026-12-27",
       "slot_cet": "18:13",
       "slug": "renderings-sanierung",

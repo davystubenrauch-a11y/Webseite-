@@ -5,12 +5,12 @@ Text im **ersten Bild**, höchstens 10 Wörter, Frage oder Behauptung zum Proble
 ## Im Einsatz (Ergebnisse trägt die Lernschleife jeden Montag nach)
 | Hook | Thema | Gepostet | Ergebnis |
 |---|---|---|---|
-| „Warum will diese Wohnung keiner?“ (leere Wohnung → eingerichtet) | Renderings | 19.12. | IG: 184 Aufrufe, 142 erreicht, 5 Likes, 0 gespeichert, 0 geteilt, im Schnitt 4,8 s gesehen, 72 % wischen in den ersten 3 s weg. TikTok: noch keine Daten. |
-| „Dein Laden ist richtig gut. Aber zeigt deine Website das auch?“ | Website (Launch-Reel) | 20.12. | offen (am 21.12. noch nicht in Metricool) |
-| „Passt doch“ – genau das denken die meisten über ihre Website | Website (3 Fehler) | 23.12. | offen |
-| Max vor dem Café (UGC, Gedanken in Ich-Form) | Website | 21.12. | offen |
-| Lena sucht Wohnung | Renderings | 20.12. | offen (am 21.12. noch nicht in Metricool) |
-| Neubau Grundstück → Haus mit Pool | Renderings | 22.12. | offen |
+| „Warum will diese Wohnung keiner?“ (leere Wohnung → eingerichtet) | Renderings | 19.12. | IG: 184 Aufrufe, 142 erreicht, 5 Likes, 0 gespeichert, 0 geteilt, im Schnitt 4,8 s gesehen, 72 % wischen in den ersten 3 s weg. TikTok (24.12.): 1.008 Aufrufe, 15 Likes, 5-mal geteilt. |
+| „Dein Laden ist richtig gut. Aber zeigt deine Website das auch?“ | Website (Launch-Reel) | 20.12. | IG (24.12.): 131 Aufrufe, 3,9 s, 84 % wischen in 3 s weg |
+| „Passt doch“ – genau das denken die meisten über ihre Website | Website (3 Fehler) | 23.12. | IG nach 14 Stunden: 57 Aufrufe, 3,4 s, 74 % wischen weg (zu früh für ein Urteil) |
+| „Du willst nur kurz die Öffnungszeiten checken … und dann das.“ (Max vor dem Café) | Website | 21.12. | **Bestes IG-Reel:** 259 Aufrufe, 6,1 s, nur 60 % wischen weg, 1 Kommentar. TikTok 263 Aufrufe. |
+| Lena sucht Wohnung | Renderings | 20.12. | IG (24.12.): 149 Aufrufe, 4,2 s, 83 % wischen weg, 1-mal geteilt |
+| Neubau Grundstück → Haus mit Pool | Renderings | 22.12. | IG (24.12.): 147 Aufrufe, 5,1 s, 75 % wischen weg, 1 Kommentar, 1-mal geteilt |
 
 ## Ideen (noch nicht benutzt)
 - „Das ist ein Handyfoto.“ (Werbevideo)
