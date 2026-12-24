@@ -993,7 +993,50 @@ def kreis():
     fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-11 / 20) / mup
     mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
 
+def zeig():
+    """Zeig: FOAV stellt sich vor. Durchgehender Takt, jede Szene beginnt auf einem Schlag; Pop für jede Kachel und Karte, Tasten beim Tippen, Schalter-Klick, Ticks in der laufenden Liste."""
+    m = Neu('zeig'); T = m.T; n = T['frames']; A = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]]
+    tap = lambda mm=45: weich(mm, .22) + .5 * np.pad(tupfer(), (0, int(.22 * SR) - int(.045 * SR)))[:int(.22 * SR)]
+    pop = lambda mm, f, g=.3, pan=0: (m.fx(plopp(mm), f, g, pan, raum=.3), m.fx(tupfer(), f, g * .5, pan))
+    b = 20.0; st = T['schritt']
+    m.mus(flaeche(A[0][1:], T['s2'] / FPS + .3, 900, .4, .4), 0, .34, raum=.4)
+    m.beat(T['s2'], T['s6'] - 2, A, g=.8, achtel=b / 2); m.beat(T['s6'], T['s8'], [A[2], A[3]], g=.7, achtel=b / 2)
+    m.beat(T['s8'], T['s9'] - 2, A, g=.9, achtel=b / 2); m.beat(T['s9'], T['s12'], [A[1], A[2], A[3], A[0]], g=.8, achtel=b / 2)
+    m.beat(T['s12'], n - 110, [A[2], A[3], A[0]], g=.85, achtel=b / 2); m.mus(flaeche(A[0][1:], 2.6, 1300, .05, 1.6), n - 150, .3, raum=.6)
+    def szene(f, g=.45): m.fx(hauch(.5), f - 8, .24); m.fx(schlag(1.6), f, g, raum=.5)
+    m.fx(kick(), 0, .4, raum=.2); m.fx(weich(45, .8), 0, .3, raum=.5); m.fx(hauch(.6), 44, .24); pop(69, 52, .3)
+    for k in range(2): m.fx(tap(52), 58 + k * 5, .18, raum=.25)
+    pop(74, 102, .3); szene(T['s2']); pop(64, T['s2'] + 12, .3)
+    for k in range(2): m.fx(tap(50), T['s2'] + 8 + k * 5, .18, raum=.25)
+    szene(T['s3'], .35)
+    for k in range(8): pop(67 + (k * 5) % 12, T['s3'] + 2 + k * 3, .2, pan=(-.5 if k % 2 == 0 else .5))
+    for k in range(4): m.fx(tap(52), T['s3'] + 84 + k * 4, .15, raum=.25)
+    szene(T['s4'], .5); m.fx(kick(), T['s4'], .5, raum=.2); szene(T['s5'], .35); pop(60, T['s5'], .34)
+    for k in range(4): pop(72 + k * 2, T['s5'] + 16 + k * 9, .24, pan=(.4 if k % 2 else -.4))
+    szene(T['s6'], .3)
+    for k in range(2): m.fx(tap(50), T['s6'] + 2 + k * 5, .18, raum=.25)
+    m.fx(schlag(2.0), T['s6'] + 36, .5, raum=.7); m.fx(kick(), T['s6'] + 36, .5, raum=.2); m.fx(glocke(81, 1.5), T['s6'] + 36, .13, raum=.8)
+    szene(T['s7'], .4); pop(71, T['s7'] + 8, .28)
+    for k in range(len('dein-laden.de')): m.fx(taste(), T['s7'] + 22 + k * 3.7, .16, pan=-.2 + .03 * k, raum=.08)
+    m.fx(hauch(.7), T['s7'] + 104, .3); szene(T['s8'], .4)
+    for k in range(4): m.fx(tap(48 + k * 2), T['s8'] + 4 + k * 4, .16, raum=.25)
+    for i in range(4):
+        f = T['s8'] + i * st; m.fx(hauch(.6), f + 2, .28, pan=(-.3 if i % 2 else .3)); pop(64 + i * 3, f + 14, .32); m.fx(klick(), f + (20 if i == 0 else 0), .2); m.fx(weich(69 + i * 2, .5), f + 18, .2, raum=.7)
+    szene(T['s9'], .35); pop(62, T['s9'], .3); m.fx(klick(), T['s9'] + 34, .34); m.fx(weich(76, .5), T['s9'] + 36, .26, raum=.7); m.fx(weich(83, .8), T['s9'] + 41, .22, raum=.7)
+    for k in range(8): pop(67 + (k * 5) % 12, T['s9'] + 40 + k * 3, .18, pan=(-.5 if k % 2 == 0 else .5))
+    szene(T['s11'], .3)
+    for k in range(9): m.fx(klick(), T['s11'] + 10 + k * 17, .2); m.fx(tap(57 + k), T['s11'] + 11 + k * 17, .12, raum=.3)
+    szene(T['s12'], .45)
+    for k in range(4): m.fx(tap(52), T['s12'] + 2 + k * 5, .18, raum=.25)
+    szene(T['s14'], .5); m.fx(kick(), T['s14'] + 2, .5, raum=.2); m.fx(kick(), T['s14'] + 22, .4, raum=.2); m.fx(tap(50), T['s14'] + 27, .18)
+    szene(T['s16'], .35)
+    for k in range(len('foav.de')): m.fx(taste(), T['s16'] + 6 + k * 4.3, .18, raum=.08)
+    pop(79, T['s16'] + 46, .32); m.fx(weich(72, .9), T['s16'] + 52, .16, raum=.8)
+    fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-11 / 20) / mup
+    mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
+
 VIDEOS = {
+    'Zeig': zeig,
     'Kreis': kreis,
     'Satz': satz,
     'Eins': eins,
