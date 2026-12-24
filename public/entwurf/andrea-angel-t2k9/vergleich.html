@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vergleich: Website von Andrea Angel heute und als Entwurf · FOAV</title>
+<meta name="description" content="Was Besucher der Website von Andrea Angel in München-Solln heute am Handy sehen und was ein neuer Entwurf anders macht.">
+<style>
+@font-face{font-family:"Albert Sans";src:url("/entwurf/andrea-angel-t2k9/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--papier:#f7f6f3;--schwarz:#111;--grau:#5a5a5a;--linie:#d6d4cf;--weiss:#fff;--rand:clamp(20px,5vw,56px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--schwarz);font-family:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.innen{max-width:1040px;margin:0 auto;padding:0 var(--rand)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--schwarz);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:650}
+h1{font-size:clamp(34px,6.6vw,64px);max-width:15em}
+h2{font-size:clamp(27px,4.4vw,40px)}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px;border-bottom:1px solid var(--linie);font-size:16px}
+.kopf b{font-size:20px;letter-spacing:.06em}
+.zeile{font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--grau);font-weight:600;margin:0 0 14px}
+header.oben{padding-top:clamp(40px,7vw,84px);padding-bottom:clamp(30px,5vw,56px)}
+.oben p.satz{font-size:clamp(18px,2.2vw,21px);color:var(--grau);max-width:34em;margin:20px 0 0}
+section{padding:clamp(44px,7vw,84px) 0;border-top:1px solid var(--linie)}
+
+.handys{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;justify-items:center}
+.handy-block{width:100%;max-width:330px;text-align:center}
+.handy-block figcaption{margin-bottom:14px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:650}
+.handy-block figcaption span{display:block;text-transform:none;letter-spacing:0;font-weight:400;color:var(--grau);font-size:16px;margin-top:2px}
+figure{margin:0}
+.handy{border:10px solid var(--schwarz);border-top-width:26px;border-bottom-width:18px;border-radius:40px;background:var(--schwarz);overflow:hidden;position:relative}
+.handy img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:30px;background:var(--weiss)}
+.pfeil{display:none}
+
+.punkte{margin:34px 0 0;padding:0;list-style:none;counter-reset:p}
+.punkte li{counter-increment:p;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:26px 0;border-top:1px solid var(--linie)}
+.punkte li::before{content:counter(p,decimal-leading-zero);font-size:16px;font-weight:650;letter-spacing:.08em}
+.punkte dl{margin:10px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.punkte dt{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--grau);font-weight:600}
+.punkte dd{margin:0}
+.gut{margin-top:26px;padding:18px 20px;border:1px solid var(--schwarz);font-size:16px;max-width:44em}
+
+.drei{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:30px}
+.drei h3{margin-bottom:8px}
+.drei p{color:var(--grau);margin:0}
+
+.weiter{background:var(--schwarz);color:var(--weiss);border-top:0}
+.weiter .zeile{color:#bdbdbd}
+.weiter p{max-width:36em;color:#dedede}
+.weiter ul{margin:22px 0 28px;padding:0;list-style:none;max-width:40em}
+.weiter li{padding:13px 0;border-top:1px solid #3a3a3a;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.weiter li b{font-weight:650}
+.weiter li span{color:#cfcfcf}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--weiss);color:var(--schwarz);font-weight:650;text-decoration:none;border-radius:999px;font-size:17px}
+.kontakt-foav{margin-top:30px;font-size:16px;color:#cfcfcf}
+.kontakt-foav a{color:var(--weiss)}
+.quelle{font-size:16px;color:var(--grau);padding:22px 0 34px}
+
+@media (min-width:760px){
+  body{font-size:18px}
+  .handys{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:28px}
+  .handy-block{justify-self:end}
+  .handy-block + .pfeil + .handy-block{justify-self:start}
+  .pfeil{display:block;font-size:44px;line-height:1;font-weight:300}
+  .punkte li{grid-template-columns:70px minmax(0,1fr);gap:20px}
+  .punkte dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px}
+  .drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  .weiter li{grid-template-columns:12em minmax(0,1fr);gap:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="innen kopf">
+  <b>FOAV</b>
+  <a href="/entwurf/andrea-angel-t2k9">Entwurf ansehen</a>
+</div>
+
+<header class="innen oben">
+  <p class="zeile">Vergleich für Andrea Angel · München-Solln</p>
+  <h1>Ihre Website heute und wie sie aussehen könnte.</h1>
+  <p class="satz">Wer Ihre Seite heute am Handy öffnet, sieht zuerst Ihren Namen, ein Foto mit einem Herz aus Händen und den Begrüßungstext. Telefonnummer und Adresse sieht man auf dem ersten Bildschirm nicht.</p>
+</header>
+
+<section aria-labelledby="h-handys">
+  <div class="innen">
+    <h2 id="h-handys" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Heute und Entwurf am Handy</h2>
+    <div class="handys">
+      <figure class="handy-block">
+        <figcaption>Heute<span>www.andrea-angel.de am Handy</span></figcaption>
+        <div class="handy"><img src="/entwurf/andrea-angel-t2k9/img/alt-handy.png" width="360" height="800" alt="Die heutige Startseite von Andrea Angel am Handy: Name, Foto mit Herz aus Händen, Begrüßungstext"></div>
+      </figure>
+      <div class="pfeil" aria-hidden="true">→</div>
+      <figure class="handy-block">
+        <figcaption>Entwurf<span>erster Bildschirm der neuen Startseite</span></figcaption>
+        <div class="handy"><img src="/entwurf/andrea-angel-t2k9/img/neu-handy.png" width="390" height="844" alt="Der Entwurf am Handy: Foto im Ring, Leistung und Ort, Knopf Termin anfragen, Telefonnummer und Adresse"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-auf">
+  <div class="innen">
+    <p class="zeile">Was uns aufgefallen ist</p>
+    <h2 id="h-auf">Sechs Beobachtungen an Ihrer heutigen Seite.</h2>
+    <p class="gut"><strong>Vorweg, was gut ist:</strong> Ihre Seite passt sich dem Handy an, die Schrift ist dort gut lesbar und die Verbindung ist verschlüsselt. Ihre Texte sind persönlich. Darauf baut der Entwurf auf.</p>
+    <ol class="punkte">
+      <li>
+        <div>
+          <h3>Auf dem ersten Bildschirm fehlen Telefon, Adresse und ein Knopf.</h3>
+          <dl>
+            <div><dt>Warum das zählt</dt><dd>Wer Schmerzen hat und eine Praxis sucht, will schnell wissen: Wo ist das, und wie erreiche ich sie? Heute muss man dafür erst das Menü öffnen und „Kontakt“ wählen.</dd></div>
+            <div><dt>Im Entwurf</dt><dd>Oben stehen Ihr Foto, Leistung, Ort, ein Knopf „Termin anfragen“ und die Telefonnummer. Beim Scrollen erscheint am Handy unten eine Leiste mit „Anrufen“ und „Route“.</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Die Telefonnummer auf der Kontaktseite ist nur Text.</h3>
+          <dl>
+            <div><dt>Warum das zählt</dt><dd>Ihre E-Mail-Adresse lässt sich antippen, die Telefonnummer nicht. Am Handy muss man sie sich merken oder kopieren. Das ist ein Schritt, den nicht jeder geht.</dd></div>
+            <div><dt>Im Entwurf</dt><dd>Jede Telefonnummer ist antippbar und startet sofort den Anruf.</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Das Kopfbild zeigt ein Herz aus Händen, nicht Sie und nicht Ihre Praxis.</h3>
+          <dl>
+            <div><dt>Warum das zählt</dt><dd>Zu einer Therapeutin geht man, weil man ihr vertraut. Ihr Porträt steht nur auf der Seite „Person“. Außerdem liegt die Engel-Grafik am Handy hinter dem Text und stört beim Lesen.</dd></div>
+            <div><dt>Im Entwurf</dt><dd>Ihr Foto und Ihr Name stehen gleich auf dem ersten Bildschirm. Vom Engel bleibt ein feiner roter Ring um Ihr Foto, der sich beim Öffnen einmal zeichnet.</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Ihr stärkster Satz steht erst auf einer Unterseite.</h3>
+          <dl>
+            <div><dt>Warum das zählt</dt><dd>„Seit 2007 behandle ich alleine in meiner Praxis“ steht unter „Praxis“. Genau das unterscheidet Sie von einer großen Praxis, aber auf der Startseite erfährt man es nicht.</dd></div>
+            <div><dt>Im Entwurf</dt><dd>Der Satz steht ganz oben und noch einmal groß als Zitat. Ihr Berufsweg von 1982 bis heute baut sich beim Scrollen als Linie auf.</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>20 Therapien als reine Liste, 14 Praxisfotos nur als kleine Vorschaubilder.</h3>
+          <dl>
+            <div><dt>Warum das zählt</dt><dd>Eine lange Liste ohne Ordnung überfliegt man. Und Ihre freundlichen Räume sieht man erst, wenn man jedes Bildchen einzeln antippt.</dd></div>
+            <div><dt>Im Entwurf</dt><dd>Die Therapien stehen in einer ruhigen Liste und sind am Handy zuerst gekürzt. Für die Praxisfotos ist ein großer Platz vorgesehen.</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Für Google ist die Seite als englisch markiert, und jede Seite hat dieselbe Beschreibung.</h3>
+          <dl>
+            <div><dt>Warum das zählt</dt><dd>Im Quelltext steht „lang=en“, obwohl alles deutsch ist. Die Beschreibung für Suchmaschinen beginnt auf jeder Seite mit „Wir sind Ihr Spezialist“, obwohl Sie allein behandeln. Sprechzeiten haben wir auf Start-, Praxis- und Kontaktseite nicht gefunden.</dd></div>
+            <div><dt>Im Entwurf</dt><dd>Sprache, Titel und Beschreibung stimmen und nennen Ort und Leistung. Für Ihre Sprechzeiten ist ein fester Platz beim Kontakt vorgesehen.</dd></div>
+          </dl>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="h-bed">
+  <div class="innen">
+    <p class="zeile">Was das für Ihre Praxis bedeutet</p>
+    <h2 id="h-bed">Weniger Suchen, mehr Vertrauen.</h2>
+    <div class="drei">
+      <div>
+        <h3>Ihre Nummer ist sofort da.</h3>
+        <p>Wer am Handy nach Physiotherapie in Solln sucht, kann Sie mit einem Tipp anrufen oder sich zu Ihnen führen lassen.</p>
+      </div>
+      <div>
+        <h3>Man sieht, wer behandelt.</h3>
+        <p>Neue Patienten sehen Ihr Gesicht, Ihren Weg und Ihre Art zu arbeiten, bevor sie zum Hörer greifen.</p>
+      </div>
+      <div>
+        <h3>Ihre Ruhe wird sichtbar.</h3>
+        <p>Dass Sie allein und mit Zeit behandeln, steht nicht mehr versteckt, sondern ganz vorn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="weiter" aria-labelledby="h-weiter">
+  <div class="innen">
+    <p class="zeile">So geht es weiter</p>
+    <h2 id="h-weiter">Der Entwurf ist unverbindlich und kostet Sie nichts.</h2>
+    <p style="margin-top:18px">Gefällt er Ihnen, bauen wir daraus Ihre fertige Website. Gefällt er Ihnen nicht, passiert nichts.</p>
+    <ul>
+      <li><b>Unser Vorschlag</b><span>Paket Business für 799 €: bis 6 Seiten (Start, Therapien, Anwendungsgebiete, Über mich, Praxis, Kontakt), Texte von uns auf Grundlage Ihrer heutigen Seite, Anfrageformular für Termine.</span></li>
+      <li><b>Kleiner geht auch</b><span>Paket Basis für 399 €: 3 Seiten mit Ihren Texten. Größer: Premium für 1.499 €.</span></li>
+      <li><b>Inklusive</b><span>Hosting ist im Preis enthalten. Ihre Domain buchen Sie selbst, Sie behalten also Ihre Adresse.</span></li>
+      <li><b>Von Ihnen</b><span>Datenschutzerklärung und, falls nötig, AGB liefern Sie. Dazu Ihre Praxisfotos in voller Größe und Ihre Sprechzeiten.</span></li>
+      <li><b>Wichtig bei Heilberufen</b><span>Wir schreiben keine Heilversprechen. Alle Aussagen zu Therapien und Anwendungsgebieten stammen aus Ihren eigenen Texten und gehen vor Veröffentlichung an Sie zur Freigabe.</span></li>
+    </ul>
+    <a class="knopf" href="/entwurf/andrea-angel-t2k9">Entwurf ansehen</a>
+    <p class="kontakt-foav">FOAV · München · <a href="mailto:info@foav.de">info@foav.de</a> · <a href="https://www.foav.de">www.foav.de</a></p>
+  </div>
+</section>
+
+<div class="innen quelle">Stand der Beobachtungen: 24.12.2026, www.andrea-angel.de. Dieser Vergleich ist ein Angebot von FOAV und nicht die offizielle Website von Andrea Angel.</div>
+
+</body>
+</html>

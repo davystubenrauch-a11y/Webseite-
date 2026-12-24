@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pension Prinz · Vergleich: Website heute und Entwurf von FOAV</title>
+<meta name="description" content="Unverbindlicher Vergleich für die Pension Prinz in München-Solln: die heutige Website am Handy und ein Entwurf von FOAV.">
+<style>
+@font-face{font-family:"Source Sans 3";src:url("/entwurf/pension-prinz-m4x8/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+:root{--papier:#f6f5f1;--weiss:#fff;--schwarz:#111;--grau:#5a5a5a;--linie:#d8d6cf}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--schwarz);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;border-bottom:1px solid var(--linie)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.foav{font-weight:800;letter-spacing:.14em;font-size:18px;text-decoration:none}
+header span{font-size:14px;color:var(--grau);text-align:right}
+h1{font-size:clamp(32px,8vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+h2{font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.01em;margin:0 0 22px;font-weight:700}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px;font-weight:700}
+p{margin:0 0 1em}
+.auftakt{padding:44px 0 10px}
+.auftakt .klein{font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grau);margin-bottom:14px}
+.auftakt .lead{font-size:19px;max-width:40em;margin-top:18px}
+section{padding:44px 0}
+.linie{border-top:1px solid var(--linie)}
+
+.handys{display:grid;gap:36px;justify-items:center;padding-top:10px}
+.handy{width:100%;max-width:300px;margin:0}
+.rahmen{border:9px solid var(--schwarz);border-radius:38px;background:var(--schwarz);overflow:hidden;aspect-ratio:390/800;position:relative}
+.rahmen img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:28px}
+.handy figcaption{margin-top:14px;text-align:center}
+.handy figcaption b{display:block;font-size:20px}
+.handy figcaption span{font-size:16px;color:var(--grau)}
+
+.punkte{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:0}
+.punkte li{counter-increment:p;border-top:1px solid var(--schwarz);padding:22px 0 14px;display:grid;gap:6px}
+.punkte li::before{content:counter(p,decimal-leading-zero);font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--grau)}
+.punkte dl{margin:6px 0 0;display:grid;gap:10px}
+.punkte dt{font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:none;color:var(--grau)}
+.punkte dd{margin:0}
+
+.bedeutet{display:grid;gap:22px}
+.bedeutet div{background:var(--weiss);border:1px solid var(--linie);border-radius:14px;padding:22px 20px}
+.bedeutet p{margin:0}
+
+.weiter{background:var(--schwarz);color:var(--weiss);border-radius:20px;padding:30px 22px}
+.weiter h2{margin-bottom:14px}
+.weiter ul{margin:0 0 20px;padding-left:20px}
+.weiter li{margin-bottom:8px}
+.pakete{display:grid;gap:10px;margin:0 0 22px}
+.pakete div{border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px 16px}
+.pakete .passt{background:var(--weiss);color:var(--schwarz);border-color:var(--weiss)}
+.pakete b{display:block;font-size:19px}
+.pakete span{font-size:16px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;border-radius:999px;background:var(--weiss);color:var(--schwarz);font-weight:700;text-decoration:none;font-size:17px}
+.kontakt{margin:22px 0 0;font-size:16px}
+footer{padding:26px 0 40px;font-size:14px;color:var(--grau)}
+
+@media (min-width:760px){
+  body{font-size:18px}
+  .wrap{padding:0 36px}
+  .auftakt{padding:72px 0 20px}
+  section{padding:64px 0}
+  .handys{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;max-width:760px;margin:0 auto}
+  .punkte li{grid-template-columns:70px minmax(0,1fr);column-gap:20px}
+  .punkte li::before{grid-row:1/4;padding-top:5px}
+  .punkte dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+  .bedeutet{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .weiter{padding:48px 44px}
+  .pakete{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="foav" href="https://www.foav.de">FOAV</a>
+    <span>Unverbindlicher Vergleich · nicht die offizielle Website von Pension Prinz</span>
+  </div>
+</header>
+
+<main>
+<div class="auftakt">
+  <div class="wrap">
+    <p class="klein">Für Frau Prinz-Jasny</p>
+    <h1>Pension Prinz: Ihr Haus ist schöner als Ihre Website.</h1>
+    <p class="lead">Wer www.pensionprinz.de heute am Handy öffnet, sieht zuerst eine verkleinerte Computer-Seite: zwei kleine Fotos und Text, den man ohne Aufziehen mit zwei Fingern nicht lesen kann. Preise, Telefonnummer zum Antippen und ein Weg zur Anfrage fehlen auf dem ersten Bildschirm.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="handys">
+      <figure class="handy">
+        <div class="rahmen"><img src="/entwurf/pension-prinz-m4x8/img/alt-handy.png" alt="Heutige Startseite von pensionprinz.de am Handy: verkleinerte Computer-Ansicht mit sehr kleiner Schrift"></div>
+        <figcaption><b>Heute</b><span>www.pensionprinz.de am Handy</span></figcaption>
+      </figure>
+      <figure class="handy">
+        <div class="rahmen"><img src="/entwurf/pension-prinz-m4x8/img/neu-handy.png" alt="Entwurf von FOAV am Handy: Überschrift, Knopf Zimmer anfragen, Telefonnummer und Preis"></div>
+        <figcaption><b>Entwurf</b><span>gleicher Bildschirm, gleiche Inhalte</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="linie">
+  <div class="wrap">
+    <h2>Was uns aufgefallen ist</h2>
+    <ol class="punkte">
+      <li>
+        <h3>Am Handy ist die Schrift nur wenige Pixel groß.</h3>
+        <p>Die Seite hat eine feste Breite für Computer-Bildschirme und keine Einstellung für Handys. Das Handy verkleinert deshalb die ganze Seite, bis sie passt.</p>
+        <dl>
+          <div><dt>Was das kostet</dt><dd>Viele suchen eine Unterkunft unterwegs am Handy. Wer erst zoomen und schieben muss, geht oft zurück zur Suche und bucht woanders.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Die Seite ist für das Handy gebaut. Schrift mindestens 16 Pixel, alles mit dem Daumen erreichbar.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3>Die Telefonnummer lässt sich nicht antippen, einen Anfrage-Knopf gibt es nicht.</h3>
+        <p>Telefon und Handy stehen als kleiner Text ganz unten. Die E-Mail-Adresse steht nur auf der Seite „Kontakt“. Ein Formular gibt es nicht.</p>
+        <dl>
+          <div><dt>Was das kostet</dt><dd>Ein Gast, der schon überzeugt ist, muss die Nummer abtippen oder die E-Mail selbst schreiben. Jeder zusätzliche Schritt ist eine Gelegenheit abzuspringen.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Ein Knopf „Zimmer anfragen“ steht ganz oben und bleibt am Handy unten sichtbar, daneben „Anrufen“ und „Route“. Das Formular erzeugt die fertige E-Mail an Sie.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3>Bei Google können alte Preise stehen: 90 € statt 136 €.</h3>
+        <p>Auf der Seite „Zimmer“ steht „ab € 136,00“ und für Kinder „€ 40,00“. Im unsichtbaren Beschreibungstext derselben Seite, den Google als Vorschau anzeigen kann, stehen noch 90 € und 30 €. Bei „Küche“ nennt dieser Text ein Abendessen nach Absprache, das auf der Seite selbst nicht vorkommt.</p>
+        <dl>
+          <div><dt>Was das kostet</dt><dd>Wer mit dem alten Preis im Kopf anruft, ist enttäuscht, bevor das Gespräch beginnt. Das führt zu unnötigen Diskussionen.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Ein Preis, eine Stelle: groß auf der Seite und gleich in der Beschreibung für Google. Bitte sagen Sie uns, welcher Preis heute gilt.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3>Die Seite läuft ohne Verschlüsselung (http statt https).</h3>
+        <p>Die Adresse, alle Links im Menü und die für Google hinterlegte Hauptadresse beginnen mit http://.</p>
+        <dl>
+          <div><dt>Was das kostet</dt><dd>Browser zeigen bei solchen Seiten den Hinweis „Nicht sicher“ neben der Adresse. Bei einer Unterkunft, in der man übernachten will, weckt das unnötig Zweifel.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Die neue Seite liegt bei FOAV auf Cloudflare und wird immer verschlüsselt ausgeliefert. Das Hosting ist im Preis enthalten.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3>Das Wichtigste steht nicht auf der Startseite.</h3>
+        <p>Dass es zwei Doppelzimmer gibt, was sie kosten und wann man anreisen kann, erfährt man erst auf den Unterseiten „Pension“ und „Zimmer“. Ihre schönen Fotos sind dort nur etwa daumennagelgroß zu sehen.</p>
+        <dl>
+          <div><dt>Was das kostet</dt><dd>Viele Besucher sehen nur die erste Seite. Wer dort keine Antwort auf „Was kostet es?“ findet, klickt selten weiter.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Eine Seite in der Reihenfolge, in der Gäste fragen: Was ist das, was kostet es, wie sind die Zimmer, wie komme ich hin, wie frage ich an. Die Anreisezeit zeigt eine Tagesleiste mit der aktuellen Uhrzeit.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3>Die Technik stammt aus der Zeit des Internet Explorer 6.</h3>
+        <p>Im Quelltext stehen noch eigene Dateien für den Internet Explorer 6. Die E-Mail-Adresse erscheint nur, wenn JavaScript läuft.</p>
+        <dl>
+          <div><dt>Was das kostet</dt><dd>Eine Seite, die sichtbar lange nicht gepflegt wurde, lässt Gäste fragen, ob die Angaben noch stimmen und ob das Haus noch geöffnet ist.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Eine schlanke, schnelle Seite ohne Baukasten. Ihre Farben Weinrot und Gelb, Ihre Texte und Ihre Fotos bleiben, damit Stammgäste Sie wiedererkennen.</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="linie">
+  <div class="wrap">
+    <h2>Was das für Ihren Betrieb bedeutet</h2>
+    <div class="bedeutet">
+      <div><h3>Gäste finden Sie direkt.</h3><p>Wer am Handy nach einer Pension in Solln sucht, sieht sofort, was Sie anbieten und was es kostet. Ihre Nummer ist mit einem Tipp gewählt.</p></div>
+      <div><h3>Anfragen kommen zu Ihnen.</h3><p>Die Anfrage landet mit Anreise, Abreise und Personenzahl in Ihrem Postfach. Bei einer Buchung direkt bei Ihnen ist kein Portal dazwischen.</p></div>
+      <div><h3>Weniger Rückfragen.</h3><p>Anreisezeit, Check-out, Stornierung und Karten stehen klar auf einer Seite. Das spart Ihnen Telefonate zu immer gleichen Fragen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="weiter">
+      <h2>So geht es weiter</h2>
+      <ul>
+        <li>Dieser Entwurf ist unverbindlich und kostet Sie nichts.</li>
+        <li>Alle Angaben stammen von Ihrer heutigen Website. Vor dem Start prüfen Sie jede Zeile, vor allem die Preise.</li>
+        <li>Hosting ist inklusive. Die Domain buchen Sie selbst, Ihre heutige Adresse kann bleiben.</li>
+        <li>Datenschutzerklärung und AGB liefern Sie, das Impressum übernehmen wir von Ihrer Seite.</li>
+        <li>Für schärfere Bilder brauchen wir Ihre Fotos in Originalgröße.</li>
+      </ul>
+      <div class="pakete">
+        <div class="passt"><b>Basis · 399 €</b><span>Passt für Sie: bis 3 Seiten mit Ihren Texten, Anfrageformular, Anruf-Knopf.</span></div>
+        <div><b>Business · 799 €</b><span>Bis 6 Seiten, wir schreiben alle Texte neu.</span></div>
+        <div><b>Premium · 1.499 €</b><span>Bis 10 Seiten auf Deutsch und Englisch, für internationale Gäste.</span></div>
+      </div>
+      <a class="knopf" href="/entwurf/pension-prinz-m4x8">Entwurf ansehen</a>
+      <p class="kontakt">FOAV · <a href="mailto:info@foav.de">info@foav.de</a> · <a href="https://www.foav.de">www.foav.de</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Entwurf und Vergleich von FOAV, München. Fotos und Texte im Entwurf stammen von www.pensionprinz.de und gehören der Pension Prinz.</div>
+</footer>
+</body>
+</html>

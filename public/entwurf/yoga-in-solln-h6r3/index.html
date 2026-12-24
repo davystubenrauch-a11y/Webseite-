@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yoga in Solln | Hatha und Yin Yoga, München-Solln</title>
+<meta name="description" content="Hatha Yoga, Yin Yoga und Meditation in München-Solln. Abendkurse für Anfänger und Geübte in kleinen Gruppen im Yogaraum an der Herterichstraße 58.">
+<link rel="preload" href="/entwurf/yoga-in-solln-h6r3/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";font-style:normal;font-display:swap;font-weight:100 900;src:url(/entwurf/yoga-in-solln-h6r3/fonts/fraunces-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"Karla";font-style:normal;font-display:swap;font-weight:200 800;src:url(/entwurf/yoga-in-solln-h6r3/fonts/karla-latin-wght-normal.woff2) format("woff2")}
+:root{
+  --sand:#FAEADB; --sand2:#F2D7C1; --tinte:#2A1712; --tinte2:#5F4238;
+  --safran:#EE8322; --safran-tief:#A2440A; --sonne:#F9B552; --abend:#2B1411; --abend2:#40201A;
+  --nacht:#151B3F; --nacht2:#232857; --linie:#E0BFA4; --hell:#FFF3E6;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--tinte);font-family:var(--sans);font-size:18px;line-height:1.55;padding-bottom:72px}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em;font-variation-settings:"opsz" 110}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:20px;padding-right:20px}
+.kicker{font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--safran-tief);margin:0 0 12px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* Entwurfs-Band */
+.band{background:#0C1027;color:#E9E2F0;font-size:14px;line-height:1.35;padding:8px 20px;text-align:center}
+.band a{color:#fff;font-weight:700;white-space:nowrap}
+.ohne-band .band{display:none}
+
+/* Erster Bildschirm: Abendhimmel */
+.start{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;color:#fff;text-align:center;
+  background:linear-gradient(180deg,#131939 0%,#232658 34%,#4B3870 54%,#9A4F7C 68%,#E77F5B 81%,#F6A64C 92%,#FBCB6B 100%)}
+.ohne-band .start{min-height:100vh}
+.nacht{position:absolute;inset:0;opacity:0;will-change:opacity;
+  background:
+   radial-gradient(1.5px 1.5px at 12% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 9%,#fff 50%,transparent 51%),
+   radial-gradient(1px 1px at 33% 27%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 61% 21%,#fff 50%,transparent 51%),
+   radial-gradient(1px 1px at 88% 33%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 7% 41%,#fff 50%,transparent 51%),
+   radial-gradient(1.5px 1.5px at 46% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 44%,#fff 50%,transparent 51%),
+   linear-gradient(180deg,#070A1C 0%,#12163A 45%,#2A1C45 75%,#4A2233 100%)}
+.kopf{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px;text-align:left}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:22px;font-weight:500}
+.marke i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FBCB6B,var(--safran));flex:none}
+.kopf nav{display:none}
+.kopf-tel{font-weight:700;font-size:17px;text-decoration:none;padding:10px 0;white-space:nowrap}
+.buehne{position:relative;z-index:3;padding-top:22px}
+.start .kicker{color:#F7C98A;font-size:16px}
+.start h1{font-size:clamp(50px,14vw,112px);font-weight:400;margin:10px 0 16px}
+.start h1 em{font-style:normal;color:var(--sonne)}
+.start .lead{font-size:19px;line-height:1.45;max-width:30em;margin:0 auto 22px;color:#F4EEF7}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:999px;background:var(--tinte);color:var(--hell);font-weight:700;font-size:18px;text-decoration:none;transition:transform .2s ease}
+.knopf:hover{transform:translateY(-2px)}
+.knopf.sonnig{background:var(--sonne);color:var(--abend)}
+.start .zeile{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tel-link{font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:4px;padding:12px 4px}
+.start .ort{margin:4px 0 0;font-size:16px;color:#F1E6F2}
+.sonnenraum{position:relative;flex:1 0 212px;z-index:1}
+.sonnenweg{position:absolute;left:50%;bottom:0;width:0;height:0;will-change:transform}
+.sonne{position:absolute;left:-170px;bottom:-110px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#FFE39A 0%,#FBC25C 36%,#F59A32 72%,#EE7F22 100%);
+  transform:scale(.84);animation:atem 10s ease-in-out infinite}
+.glut{position:absolute;left:-330px;bottom:-270px;width:660px;height:660px;border-radius:50%;background:radial-gradient(circle,rgba(253,208,125,.55) 0%,rgba(253,208,125,.28) 38%,rgba(253,208,125,0) 68%)}
+.hof{position:absolute;left:-250px;bottom:-190px;width:500px;height:500px;border-radius:50%;border:1px solid rgba(255,236,200,.5);transform:scale(.84);animation:atem 10s ease-in-out infinite}
+.hof.b{left:-330px;bottom:-270px;width:660px;height:660px;border-color:rgba(255,236,200,.25)}
+.atemwort{position:absolute;left:-90px;width:180px;bottom:112px;text-align:center;font-family:var(--serif);font-size:19px;color:var(--abend);opacity:0}
+.atemwort.ein{animation:ein 10s linear infinite}
+.atemwort.aus{animation:aus 10s linear infinite}
+.huegel{position:absolute;z-index:2;left:-25%;right:-25%;bottom:-70px;height:130px;border-radius:50%;background:var(--abend)}
+@keyframes atem{0%{transform:scale(.84)}40%{transform:scale(1)}100%{transform:scale(.84)}}
+@keyframes ein{0%{opacity:0}6%{opacity:1}34%{opacity:1}40%{opacity:0}100%{opacity:0}}
+@keyframes aus{0%{opacity:0}40%{opacity:0}46%{opacity:1}92%{opacity:1}100%{opacity:0}}
+
+/* Abschnitte */
+section{padding:64px 0}
+h2{font-size:clamp(34px,8.6vw,62px);margin-bottom:18px}
+h3{font-size:24px;line-height:1.2}
+
+/* Kursplan als Wochenleiste */
+.plan{background:var(--abend);color:#F6EADB;padding-top:44px}
+.plan .kicker{color:var(--sonne)}
+.plan .einl{max-width:36em;color:#E6D3C0}
+.naechste{display:none;margin:20px 0 0;font-size:18px}
+.naechste b{color:var(--sonne)}
+.woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:26px 0 0}
+.wt{appearance:none;border:1px solid rgba(246,234,219,.28);background:transparent;color:#F6EADB;border-radius:14px;padding:10px 0 8px;font:inherit;cursor:pointer;min-height:68px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wt b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1}
+.wt .punkte{display:flex;gap:4px;height:8px}
+.wt .punkte i{width:8px;height:8px;border-radius:50%;background:var(--sonne)}
+.wt[disabled]{opacity:.42;cursor:default}
+.wt.aktiv{background:var(--sonne);border-color:var(--sonne);color:var(--abend)}
+.wt.aktiv .punkte i{background:var(--abend)}
+.wt.ist-heute{box-shadow:0 0 0 2px var(--sonne) inset}
+.felder{margin-top:14px}
+.tagfeld{display:none;border-top:2px solid var(--sonne);padding-top:16px}
+.tagfeld.aktiv{display:block}
+.tag-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.tag-kopf h3{font-size:30px;color:#fff}
+.heute-marke{display:none;font-size:16px;font-weight:700;background:var(--sonne);color:var(--abend);padding:1px 12px;border-radius:999px}
+.tagfeld.heute .heute-marke{display:inline-block}
+.kurs{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid rgba(246,234,219,.18)}
+.kurs .zeit{font-family:var(--serif);font-size:28px;line-height:1;color:var(--sonne)}
+.kurs .zeit small{display:block;font-family:var(--sans);font-size:16px;line-height:1.25;color:#DCC6B0;margin-top:6px}
+.kurs .name{font-weight:700;font-size:19px;line-height:1.3;color:#fff}
+.kurs .dazu{font-size:17px;color:#E6D3C0;line-height:1.4;margin-top:3px}
+.stufe{display:inline-block;font-size:16px;font-weight:700;border:1px solid rgba(246,234,219,.45);border-radius:999px;padding:0 11px;margin-top:8px}
+.stufe.neu{background:var(--safran);border-color:var(--safran);color:var(--abend);border-radius:10px;line-height:1.3;padding:5px 10px}
+.frei{display:none}
+.plan-fuss{margin-top:28px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);font-size:17px;color:#E6D3C0}
+.plan-fuss p{margin:0;padding-left:16px;border-left:2px solid var(--safran)}
+.plan-fuss strong{color:#fff}
+
+/* Einstieg */
+.einstieg .gitter{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.einstieg .gross{font-family:var(--serif);font-size:clamp(26px,6.4vw,38px);line-height:1.2;font-variation-settings:"opsz" 60}
+.probe{background:var(--nacht);color:#EEF0FF;border-radius:26px;padding:26px 22px;position:relative;overflow:hidden}
+.probe::after{content:"";position:absolute;right:-60px;top:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFE39A,var(--safran))}
+.probe .kicker{color:var(--sonne);position:relative;z-index:1;max-width:11em}
+.probe .tagzahl{font-family:var(--serif);font-size:76px;line-height:.95;color:#fff}
+.probe dl{margin:18px 0 22px;display:grid;gap:12px}
+.probe dt{font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B9BEE6}
+.probe dd{margin:0}
+
+/* Ferien */
+.ferien{background:var(--sand2)}
+.ferien ol{list-style:none;margin:22px 0 0;padding:0;border-top:2px solid var(--tinte)}
+.ferien li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--linie)}
+.ferien .dat{font-family:var(--serif);font-size:26px;line-height:1.1}
+.ferien .dat small{display:block;font-family:var(--sans);font-size:16px;color:var(--tinte2);margin-top:4px}
+.ferien h3{font-family:var(--sans);font-weight:700;font-size:19px;letter-spacing:0}
+.ferien li p{margin:4px 0 0;font-size:17px;color:var(--tinte2)}
+.ferien .gebuehr{margin-top:18px;font-weight:700}
+
+/* Preise */
+.preise .spalten{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);margin-top:8px}
+.preise h3{margin:18px 0 6px}
+.preise .hinweis{font-size:17px;color:var(--tinte2);margin-bottom:8px}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--linie)}
+.liste li span small{display:block;font-size:16px;color:var(--tinte2);line-height:1.4}
+.liste b{font-family:var(--serif);font-weight:500;font-size:26px;white-space:nowrap}
+
+/* Über */
+.ueber{background:var(--nacht);color:#EEF0FF}
+.ueber .kicker{color:var(--sonne)}
+.ueber .gitter{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+.platz{aspect-ratio:3/2;width:100%;border-radius:999px 999px 22px 22px;border:1px dashed rgba(238,240,255,.5);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#C9CDEE;font-size:16px;background:var(--nacht2)}
+.ueber blockquote{margin:0 0 22px;font-family:var(--serif);font-size:clamp(25px,6vw,38px);line-height:1.22;color:#fff;font-variation-settings:"opsz" 60}
+.ueber .wer{font-weight:700;color:#fff;margin-bottom:2px}
+.fakten{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid rgba(238,240,255,.25)}
+.fakten li{padding:12px 0;border-bottom:1px solid rgba(238,240,255,.25)}
+
+/* Stimmen */
+.stimmen .gitter{display:grid;gap:34px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+.stimme{margin:0;padding-left:20px;border-left:3px solid var(--safran)}
+.stimme p{font-family:var(--serif);font-size:clamp(21px,5.2vw,26px);line-height:1.38;font-variation-settings:"opsz" 30}
+.stimme footer{font-weight:700;color:var(--safran-tief)}
+.stimmen .quelle{font-size:16px;color:var(--tinte2);margin-top:26px}
+
+/* Kontakt */
+.kontakt{background:var(--safran);color:var(--tinte)}
+.kontakt .kicker{color:var(--tinte)}
+.kontakt .gitter{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+.kontakt address{font-style:normal;font-size:20px;line-height:1.45;margin-bottom:18px}
+.kontakt .wege{display:flex;flex-wrap:wrap;gap:12px}
+.kontakt .knopf.rand{background:transparent;color:var(--tinte);border:2px solid var(--tinte)}
+.kontakt dl{margin:0;display:grid;gap:16px}
+.kontakt dt{font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kontakt dd{margin:2px 0 0;font-family:var(--serif);font-size:clamp(22px,5.8vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.kontakt dd a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+.fuss{padding:30px 0 34px;font-size:16px;color:var(--tinte2)}
+.fuss .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.fuss a{font-weight:700;color:var(--tinte)}
+
+/* Feste Leiste am Handy, erscheint nach dem ersten Bildschirm */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--abend);transition:transform .3s ease}
+.js .leiste{transform:translateY(110%)}
+.js .leiste.da{transform:none}
+.leiste a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;background:var(--sonne);color:var(--abend)}
+.leiste a + a{background:transparent;color:var(--hell);border:2px solid var(--hell)}
+
+@media (min-width:720px){
+  .stimmen .gitter{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+  .preise .spalten{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+  .plan-fuss{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:980px){
+  body{font-size:19px;padding-bottom:0}
+  .leiste{display:none}
+  .wrap{padding-left:40px;padding-right:40px}
+  section{padding:108px 0}
+  .kopf{padding-top:22px;padding-bottom:22px}
+  .kopf nav{display:flex;gap:30px;font-size:18px}
+  .kopf nav a{text-decoration:none;padding:8px 0}
+  .kopf nav a:hover{text-decoration:underline;text-underline-offset:6px}
+  .buehne{padding-top:26px}
+  .start h1{font-size:clamp(84px,7.6vw,118px);line-height:1}
+  .start .lead{font-size:22px}
+  .start .zeile{flex-direction:row;justify-content:center;gap:22px}
+  .sonnenraum{flex-basis:330px}
+  .sonne{left:-250px;bottom:-170px;width:500px;height:500px}
+  .glut{left:-480px;bottom:-400px;width:960px;height:960px}
+  .hof{left:-360px;bottom:-280px;width:720px;height:720px}
+  .hof.b{left:-500px;bottom:-420px;width:1000px;height:1000px}
+  .atemwort{bottom:150px;font-size:21px}
+  .huegel{height:170px;bottom:-90px}
+  .plan{padding-top:70px}
+  /* Wochenleiste wird zum Stundenplan: 4 Kurstage breit, 3 freie Tage schmal */
+  .woche,.felder{display:grid;grid-template-columns:repeat(4,minmax(0,1.5fr)) repeat(3,minmax(0,.42fr));gap:14px}
+  .woche{margin-top:34px}
+  .wt{pointer-events:none;border-radius:0;border:0;border-bottom:2px solid rgba(246,234,219,.3);min-height:0;padding:0 0 12px;flex-direction:row;justify-content:space-between;align-items:center}
+  .wt b{font-size:26px}
+  .wt.aktiv{background:transparent;color:#F6EADB;border-color:rgba(246,234,219,.3)}
+  .wt.aktiv .punkte i{background:var(--sonne)}
+  .wt.ist-heute{box-shadow:none;border-bottom-color:var(--sonne);color:var(--sonne)}
+  .felder{margin-top:0}
+  .tagfeld{display:block;border-top:0;padding-top:0}
+  .tagfeld.heute{background:var(--abend2);border-radius:0 0 16px 16px;margin:0 -10px;padding:0 10px}
+  .tag-kopf h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tag-kopf{justify-content:flex-end;min-height:14px}
+  .kurs{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}
+  .frei{display:block;grid-column:5 / 8;align-self:start;padding-top:32px;font-size:17px;color:#BFA896}
+  .einstieg .gitter{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:72px;align-items:start}
+  .probe{padding:38px 34px}
+  .ueber .gitter{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:72px;align-items:center}
+  .platz{aspect-ratio:3/4}
+  .kontakt .gitter{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
+  .ferien ol{max-width:900px}
+  .ferien li{grid-template-columns:150px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sonne,.hof{animation:none;transform:scale(.94)}
+  .atemwort{animation:none}
+  .knopf,.leiste{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="band">Entwurf von FOAV · unverbindlich · nicht die offizielle Website von Yoga in Solln · <a href="/entwurf/yoga-in-solln-h6r3/vergleich.html">Vergleich ansehen</a></div>
+
+<main>
+<div class="start" id="start">
+  <div class="nacht" id="nacht" aria-hidden="true"></div>
+  <header class="wrap kopf">
+    <a class="marke" href="/entwurf/yoga-in-solln-h6r3/" aria-label="Yoga in Solln, Startseite"><i aria-hidden="true"></i>Yoga in Solln</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#kursplan">Kursplan</a>
+      <a href="#einstieg">Für Anfänger</a>
+      <a href="#preise">Preise</a>
+      <a href="#ueber">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="kopf-tel" href="tel:+491783832752">0178 38 32 752</a>
+  </header>
+
+  <div class="wrap buehne">
+    <p class="kicker">Mobile Yogaschule München · Gabriele Metz</p>
+    <h1>Yoga <em>&amp;</em> Meditation<br>in Solln</h1>
+    <p class="lead">Hatha Yoga und Yin Yoga in kleinen Gruppen. Abends um 18 und 20 Uhr, für Anfänger und Geübte.</p>
+    <div class="zeile">
+      <a class="knopf sonnig" href="mailto:mobile.yogaschule@gmx.de?subject=Probestunde%20Yoga%20in%20Solln">Probestunde anfragen</a>
+      <a class="tel-link" href="tel:+491783832752">oder anrufen: 0178 38 32 752</a>
+    </div>
+    <p class="ort">Yogaraum der Caritas, Herterichstr. 58 · wieder ab 11. Januar 2027</p>
+  </div>
+
+  <div class="sonnenraum" aria-hidden="true">
+    <div class="sonnenweg" id="sonnenweg">
+      <div class="glut"></div>
+      <div class="hof b"></div>
+      <div class="hof"></div>
+      <div class="sonne"></div>
+      <span class="atemwort ein">einatmen</span>
+      <span class="atemwort aus">ausatmen</span>
+    </div>
+    <div class="huegel"></div>
+  </div>
+</div>
+
+<section class="plan" id="kursplan">
+  <div class="wrap">
+    <p class="kicker">Kursplan ab 11. Januar 2027</p>
+    <h2>Sieben Kurse an vier Abenden</h2>
+    <p class="einl">Jede Stunde dauert 90 Minuten. Alle Kurse finden im Yogaraum an der Herterichstraße 58 statt, der Dienstagskurs läuft online im Livestream.</p>
+    <p class="naechste" id="naechste" aria-live="polite"></p>
+
+    <div class="woche" role="group" aria-label="Wochentag wählen">
+      <button class="wt" type="button" data-tag="1" aria-label="Montag, 2 Kurse"><b>Mo</b><span class="punkte"><i></i><i></i></span></button>
+      <button class="wt" type="button" data-tag="2" aria-label="Dienstag, 1 Kurs"><b>Di</b><span class="punkte"><i></i></span></button>
+      <button class="wt" type="button" data-tag="3" aria-label="Mittwoch, 2 Kurse"><b>Mi</b><span class="punkte"><i></i><i></i></span></button>
+      <button class="wt" type="button" data-tag="4" aria-label="Donnerstag, 2 Kurse"><b>Do</b><span class="punkte"><i></i><i></i></span></button>
+      <button class="wt" type="button" disabled aria-label="Freitag, kein fester Kurs"><b>Fr</b><span class="punkte"></span></button>
+      <button class="wt" type="button" disabled aria-label="Samstag, kein fester Kurs"><b>Sa</b><span class="punkte"></span></button>
+      <button class="wt" type="button" disabled aria-label="Sonntag, kein fester Kurs"><b>So</b><span class="punkte"></span></button>
+    </div>
+
+    <div class="felder">
+      <div class="tagfeld" data-tag="1">
+        <div class="tag-kopf"><h3>Montag</h3><span class="heute-marke">Heute</span></div>
+        <div class="kurs" data-start="2027-01-18" data-ende="2027-04-12" data-aus="2027-03-29" data-zeit="18">
+          <div class="zeit">18.00<small>bis 19.30 Uhr</small></div>
+          <div><div class="name">Yoga 1 für Anfänger</div><div class="dazu">Hatha Yoga, ganz entspannt ohne Vorkenntnisse. Ab 18. Januar.</div><span class="stufe neu">Probestunde am 11.1. kostenlos</span></div>
+        </div>
+        <div class="kurs" data-start="2027-01-11" data-ende="2027-04-05" data-aus="2027-03-29" data-zeit="20">
+          <div class="zeit">20.00<small>bis 21.30 Uhr</small></div>
+          <div><div class="name">Hatha Yoga für Geübte</div><div class="dazu">All Levels. Ab 11. Januar.</div><span class="stufe">Geübte</span></div>
+        </div>
+      </div>
+      <div class="tagfeld" data-tag="2">
+        <div class="tag-kopf"><h3>Dienstag</h3><span class="heute-marke">Heute</span></div>
+        <div class="kurs" data-start="2027-01-12" data-ende="2027-04-06" data-aus="2027-03-30" data-zeit="18">
+          <div class="zeit">18.00<small>bis 19.30 Uhr</small></div>
+          <div><div class="name">Hatha Yoga sanft</div><div class="dazu">Onlinekurs im Livestream. Ab 12. Januar.</div><span class="stufe">Online</span></div>
+        </div>
+      </div>
+      <div class="tagfeld" data-tag="3">
+        <div class="tag-kopf"><h3>Mittwoch</h3><span class="heute-marke">Heute</span></div>
+        <div class="kurs" data-start="2027-01-13" data-ende="2027-04-07" data-aus="2027-03-31" data-zeit="18">
+          <div class="zeit">18.00<small>bis 19.30 Uhr</small></div>
+          <div><div class="name">Yin Yoga</div><div class="dazu">Mittelstufe. Ab 13. Januar.</div><span class="stufe">Mittelstufe</span></div>
+        </div>
+        <div class="kurs" data-start="2027-01-13" data-ende="2027-04-07" data-aus="2027-03-31" data-zeit="20">
+          <div class="zeit">20.00<small>bis 21.30 Uhr</small></div>
+          <div><div class="name">Hatha Yoga für Geübte</div><div class="dazu">All Levels. Ab 13. Januar.</div><span class="stufe">Geübte</span></div>
+        </div>
+      </div>
+      <div class="tagfeld" data-tag="4">
+        <div class="tag-kopf"><h3>Donnerstag</h3><span class="heute-marke">Heute</span></div>
+        <div class="kurs" data-start="2027-01-14" data-ende="2027-04-08" data-aus="2027-04-01" data-zeit="18">
+          <div class="zeit">18.00<small>bis 19.30 Uhr</small></div>
+          <div><div class="name">Hatha Yoga für Geübte</div><div class="dazu">All Levels. Ab 14. Januar.</div><span class="stufe">Geübte</span></div>
+        </div>
+        <div class="kurs" data-start="2027-01-14" data-ende="2027-04-08" data-aus="2027-04-01" data-zeit="20">
+          <div class="zeit">20.00<small>bis 21.30 Uhr</small></div>
+          <div><div class="name">Yin Yoga für Geübte</div><div class="dazu">Ab 14. Januar.</div><span class="stufe">Geübte</span></div>
+        </div>
+      </div>
+      <p class="frei">Freitag bis Sonntag: kein fester Kurs.</p>
+    </div>
+
+    <div class="plan-fuss">
+      <p><strong>Einstieg ist jederzeit möglich.</strong> Bitte melde dich vorher an: 0178 38 32 752.</p>
+      <p><strong>Kurse für Geübte:</strong> nach einem Einsteigerkurs oder als Quereinstieg nach einer Probestunde.</p>
+      <p><strong>Unregelmäßig dabei?</strong> Dann passt die Streifenkarte. Die Preise stehen weiter unten.</p>
+    </div>
+  </div>
+</section>
+
+<section class="einstieg" id="einstieg">
+  <div class="wrap gitter">
+    <div>
+      <p class="kicker">Yoga für Anfänger in Solln</p>
+      <h2>Du fühlst dich eingerostet? Du kannst nicht abschalten?</h2>
+      <p class="gross">Du suchst einen Ausgleich zum stressigen Alltag und bist bereit, Verantwortung für deine Gesundheit zu übernehmen. Dann sind meine Yogakurse vielleicht das Richtige für dich.</p>
+      <p>Der Anfängerkurs beginnt ganz entspannt ohne Vorkenntnisse mit Hatha Yoga. Werde beweglicher, entspanne durch tiefe, bewusste Atmung und komm in deine Mitte. Mit Vorkenntnissen kannst du jederzeit einsteigen.</p>
+    </div>
+    <aside class="probe" aria-label="Kostenlose Probestunde">
+      <p class="kicker">Kostenlose Probestunde</p>
+      <div class="tagzahl">11.1.</div>
+      <dl>
+        <div><dt>Wann</dt><dd>Montag, 11. Januar 2027, 18 bis 19.30 Uhr</dd></div>
+        <div><dt>Danach</dt><dd>Yoga 1 für Anfänger ab 18. Januar, immer montags um 18 Uhr</dd></div>
+        <div><dt>Wo</dt><dd>Yogaraum der Caritas, Herterichstr. 58, 81479 München-Solln</dd></div>
+      </dl>
+      <a class="knopf sonnig" href="mailto:mobile.yogaschule@gmx.de?subject=Kostenlose%20Probestunde%20am%2011.1.2027">Platz anfragen</a>
+    </aside>
+  </div>
+</section>
+
+<section class="ferien" id="ferien">
+  <div class="wrap">
+    <p class="kicker">Zwischen den Jahren</p>
+    <h2>Yoga in den Weihnachtsferien</h2>
+    <p>Fünf einzelne Abende, jeweils von 18 bis 19.30 Uhr.</p>
+    <ol>
+      <li data-tag="2026-12-28"><div class="dat">28.12.<small>Montag</small></div><div><h3>Hatha &amp; Yin Yoga für Schultern, Nacken &amp; Rücken</h3><p>Wir lösen Blockaden, dehnen die Muskeln und lassen den Ballast des Alltags hinter uns.</p></div></li>
+      <li data-tag="2026-12-29"><div class="dat">29.12.<small>Dienstag</small></div><div><h3>Hatha Yoga: Grundstellungen korrekt ausführen</h3><p>Fragst du dich manchmal: Mache ich das eigentlich richtig? Mit individuellen Korrekturen und hilfreichen Tipps.</p></div></li>
+      <li data-tag="2026-12-30"><div class="dat">30.12.<small>Mittwoch</small></div><div><h3>Chakra Yoga für mehr Energie &amp; Kraft</h3><p>Ruhig und lang gehaltene Stellungen aktivieren die Energiebahnen und harmonisieren die Chakras.</p></div></li>
+      <li data-tag="2027-01-04"><div class="dat">4.1.<small>Montag</small></div><div><h3>Entspannter Rücken für mehr Lebensqualität</h3><p>Ein langer Tag am Schreibtisch und dein Rücken fühlt sich an wie Blei. Zeit, die Notbremse zu ziehen!</p></div></li>
+      <li data-tag="2027-01-05"><div class="dat">5.1.<small>Dienstag</small></div><div><h3>Innere Ruhe mit Yin Yoga</h3><p>Dehnungen und Entspannung, die tief auf die Faszien wirken.</p></div></li>
+    </ol>
+    <p class="gebuehr">Kursgebühr: 18 € pro Workshop</p>
+  </div>
+</section>
+
+<section class="preise" id="preise">
+  <div class="wrap">
+    <p class="kicker">Kursgebühren</p>
+    <h2>Was eine Stunde kostet</h2>
+    <p class="hinweis">Gültig ab September 2025. Ein Kursblock sind 4 Abende mit je 90 Minuten.</p>
+    <div class="spalten">
+      <div>
+        <h3>Im Kurs</h3>
+        <ul class="liste">
+          <li><span>1 Kursblock<small>4 × 90 Minuten, regelmäßige Teilnahme</small></span><b>72 €</b></li>
+          <li><span>2 Kursblöcke<small>8 × 90 Minuten</small></span><b>144 €</b></li>
+          <li><span>3 Kursblöcke<small>12 × 90 Minuten</small></span><b>216 €</b></li>
+          <li><span>4er Streifenkarte<small>für unregelmäßige Teilnahme, 3 Monate gültig ab Kaufdatum</small></span><b>80 €</b></li>
+          <li><span>8er Streifenkarte<small>5 Monate gültig ab Kaufdatum</small></span><b>160 €</b></li>
+          <li><span>Einzelstunde im Kurs</span><b>20 €</b></li>
+          <li><span>Probestunde für Quereinsteiger<small>wird gutgeschrieben, wenn du mindestens 2 Kursblöcke buchst</small></span><b>18 €</b></li>
+          <li><span>Studentenermäßigung<small>bitte gültigen Ausweis vorlegen</small></span><b>20 %</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Personal Yoga Training</h3>
+        <ul class="liste">
+          <li><span>Präsenzunterricht in Solln<small>pro Yogastunde, 60 Minuten</small></span><b>60 €</b></li>
+          <li><span>Onlineunterricht<small>pro Yogastunde, 60 Minuten</small></span><b>50 €</b></li>
+          <li><span>Private Kleingruppe, 2 Personen<small>75 Minuten</small></span><b>80 €</b></li>
+          <li><span>Private Kleingruppe, 3 Personen<small>90 Minuten</small></span><b>105 €</b></li>
+        </ul>
+        <p class="hinweis" style="margin-top:14px">Näheres bitte anfragen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ueber" id="ueber">
+  <div class="wrap gitter">
+    <div class="platz">Hier: Ihr Foto von Gabriele Metz</div>
+    <div>
+      <p class="kicker">Über mich</p>
+      <blockquote>„Bereits in meiner ersten Yogastunde spürte ich, dass hier etwas ganz anderes passierte, als im üblichen Sport.“</blockquote>
+      <p class="wer">Gabriele Metz · Dipl. Soziologin, Yogalehrerin</p>
+      <p>Ich wurde Yogalehrerin in der Sivananda Tradition. 16 Jahre lang lebte und unterrichtete ich in den weltweiten Sivananda Yogazentren, davon 8 Jahre als Swami.</p>
+      <ul class="fakten">
+        <li>30 Jahre eigene Yogapraxis</li>
+        <li>Internationale Unterrichtserfahrung</li>
+        <li>Langjährige Erfahrung in Personal Yogatraining</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stimmen">
+  <div class="wrap">
+    <p class="kicker">Das sagen Teilnehmer</p>
+    <h2>Stimmen aus den Kursen</h2>
+    <div class="gitter">
+      <blockquote class="stimme"><p>„Man spürt, dass Gabriele mit ganzem Herzen und voller Überzeugung Yoga unterrichtet und das seit vielen Jahren. Deshalb fühlt man sich einfach gut aufgehoben bei ihr und schwebt förmlich nach jeder Yogastunde tiefenentspannt nach Hause.“</p><footer>Christiane</footer></blockquote>
+      <blockquote class="stimme"><p>„Ihr Unterrichtsstil ist sehr achtsam und gibt viel Raum zur Konzentration auf sich und die Übungen. Bin jetzt knapp 2 Jahre dabei und immer noch begeistert! Tut einfach gut!“</p><footer>Nicola</footer></blockquote>
+    </div>
+    <p class="quelle">Beide Stimmen stehen heute schon auf yoga-muenchen-mobil.de.</p>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap gitter">
+    <div>
+      <p class="kicker">Anfahrt</p>
+      <h2>Hier wird geübt</h2>
+      <address>Yogaraum der Caritas<br>Herterichstr. 58<br>81479 München-Solln</address>
+      <div class="wege">
+        <a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herterichstr.+58,+81479+M%C3%BCnchen" target="_blank" rel="noopener">Route in Google Maps</a>
+        <a class="knopf rand" href="mailto:mobile.yogaschule@gmx.de?subject=Anfrage%20Yoga%20in%20Solln">E-Mail schreiben</a>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Mobil</dt><dd><a href="tel:+491783832752">0178 38 32 752</a></dd></div>
+      <div><dt>Telefon</dt><dd><a href="tel:+498951668766">089 51 66 87 66</a></dd></div>
+      <div><dt>E-Mail</dt><dd><a href="mailto:mobile.yogaschule@gmx.de">mobile.yogaschule@gmx.de</a></dd></div>
+      <div><dt>Anmeldung</dt><dd>Bitte melde dich vor der ersten Stunde an</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <span>Mobile Yogaschule München · Gabriele Metz</span>
+    <span>Diese Website ab 399 € · <a href="https://www.foav.de">foav.de</a></span>
+  </div>
+</footer>
+
+<div class="leiste" id="leiste">
+  <a href="tel:+491783832752">Anrufen</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Herterichstr.+58,+81479+M%C3%BCnchen" target="_blank" rel="noopener">Route</a>
+</div>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  html.classList.add('js');
+  if(/[?&]ohne-band/.test(location.search)) html.classList.add('ohne-band');
+  var jetzt=new Date();
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  var heute=iso(jetzt), wt=jetzt.getDay();
+  var tage=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+
+  // Kursplan: nächste Stunde suchen, heutigen Kurstag markieren
+  var best=null, heuteKurs=false;
+  var felder=[].slice.call(document.querySelectorAll('.tagfeld'));
+  var knoepfe=[].slice.call(document.querySelectorAll('.wt[data-tag]'));
+  felder.forEach(function(feld){
+    var nr=+feld.dataset.tag, laeuft=false;
+    feld.querySelectorAll('.kurs').forEach(function(k){
+      var d=new Date(jetzt.getFullYear(),jetzt.getMonth(),jetzt.getDate());
+      for(var i=0;i<400;i++){
+        var s=iso(d);
+        if(s>k.dataset.ende) break;
+        var vorbei=(s===heute && jetzt.getHours()>=(+k.dataset.zeit)+1);
+        if(d.getDay()===nr && s>=k.dataset.start && s!==k.dataset.aus && !vorbei){
+          if(s===heute) laeuft=true;
+          var key=s+'-'+k.dataset.zeit;
+          if(!best||key<best.key) best={key:key,d:new Date(d),zeit:k.dataset.zeit,name:k.querySelector('.name').textContent};
+          break;
+        }
+        d.setDate(d.getDate()+1);
+      }
+    });
+    if(laeuft && nr===wt){
+      heuteKurs=true; feld.classList.add('heute');
+      knoepfe.forEach(function(b){ if(+b.dataset.tag===nr) b.classList.add('ist-heute'); });
+    }
+  });
+  function zeige(nr){
+    felder.forEach(function(f){ f.classList.toggle('aktiv', +f.dataset.tag===nr); });
+    knoepfe.forEach(function(b){ var an=(+b.dataset.tag===nr); b.classList.toggle('aktiv',an); b.setAttribute('aria-pressed',an?'true':'false'); });
+  }
+  knoepfe.forEach(function(b){ b.addEventListener('click',function(){ zeige(+b.dataset.tag); }); });
+  zeige(heuteKurs ? wt : (best ? best.d.getDay() : 1));
+  var n=document.getElementById('naechste');
+  if(best&&n){
+    var wann=(iso(best.d)===heute)?'Heute':tage[best.d.getDay()]+', '+best.d.getDate()+'.'+(best.d.getMonth()+1)+'.';
+    n.innerHTML='<b>Nächste Stunde:</b> '+wann+' um '+best.zeit+' Uhr · '+best.name;
+    n.style.display='block';
+  }
+
+  // Ferien-Workshops: vergangene Abende ausblenden
+  var offen=0;
+  document.querySelectorAll('.ferien li').forEach(function(li){
+    if(li.dataset.tag<heute) li.hidden=true; else offen++;
+  });
+  if(!offen){var f=document.getElementById('ferien'); if(f) f.hidden=true;}
+
+  // Beim Scrollen sinkt die Sonne, der Himmel wird dunkel (nur transform und opacity)
+  var start=document.getElementById('start'), weg=document.getElementById('sonnenweg'), nacht=document.getElementById('nacht'), leiste=document.getElementById('leiste');
+  var ruhig=window.matchMedia('(prefers-reduced-motion: reduce)').matches, wartet=false;
+  function rollen(){
+    wartet=false;
+    var h=start.offsetHeight||1, y=window.scrollY-start.offsetTop;
+    var p=Math.max(0,Math.min(1,y/(h*0.75)));
+    if(!ruhig){
+      weg.style.transform='translate3d(0,'+(p*260).toFixed(1)+'px,0)';
+      nacht.style.opacity=p.toFixed(3);
+    }
+    leiste.classList.toggle('da', y>h*0.55);
+  }
+  window.addEventListener('scroll',function(){ if(!wartet){wartet=true;requestAnimationFrame(rollen);} },{passive:true});
+  rollen();
+})();
+</script>
+</body>
+</html>

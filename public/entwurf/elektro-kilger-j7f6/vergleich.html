@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elektro Kilger: Website heute und Entwurf im Vergleich · FOAV</title>
+<meta name="description" content="Vergleich der heutigen Website von Elektro Kilger in Pullach mit einem unverbindlichen Entwurf von FOAV.">
+<style>
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("/entwurf/elektro-kilger-j7f6/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("/entwurf/elektro-kilger-j7f6/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2")}
+:root{--papier:#f6f5f1;--schwarz:#111;--grau:#55534e;--linie:#d6d3cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--schwarz);font:400 17px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-underline-offset:3px}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--schwarz);outline-offset:3px}
+.innen{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.kopf{border-bottom:1px solid var(--linie);padding:18px 0;font-size:16px}
+.kopf .innen{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kopf b{font-weight:600;letter-spacing:.14em}
+.kopf span{color:var(--grau)}
+.oben{padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.klein{font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--grau);margin-bottom:14px}
+h1{font-size:clamp(34px,6.4vw,64px);line-height:1.05;font-weight:600;letter-spacing:-.02em;max-width:16em}
+.oben p.satz{margin-top:20px;font-size:clamp(18px,2.2vw,22px);max-width:34em;color:#2b2a27}
+.handys{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;padding:8px 0 clamp(56px,8vw,96px);justify-items:center}
+.handy{width:100%;max-width:330px}
+.handy figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;font-weight:600;font-size:20px}
+.handy figcaption span{font-weight:400;font-size:16px;color:var(--grau)}
+.rahmen{border:10px solid var(--schwarz);border-radius:40px;overflow:hidden;background:#fff;aspect-ratio:390/844;position:relative;box-shadow:0 30px 50px -34px rgba(0,0,0,.5)}
+.rahmen::before{content:"";position:absolute;top:8px;left:50%;width:74px;height:8px;margin-left:-37px;border-radius:6px;background:var(--schwarz);z-index:2;opacity:.9}
+.rahmen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.block{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--linie)}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;font-weight:600;letter-spacing:-.015em;margin-bottom:28px}
+.punkte>li{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 40px;padding:26px 0;border-top:1px solid var(--linie)}
+.punkte h3{font-size:21px;line-height:1.3;font-weight:600;display:grid;grid-template-columns:2.2em minmax(0,1fr)}
+.punkte h3 i{font-style:normal;color:var(--grau)}
+.punkte dl{margin:0;display:grid;gap:12px}
+.punkte dt{font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--grau)}
+.punkte dd{margin:2px 0 0}
+.drei{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.drei p strong{display:block;font-size:20px;line-height:1.3;margin-bottom:6px}
+.weiter ul{display:grid;gap:0;max-width:44em}
+.weiter li{padding:14px 0 14px 28px;border-top:1px solid var(--linie);position:relative}
+.weiter li::before{content:"";position:absolute;left:0;top:27px;width:14px;height:2px;background:var(--schwarz)}
+.preise{margin:28px 0;display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--schwarz);max-width:44em}
+.preise div{padding:16px 18px;border-top:1px solid var(--linie);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
+.preise div:first-child{border-top:0}
+.preise b{font-weight:600}
+.preise span{grid-column:1/-1;color:var(--grau);font-size:16px}
+.preise .pass{background:var(--schwarz);color:var(--papier)}
+.preise .pass span{color:#cfccc4}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;background:var(--schwarz);color:var(--papier);text-decoration:none;font-weight:600;font-size:18px;border-radius:999px;margin-top:8px}
+.knopf:hover{background:#333}
+.kontakt{margin-top:28px}
+.fuss{border-top:1px solid var(--linie);padding:26px 0 44px;font-size:16px;color:var(--grau)}
+@media (min-width:760px){
+  .handys{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center;gap:clamp(40px,9vw,120px)}
+  .punkte>li{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+}
+</style>
+</head>
+<body>
+<header class="kopf"><div class="innen"><b>FOAV</b><span>Vergleich für Elektro Kilger · Stand 24.12.2026</span></div></header>
+
+<main>
+<section class="oben">
+  <div class="innen">
+    <p class="klein">Ihre Website heute und unser Entwurf</p>
+    <h1>Elektro Kilger, Pullach</h1>
+    <p class="satz">Wer Ihre Seite heute am Handy öffnet, sieht zuerst ein rotes Menü mit zehn Punkten. Was Sie anbieten, wann Sie geöffnet haben und wie man Sie anruft, kommt erst nach langem Wischen.</p>
+  </div>
+</section>
+
+<div class="innen">
+  <div class="handys">
+    <figure class="handy">
+      <figcaption>Heute <span>elektrokilger.de</span></figcaption>
+      <div class="rahmen"><img src="/entwurf/elektro-kilger-j7f6/img/alt-handy.png" width="360" height="800" alt="Heutige Startseite von Elektro Kilger am Handy: ein rotes Menü füllt den ersten Bildschirm"></div>
+    </figure>
+    <figure class="handy">
+      <figcaption>Entwurf <span>von FOAV</span></figcaption>
+      <div class="rahmen"><img src="/entwurf/elektro-kilger-j7f6/img/neu-handy.png" width="780" height="1688" alt="Entwurf der neuen Startseite am Handy: Überschrift, Öffnungsstatus und Anruf-Knopf im ersten Bildschirm"></div>
+    </figure>
+  </div>
+</div>
+
+<section class="block">
+  <div class="innen">
+    <h2>Was uns aufgefallen ist</h2>
+    <ol class="punkte">
+      <li>
+        <h3><i>1</i>Das Menü füllt den ersten Bildschirm.</h3>
+        <dl>
+          <div><dt>Heute</dt><dd>Am Handy steht unter dem Logo zuerst das rote Menü mit zehn Punkten. Der erste Satz über Ihr Geschäft beginnt erst darunter.</dd></div>
+          <div><dt>Warum das zählt</dt><dd>Viele Besucher entscheiden in den ersten Sekunden, ob sie bleiben. Wer nur ein Menü sieht, weiß noch nicht, ob er richtig ist.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Der erste Bildschirm sagt sofort: Geräte, Beratung, Reparatur, in Pullach, seit 1929. Darunter der Knopf zum Anrufen.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3><i>2</i>Telefon und Öffnungszeiten stehen ganz unten.</h3>
+        <dl>
+          <div><dt>Heute</dt><dd>Die Nummer steht am Ende der Startseite als „0049-89-7930180“ und lässt sich nicht antippen (im Quelltext gibt es keinen Anruf-Link). Die Öffnungszeiten stehen direkt darüber.</dd></div>
+          <div><dt>Warum das zählt</dt><dd>Wer mit einem defekten Gerät sucht, will meist nur zwei Dinge wissen: Haben die offen, und wie erreiche ich sie?</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Die Nummer steht oben und ist antippbar. Eine kleine Lampe zeigt „Jetzt geöffnet bis 12:30 Uhr“ oder „Mittagspause“. Am Handy bleibt unten eine Leiste mit „Anrufen“ und „Route“.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3><i>3</i>Im Menü steht ein Punkt „Neue Seite“.</h3>
+        <dl>
+          <div><dt>Heute</dt><dd>Der zweite Menüpunkt heißt „Neue Seite“. Die Seite dahinter ist leer.</dd></div>
+          <div><dt>Warum das zählt</dt><dd>So etwas wirkt unfertig. Besucher schließen von der Website auf den Betrieb, auch wenn das ungerecht ist.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Vier klare Menüpunkte: Leistungen, Service, Marken, Öffnungszeiten.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3><i>4</i>Die Seite hat keinen Titel.</h3>
+        <dl>
+          <div><dt>Heute</dt><dd>Der Seitentitel der Startseite ist leer (im Quelltext steht nur ein Bindestrich). Die Beschreibung ist eine Liste von Stichwörtern.</dd></div>
+          <div><dt>Warum das zählt</dt><dd>Der Titel ist das, was Google als Überschrift zeigen kann und was im Browser-Tab steht. Fehlt er, fehlt Ihr Name an der wichtigsten Stelle.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Titel: „Elektro Kilger Pullach · Haushaltsgeräte, TV und Reparatur seit 1929“. Dazu eine Beschreibung in ganzen Sätzen.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3><i>5</i>Logo und Laufschrift sind am Handy abgeschnitten.</h3>
+        <dl>
+          <div><dt>Heute</dt><dd>Der Zusatz neben dem Logo endet am rechten Rand mitten im Wort („Kompetenz im Münchener S“). Die Begrüßung läuft als Laufschrift durch und ist nie auf einmal zu lesen.</dd></div>
+          <div><dt>Warum das zählt</dt><dd>Die Seite ist sichtbar für große Bildschirme gebaut. Heute kommen viele Besucher mit dem Handy.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Für das Handy entworfen, dann für den Computer erweitert. Nichts läuft über den Rand, die Schrift ist groß genug zum Lesen ohne Zoomen.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3><i>6</i>Ihre stärksten Sätze sind versteckt.</h3>
+        <dl>
+          <div><dt>Heute</dt><dd>„Wir reparieren auch, was Sie nicht bei uns gekauft haben“, Leihgeräte während der Reparatur, Beratung zu Hause: Das steht nur auf der Unterseite „Unser Service für Sie“.</dd></div>
+          <div><dt>Warum das zählt</dt><dd>Genau das unterscheidet Sie vom Versandhandel. Wer es nicht liest, kann es nicht wissen.</dd></div>
+          <div><dt>Im Entwurf</dt><dd>Diese Leistungen stehen auf der Startseite, mit Ihren eigenen Worten. Das Reparatur-Versprechen bekommt einen eigenen Kasten.</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="innen">
+    <h2>Was das für Ihren Betrieb bedeutet</h2>
+    <div class="drei">
+      <p><strong>Wer am Handy sucht, findet Ihre Nummer sofort.</strong>Ein Tipp auf den Knopf, und das Telefon wählt. Niemand muss eine Nummer abschreiben.</p>
+      <p><strong>Man sieht gleich, ob Sie geöffnet haben.</strong>Mittagspause, Samstag, Betriebsurlaub: Die Seite zeigt es von selbst an. Das erspart Wege vor die verschlossene Tür.</p>
+      <p><strong>Ihre Geschichte wird sichtbar.</strong>Seit 1929 in Pullach, Meisterbetrieb, eigene Werkstatt. Das kann kein Onlinehändler von sich sagen. Der Entwurf stellt es nach vorn.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block weiter">
+  <div class="innen">
+    <h2>So geht es weiter</h2>
+    <ul>
+      <li>Dieser Entwurf ist unverbindlich und kostenlos. Er verwendet nur Angaben von Ihrer heutigen Website.</li>
+      <li>Gefällt er Ihnen, bauen wir daraus Ihre fertige Website. Texte, Fotos und Farben stimmen wir mit Ihnen ab.</li>
+      <li>Hosting ist im Preis enthalten. Die Domain buchen Sie selbst, Datenschutzerklärung und AGB liefern Sie.</li>
+    </ul>
+    <div class="preise">
+      <div><b>Basis</b><b>399 €</b><span>3 Seiten mit Ihren Texten</span></div>
+      <div class="pass"><b>Business · passt zu Ihnen</b><b>799 €</b><span>Bis 6 Seiten, Texte von uns. Genug Platz für Leistungen, Service, Marken, Schulen und Büros, Kontakt.</span></div>
+      <div><b>Premium</b><b>1.499 €</b><span>Bis 10 Seiten auf Deutsch und Englisch</span></div>
+    </div>
+    <a class="knopf" href="/entwurf/elektro-kilger-j7f6">Entwurf ansehen</a>
+    <p class="kontakt">FOAV · <a href="mailto:info@foav.de">info@foav.de</a> · <a href="https://www.foav.de">www.foav.de</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="fuss"><div class="innen">Entwurf von FOAV. Nicht die offizielle Website von Elektro Kilger. Screenshot links: elektrokilger.de am 24.12.2026.</div></footer>
+</body>
+</html>

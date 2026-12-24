@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ViVAGUS · Körpertherapie in München-Solln · Laura Waldschütz, Heilpraktikerin</title>
+<meta name="description" content="Praxis für Körpertherapie in München-Solln: Cranio und Osteopathie, Somatic Experiencing, NeuroYoga, Beckenboden. Kostenfreies telefonisches Vorgespräch. Termine nach Vereinbarung.">
+<link rel="preload" href="/entwurf/vivagus-p8d5/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/entwurf/vivagus-p8d5/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url("/entwurf/vivagus-p8d5/fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("/entwurf/vivagus-p8d5/fonts/cormorant-garamond-latin-wght-italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url("/entwurf/vivagus-p8d5/fonts/jost-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --aub:#2a1c3d;
+  --aub-2:#382850;
+  --hell:#f2f0f6;
+  --weiss:#fff;
+  --tinte:#2a1c3d;
+  --weich:#5b506e;
+  --licht:#f4f0f8;
+  --licht-weich:#cfc6dc;
+  --gold:#c2a24e;
+  --linie:rgba(42,28,61,.14);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rand:clamp(22px,5.5vw,72px);
+  --breite:1180px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--hell);color:var(--tinte);font-family:var(--sans);font-size:18px;line-height:1.6;padding-bottom:72px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+p{margin:0}
+.innen{max-width:var(--breite);margin:0 auto;padding:0 var(--rand)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Entwurfs-Band */
+.band{background:#1c1229;color:var(--licht-weich);font-size:14px;line-height:1.4;padding:7px var(--rand);text-align:center;position:relative;z-index:3}
+.band a{color:#fff;text-underline-offset:3px;white-space:nowrap}
+.ohne-band .band{display:none}
+
+/* ---------- Szene: der erste Bildschirm ---------- */
+.buehne{height:160svh;background:var(--hell)}
+.szene{position:sticky;top:0;height:100svh;background:var(--aub);color:var(--licht)}
+.blende{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ringe{position:absolute;left:50%;top:50%;width:0;height:0;transform:scale(calc(1 + var(--p,0) * 4));opacity:calc(1 - var(--p,0) * 1.15)}
+.ringe i{position:absolute;border-radius:50%;border:1px solid var(--gold);animation:atem 11s cubic-bezier(.45,0,.4,1) infinite}
+.ringe i:nth-child(1){width:34vmax;height:34vmax;margin:-17vmax 0 0 -17vmax;opacity:.9}
+.ringe i:nth-child(2){width:52vmax;height:52vmax;margin:-26vmax 0 0 -26vmax;opacity:.62;animation-delay:.4s}
+.ringe i:nth-child(3){width:72vmax;height:72vmax;margin:-36vmax 0 0 -36vmax;opacity:.42;animation-delay:.8s}
+.ringe i:nth-child(4){width:96vmax;height:96vmax;margin:-48vmax 0 0 -48vmax;opacity:.26;animation-delay:1.2s}
+.ringe i:nth-child(5){width:126vmax;height:126vmax;margin:-63vmax 0 0 -63vmax;opacity:.16;animation-delay:1.6s}
+@keyframes atem{0%,100%{transform:scale(.9)}42%{transform:scale(1)}}
+.oeffnung{position:absolute;left:50%;top:50%;width:20vmax;height:20vmax;margin:-10vmax 0 0 -10vmax;border-radius:50%;background:var(--hell);transform:scale(calc(var(--o,0) * 8.5))}
+
+.oben{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--rand);opacity:calc(1 - var(--p,0) * 5)}
+.marke{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marke img{width:40px;height:40px}
+.marke b{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:.04em}
+.oben nav{display:none}
+.oben nav a{text-decoration:none;margin-left:30px;padding:10px 0;color:var(--licht-weich)}
+.oben nav a:hover{color:#fff}
+.oben .tel{text-decoration:none;font-weight:500;padding:10px 0;white-space:nowrap;border-bottom:1px solid var(--gold)}
+
+.mitte{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px var(--rand) 70px;opacity:calc(1 - var(--p,0) * 5)}
+.mitte .wo{font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--licht-weich)}
+.mitte h1{font-size:clamp(40px,11.6vw,104px);font-weight:400;margin:22px 0 34px;letter-spacing:-.005em}
+.rund{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 30px;border-radius:999px;background:var(--licht);color:var(--aub);text-decoration:none;font-weight:500;font-size:18px;transition:transform .25s ease}
+.rund:hover{transform:translateY(-2px)}
+.mitte .wer-ist{margin-top:22px;font-size:17px;color:var(--licht-weich);max-width:30ch}
+.runter{position:absolute;left:50%;bottom:20px;width:1px;height:44px;margin-left:-.5px;background:var(--gold);opacity:calc(.8 - var(--p,0) * 4);transform-origin:top;animation:zug 2.8s ease-in-out infinite}
+@keyframes zug{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.szene.offen .mitte,.szene.offen .oben{visibility:hidden}
+
+/* ---------- Heller Teil ---------- */
+section{scroll-margin-top:20px}
+.marke-zeile{display:flex;align-items:center;gap:14px;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--weich)}
+.marke-zeile::before{content:"";width:44px;height:1px;background:var(--gold);flex:none}
+h2{font-size:clamp(40px,8.4vw,76px);font-weight:500}
+
+/* 1 Vorgespräch: mittig, die Nummer als Bild */
+.vor{position:relative;margin-top:-30svh;text-align:center;padding:0 0 clamp(72px,10vw,140px)}
+.vor h2{margin:0 auto;max-width:12ch}
+.vor p.text{font-size:20px;max-width:34ch;margin:24px auto 0;color:var(--weich)}
+.nummer{display:inline-block;margin-top:34px;font-family:var(--serif);font-weight:500;font-size:clamp(46px,12.6vw,128px);line-height:1;text-decoration:none;white-space:nowrap;padding-bottom:12px;border-bottom:1px solid var(--gold)}
+.nummer-hinweis{margin-top:16px;color:var(--weich);font-size:17px}
+.wort{margin:clamp(56px,8vw,110px) auto 0;max-width:22ch;font-family:var(--serif);font-style:italic;font-size:clamp(28px,5.4vw,44px);line-height:1.18}
+.wort span{display:block;font-family:var(--sans);font-style:normal;font-size:16px;color:var(--weich);margin-top:14px;letter-spacing:.06em}
+
+/* 2 Für wen: links stehend, rechts fließend */
+.wer{background:var(--weiss);padding:clamp(72px,10vw,140px) 0}
+.wer .raster{display:grid;gap:36px}
+.wer h2{margin-top:16px;max-width:12ch}
+.wer ul{list-style:none;margin:0;padding:0}
+.wer li{font-family:var(--serif);font-size:clamp(27px,5.4vw,40px);line-height:1.16;font-weight:500;padding:0 0 28px}
+.wer li+li{padding-top:28px;background:linear-gradient(var(--gold),var(--gold)) left top/56px 1px no-repeat}
+.wer .zusatz{color:var(--weich);max-width:40ch;margin-top:8px}
+
+/* 3 Methoden: Felder mit goldenen Haarlinien */
+.meth{background:var(--hell);padding:clamp(72px,10vw,140px) 0}
+.meth .kopfzeile{display:grid;gap:18px;margin-bottom:40px}
+.meth .kopfzeile p{color:var(--weich);max-width:38ch;font-size:19px}
+.meth h2{margin-top:16px}
+.felder{display:grid;gap:1px;background:var(--gold);border:1px solid var(--gold)}
+.felder article{background:var(--hell);padding:28px 24px 30px;display:flex;flex-direction:column;gap:8px}
+.felder h3{font-size:clamp(28px,5.2vw,36px);font-weight:600}
+.felder .art{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--weich)}
+.felder p{color:var(--weich)}
+.hinweis{margin-top:22px;font-size:16px;color:var(--weich);max-width:62ch}
+
+/* 4 Über mich: Zeitlinie */
+.ueber{background:var(--weiss);padding:clamp(72px,10vw,140px) 0}
+.ueber .oben-teil{display:grid;gap:34px;align-items:center}
+.kreis{width:min(68vw,300px);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;padding:36px;color:var(--weich);font-size:16px;position:relative;margin:14px}
+.kreis::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--gold);opacity:.4}
+.ueber h2{margin-top:16px}
+.ueber .zitat{font-family:var(--serif);font-style:italic;font-size:clamp(30px,6vw,46px);line-height:1.1;margin:22px 0 16px}
+.ueber .text p{max-width:52ch}
+.ueber .text p+p{margin-top:14px}
+.zeit-linie{list-style:none;margin:56px 0 0;padding:0;display:grid}
+.zeit-linie li{position:relative;padding:0 0 26px 30px;border-left:1px solid var(--gold)}
+.zeit-linie li:last-child{padding-bottom:0}
+.zeit-linie li::before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--weiss);border:1px solid var(--gold)}
+.zeit-linie b{display:block;font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.1}
+.zeit-linie span{color:var(--weich)}
+
+/* 5 Kosten: drei Zahlen in einer Zeile */
+.kosten{background:var(--hell);padding:clamp(72px,10vw,140px) 0}
+.kosten h2{margin-top:16px}
+.zahlen{display:grid;margin-top:40px}
+.zahlen div{padding:24px 0;border-top:1px solid var(--gold)}
+.zahlen div:last-child{border-bottom:1px solid var(--gold)}
+.zahlen strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(48px,10vw,76px);line-height:1}
+.zahlen .art{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--weich);margin-bottom:10px}
+.zahlen p.dazu{color:var(--weich);margin-top:8px;max-width:30ch}
+.klar{margin:44px 0 0;display:grid;gap:22px}
+.klar dt{font-weight:500;font-size:18px}
+.klar dd{margin:4px 0 0;color:var(--weich);max-width:48ch}
+
+/* 6 Termin: dunkler Schluss */
+.termin{background:var(--aub);color:var(--licht);padding:clamp(72px,10vw,140px) 0;position:relative}
+.termin .schmuck{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.termin .schmuck i{position:absolute;right:-22vmax;bottom:-22vmax;border-radius:50%;border:1px solid var(--gold);opacity:.3;width:60vmax;height:60vmax}
+.termin .schmuck i+i{right:-10vmax;bottom:-10vmax;width:36vmax;height:36vmax;opacity:.45}
+.termin .innen{position:relative}
+.termin .marke-zeile{color:var(--licht-weich)}
+.termin h2{margin-top:16px;font-size:clamp(44px,9.4vw,96px);max-width:11ch}
+.termin .raster{display:grid;gap:44px;margin-top:40px}
+.woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:440px}
+.woche div{border:1px solid rgba(244,240,248,.28);border-radius:999px;padding:9px 0;text-align:center;font-size:16px;color:var(--licht)}
+.woche .zu{opacity:.4}
+.woche .heute{background:var(--licht);color:var(--aub);border-color:var(--licht);opacity:1;font-weight:500}
+.heute-text{margin-top:16px;font-family:var(--serif);font-size:26px;line-height:1.2;max-width:24ch}
+.termin .leise{color:var(--licht-weich);margin-top:14px;max-width:40ch}
+.adresse{font-family:var(--serif);font-size:clamp(32px,6.4vw,46px);line-height:1.1;font-weight:500}
+.rund.linie{background:transparent;color:var(--licht);border:1px solid var(--gold);margin:22px 0 26px}
+.zeile{display:block;text-decoration:none;padding:14px 0;border-top:1px solid rgba(244,240,248,.2);font-size:20px}
+.zeile small{display:block;font-size:16px;color:var(--licht-weich)}
+
+footer{background:#1c1229;color:var(--licht-weich);padding:36px 0 30px;font-size:16px}
+footer .innen{display:grid;gap:14px}
+footer a{color:#fff;text-underline-offset:3px}
+footer .recht{max-width:72ch}
+footer .foav{border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+
+/* Feste Leiste am Handy, erst nach der Szene */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--weiss);border-top:1px solid var(--linie);transition:transform .35s ease,opacity .35s ease}
+.js .leiste{transform:translateY(110%);opacity:0}
+.js .leiste.da{transform:none;opacity:1}
+.leiste a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;text-decoration:none;font-weight:500;font-size:18px;background:var(--aub);color:#fff}
+.leiste a+a{background:transparent;color:var(--tinte);border:1px solid var(--tinte)}
+
+.js .zeig{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.js .zeig.da{opacity:1;transform:none}
+
+@media (min-width:760px){
+  .wer .raster{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
+  .wer .links{position:sticky;top:48px}
+  .meth .kopfzeile{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:end;gap:48px}
+  .felder{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .felder article{padding:36px 34px 40px}
+  .felder article:first-child,.felder article:last-child{grid-column:1/-1}
+  .ueber .oben-teil{grid-template-columns:auto minmax(0,1fr);gap:72px}
+  .zeit-linie{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .zeit-linie li{border-left:0;border-top:1px solid var(--gold);padding:26px 20px 0 0}
+  .zeit-linie li::before{left:0;top:-5px}
+  .zahlen{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .zahlen div{border-top:0;border-left:1px solid var(--gold);padding:6px 0 6px 28px}
+  .zahlen div:last-child{border-bottom:0}
+  .zahlen strong{font-size:clamp(40px,4.6vw,62px);white-space:nowrap}
+  .klar{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+  .termin h2{max-width:14ch}
+  .termin .raster{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px}
+}
+@media (min-width:960px){
+  body{font-size:19px;padding-bottom:0}
+  .leiste{display:none}
+  .oben nav{display:block}
+  .oben{padding-top:22px}
+  .ringe i:nth-child(1){width:44vmin;height:44vmin;margin:-22vmin 0 0 -22vmin}
+  .ringe i:nth-child(2){width:64vmin;height:64vmin;margin:-32vmin 0 0 -32vmin}
+  .ringe i:nth-child(3){width:86vmin;height:86vmin;margin:-43vmin 0 0 -43vmin}
+  .ringe i:nth-child(4){width:112vmin;height:112vmin;margin:-56vmin 0 0 -56vmin}
+  .ringe i:nth-child(5){width:146vmin;height:146vmin;margin:-73vmin 0 0 -73vmin}
+  .mitte h1{font-size:clamp(64px,7vw,104px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .buehne{height:auto}
+  .vor{margin-top:0;padding-top:clamp(64px,9vw,120px)}
+  .szene{position:relative}
+  .ringe,.oben,.mitte{transform:none;opacity:1}
+  .ringe i,.runter{animation:none}
+  .oeffnung,.runter{display:none}
+  .js .zeig{opacity:1;transform:none;transition:none}
+  .js .leiste{transform:none;opacity:1;transition:none}
+  .rund{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="band">Entwurf von FOAV · unverbindlich · nicht die offizielle Website von ViVAGUS · <a href="/entwurf/vivagus-p8d5/vergleich.html">Vergleich ansehen</a></div>
+
+<main>
+<div class="buehne" id="buehne">
+  <section class="szene" id="szene" aria-label="ViVAGUS, Praxis für Körpertherapie in München-Solln">
+    <div class="blende" aria-hidden="true">
+      <div class="ringe"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="oeffnung"></div>
+    </div>
+    <header class="oben">
+      <a class="marke" href="/entwurf/vivagus-p8d5/" aria-label="ViVAGUS Startseite">
+        <img src="/entwurf/vivagus-p8d5/img/logo-vivagus.webp" width="40" height="40" alt="Logo von ViVAGUS: goldene Kugel aus Linien">
+        <b>ViVAGUS</b>
+      </a>
+      <nav aria-label="Hauptmenü">
+        <a href="#methoden">Methoden</a>
+        <a href="#ueber">Über mich</a>
+        <a href="#kosten">Kosten</a>
+        <a href="#termin">Termin und Anfahrt</a>
+      </nav>
+      <a class="tel" href="tel:+491772605770">0177 260 57 70</a>
+    </header>
+    <div class="mitte">
+      <p class="wo">München-Solln</p>
+      <h1>Körpertherapie,<br>bei der weniger<br>mehr ist.</h1>
+      <a class="rund" href="tel:+491772605770">Kostenfreies Vorgespräch</a>
+      <p class="wer-ist">Laura Waldschütz, Heilpraktikerin und Körpertherapeutin seit 2006</p>
+    </div>
+    <span class="runter" aria-hidden="true"></span>
+  </section>
+</div>
+
+<section class="vor" id="vorgespraech">
+  <div class="innen">
+    <h2 class="zeig">Klingt nach Fachgesimpel?</h2>
+    <p class="text zeig">Gerne biete ich Ihnen ein kostenfreies, telefonisches Vorgespräch an, um herauszufinden, ob Sie bei mir an der richtigen Stelle sind.</p>
+    <a class="nummer zeig" href="tel:+491772605770">0177 260 57 70</a>
+    <p class="nummer-hinweis">Antippen zum Anrufen. Termine nur nach Vereinbarung.</p>
+    <p class="wort zeig">Bei allem, was wir tun, denken und fühlen, hat das Nervensystem stets das erste und letzte Wort.<span>Laura Waldschütz</span></p>
+  </div>
+</section>
+
+<section class="wer" id="wer">
+  <div class="innen raster">
+    <div class="links">
+      <p class="marke-zeile">Für wen</p>
+      <h2>Wer kommt zu mir in die Praxis?</h2>
+    </div>
+    <div>
+      <ul>
+        <li class="zeig">Menschen, die begleitend zur Psycho- oder Gesprächstherapie etwas tun wollen.</li>
+        <li class="zeig">Menschen, die schnell überreizt sind: durch Nähe, Geräusche, das Tempo unserer Gesellschaft.</li>
+        <li class="zeig">Menschen, die mal was anderes als „klassische Physiotherapie“ ausprobieren möchten.</li>
+        <li class="zeig">Menschen, die schon vieles ausprobiert haben, aber irgendwie trotzdem nicht weiter- oder runterkommen.</li>
+        <li class="zeig">Menschen, die es schätzen, dass „weniger mehr ist“.</li>
+      </ul>
+      <p class="zusatz">In über 15 Jahren praktischer Arbeit kamen Frauen wie Männer, alles zwischen 8 Wochen und 87 Jahren.</p>
+    </div>
+  </div>
+</section>
+
+<section class="meth" id="methoden">
+  <div class="innen">
+    <div class="kopfzeile">
+      <div>
+        <p class="marke-zeile">Methoden</p>
+        <h2>Sorgfältig aufeinander abgestimmt.</h2>
+      </div>
+      <p>Je nach Anliegen kommen die Methoden einzeln oder in Kombination zum Einsatz.</p>
+    </div>
+    <div class="felder">
+      <article><p class="art">Berührung</p><h3>Cranio und Osteopathie</h3><p>Zertifizierte Biodynamische Craniosacral-Therapeutin, dreijährige Ausbildung. Dazu viszerale und funktionale Osteopathie.</p></article>
+      <article><p class="art">Stress, Schock und Trauma</p><h3>Somatic Experiencing</h3><p>Somatic Experiencing Practitioner (SEP), dreijährige Fortbildung.</p></article>
+      <article><p class="art">Stress, Schock und Trauma</p><h3>NeuroYoga und Neurosomatische Traumaintegration</h3><p>Dreijährige Fortbildung am Institut Traumaintegration. Seit 2022 Assistenz in den Diplomlehrgängen.</p></article>
+      <article><p class="art">Hören</p><h3>SSP Safe and Sound Protocol</h3><p>In der Praxis oder zu Hause. SSP Provider.</p></article>
+      <article><p class="art">Bewegung und Haltung</p><h3>Beckenboden</h3><p>CANTIENICA-Beckenbodentrainerin seit 2014. Kurs in Präsenz, online und als Videothek.</p></article>
+      <article><p class="art">Außerdem</p><h3>Neurogenes Zittern, Embodiment, Beratung</h3><p>Auch als Therapie online.</p></article>
+    </div>
+    <p class="hinweis">Die Informationen auf dieser Seite ersetzen keine schulmedizinische Beratung oder Behandlung.</p>
+  </div>
+</section>
+
+<section class="ueber" id="ueber">
+  <div class="innen">
+    <div class="oben-teil">
+      <div class="kreis">Hier: Ihr Foto von Laura Waldschütz in der Praxis</div>
+      <div class="text">
+        <p class="marke-zeile">Über mich</p>
+        <h2>Laura Waldschütz</h2>
+        <p class="zitat">„Trust the Unknown“</p>
+        <p>Das war der Satz, der mich 2004 endgültig beflügelte, von meinem ehemals ins Wirtschaftsleben eingeschlagenen Weg auf einen therapeutischen Beruf umzuschwenken.</p>
+        <p>Seit über 20 Jahren sammle, forsche und bilde ich mich aus auf dem Gebiet der Körper(psycho)therapie. Die Schnittmenge all dieser Seminare ist die Intelligenz unseres Körpers und unseres Nervensystems.</p>
+      </div>
+    </div>
+    <ol class="zeit-linie">
+      <li class="zeig"><b>1977</b><span>geborene Münchnerin</span></li>
+      <li class="zeig"><b>Davor</b><span>Diplom-Wirtschaftsgeographin</span></li>
+      <li class="zeig"><b>2006</b><span>Heilpraktikerin, Prüfung nach zweijähriger Ausbildung am ZfN München</span></li>
+      <li class="zeig"><b>2013</b><span>Beckenboden, Haltung und Bewegungscoaching kommen dazu</span></li>
+      <li class="zeig"><b>2020</b><span>NSTI und NeuroYoga</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="kosten" id="kosten">
+  <div class="innen">
+    <p class="marke-zeile">Kosten</p>
+    <h2>Klar, bevor Sie kommen.</h2>
+    <div class="zahlen">
+      <div><p class="art">Vorgespräch am Telefon</p><strong>kostenfrei</strong></div>
+      <div><p class="art">Ersttermin</p><strong>ca. 135 €</strong></div>
+      <div><p class="art">Behandlung</p><strong>90 bis 135 €</strong><p class="dazu">60 bis 90 Minuten. In der Regel 90, Sie können immer auch nur eine Stunde buchen.</p></div>
+    </div>
+    <dl class="klar">
+      <div><dt>Abrechnung</dt><dd>Nach GebüH, dem Gebührenverzeichnis für Heilpraktiker. Verrechnet wird die Therapiezeit plus Zeit für Dokumentation.</dd></div>
+      <div><dt>Erstattung</dt><dd>Viele private Krankenkassen, die Beihilfe oder eine naturheilkundliche Zusatzversicherung erstatten Heilpraktikerkosten. Die gesetzliche Krankenkasse übernimmt keine Kosten. Bitte fragen Sie vorher bei Ihrer Kasse nach.</dd></div>
+      <div><dt>Absage</dt><dd>Ihr Termin wird ausdrücklich für Sie freigehalten. Bitte sagen Sie mindestens 24 Stunden vorher ab. Sonst fällt ein Ausfallhonorar von 95 € an.</dd></div>
+      <div><dt>Hausbesuch</dt><dd>Nach Absprache möglich. Kosten nach GebüH zuzüglich Wegegeld und Kilometergeld.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="termin" id="termin">
+  <div class="schmuck" aria-hidden="true"><i></i><i></i></div>
+  <div class="innen">
+    <p class="marke-zeile">Termin und Anfahrt</p>
+    <h2>Mo bis Fr, 8.30 bis 15.30 Uhr.</h2>
+    <div class="raster">
+      <div>
+        <div class="woche" id="woche" aria-hidden="true">
+          <div data-t="1">Mo</div><div data-t="2">Di</div><div data-t="3">Mi</div><div data-t="4">Do</div><div data-t="5">Fr</div><div data-t="6" class="zu">Sa</div><div data-t="0" class="zu">So</div>
+        </div>
+        <p class="heute-text" id="heute-text"></p>
+        <p class="leise">Termine nur nach Vereinbarung. Die Praxis wird als Bestellpraxis geführt. Dadurch entfallen für Sie die Wartezeiten.</p>
+      </div>
+      <div>
+        <p class="adresse">Herterichstraße 55<br>81479 München-Solln</p>
+        <a class="rund linie" href="https://www.google.com/maps/search/?api=1&query=Herterichstra%C3%9Fe+55%2C+81479+M%C3%BCnchen" target="_blank" rel="noopener">Route in Google Maps</a>
+        <a class="zeile" href="tel:+491772605770"><small>Telefon</small>0177 260 57 70</a>
+        <a class="zeile" href="mailto:laura.waldschuetz@gmx.de"><small>E-Mail</small>laura.waldschuetz@gmx.de</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="innen">
+    <p>ViVAGUS · Praxis für Körpertherapie · Laura Waldschütz, Heilpraktikerin · Herterichstraße 55, 81479 München-Solln · <a href="tel:+491772605770">0177 260 57 70</a></p>
+    <p class="recht">Aufsichtsbehörde: Gesundheitsamt München. Die Informationen auf dieser Seite ersetzen keine schulmedizinische Beratung oder Behandlung. Impressum und Datenschutzerklärung kommen in der fertigen Website als eigene Seiten dazu.</p>
+    <p class="foav">Diese Website ab 399 € · <a href="https://www.foav.de">foav.de</a></p>
+  </div>
+</footer>
+
+<div class="leiste" id="leiste">
+  <a href="tel:+491772605770">Anrufen</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Herterichstra%C3%9Fe+55%2C+81479+M%C3%BCnchen" target="_blank" rel="noopener">Route</a>
+</div>
+
+<script>
+(function(){
+  var d=document, h=d.documentElement;
+  h.classList.add('js');
+  if(/[?&]ohneband\b/.test(location.search)) h.classList.add('ohne-band');
+  var ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Szene: Ringe öffnen sich beim Scrollen
+  var b=d.getElementById('buehne'), s=d.getElementById('szene'), l=d.getElementById('leiste'), wartet=false;
+  function lage(){
+    wartet=false;
+    var weg=b.offsetHeight-innerHeight, y=Math.min(Math.max(-b.getBoundingClientRect().top,0),weg);
+    var p=weg>0?y/weg:1, o=Math.min(Math.max((p-.08)/.42,0),1);
+    if(!ruhig){ s.style.setProperty('--p',p.toFixed(3)); s.style.setProperty('--o',(o*o*(3-2*o)).toFixed(3)); }
+    s.classList.toggle('offen',p>.22);
+    l.classList.toggle('da',ruhig ? scrollY>innerHeight*.6 : p>.6);
+  }
+  addEventListener('scroll',function(){ if(!wartet){wartet=true;requestAnimationFrame(lage);} },{passive:true});
+  addEventListener('resize',lage); lage();
+
+  // Heute hervorheben
+  var t=new Date().getDay(), w=d.getElementById('woche'), ht=d.getElementById('heute-text');
+  var el=w.querySelector('[data-t="'+t+'"]'); if(el) el.classList.add('heute');
+  var namen=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  ht.textContent=(t>=1&&t<=5) ? 'Heute ist '+namen[t]+'. Rufen Sie gern an.' : 'Heute ist '+namen[t]+', keine Termine. Schreiben Sie gern eine E-Mail.';
+
+  // Einblenden
+  var z=d.querySelectorAll('.zeig');
+  if(!('IntersectionObserver' in window) || ruhig){ z.forEach(function(e){e.classList.add('da')}); return; }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  z.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

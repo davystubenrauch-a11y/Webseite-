@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mandl Schreinermeister · Möbel, Küchen und Einbauschränke nach Maß in Pullach im Isartal</title>
+<meta name="description" content="Schreinerei Mandl, Meisterbetrieb seit 2006. Möbelbau, Küchen, Einbauschränke, Türen, Innenausbau und Reparaturen. Büro in Pullach im Isartal, Werkstatt in Baierbrunn. Telefon 089 74495919.">
+<style>
+@font-face { font-family: Zilla; src: url(/entwurf/mandl-schreinerei-z4g8/fonts/zilla-slab-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: PlexMono; src: url(/entwurf/mandl-schreinerei-z4g8/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Work; src: url(/entwurf/mandl-schreinerei-z4g8/fonts/work-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --paper: #eef0f0; --sheet: #f7f8f8; --ink: #24282c; --text: #3c4248; --muted: #5a6168;
+  --grid: rgba(36,40,44,.07); --grid-2: rgba(36,40,44,.13); --line: rgba(36,40,44,.22);
+  --orange: #f08a12; --orange-t: #9c4c00; --walnut: #2b1d14; --walnut-2: #3a281c;
+  --slab: Zilla, Rockwell, Georgia, serif; --mono: PlexMono, ui-monospace, Menlo, monospace; --sans: Work, system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--text); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; padding-bottom: 60px; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--slab); color: var(--ink); font-weight: 600; letter-spacing: -.01em; line-height: 1.05; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.mono { font-family: var(--mono); font-weight: 500; font-size: 1rem; letter-spacing: .01em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.draft { background: var(--ink); color: #e3e6e8; font-size: .8125rem; text-align: center; padding: 8px 16px; }
+.draft a { color: #fff; }
+.shot .draft { display: none; }
+
+header { position: sticky; top: 0; z-index: 30; background: var(--sheet); border-bottom: 1.5px solid var(--ink); }
+.hd { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 60px; }
+.mark { display: flex; align-items: center; gap: 9px; text-decoration: none; font-family: var(--slab); font-size: 1.25rem; color: var(--ink); white-space: nowrap; min-width: 0; }
+.mark::before { content: ""; width: 12px; height: 12px; background: var(--orange); flex: none; }
+nav.main { display: none; gap: 26px; }
+nav.main a { text-decoration: none; padding: 8px 0; }
+nav.main a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hd-tel { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); text-decoration: none; color: var(--ink); white-space: nowrap; }
+.t-l { display: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; background: var(--orange); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.0625rem; border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .15s; }
+.btn:hover { transform: translate(2px, 2px); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; color: var(--ink); text-underline-offset: 5px; }
+
+/* Werkplan */
+.sheet { background-color: var(--sheet); background-image: linear-gradient(var(--grid-2) 1px, transparent 1px), linear-gradient(90deg, var(--grid-2) 1px, transparent 1px), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px; background-position: center top; padding: 12px 0; border-bottom: 1.5px solid var(--ink); overflow: hidden; }
+.frame { width: min(1380px, 100% - 24px); margin-inline: auto; border: 1.5px solid var(--ink); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.frame::after { content: ""; position: absolute; inset: 5px; border: 1px solid var(--line); pointer-events: none; }
+.p-text { padding: 22px 18px 4px; position: relative; z-index: 1; }
+.p-text .mono { color: var(--orange-t); letter-spacing: -.03em; }
+.p-text h1 { font-size: clamp(2.15rem, 9.6vw, 3.6rem); margin: 6px 0 10px; }
+.p-text h1 em { font-style: normal; white-space: nowrap; box-shadow: inset 0 -.2em 0 var(--orange); }
+.p-text p.lead { max-width: 30em; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 16px; }
+.cta .btn { flex: 1 1 100%; }
+.plan { padding: 6px 10px 0; }
+.plan svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plan .room { stroke: var(--ink); stroke-width: 3; fill: none; stroke-linecap: square; }
+.plan .door { stroke: var(--ink); stroke-width: 1.5; transform-box: fill-box; transform-origin: 50% 100%; }
+.plan .grip { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.plan .dim { fill: var(--orange-t); transform-box: fill-box; }
+.plan .dim.h { transform-origin: 0 50%; }
+.plan .dim.v { transform-origin: 50% 100%; }
+.plan .tick { stroke: var(--orange-t); stroke-width: 2; fill: none; }
+.plan text { font: 500 30px var(--mono); fill: var(--orange-t); }
+.plan text.pos { fill: var(--ink); opacity: .75; }
+.tb { margin: 6px 5px 5px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); background: var(--sheet); position: relative; z-index: 1; }
+.tb div { padding: 8px 12px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); line-height: 1.3; color: var(--ink); font-weight: 600; }
+.tb div span { display: block; color: var(--muted); font-weight: 500; }
+.tb .w2 { grid-column: span 2; }
+.tb a { text-decoration: none; }
+.p-note { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan .room, .plan .hatch { animation: fade .6s both; }
+  .plan .door { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.35s + var(--i) * .14s); }
+  .plan .grip, .plan text.pos { animation: fade .4s both 1.25s; }
+  .plan .dim.h { animation: growx .7s cubic-bezier(.2,.7,.2,1) both 1.35s; }
+  .plan .dim.v { animation: growy .7s cubic-bezier(.2,.7,.2,1) both 1.55s; }
+  .plan text.lab, .plan .tick { animation: fade .5s both 2s; }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--d, 0) * 90ms); }
+  .rv.in { opacity: 1; transform: none; }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+@keyframes growx { from { transform: scaleX(0); } }
+@keyframes growy { from { transform: scaleY(0); } }
+
+section { padding: 60px 0; }
+.kicker { color: var(--orange-t); margin-bottom: 8px; display: block; }
+h2 { font-size: clamp(2rem, 7.4vw, 3.4rem); margin-bottom: 16px; }
+
+/* Stückliste */
+.sl-head p { max-width: 34em; }
+.rooms { margin-top: 18px; }
+.rooms span { display: inline-block; margin: 0 6px 8px 0; padding: 5px 12px; border: 1px solid var(--line); background: var(--sheet); }
+.sl { margin-top: 26px; border: 1.5px solid var(--ink); background: var(--sheet); }
+.sl-h { display: none; }
+.sl-r { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 0; padding: 16px 14px 16px 0; border-top: 1px solid var(--line); }
+.sl-r:first-of-type { border-top: 0; }
+.sl-r .no { text-align: center; color: var(--orange-t); padding-top: 4px; }
+.sl-r h3 { font-size: 1.5rem; }
+.sl-r p { grid-column: 2; }
+
+/* Arbeiten */
+.work { background: var(--walnut); color: #e6dccd; background-image: repeating-linear-gradient(91deg, rgba(255,255,255,.025) 0 3px, transparent 3px 41px, rgba(0,0,0,.12) 41px 43px, transparent 43px 97px); }
+.work h2 { color: #fff; }
+.work .kicker { color: var(--orange); }
+.work-head p { max-width: 32em; }
+.strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; align-items: start; }
+.strip figure:nth-child(even) { margin-top: 26px; }
+.strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(255,255,255,.25); }
+.strip figcaption { padding-top: 8px; line-height: 1.3; hyphens: manual; overflow-wrap: break-word; color: #fff; }
+.work .src { color: #cbbda9; margin-top: 24px; }
+
+/* Meterstab */
+.rule { margin-top: 28px; border-left: 14px solid var(--orange); background: repeating-linear-gradient(to bottom, var(--ink) 0 1.5px, transparent 1.5px 16px) left top / 10px 100% no-repeat; }
+.step { position: relative; padding: 0 0 26px 30px; }
+.step::before { content: ""; position: absolute; left: 0; top: 14px; width: 20px; height: 2px; background: var(--ink); }
+.step b { display: block; font-family: var(--slab); font-size: 1.625rem; font-weight: 600; color: var(--ink); line-height: 1.1; }
+.step span { color: var(--orange-t); }
+
+/* Betrieb */
+.about { background: var(--sheet); border-block: 1.5px solid var(--ink); }
+.about-g { display: grid; gap: 28px; }
+.ph { min-height: 240px; display: grid; place-items: center; text-align: center; padding: 24px; border: 1.5px dashed var(--ink); color: var(--ink); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 20px 20px; }
+.facts { margin-top: 20px; border-top: 1.5px solid var(--ink); }
+.facts div { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; color: var(--ink); font-weight: 600; }
+blockquote { font-family: var(--slab); font-size: clamp(1.5rem, 5.4vw, 2.5rem); line-height: 1.2; color: var(--ink); margin-top: 44px; padding-top: 22px; border-top: 6px solid var(--orange); }
+blockquote cite { display: block; margin-top: 12px; font-style: normal; color: var(--muted); }
+
+/* Kontakt */
+.contact-g { display: grid; gap: 30px; }
+.big-tel { display: inline-block; font-family: var(--slab); font-size: clamp(2.6rem, 12.5vw, 6.5rem); line-height: 1; color: var(--ink); text-decoration: none; margin: 4px 0 14px; box-shadow: inset 0 -.14em 0 var(--orange); white-space: nowrap; }
+.addr { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 16px 0; border-top: 1.5px solid var(--ink); }
+.addr .mono { color: var(--orange-t); padding-top: 3px; }
+.addr h3 { font-size: 1.5rem; margin-bottom: 4px; }
+
+footer { border-top: 1.5px solid var(--ink); padding: 24px 0 32px; color: var(--muted); font-size: 1rem; }
+.ft { display: flex; flex-wrap: wrap; gap: 4px 22px; justify-content: space-between; align-items: center; }
+.ft a { display: inline-flex; align-items: center; min-height: 44px; }
+.ft nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); background: var(--ink); border-top: 1.5px solid var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+.bar a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 58px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.0625rem; }
+.bar a:first-child { background: var(--orange); color: var(--ink); }
+.bar svg { width: 20px; height: 20px; }
+
+@media (min-width: 900px) {
+  body { padding-bottom: 0; font-size: 1.125rem; }
+  .bar { display: none; }
+  .hd { height: 72px; }
+  .mark { font-size: 1.5rem; }
+  nav.main { display: flex; }
+  .t-s { display: none; } .t-l { display: inline; }
+  .sheet { padding: 20px 0; }
+  .frame { grid-template-columns: minmax(0, 600px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; min-height: min(770px, 100svh - 150px); }
+  .p-text { padding: 44px 0 20px 44px; grid-column: 1; grid-row: 1; }
+  .cta .btn { flex: 0 0 auto; }
+  .plan { grid-column: 2; grid-row: 1; padding: 24px 28px 0 0; align-self: end; }
+  .plan svg { max-height: min(600px, 100svh - 290px); margin-left: auto; }
+  .plan text { font-size: 17px; }
+  .p-note { display: block; grid-column: 1; grid-row: 2; align-self: end; padding: 0 0 22px 44px; color: var(--muted); position: relative; z-index: 1; }
+  .tb { grid-column: 2; grid-row: 2; justify-self: end; width: min(560px, 100%); grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 1.5px solid var(--ink); margin: 14px 5px 5px 0; }
+  .tb .w2 { grid-column: span 2; }
+  section { padding: 100px 0; }
+  .sl-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+  .sl-head h2 { margin-bottom: 0; }
+  .rooms { margin-top: 14px; }
+  .sl { margin-top: 44px; }
+  .sl-h, .sl-r { display: grid; grid-template-columns: 96px minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: baseline; padding: 22px 24px 22px 0; }
+  .sl-h { padding-block: 10px; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
+  .sl-h span:first-child, .sl-r .no { text-align: center; }
+  .sl-r h3 { font-size: 2rem; }
+  .sl-r p { grid-column: 3; }
+  .work-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+  .work-head h2 { margin-bottom: 0; }
+  .strip { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+  .strip figure:nth-child(even) { margin-top: 44px; }
+  .rule { border-left: 0; border-top: 18px solid var(--orange); background: repeating-linear-gradient(to right, var(--ink) 0 1.5px, transparent 1.5px 16px) left top / 100% 12px no-repeat; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 40px; }
+  .step { padding: 44px 12px 0 0; }
+  .step::before { left: 0; top: 0; width: 2px; height: 30px; }
+  .about-g { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: stretch; }
+  .ph { min-height: 100%; }
+  blockquote { margin-top: 72px; max-width: 24em; }
+  .contact-g { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+}
+</style>
+</head>
+<body>
+<div class="draft">Entwurf von FOAV · unverbindlich · nicht die offizielle Website von Mandl Schreinermeister · <a href="/entwurf/mandl-schreinerei-z4g8/vergleich.html">Vergleich ansehen</a></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="mark" href="/entwurf/mandl-schreinerei-z4g8/" aria-label="Mandl Schreinermeister, Startseite">Mandl Schreinermeister</a>
+    <nav class="main" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#arbeiten">Arbeiten</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#betrieb">Betrieb</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="hd-tel mono" href="tel:+498974495919" aria-label="Anrufen: 089 74495919"><span class="t-s">Anrufen</span><span class="t-l">089 74495919</span></a>
+  </div>
+</header>
+
+<main>
+<div class="sheet">
+  <div class="frame">
+    <div class="p-text">
+      <p class="mono">Meisterbetrieb in Pullach<span class="t-l"> im Isartal</span></p>
+      <h1>Möbel, Küchen und Einbauschränke <em>nach Maß.</em></h1>
+      <p class="lead">Von der Idee über die Planung bis zur Endmontage begleiten wir Sie persönlich.</p>
+      <div class="cta">
+        <a class="btn" href="tel:+498974495919"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>089 74495919 anrufen</a>
+        <a class="link" href="mailto:info@holz-mandl.de?subject=Anfrage%20Angebot">Angebot anfragen</a>
+      </div>
+    </div>
+    <div class="plan">
+      <svg viewBox="0 0 810 590" role="img" aria-label="Werkzeichnung: ein Einbauschrank mit fünf Türen, der genau unter eine Dachschräge passt, mit Maßketten">
+        <defs><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#24282c" stroke-width="1.5"/></pattern></defs>
+        <rect class="hatch" x="10" y="471" width="780" height="12" fill="url(#h)" opacity=".55"/>
+        <path class="room" d="M10 470H790M70 470V290L430 80H716V470"/>
+        <path class="door" style="--i:0" fill="#d9ab74" d="M80 465V290L200 220V465Z"/>
+        <path class="door" style="--i:1" fill="#c48f57" d="M206 465V217L326 147V465Z"/>
+        <path class="door" style="--i:2" fill="#d9ab74" d="M332 465V143L430 86H452V465Z"/>
+        <path class="door" style="--i:3" fill="#c48f57" d="M458 465V86H578V465Z"/>
+        <path class="door" style="--i:4" fill="#d9ab74" d="M584 465V86H706V465Z"/>
+        <path class="grip" d="M189 335v44M217 335v44M441 300v44M469 300v44M595 300v44"/>
+        <text class="pos" x="140" y="440" text-anchor="middle">T1</text>
+        <text class="pos" x="266" y="440" text-anchor="middle">T2</text>
+        <text class="pos" x="392" y="440" text-anchor="middle">T3</text>
+        <text class="pos" x="518" y="440" text-anchor="middle">T4</text>
+        <text class="pos" x="645" y="440" text-anchor="middle">T5</text>
+        <rect class="dim h" x="80" y="509" width="626" height="2"/>
+        <rect class="dim h" x="80" y="543" width="626" height="2"/>
+        <rect class="dim v" x="749" y="86" width="2" height="379"/>
+        <rect class="dim v" x="43" y="290" width="2" height="180"/>
+        <path class="tick" d="M80 499v22M203 499v22M329 499v22M455 499v22M581 499v22M706 499v22M80 534v20M706 534v20M739 86h22M739 465h22M33 290h22M33 470h22"/>
+        <text class="lab" x="393" y="580" text-anchor="middle">Breite: Ihr Raum</text>
+        <text class="lab" x="781" y="275" text-anchor="middle" transform="rotate(90 781 275)">Höhe: Ihr Raum</text>
+        <text class="lab" x="24" y="380" text-anchor="middle" transform="rotate(-90 24 380)">Kniestock</text>
+        <text class="lab" x="243" y="171" text-anchor="middle" transform="rotate(-30.3 243 171)">Schräge: kein Problem</text>
+      </svg>
+    </div>
+    <p class="p-note mono">Angebot kostenlos und unverbindlich.<br>Termine nach telefonischer Absprache.</p>
+    <div class="tb mono" aria-label="Schriftfeld des Plans">
+      <div class="w2"><span>Betrieb</span>Mandl Schreinermeister</div>
+      <div><span>Blatt</span>01</div>
+      <div><span>Ort</span>Pullach im Isartal</div>
+      <div><span>Maßstab</span>1 : Ihr Raum</div>
+      <div><span>Meister seit</span>2006</div>
+    </div>
+  </div>
+</div>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="sl-head">
+      <div>
+        <span class="kicker mono">Stückliste</span>
+        <h2>Was wir für Sie bauen</h2>
+      </div>
+      <div>
+        <p>Wir bauen Möbel, Einbauten und Türen, führen Renovierungen und Reparaturen durch und leisten auf Anfrage noch vieles mehr.</p>
+        <div class="rooms" aria-label="Für diese Räume">
+          <span>Küche</span><span>Wohnzimmer</span><span>Schlafzimmer</span><span>Badezimmer</span><span>Kinderzimmer</span><span>Arbeitszimmer und Büro</span>
+        </div>
+      </div>
+    </div>
+    <div class="sl">
+      <div class="sl-h mono" aria-hidden="true"><span>Pos.</span><span>Leistung</span><span>Beschreibung</span></div>
+      <div class="sl-r rv"><span class="no mono">01</span><h3>Möbelbau</h3><p>Möbel und Einbauschränke, gefertigt für Ihren Raum.</p></div>
+      <div class="sl-r rv"><span class="no mono">02</span><h3>Küchen</h3><p>Geplant mit Ihnen, gebaut und montiert von uns.</p></div>
+      <div class="sl-r rv"><span class="no mono">03</span><h3>Innenausbau und Umbau</h3><p>Einbauten und Renovierungen.</p></div>
+      <div class="sl-r rv"><span class="no mono">04</span><h3>Türen</h3><p>Neue Türen vom Schreinermeister.</p></div>
+      <div class="sl-r rv"><span class="no mono">05</span><h3>Reparatur und Service</h3><p>Reparaturen und Zubehör. Rufen Sie einfach an.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="arbeiten">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <span class="kicker mono">Arbeiten</span>
+        <h2>Aus unserer Werkstatt</h2>
+      </div>
+      <p>Jedes Stück entsteht für einen bestimmten Platz. Fragen zu einem Bild? Wir erklären Ihnen gerne alles im Detail.</p>
+    </div>
+    <div class="strip">
+      <figure class="rv" style="--d:0"><img src="/entwurf/mandl-schreinerei-z4g8/img/arbeit-3.webp" width="258" height="256" loading="lazy" decoding="async" alt="Weißer Einbauschrank, der genau unter eine Dachschräge gebaut ist"><figcaption>Einbauschrank unter der Schräge</figcaption></figure>
+      <figure class="rv" style="--d:1"><img src="/entwurf/mandl-schreinerei-z4g8/img/arbeit-6.webp" width="258" height="257" loading="lazy" decoding="async" alt="Unterschrank aus dunklem Holz mit Schubladen und Griffstangen"><figcaption>Unterschrank mit Schubladen</figcaption></figure>
+      <figure class="rv" style="--d:2"><img src="/entwurf/mandl-schreinerei-z4g8/img/arbeit-5.webp" width="258" height="257" loading="lazy" decoding="async" alt="Weiße Schrankwand mit beleuchteten Bücherregalen"><figcaption>Schrankwand mit Regal und Licht</figcaption></figure>
+      <figure class="rv" style="--d:3"><img src="/entwurf/mandl-schreinerei-z4g8/img/arbeit-1.webp" width="258" height="256" loading="lazy" decoding="async" alt="Waschtisch aus dunklem Holz mit farbigem Aufsatzbecken"><figcaption>Waschtisch</figcaption></figure>
+      <figure class="rv" style="--d:4"><img src="/entwurf/mandl-schreinerei-z4g8/img/arbeit-2.webp" width="258" height="256" loading="lazy" decoding="async" alt="Weiße Heizkörperverkleidung mit Lochmuster unter einem Fenster"><figcaption>Heizkörper&shy;verkleidung</figcaption></figure>
+      <figure class="rv" style="--d:5"><img src="/entwurf/mandl-schreinerei-z4g8/img/arbeit-4.webp" width="258" height="257" loading="lazy" decoding="async" alt="Eingebautes Bücherregal zwischen weißen Schranktüren"><figcaption>Bücherregal</figcaption></figure>
+    </div>
+    <p class="src">Fotos aus der Referenzen-Galerie von holz-mandl.de.</p>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <span class="kicker mono">Ablauf</span>
+    <h2>In sechs Schritten zu Ihrem Stück</h2>
+    <p style="max-width:36em">Sie haben einen Ansprechpartner, von der ersten Beratung bis zur Abnahme.</p>
+    <div class="rule">
+      <div class="step rv" style="--d:0"><span class="mono">1</span><b>Beratung</b></div>
+      <div class="step rv" style="--d:1"><span class="mono">2</span><b>Aufmaß</b></div>
+      <div class="step rv" style="--d:2"><span class="mono">3</span><b>Planung</b></div>
+      <div class="step rv" style="--d:3"><span class="mono">4</span><b>Fertigung</b></div>
+      <div class="step rv" style="--d:4"><span class="mono">5</span><b>Montage</b></div>
+      <div class="step rv" style="--d:5"><span class="mono">6</span><b>Abnahme</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="betrieb">
+  <div class="wrap">
+    <div class="about-g">
+      <div class="ph mono" role="img" aria-label="Platzhalter für ein Foto">Hier: Ihr Foto aus der Werkstatt in Baierbrunn</div>
+      <div>
+        <span class="kicker mono">Der Betrieb</span>
+        <h2>Meisterbetrieb seit 2006</h2>
+        <p>Ein Handwerksbetrieb, der Tradition und neue Ideen verbindet. Wir arbeiten mit hochwertigen Materialien, bewährten Werkzeugen und modernen Maschinen.</p>
+        <dl class="facts">
+          <div><dt>Gegründet</dt><dd>2006</dd></div>
+          <div><dt>Meister</dt><dd>Schreinermeister, Handwerkskammer für München und Oberbayern</dd></div>
+          <div><dt>Werkstatt</dt><dd>Baierbrunn, Gewerbepark Höllriegelskreuth</dd></div>
+          <div><dt>Angebot</dt><dd>kostenlos und unverbindlich</dd></div>
+        </dl>
+      </div>
+    </div>
+    <blockquote>Wir halten uns zuverlässig an alle Absprachen, erscheinen pünktlich und arbeiten zügig, sicher und sauber. Zu fairen und transparenten Preisen.<cite class="mono">Mandl Schreinermeister</cite></blockquote>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact-g">
+    <div>
+      <span class="kicker mono">Kontakt · Termine nach telefonischer Absprache</span>
+      <h2>Rufen Sie an</h2>
+      <a class="big-tel" href="tel:+498974495919">089 74495919</a>
+      <p><a class="link" href="mailto:info@holz-mandl.de">info@holz-mandl.de</a></p>
+      <p style="margin-top:14px"><a class="btn" href="mailto:info@holz-mandl.de?subject=Anfrage%20Angebot">Angebot anfragen</a></p>
+    </div>
+    <div>
+      <div class="addr">
+        <span class="mono">A</span>
+        <div>
+          <h3>Werkstatt</h3>
+          <p>Gewerbepark Höllriegelskreuth<br>Beim Kraftwerk 8<br>82065 Baierbrunn</p>
+          <a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Beim+Kraftwerk+8%2C+82065+Baierbrunn" rel="noopener">Route zur Werkstatt</a>
+        </div>
+      </div>
+      <div class="addr">
+        <span class="mono">B</span>
+        <div>
+          <h3>Büro</h3>
+          <p>Hans-Keis-Straße 58<br>82049 Pullach im Isartal</p>
+          <a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Hans-Keis-Stra%C3%9Fe+58%2C+82049+Pullach+im+Isartal" rel="noopener">Route zum Büro</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <span>© 2026 Mandl Schreinermeister · Pullach im Isartal</span>
+      <nav aria-label="Rechtliches">
+        <a href="https://www.holz-mandl.de/de/kontakt/impressum/" rel="noopener">Impressum</a>
+        <a href="https://www.holz-mandl.de/de/kontakt/datenschutzerklaerung/" rel="noopener">Datenschutz</a>
+        <a href="https://www.holz-mandl.de/de/kontakt/agb/" rel="noopener">AGB</a>
+      </nav>
+    </div>
+    <p>Diese Website ab 399 € · <a href="https://www.foav.de" rel="noopener">foav.de</a></p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a href="tel:+498974495919"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Beim+Kraftwerk+8%2C+82065+Baierbrunn" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Route</a>
+</div>
+
+<script>
+if (location.search.indexOf('shot') > -1) document.documentElement.classList.add('shot');
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>

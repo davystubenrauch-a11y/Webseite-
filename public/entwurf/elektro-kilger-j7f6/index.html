@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elektro Kilger Pullach · Haushaltsgeräte, TV und Reparatur seit 1929</title>
+<meta name="description" content="Elektrofachgeschäft und Meisterbetrieb in Pullach im Isartal: Haushaltsgeräte, Fernseher, SAT- und Kabelanlagen. Beratung, Verkauf, Lieferung und Reparatur. Schubertstraße 2.">
+<link rel="preload" href="/entwurf/elektro-kilger-j7f6/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url("/entwurf/elektro-kilger-j7f6/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("/entwurf/elektro-kilger-j7f6/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("/entwurf/elektro-kilger-j7f6/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2")}
+:root{
+  --papier:#f2ede3; --papier2:#e8e1d3; --tinte:#1b1a17; --grau:#5a564d; --linie:#cfc7b6;
+  --rot:#b81d18; --rot-hell:#e0392f; --blech:#d9d2c2; --blech2:#c6bead; --gruen:#2f9e5b;
+  --kopf:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --text:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --rand:clamp(20px,5vw,72px); --breit:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--tinte);font:400 17px/1.6 var(--text)}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+.innen{max-width:var(--breit);margin:0 auto;padding:0 var(--rand)}
+:focus-visible{outline:3px solid var(--tinte);outline-offset:3px}
+.dunkel :focus-visible{outline-color:var(--papier)}
+
+/* Entwurfs-Band */
+.band{background:var(--tinte);color:#d8d2c5;font-size:16px;line-height:1.4;padding:9px var(--rand);text-align:center}
+.band a{color:#fff;text-underline-offset:3px;white-space:nowrap}
+.ohne-band .band{display:none}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;background:var(--papier);border-bottom:1px solid var(--linie)}
+.kopf .innen{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marke{display:flex;align-items:baseline;gap:10px;text-decoration:none;font:700 27px/1 var(--kopf);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
+.marke i{font-style:normal;color:var(--rot)}
+.marke small{font:400 16px/1 var(--text);text-transform:none;letter-spacing:0;color:var(--grau);display:none}
+.nav{display:none;gap:28px;font-size:16px}
+.nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--rot)}
+.kopf-tel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--tinte);border-radius:4px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
+.kopf-tel:hover{background:var(--tinte);color:var(--papier)}
+.kopf-tel svg{width:17px;height:17px}
+
+/* Start */
+.start{padding:clamp(28px,5vw,72px) 0 clamp(44px,6vw,88px);overflow:hidden}
+.start .innen{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+.zeile{font:700 17px/1.3 var(--kopf);letter-spacing:.09em;text-transform:uppercase;color:var(--rot);display:flex;flex-wrap:wrap;gap:4px 12px}
+.zeile span+span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rot);margin-right:12px;vertical-align:middle;transform:translateY(-2px)}
+h1{font:700 clamp(50px,13.4vw,116px)/.9 var(--kopf);text-transform:uppercase;letter-spacing:-.005em;margin:14px 0 18px}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-top:.06em}
+h1 .w b{display:inline-block;font-weight:700}
+h1 .jahr{color:var(--rot)}
+.lead{font-size:18px;max-width:34em;color:#33312c}
+.lampe{display:flex;align-items:center;gap:12px;margin:22px 0 22px;font-weight:600;font-size:17px;line-height:1.35}
+.lampe .led{flex:none;width:14px;height:14px;border-radius:50%;background:#a9a294;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18);position:relative}
+.lampe.an .led{background:var(--gruen)}
+.lampe.an .led::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:var(--gruen);opacity:.28;animation:puls 2.4s ease-in-out infinite}
+.lampe.pause .led{background:#d08a1d}
+@keyframes puls{0%,100%{transform:scale(.7);opacity:.34}50%{transform:scale(1.25);opacity:0}}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:4px;text-decoration:none;font-weight:600;font-size:18px;border:2px solid var(--tinte);transition:transform .15s ease}
+.knopf:active{transform:scale(.98)}
+.knopf svg{width:20px;height:20px;flex:none}
+.knopf.haupt{background:var(--rot);border-color:var(--rot);color:#fff;box-shadow:0 3px 0 #7d110e}
+.knopf.haupt:hover{background:#a21713}
+.knopf.neben:hover{background:var(--tinte);color:var(--papier)}
+.knoepfe .knopf{flex:1 1 auto}
+
+/* Typenschild */
+.schild{position:relative;background:linear-gradient(160deg,#e4ddce 0%,var(--blech) 45%,var(--blech2) 100%);border:1px solid #a9a18f;border-radius:10px;padding:26px 24px 22px;box-shadow:0 1px 0 #fff inset,0 18px 40px -22px rgba(27,26,23,.55);max-width:520px;width:100%;justify-self:center}
+.schild::before,.schild::after,.schild .n1,.schild .n2{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5f1e8,#8e8674 70%);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.schild::before{top:9px;left:9px}.schild::after{top:9px;right:9px}
+.schild .n1{bottom:9px;left:9px}.schild .n2{bottom:9px;right:9px}
+.schild-kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid var(--tinte);padding-bottom:10px;margin-bottom:4px}
+.schild-kopf strong{font:700 30px/1 var(--kopf);text-transform:uppercase;letter-spacing:.02em}
+.schild-kopf span{font:700 16px/1 var(--kopf);letter-spacing:.12em;text-transform:uppercase;color:var(--grau)}
+.schild dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.schild dl>div{padding:11px 0 10px;border-bottom:1px solid rgba(27,26,23,.3)}
+.schild dl>div:nth-child(odd){padding-right:14px;border-right:1px solid rgba(27,26,23,.3)}
+.schild dl>div:nth-child(even){padding-left:14px}
+.schild dl>div.ganz{grid-column:1/-1;padding-right:0;padding-left:0;border-right:0}
+.schild dl>div:last-child{border-bottom:0;padding-bottom:0}
+.schild dt{font:700 16px/1.2 var(--kopf);letter-spacing:.1em;text-transform:uppercase;color:var(--grau)}
+.schild dd{font-weight:600;font-size:17px;line-height:1.3;margin-top:2px}
+.schild dd.gross{font:700 44px/1 var(--kopf);color:var(--rot);margin-top:4px}
+
+/* Hinweis */
+.hinweis{border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);background:var(--papier2)}
+.hinweis .innen{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 28px;padding-top:18px;padding-bottom:18px}
+.hinweis b{font:700 17px/1.4 var(--kopf);letter-spacing:.1em;text-transform:uppercase;color:var(--rot)}
+
+/* Abschnitte */
+.abschnitt{padding:clamp(56px,8vw,112px) 0}
+.marker{display:flex;align-items:center;gap:14px;font:700 17px/1 var(--kopf);letter-spacing:.12em;text-transform:uppercase;color:var(--grau);margin-bottom:18px}
+.marker::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--rot);flex:none}
+.marker::after{content:"";height:2px;flex:1;background:var(--rot);transform-origin:left center;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sichtbar .marker::after{transform:scaleX(1)}
+h2{font:700 clamp(38px,8.4vw,68px)/.95 var(--kopf);text-transform:uppercase;max-width:15em}
+.unter{margin-top:14px;max-width:38em;color:#33312c}
+
+.vier{display:grid;grid-template-columns:minmax(0,1fr);margin-top:34px;border-top:2px solid var(--tinte)}
+.vier li{padding:24px 0 26px;border-bottom:1px solid var(--linie);display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 8px}
+.vier .nr{font:700 24px/1.2 var(--kopf);color:var(--rot)}
+.vier h3{font:700 30px/1.05 var(--kopf);text-transform:uppercase}
+.vier p{grid-column:2;margin-top:8px;color:#33312c}
+
+/* Service-Verzeichnis */
+.dunkel{background:var(--tinte);color:var(--papier)}
+.dunkel .marker{color:#b5ae9f}
+.dunkel .unter{color:#d2cbbd}
+.liste{margin-top:34px;border-top:1px solid #45423b}
+.liste li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid #45423b}
+.liste h3{font:700 26px/1.1 var(--kopf);text-transform:uppercase;letter-spacing:.02em}
+.liste p{color:#d2cbbd}
+.zusage{margin-top:34px;padding:22px 22px 24px;border:2px solid var(--rot-hell);border-radius:6px;display:grid;gap:16px}
+.zusage p{font:700 clamp(27px,5.6vw,40px)/1.05 var(--kopf);text-transform:uppercase}
+.zusage p em{font-style:normal;color:#ff6b5f}
+.zusage .knopf{border-color:var(--papier);justify-self:start}
+.zusage .knopf:hover{background:var(--papier);color:var(--tinte)}
+
+/* Marken */
+.marken{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;font:700 clamp(40px,9.6vw,84px)/1 var(--kopf);text-transform:uppercase}
+.marken li:nth-child(even){color:var(--rot)}
+.weitere{margin-top:22px;max-width:40em;color:#33312c}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;margin-top:clamp(48px,7vw,88px);padding-top:clamp(36px,5vw,56px);border-top:2px solid var(--tinte)}
+.zwei h3{font:700 32px/1.05 var(--kopf);text-transform:uppercase;margin-bottom:12px}
+.punkte li{padding:10px 0 10px 26px;border-bottom:1px solid var(--linie);position:relative}
+.punkte li::before{content:"";position:absolute;left:2px;top:21px;width:12px;height:2px;background:var(--rot)}
+
+/* Geschichte */
+.geschichte{background:var(--papier2)}
+.zeit{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.zeit li{display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:0 18px;padding:20px 0;border-top:1px solid var(--linie)}
+.zeit .j{font:700 46px/.95 var(--kopf);color:var(--rot)}
+.zeit strong{display:block;font-size:18px}
+.platz{margin-top:30px;aspect-ratio:4/3;border:2px dashed #a39b88;border-radius:6px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--grau);font-weight:600;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(27,26,23,.035) 14px 28px)}
+
+/* Besuch */
+.besuch .innen{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.zeiten{margin-top:24px;border-top:1px solid #45423b}
+.zeiten li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;padding:12px 12px;border-bottom:1px solid #45423b;align-items:start;line-height:1.45}
+.zeiten li span:first-child{font-weight:600}
+.zeiten li.heute{background:var(--papier);color:var(--tinte);border-radius:4px;border-bottom-color:transparent}
+.zeiten li.heute span:first-child::after{content:"Heute";display:inline-block;margin-left:8px;font:700 16px/1 var(--kopf);letter-spacing:.1em;text-transform:uppercase;background:var(--rot);color:#fff;padding:3px 7px 4px;border-radius:3px;vertical-align:middle}
+.zeiten .zu{color:#a8a192}
+.zeiten li.heute .zu{color:var(--grau)}
+.klein{margin-top:14px;font-size:16px;color:#b5ae9f}
+.adresse{font-style:normal;font-size:19px;line-height:1.5;margin-top:22px}
+.adresse strong{display:block;font:700 34px/1.05 var(--kopf);text-transform:uppercase;margin-bottom:6px}
+.kontakt{margin-top:22px;display:grid;gap:0;border-top:1px solid #45423b}
+.kontakt a,.kontakt span.z{display:grid;grid-template-columns:minmax(0,5em) minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid #45423b;text-decoration:none;min-height:52px;align-items:center;overflow-wrap:anywhere}
+.kontakt i{font:700 16px/1 var(--kopf);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#b5ae9f}
+.kontakt a b{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rot-hell)}
+.besuch .knoepfe{margin-top:26px}
+.besuch .knopf.neben{border-color:var(--papier)}
+.besuch .knopf.neben:hover{background:var(--papier);color:var(--tinte)}
+
+/* Fuss */
+.fuss{background:#121210;color:#b5ae9f;font-size:16px;padding:34px 0 110px}
+.fuss .innen{display:grid;gap:14px}
+.fuss a{color:#e8e1d3;text-underline-offset:3px}
+.fuss .recht{display:flex;flex-wrap:wrap;gap:6px 20px}
+.fuss .foav{padding-top:14px;border-top:1px solid #33312c}
+
+/* feste Leiste am Handy */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--papier);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .3s ease}
+.leiste.da{transform:none}
+.leiste .knopf{min-height:52px;padding:0 12px;font-size:17px}
+
+/* Einblenden */
+.js .auf{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .auf.sichtbar{opacity:1;transform:none}
+.js h1 .w b{transform:translateY(105%);animation:hoch .8s cubic-bezier(.2,.75,.2,1) forwards}
+.js h1 .w:nth-child(1) b{animation-delay:.05s}.js h1 .w:nth-child(2) b{animation-delay:.13s}
+.js h1 .w:nth-child(3) b{animation-delay:.21s}.js h1 .w:nth-child(4) b{animation-delay:.29s}
+.js h1 .w:nth-child(5) b{animation-delay:.42s}.js h1 .w:nth-child(6) b{animation-delay:.5s}
+@keyframes hoch{to{transform:none}}
+.js .schild dl>div>*{opacity:0;transform:scale(1.12);animation:praegen .28s ease-out forwards}
+.js .schild dl>div:nth-child(1)>*{animation-delay:.7s}.js .schild dl>div:nth-child(2)>*{animation-delay:.9s}
+.js .schild dl>div:nth-child(3)>*{animation-delay:1.1s}.js .schild dl>div:nth-child(4)>*{animation-delay:1.3s}
+.js .schild dl>div:nth-child(5)>*{animation-delay:1.5s}.js .schild dl>div:nth-child(6)>*{animation-delay:1.7s}
+@keyframes praegen{to{opacity:1;transform:none}}
+
+@media (min-width:700px){
+  .marke small{display:inline}
+  .hinweis .innen{grid-template-columns:auto minmax(0,1fr);align-items:baseline}
+  .vier{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+  .liste li{grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:baseline}
+  .knoepfe .knopf{flex:0 0 auto}
+  .zusage{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:28px 32px}
+  .zwei{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+}
+@media (min-width:1000px){
+  body{font-size:18px}
+  .nav{display:flex}
+  h1{font-size:clamp(60px,5.9vw,88px)}
+  .start{padding-top:44px}
+  .start .innen{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:64px}
+  .schild{justify-self:end;transform:rotate(1.2deg)}
+  .lead{font-size:20px}
+  .geschichte .innen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:center}
+  .platz{margin-top:0}
+  .besuch .innen{grid-template-columns:repeat(2,minmax(0,1fr));gap:88px}
+  .leiste{display:none}
+  .fuss{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .auf,.js h1 .w b,.js .schild dl>div>*{opacity:1;transform:none}
+  .marker::after{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');if(/[?&]band=0/.test(location.search))document.documentElement.classList.add('ohne-band')</script>
+
+<p class="band">Entwurf von FOAV · unverbindlich · nicht die offizielle Website von Elektro Kilger · <a href="/entwurf/elektro-kilger-j7f6/vergleich.html">Vergleich ansehen</a></p>
+
+<header class="kopf">
+  <div class="innen">
+    <a class="marke" href="/entwurf/elektro-kilger-j7f6/" aria-label="Elektro Kilger, Startseite">Elektro <i>Kilger</i> <small>Pullach · seit 1929</small></a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#service">Service</a>
+      <a href="#marken">Marken</a>
+      <a href="#besuch">Öffnungszeiten</a>
+    </nav>
+    <a class="kopf-tel" href="tel:+49897930180" aria-label="Anrufen: 089 7930180">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      089 7930180
+    </a>
+  </div>
+</header>
+
+<main>
+<section class="start">
+  <div class="innen">
+    <div>
+      <p class="zeile"><span>Elektrofachgeschäft</span><span>Meisterbetrieb</span></p>
+      <h1><span class="w"><b>Geräte,</b></span> <span class="w"><b>Beratung,</b></span> <span class="w"><b>Reparatur.</b></span><br><span class="w"><b>In</b></span> <span class="w"><b>Pullach</b></span> <span class="w"><b class="jahr">seit&nbsp;1929.</b></span></h1>
+      <p class="lead">Haushaltsgeräte, Fernseher, SAT- und Kabelanlagen. Wir beraten, liefern, schließen an und reparieren. Persönlich, in der Schubertstraße 2.</p>
+      <p class="lampe" id="lampe" aria-live="polite"><span class="led" aria-hidden="true"></span><span id="lampe-text">Mo bis Fr 9:00 bis 12:30 und 14:30 bis 18:00 Uhr · Sa 9:00 bis 12:30 Uhr</span></p>
+      <div class="knoepfe" id="start-knoepfe">
+        <a class="knopf haupt" href="tel:+49897930180">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          Anrufen: 089 7930180
+        </a>
+        <a class="knopf neben" href="#besuch">Öffnungszeiten und Anfahrt</a>
+      </div>
+    </div>
+
+    <aside class="schild" aria-label="Elektro Kilger auf einen Blick">
+      <i class="n1"></i><i class="n2"></i>
+      <div class="schild-kopf"><strong>Elektro Kilger</strong><span>Typenschild</span></div>
+      <dl>
+        <div><dt>Gegründet</dt><dd class="gross">1929</dd></div>
+        <div><dt>Gründer</dt><dd>Heinrich Kilger</dd></div>
+        <div><dt>Betrieb</dt><dd>Meisterbetrieb mit eigener Werkstatt</dd></div>
+        <div><dt>Inhaber seit 2022</dt><dd>Alexander Pablitschko</dd></div>
+        <div class="ganz"><dt>Standort</dt><dd>Schubertstraße 2 · 82049 Pullach im Isartal</dd></div>
+        <div class="ganz"><dt>Fachhandel für</dt><dd>Miele · Liebherr · Loewe · Panasonic</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<aside class="hinweis" id="urlaub" aria-label="Aktueller Hinweis">
+  <div class="innen">
+    <b>Aktuell</b>
+    <p>Betriebsurlaub vom 31.12.2026 bis einschließlich 06.01.2027. Ab dem 07.01.2027 sind wir wieder wie gewohnt für Sie da.</p>
+  </div>
+</aside>
+
+<section class="abschnitt" id="leistungen">
+  <div class="innen beob">
+    <p class="marker">Leistungen</p>
+    <h2>Alles aus einer Hand, direkt im Ort.</h2>
+    <p class="unter auf">Wir nehmen uns Zeit für Ihre Wünsche. Ob Neuanschaffung, Reparatur oder Beratung: Wir finden die passende Lösung.</p>
+    <ol class="vier">
+      <li class="auf"><span class="nr">01</span><h3>Haushaltsgeräte</h3><p>Verkauf von Haushaltsgroß- und Kleingeräten. Auf Wunsch liefern wir, stellen auf und schließen fachgerecht an.</p></li>
+      <li class="auf"><span class="nr">02</span><h3>Reparatur</h3><p>In unserer Meisterwerkstatt bringen wir defekte TV-Geräte und Elektrokleingeräte wieder zum Laufen.</p></li>
+      <li class="auf"><span class="nr">03</span><h3>SAT und Kabelfernsehen</h3><p>Verkauf und Reparatur von SAT- und Kabelfernsehanlagen.</p></li>
+      <li class="auf"><span class="nr">04</span><h3>Fachberatung</h3><p>Der teuerste Kauf ist der Fehlkauf. Wir beraten Sie im Geschäft und auf Wunsch auch bei Ihnen zu Hause.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="abschnitt dunkel" id="service">
+  <div class="innen beob">
+    <p class="marker">Unser Service für Sie</p>
+    <h2>Vom ersten Gespräch bis zum Altgerät.</h2>
+    <p class="unter auf">Diese Leistungen geben Ihnen Sicherheit beim Kauf eines Gerätes.</p>
+    <ul class="liste">
+      <li class="auf"><h3>Persönliche Beratung</h3><p>Wir nehmen uns viel Zeit für Ihre Wünsche. Wenn Sie mögen, kommen wir zu Ihnen nach Hause und beraten vor Ort.</p></li>
+      <li class="auf"><h3>Lieferservice</h3><p>Wir liefern nach Hause, stellen auf und schließen fachgerecht an. Den Termin stimmen wir mit Ihnen ab.</p></li>
+      <li class="auf"><h3>Montageservice</h3><p>Fachgerechte Montage mit allen Einstellungen, damit Ihr Gerät sofort läuft.</p></li>
+      <li class="auf"><h3>Entsorgung</h3><p>Beim Neukauf nehmen wir Ihr Altgerät und die Verpackung zurück und entsorgen beides vorschriftsmäßig.</p></li>
+      <li class="auf"><h3>Gerätecheck</h3><p>Pflege und Wartung für elektrische Geräte. So beugen Sie teuren Reparaturen vor.</p></li>
+      <li class="auf"><h3>Leihgeräte</h3><p>Fernseher oder anderes Elektrogerät defekt? Für die Dauer der Reparatur halten wir ein Leihgerät bereit.</p></li>
+    </ul>
+    <div class="zusage auf">
+      <p>Wir reparieren auch, was Sie <em>nicht bei uns gekauft</em> haben. Versprochen.</p>
+      <a class="knopf neben" href="tel:+49897930180">Reparatur anfragen</a>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="marken">
+  <div class="innen beob">
+    <p class="marker">Marken</p>
+    <h2>Fachhandel für</h2>
+    <ul class="marken auf">
+      <li>Miele</li><li>Liebherr</li><li>Loewe</li><li>Panasonic</li>
+    </ul>
+    <p class="weitere auf">Außerdem bei uns: Sonos, Canton, JBL, ADVANTouch, Braun und Kathrein.</p>
+
+    <div class="zwei">
+      <div class="auf">
+        <h3>Fernsehen und Klang</h3>
+        <ul class="punkte">
+          <li>LCD-, TV-, DVD- und BluRay-Geräte</li>
+          <li>HiFi und Unterhaltungselektronik</li>
+          <li>Kabelfernseh- und SAT-Anlagen</li>
+          <li>Planung und Vermietung von SAT-Empfangsanlagen</li>
+          <li>Leuchten, Staubsauger, Klein- und Großgeräte</li>
+        </ul>
+      </div>
+      <div class="auf">
+        <h3>Für Schulen und Büros</h3>
+        <ul class="punkte">
+          <li>Medien- und Zweckausstattung</li>
+          <li>Displays von ADVANTouch</li>
+          <li>DGUV V3 Überprüfungen inklusive Prüfprotokoll</li>
+          <li>DGUV Information 202-021 „Sichere Schultafel“ inklusive Prüfprotokoll</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt geschichte" id="geschichte">
+  <div class="innen beob">
+    <div>
+      <p class="marker">Über uns</p>
+      <h2>Ein Geschäft, das man im Ort kennt.</h2>
+      <ol class="zeit">
+        <li class="auf"><span class="j">1929</span><p><strong>Heinrich Kilger gründet das Geschäft.</strong>Seitdem steht der Name für Beratung, Verkauf und Service rund um Elektronik und Haushaltsgeräte.</p></li>
+        <li class="auf"><span class="j">2022</span><p><strong>Alexander Pablitschko übernimmt.</strong>Seit dem 1. Januar 2022 führt er das Traditionsunternehmen weiter. Mit dem gleichen Anspruch an Qualität und Service.</p></li>
+      </ol>
+    </div>
+    <div class="platz auf" role="img" aria-label="Platzhalter für ein Foto">Hier: Ihr Foto vom Geschäft in der Schubertstraße</div>
+  </div>
+</section>
+
+<section class="abschnitt dunkel besuch" id="besuch">
+  <div class="innen beob">
+    <div>
+      <p class="marker">Öffnungszeiten</p>
+      <h2>Besuchen Sie uns.</h2>
+      <ul class="zeiten" id="zeiten">
+        <li data-tag="1"><span>Montag</span><span>9:00 bis 12:30<br>14:30 bis 18:00</span></li>
+        <li data-tag="2"><span>Dienstag</span><span>9:00 bis 12:30<br>14:30 bis 18:00</span></li>
+        <li data-tag="3"><span>Mittwoch</span><span>9:00 bis 12:30<br>14:30 bis 18:00</span></li>
+        <li data-tag="4"><span>Donnerstag</span><span>9:00 bis 12:30<br>14:30 bis 18:00</span></li>
+        <li data-tag="5"><span>Freitag</span><span>9:00 bis 12:30<br>14:30 bis 18:00</span></li>
+        <li data-tag="6"><span>Samstag</span><span>9:00 bis 12:30</span></li>
+        <li data-tag="0"><span>Sonntag</span><span class="zu">geschlossen</span></li>
+      </ul>
+      <p class="klein">An Feiertagen bitte vorher kurz anrufen.</p>
+    </div>
+    <div>
+      <p class="marker">Anfahrt und Kontakt</p>
+      <address class="adresse auf"><strong>Elektro Kilger</strong>Schubertstraße 2<br>82049 Pullach im Isartal</address>
+      <div class="kontakt auf">
+        <a href="tel:+49897930180"><i>Telefon</i><b>089 7930180</b></a>
+        <a href="mailto:elektro-kilger@t-online.de"><i>E-Mail</i><b>elektro-kilger@t-online.de</b></a>
+        <span class="z"><i>Fax</i><span>089 7937201</span></span>
+      </div>
+      <div class="knoepfe auf">
+        <a class="knopf haupt" href="tel:+49897930180">Anrufen</a>
+        <a class="knopf neben" href="https://www.google.com/maps/dir/?api=1&destination=Schubertstra%C3%9Fe+2%2C+82049+Pullach+im+Isartal" target="_blank" rel="noopener">Route in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="innen">
+    <p>Elektro Heinrich Kilger e. K. · Inhaber: Alexander Pablitschko · Schubertstraße 2 · 82049 Pullach im Isartal</p>
+    <p class="recht"><a href="https://www.elektrokilger.de/about/" rel="noopener">Impressum</a><a href="https://www.elektrokilger.de/j/privacy" rel="noopener">Datenschutz</a><a href="https://www.elektrokilger.de/batterieentsorgung/" rel="noopener">Batterieentsorgung</a></p>
+    <p class="foav">Diese Website ab 399 € · <a href="https://www.foav.de" rel="noopener">foav.de</a></p>
+  </div>
+</footer>
+
+<div class="leiste" id="leiste">
+  <a class="knopf haupt" href="tel:+49897930180">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    Anrufen
+  </a>
+  <a class="knopf neben" href="https://www.google.com/maps/dir/?api=1&destination=Schubertstra%C3%9Fe+2%2C+82049+Pullach+im+Isartal" target="_blank" rel="noopener">Route</a>
+</div>
+
+<script>
+(function(){
+  // Zeit in Pullach (Europe/Berlin), unabhängig vom Gerät
+  var teile={};
+  try{
+    new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(p){teile[p.type]=p.value});
+  }catch(e){return}
+  var J=+teile.year,M=+teile.month,T=+teile.day,min=(+teile.hour%24)*60+(+teile.minute);
+  var tage=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  function wt(j,m,t){return new Date(Date.UTC(j,m-1,t)).getUTCDay()}
+  function zahl(j,m,t){return j*10000+m*100+t}
+  // Betriebsurlaub laut Website (Stand 24.12.2026) und feste Feiertage in Bayern
+  function urlaub(j,m,t){var z=zahl(j,m,t);return z>=20261231&&z<=20270106}
+  var fest=['1.1','6.1','1.5','15.8','3.10','1.11','24.12','25.12','26.12','31.12'];
+  function feiertag(m,t){return fest.indexOf(t+'.'+m)>-1}
+  function zeiten(w){return w===0?[]:w===6?[[540,750]]:[[540,750],[870,1080]]}
+  function uhr(x){var h=Math.floor(x/60),m=x%60;return h+':'+(m<10?'0':'')+m+' Uhr'}
+  function naechster(){
+    for(var i=1;i<15;i++){var d=new Date(Date.UTC(J,M-1,T+i));var j=d.getUTCFullYear(),m=d.getUTCMonth()+1,t=d.getUTCDate(),w=d.getUTCDay();
+      if(w!==0&&!urlaub(j,m,t)&&!feiertag(m,t))return (i===1?'morgen':tage[w])+' ab 9:00 Uhr'}
+    return ''
+  }
+  var w=wt(J,M,T),lampe=document.getElementById('lampe'),text=document.getElementById('lampe-text'),s='',kl='';
+  var heute=document.querySelector('#zeiten li[data-tag="'+w+'"]');if(heute)heute.classList.add('heute');
+  if(urlaub(J,M,T)){s='Betriebsurlaub bis einschließlich 06.01. Ab 07.01. wieder für Sie da.'}
+  else if(feiertag(M,T)){s='Heute ist Feiertag oder Festtag. Bitte rufen Sie vorher kurz an.';kl='pause'}
+  else{
+    var z=zeiten(w),offen=null,spaeter=null;
+    z.forEach(function(b){if(min>=b[0]&&min<b[1])offen=b;else if(min<b[0]&&!spaeter)spaeter=b});
+    if(offen){s='Jetzt geöffnet bis '+uhr(offen[1]);kl='an'}
+    else if(spaeter&&z.length===2&&spaeter===z[1]){s='Mittagspause. Wieder ab '+uhr(spaeter[0]);kl='pause'}
+    else if(spaeter){s='Heute ab '+uhr(spaeter[0])+' geöffnet'}
+    else{var n=naechster();s='Gerade geschlossen.'+(n?' Wieder '+n+'.':'')}
+  }
+  if(text&&s){text.textContent=s;if(kl)lampe.classList.add(kl)}
+  // Urlaubs-Hinweis nach dem 06.01.2027 ausblenden
+  if(zahl(J,M,T)>20270106){var u=document.getElementById('urlaub');if(u)u.hidden=true}
+})();
+(function(){
+  var leiste=document.getElementById('leiste'),start=document.getElementById('start-knoepfe');
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.beob,.auf').forEach(function(e){e.classList.add('sichtbar')});leiste.classList.add('da');return}
+  new IntersectionObserver(function(e){leiste.classList.toggle('da',!e[0].isIntersecting)},{threshold:0}).observe(start);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('sichtbar');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  document.querySelectorAll('.beob').forEach(function(b){
+    var kinder=b.querySelectorAll('.auf');
+    kinder.forEach(function(k,i){k.style.transitionDelay=Math.min(i%6,5)*70+'ms';io.observe(k)});
+    io.observe(b);
+  });
+})();
+</script>
+</body>
+</html>

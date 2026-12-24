@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Raumausstatter in Pullach: Vorhänge, Polster, Böden | TRaumausstattung Pullach (Entwurf)</title>
+<meta name="description" content="TRaumausstattung Pullach, Familie Baur: Raumausstatter in Pullach im Isartal seit 1963. Vorhänge, Polsterarbeiten, Bodenbeläge, Sonnenschutz und Schlafsysteme. Showroom in der Jaiserstraße 15.">
+<link rel="preload" href="/entwurf/traumausstattung-k2s5/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/entwurf/traumausstattung-k2s5/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Gloock";src:url("/entwurf/traumausstattung-k2s5/fonts/gloock-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("/entwurf/traumausstattung-k2s5/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+
+:root{
+  --blau:#1b2f4b;        /* Holzfassade im Obergeschoss */
+  --nacht:#0f1b2e;       /* Zuschneidetisch */
+  --blau-hell:#2d5080;
+  --ziegel:#a2432b;      /* Ziegel im Erdgeschoss */
+  --ziegel-tief:#7f3220;
+  --messing:#c9a45c;     /* Bogen im Logo, Vorhangstange */
+  --messing-hell:#f0d595;
+  --creme:#f6efe1;
+  --tinte:#141c2b;
+  --serif:"Gloock","Bodoni MT","Didot",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rand:clamp(1.4rem,5vw,4.5rem);
+  --breite:76rem;
+  --kopf:4.25rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nacht);color:var(--tinte);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.005em;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--messing-hell);outline-offset:3px;border-radius:4px}
+.innen{max-width:var(--breite);margin-inline:auto;padding-inline:var(--rand)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.zeile{font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+
+/* Entwurfs-Band */
+.entwurf-band{background:#000;color:#e9e6df;font-size:.8125rem;line-height:1.35;padding:.5rem var(--rand);display:flex;gap:.4rem 1rem;flex-wrap:wrap;justify-content:center;text-align:center}
+.entwurf-band a{color:#fff;text-underline-offset:3px;white-space:nowrap}
+.ohne-band .entwurf-band{display:none}
+
+/* Kopf */
+.kopf{background:var(--nacht);color:var(--creme)}
+.kopf .innen{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--kopf)}
+.marke{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.marke b{font-family:var(--serif);font-weight:400;font-size:1.32rem;letter-spacing:.005em}
+.marke b i{font-style:normal;color:var(--messing)}
+.marke span{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#aab4c4;margin-top:.32rem}
+.kopf nav{display:none;gap:2rem;font-size:.98rem}
+.kopf nav a{text-decoration:none;padding:.5rem 0;border-bottom:2px solid transparent}
+.kopf nav a:hover{border-bottom-color:var(--messing)}
+.kopf-tel{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.05rem;border-radius:999px;background:var(--messing);color:#17120a;text-decoration:none;font-weight:700;font-size:.98rem;white-space:nowrap}
+.kopf-tel svg{width:1rem;height:1rem;flex:none}
+.kopf-tel .lang{display:none}
+@media (min-width:60rem){.kopf nav{display:flex}.kopf-tel .lang{display:inline}.kopf-tel .kurz{display:none}}
+
+/* Schaufenster mit Vorhang */
+.buehne{--rest:.14;position:relative;overflow:hidden;min-height:calc(100svh - var(--kopf));display:grid;color:var(--creme);
+  background:
+    radial-gradient(120% 70% at 50% 0%,rgba(255,214,150,.3),transparent 62%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),
+    linear-gradient(180deg,#a8472e,#8a3722)}
+.stange{position:absolute;z-index:5;left:0;right:0;top:0;height:1rem;background:linear-gradient(180deg,#f0d595,#c39a4d 45%,#7c5d22);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.stange::after{content:"";position:absolute;left:0;right:0;top:.55rem;height:.95rem;background:radial-gradient(circle at 50% 35%,transparent 0 .2rem,#d9b767 .22rem .34rem,transparent .36rem) 0 0/1.5rem .95rem repeat-x}
+.vorhang{position:absolute;z-index:4;top:.6rem;bottom:0;width:50.4%;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.38),transparent 7%,transparent 90%,rgba(0,0,0,.32)),
+    repeating-linear-gradient(90deg,#0e1d36 0,#1d3a63 2.6%,#31598f 4.3%,#24477a 5.4%,#15294a 7.6%,#0e1d36 9.1%);
+  transform:scaleX(var(--rest));animation:vorhang-auf 2.1s .7s cubic-bezier(.76,0,.16,1) backwards}
+.vorhang::after{content:"";position:absolute;left:0;right:0;bottom:1.1rem;height:.5rem;background:linear-gradient(180deg,#f0d595,#b38a3c)}
+.vorhang--l{left:0;transform-origin:left center}
+.vorhang--r{right:0;transform-origin:right center}
+@keyframes vorhang-auf{from{transform:scaleX(1)}}
+.glas{position:absolute;z-index:1;inset:2rem calc(50.4% * var(--rest) + .8rem) 1.1rem;border:1px solid rgba(240,213,149,.45);pointer-events:none}
+.buehne .innen{position:relative;z-index:2;width:100%;align-self:center;text-align:center;padding-block:2.7rem 2.6rem;padding-inline:calc(50.4vw * var(--rest) + 1.9rem);animation:schau .9s 1.9s ease backwards}
+@keyframes schau{from{opacity:0;transform:translateY(14px)}}
+.buehne .zeile{color:var(--messing-hell)}
+h1{font-size:clamp(2.35rem,9.6vw,5.4rem);margin-top:1rem;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.seit{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-top:1.1rem;font-family:var(--serif);font-size:clamp(1.3rem,4.6vw,2rem);color:var(--messing-hell)}
+.seit::before,.seit::after{content:"";flex:0 1 4.5rem;border-top:2px dashed rgba(240,213,149,.7)}
+.einstieg{margin:1.1rem auto 0;font-size:1.1rem;max-width:33rem;color:#fbe9dc}
+.knoepfe{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.buehne .knoepfe{justify-content:center}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.6rem;padding:.8rem 1.5rem;border-radius:.3rem;font-weight:700;font-size:1.06rem;text-decoration:none;line-height:1.2;text-align:left}
+.knopf svg{width:1.15rem;height:1.15rem;flex:none}
+.knopf small{display:block;font-weight:500;font-size:.86rem;opacity:.9}
+.knopf--creme{background:var(--creme);color:var(--blau);outline:1.5px dashed rgba(27,47,75,.5);outline-offset:-6px;box-shadow:0 14px 26px -14px rgba(0,0,0,.7)}
+.knopf--creme:hover{background:#fff}
+.knopf--rot{background:var(--ziegel);color:#fff;outline:1.5px dashed rgba(255,255,255,.55);outline-offset:-6px}
+.knopf--rot:hover{background:var(--ziegel-tief)}
+.knopf--linie{color:inherit;border:1.5px solid currentColor}
+.knopf--linie:hover{background:rgba(255,255,255,.12)}
+.heute{margin-top:1.3rem;display:inline-flex;align-items:center;gap:.6rem;font-size:1rem;font-weight:600}
+.heute .punkt{width:.7rem;height:.7rem;border-radius:50%;background:#d8c9c0;flex:none}
+.heute.offen .punkt{background:#9be3ad;box-shadow:0 0 0 4px rgba(155,227,173,.25)}
+.karte{position:relative;margin:2.4rem auto 0;width:min(100%,15.5rem);background:#fff;padding:.6rem .6rem 0;color:var(--blau);box-shadow:0 24px 40px -20px rgba(0,0,0,.7);rotate:-2.5deg}
+.karte img{width:100%;aspect-ratio:496/442;object-fit:cover}
+.karte figcaption{font-size:.92rem;font-weight:600;padding:.55rem .1rem .7rem}
+.karte::before{content:"";position:absolute;top:-.7rem;left:50%;width:5rem;height:1.4rem;margin-left:-2.5rem;background:rgba(240,213,149,.75);rotate:3deg}
+@media (min-width:60rem){
+  .buehne{--rest:.15}
+  .buehne .innen{padding-block:4rem 3rem}
+}
+
+
+/* Musterbuch auf dem Zuschneidetisch */
+.tisch{background:
+  linear-gradient(rgba(201,164,92,.09) 1px,transparent 1px) 0 0/100% 3rem,
+  linear-gradient(90deg,rgba(201,164,92,.09) 1px,transparent 1px) 0 0/3rem 100%,
+  var(--nacht);color:var(--creme);padding-block:clamp(3.5rem,8vw,6.5rem) clamp(4rem,9vw,7.5rem);overflow:hidden}
+.tisch .kopfzeile{display:grid;gap:1rem;margin-bottom:clamp(2.2rem,5vw,3.6rem)}
+.tisch .zeile{color:var(--messing)}
+h2{font-size:clamp(2.1rem,7vw,3.9rem)}
+.tisch .kopfzeile p{font-size:1.1rem;color:#c9d2df;max-width:30rem}
+@media (min-width:60rem){.tisch .kopfzeile{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:3rem}.tisch .kopfzeile .zeile{grid-column:1 / -1}}
+.muster{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center}
+.lappen{width:min(100%,21.5rem);display:flex;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));rotate:var(--dreh,0deg);margin-top:-1.1rem;position:relative}
+.lappen:first-child{margin-top:0}
+.lappen:nth-child(1){--dreh:-1.6deg}.lappen:nth-child(2){--dreh:1.8deg}.lappen:nth-child(3){--dreh:-1deg}.lappen:nth-child(4){--dreh:2.2deg}.lappen:nth-child(5){--dreh:-2deg}.lappen:nth-child(6){--dreh:1.2deg}.lappen:nth-child(7){--dreh:-1.4deg}
+.tuch{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:6.2rem 1.15rem 1.35rem;clip-path:url(#zack)}
+.etikett{position:relative;background:var(--creme);color:var(--tinte);padding:1.15rem 1.1rem 1.1rem;outline:1.5px dashed rgba(20,28,43,.35);outline-offset:-6px;flex:1}
+.etikett .nr{position:absolute;top:-2.6rem;left:0;font-family:var(--serif);font-size:1.6rem;line-height:1;background:var(--creme);color:var(--tinte);padding:.3rem .6rem .35rem}
+.etikett h3{font-size:1.55rem;color:var(--blau)}
+.etikett p{margin-top:.55rem;font-size:1rem;line-height:1.5}
+.etikett .dazu{font-size:.92rem;color:#4b5261;border-top:1px solid rgba(20,28,43,.18);padding-top:.55rem;margin-top:.7rem}
+.etikett .dazu b{color:var(--tinte)}
+.etikett .dazu a{color:var(--ziegel-tief);font-weight:700;text-underline-offset:3px;white-space:nowrap}
+/* sieben Webarten */
+.w-vorhang{background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),
+  repeating-linear-gradient(90deg,#132746 0,#2b5187 9%,#1d3b66 14%,#132746 20%)}
+.w-polster{background:
+  radial-gradient(circle at 50% 50%,#4c1a0e 0 .22rem,transparent .25rem) 0 0/2.4rem 2.4rem,
+  radial-gradient(circle at 50% 50%,#4c1a0e 0 .22rem,transparent .25rem) 1.2rem 1.2rem/2.4rem 2.4rem,
+  linear-gradient(45deg,rgba(0,0,0,.2) 0 2%,transparent 2% 48%,rgba(0,0,0,.2) 48% 52%,transparent 52% 98%,rgba(0,0,0,.2) 98%) 0 0/2.4rem 2.4rem,
+  linear-gradient(-45deg,rgba(0,0,0,.2) 0 2%,transparent 2% 48%,rgba(0,0,0,.2) 48% 52%,transparent 52% 98%,rgba(0,0,0,.2) 98%) 0 0/2.4rem 2.4rem,
+  radial-gradient(circle at 30% 25%,#c1583b,#9a3d26)}
+.w-boden{background:
+  repeating-linear-gradient(45deg,rgba(58,36,10,.45) 0 1.5px,transparent 1.5px 13px) 0 0/50% 100%,
+  repeating-linear-gradient(-45deg,rgba(58,36,10,.45) 0 1.5px,transparent 1.5px 13px) 100% 0/50% 100%,
+  repeating-linear-gradient(90deg,rgba(58,36,10,.5) 0 2px,transparent 2px 25%),
+  linear-gradient(90deg,#c9a45c,#b58b47 50%,#d2af6c)}
+.w-boden{background-repeat:no-repeat,no-repeat,repeat,repeat}
+.w-sonne{background:repeating-linear-gradient(180deg,#f3e7c9 0,#fbf3de 40%,#cdb688 88%,#8c7647 100%) 0 0/100% 1.15rem}
+.w-schlaf{background:
+  radial-gradient(circle at 50% 50%,rgba(27,47,75,.42) 0 .14rem,transparent .16rem) 0 0/2.2rem 2.2rem,
+  repeating-linear-gradient(45deg,transparent 0 1.47rem,rgba(27,47,75,.2) 1.47rem 1.556rem),
+  repeating-linear-gradient(-45deg,transparent 0 1.47rem,rgba(27,47,75,.2) 1.47rem 1.556rem),
+  #dbe3ee}
+.w-rein{background:
+  radial-gradient(circle,rgba(246,239,225,.85) 0 30%,transparent 32%) 0 0/.62rem .62rem,
+  radial-gradient(circle,rgba(246,239,225,.5) 0 30%,transparent 32%) .31rem .31rem/.62rem .62rem,
+  #6f8791}
+.w-naehen{background:
+  repeating-linear-gradient(90deg,transparent 0 1.25rem,rgba(246,239,225,.7) 1.25rem 1.33rem),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),
+  #2b3242}
+.w-naehen .etikett .nr::after{content:"";position:absolute;left:calc(100% + .7rem);top:50%;width:9rem;border-top:2px dashed var(--messing-hell)}
+@media (min-width:44rem){
+  .muster{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:stretch}
+  .lappen{width:19rem;margin:-.5rem -.55rem}
+  .lappen:first-child{margin-top:-.5rem}
+}
+@media (min-width:60rem){
+  .lappen{width:17.6rem;transition:rotate .35s ease,translate .35s ease}
+  .lappen:nth-child(even){translate:0 1.6rem}
+  .lappen:hover{rotate:0deg;translate:0 -.5rem;z-index:3}
+}
+
+/* Showroom auf Messing */
+.schau{background:var(--messing);color:var(--tinte);position:relative}
+.schau::before{content:"";position:absolute;inset:.7rem 0;border-block:2px dashed rgba(20,28,43,.35);pointer-events:none}
+.schau .innen{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr);padding-block:clamp(3.4rem,7vw,5.5rem)}
+.schau h2{color:var(--nacht)}
+.schau p{margin-top:1rem;font-size:1.12rem;max-width:34rem}
+.platz{display:grid;place-items:center;text-align:center;min-height:13rem;padding:1.5rem;border:2px dashed rgba(20,28,43,.55);font-family:var(--serif);font-size:1.3rem;line-height:1.2;background:repeating-linear-gradient(135deg,rgba(20,28,43,.07) 0 12px,transparent 12px 24px)}
+.platz small{display:block;font-family:var(--sans);font-size:.9rem;margin-top:.5rem;opacity:.85}
+@media (min-width:60rem){.schau .innen{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:4rem}.schau .text{order:2}.platz{min-height:20rem}}
+
+/* Familie auf Leinen */
+.familie{background:
+  repeating-linear-gradient(0deg,rgba(120,98,60,.06) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(90deg,rgba(120,98,60,.06) 0 1px,transparent 1px 3px),
+  var(--creme);padding-block:clamp(3.5rem,8vw,6.5rem)}
+.familie .zeile{color:var(--ziegel-tief);display:block;margin-bottom:.9rem}
+.familie h2{color:var(--blau)}
+.zeit{list-style:none;margin:2.4rem 0 0;padding:0 0 0 1.7rem;border-left:2px dashed var(--ziegel)}
+.zeit li{position:relative;padding:0 0 1.7rem;font-size:1.02rem}
+.zeit li:last-child{padding-bottom:0}
+.zeit li::before{content:"";position:absolute;left:calc(-1.7rem - .52rem);top:.7rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--creme);border:2.5px solid var(--ziegel)}
+.zeit b{display:block;font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1;color:var(--blau);margin-bottom:.4rem}
+.zeit li.jetzt b{color:var(--ziegel)}
+.wer{margin-top:2.8rem;display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+.wer h3{font-size:1.7rem;color:var(--blau)}
+.wer p{margin-top:.6rem;max-width:32rem}
+.platz--hell{min-height:11rem;border-color:rgba(27,47,75,.5);color:var(--blau)}
+@media (min-width:60rem){
+  .zeit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.6rem;padding:1.9rem 0 0;border-left:0;border-top:2px dashed var(--ziegel);margin-top:3.2rem}
+  .zeit li{padding:0;font-size:.98rem}
+  .zeit li::before{left:0;top:calc(-1.9rem - .52rem)}
+  .zeit b{font-size:3rem}
+  .wer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:center;margin-top:4rem}
+}
+
+/* Besuch: oben Holz, unten Ziegel wie das Haus */
+.besuch{display:grid;grid-template-columns:minmax(0,1fr);color:var(--creme)}
+.besuch > div{padding:clamp(3.2rem,7vw,5.5rem) var(--rand)}
+.holz{background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4.2rem),
+  var(--blau)}
+.stein{background:
+  linear-gradient(rgba(0,0,0,.16) 2px,transparent 2px) 0 0/100% 1.7rem,
+  linear-gradient(90deg,rgba(0,0,0,.16) 2px,transparent 2px) 0 0/4.6rem 3.4rem,
+  linear-gradient(90deg,rgba(0,0,0,.16) 2px,transparent 2px) 2.3rem 1.7rem/4.6rem 3.4rem,
+  var(--ziegel)}
+.besuch h2{font-size:clamp(2rem,6vw,3.1rem)}
+.besuch .zeile{color:var(--messing-hell);display:block;margin-bottom:.9rem}
+.zeiten{width:100%;border-collapse:collapse;font-size:1.06rem;margin-top:1.8rem;background:rgba(15,27,46,.55)}
+.zeiten th,.zeiten td{text-align:left;padding:.85rem .9rem;border-top:2px dashed rgba(246,239,225,.3);vertical-align:top;font-weight:400}
+.zeiten tr:first-child th,.zeiten tr:first-child td{border-top:0}
+.zeiten th{font-weight:700;width:44%}
+.zeiten tr.ist-heute{background:var(--messing);color:#17120a}
+.zeiten .marke-heute{display:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;background:var(--nacht);color:var(--creme);border-radius:999px;padding:.1rem .6rem;margin-left:.5rem;font-weight:700;vertical-align:middle}
+.zeiten tr.ist-heute .marke-heute{display:inline-block}
+.hinweis{margin-top:1rem;color:#cdd5e1}
+.schild{background:var(--creme);color:var(--tinte);padding:1.6rem 1.4rem;outline:1.5px dashed rgba(20,28,43,.35);outline-offset:-7px;box-shadow:0 22px 34px -20px rgba(0,0,0,.65)}
+.adresse{font-style:normal;font-size:1.12rem;line-height:1.5}
+.adresse b{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.1;color:var(--blau);display:block;margin-bottom:.45rem}
+.kontaktliste{list-style:none;margin:1.3rem 0 0;padding:0}
+.kontaktliste li{display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem;padding:.7rem 0;border-top:1px solid rgba(20,28,43,.18)}
+@media (min-width:30rem){.kontaktliste li{grid-template-columns:5.2rem minmax(0,1fr);gap:.75rem}}
+.kontaktliste span{color:#4b5261;font-size:.95rem;padding-top:.1rem}
+.kontaktliste a{font-weight:700;color:var(--blau);text-underline-offset:3px;overflow-wrap:anywhere}
+.schild .knopf{margin-top:1.1rem;width:100%}
+@media (min-width:60rem){
+  .besuch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .holz{padding-left:max(var(--rand),calc((100vw - var(--breite)) / 2 + var(--rand)))!important;padding-right:4rem!important}
+  .stein{padding-right:max(var(--rand),calc((100vw - var(--breite)) / 2 + var(--rand)))!important;padding-left:4rem!important;display:grid;align-content:center}
+  .schild{max-width:28rem}
+}
+
+/* Schluss */
+.schluss{background:var(--creme);text-align:center}
+.schluss .innen{padding-block:clamp(3.4rem,8vw,6rem)}
+.schluss h2{color:var(--blau);font-size:clamp(2.3rem,8vw,4.8rem);max-width:14ch;margin-inline:auto}
+.schluss p{margin:1.1rem auto 0;max-width:33rem;font-size:1.1rem}
+.schluss .knopf{margin-top:1.75rem;font-size:1.2rem;min-height:3.9rem;padding-inline:2rem}
+
+.fuss{background:var(--nacht);color:#b9c3d2;font-size:.95rem;padding:2.2rem 0 6.5rem}
+.fuss .innen{display:grid;gap:.9rem}
+.fuss b{color:var(--creme);font-family:var(--serif);font-weight:400;font-size:1.2rem}
+.fuss a{color:#fff;text-underline-offset:3px}
+.fuss .foav{border-top:1px solid rgba(255,255,255,.16);padding-top:.9rem;font-size:.9rem}
+@media (min-width:60rem){.fuss{padding-bottom:2.2rem}}
+
+/* Feste Leiste am Handy */
+.leiste{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.5rem;padding:.55rem .75rem calc(.55rem + env(safe-area-inset-bottom));background:rgba(15,27,46,.96);border-top:1px solid rgba(240,213,149,.4)}
+.leiste a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;border-radius:.3rem;font-weight:700;text-decoration:none;font-size:1.02rem}
+.leiste svg{width:1.1rem;height:1.1rem}
+.leiste .an{background:var(--creme);color:var(--blau)}
+.leiste .ro{border:1.5px solid var(--messing);color:var(--messing-hell)}
+@media (min-width:60rem){.leiste{display:none}}
+
+/* Sanftes Einblenden */
+.js .zeig{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .zeig.da{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .vorhang,.buehne .innen{animation:none}
+  .js .zeig{opacity:1;transform:none;transition:none}
+  .lappen{transition:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");if(/[?&]ohneband/.test(location.search))document.documentElement.classList.add("ohne-band");</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="zack" clipPathUnits="objectBoundingBox"><polygon points="0.0000,0.0180 0.0263,0.0000 0.0526,0.0180 0.0789,0.0000 0.1053,0.0180 0.1316,0.0000 0.1579,0.0180 0.1842,0.0000 0.2105,0.0180 0.2368,0.0000 0.2632,0.0180 0.2895,0.0000 0.3158,0.0180 0.3421,0.0000 0.3684,0.0180 0.3947,0.0000 0.4211,0.0180 0.4474,0.0000 0.4737,0.0180 0.5000,0.0000 0.5263,0.0180 0.5526,0.0000 0.5789,0.0180 0.6053,0.0000 0.6316,0.0180 0.6579,0.0000 0.6842,0.0180 0.7105,0.0000 0.7368,0.0180 0.7632,0.0000 0.7895,0.0180 0.8158,0.0000 0.8421,0.0180 0.8684,0.0000 0.8947,0.0180 0.9211,0.0000 0.9474,0.0180 0.9737,0.0000 1.0000,0.0180 1.0000,0.0200 0.9760,0.0400 1.0000,0.0600 0.9760,0.0800 1.0000,0.1000 0.9760,0.1200 1.0000,0.1400 0.9760,0.1600 1.0000,0.1800 0.9760,0.2000 1.0000,0.2200 0.9760,0.2400 1.0000,0.2600 0.9760,0.2800 1.0000,0.3000 0.9760,0.3200 1.0000,0.3400 0.9760,0.3600 1.0000,0.3800 0.9760,0.4000 1.0000,0.4200 0.9760,0.4400 1.0000,0.4600 0.9760,0.4800 1.0000,0.5000 0.9760,0.5200 1.0000,0.5400 0.9760,0.5600 1.0000,0.5800 0.9760,0.6000 1.0000,0.6200 0.9760,0.6400 1.0000,0.6600 0.9760,0.6800 1.0000,0.7000 0.9760,0.7200 1.0000,0.7400 0.9760,0.7600 1.0000,0.7800 0.9760,0.8000 1.0000,0.8200 0.9760,0.8400 1.0000,0.8600 0.9760,0.8800 1.0000,0.9000 0.9760,0.9200 1.0000,0.9400 0.9760,0.9600 1.0000,0.9800 0.9760,1.0000 0.9737,1.0000 0.9474,0.9820 0.9211,1.0000 0.8947,0.9820 0.8684,1.0000 0.8421,0.9820 0.8158,1.0000 0.7895,0.9820 0.7632,1.0000 0.7368,0.9820 0.7105,1.0000 0.6842,0.9820 0.6579,1.0000 0.6316,0.9820 0.6053,1.0000 0.5789,0.9820 0.5526,1.0000 0.5263,0.9820 0.5000,1.0000 0.4737,0.9820 0.4474,1.0000 0.4211,0.9820 0.3947,1.0000 0.3684,0.9820 0.3421,1.0000 0.3158,0.9820 0.2895,1.0000 0.2632,0.9820 0.2368,1.0000 0.2105,0.9820 0.1842,1.0000 0.1579,0.9820 0.1316,1.0000 0.1053,0.9820 0.0789,1.0000 0.0526,0.9820 0.0263,1.0000 0.0000,0.9820 0.0000,0.9800 0.0240,0.9600 0.0000,0.9400 0.0240,0.9200 0.0000,0.9000 0.0240,0.8800 0.0000,0.8600 0.0240,0.8400 0.0000,0.8200 0.0240,0.8000 0.0000,0.7800 0.0240,0.7600 0.0000,0.7400 0.0240,0.7200 0.0000,0.7000 0.0240,0.6800 0.0000,0.6600 0.0240,0.6400 0.0000,0.6200 0.0240,0.6000 0.0000,0.5800 0.0240,0.5600 0.0000,0.5400 0.0240,0.5200 0.0000,0.5000 0.0240,0.4800 0.0000,0.4600 0.0240,0.4400 0.0000,0.4200 0.0240,0.4000 0.0000,0.3800 0.0240,0.3600 0.0000,0.3400 0.0240,0.3200 0.0000,0.3000 0.0240,0.2800 0.0000,0.2600 0.0240,0.2400 0.0000,0.2200 0.0240,0.2000 0.0000,0.1800 0.0240,0.1600 0.0000,0.1400 0.0240,0.1200 0.0000,0.1000 0.0240,0.0800 0.0000,0.0600 0.0240,0.0400 0.0000,0.0200"/></clipPath></defs></svg>
+
+<div class="entwurf-band"><span>Entwurf von FOAV · unverbindlich · nicht die offizielle Website von TRaumausstattung Pullach</span> <a href="/entwurf/traumausstattung-k2s5/vergleich.html">Vergleich ansehen</a></div>
+
+<header class="kopf">
+  <div class="innen">
+    <a class="marke" href="/entwurf/traumausstattung-k2s5" aria-label="TRaumausstattung Pullach, Startseite">
+      <b><i>T</i>Raumausstattung</b>
+      <span>Baur · Pullach</span>
+    </a>
+    <nav aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#familie">Familie Baur</a>
+      <a href="#besuch">Öffnungszeiten &amp; Anfahrt</a>
+    </nav>
+    <a class="kopf-tel" href="tel:+498979369500">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <span class="kurz">Anrufen</span><span class="lang">089 793 69 500</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="buehne" aria-labelledby="titel">
+    <div class="stange" aria-hidden="true"></div>
+    <div class="vorhang vorhang--l" aria-hidden="true"></div>
+    <div class="vorhang vorhang--r" aria-hidden="true"></div>
+    <div class="glas" aria-hidden="true"></div>
+    <div class="innen">
+      <p class="zeile">Raumausstatter in Pullach im Isartal</p>
+      <h1 id="titel">Vorhänge, Polster und Böden.</h1>
+      <p class="seit">Seit 1963 von Familie Baur</p>
+      <p class="einstieg">Genäht im eigenen Nähatelier, gepolstert in der eigenen Werkstatt. Stoffe und Muster sehen Sie im Showroom in der Jaiserstraße 15.</p>
+      <div class="knoepfe">
+        <a class="knopf knopf--creme" href="tel:+498979369500">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          <span>Beratungstermin vereinbaren<small>089 793 69 500</small></span>
+        </a>
+        <a class="knopf knopf--linie" href="#besuch">Öffnungszeiten &amp; Anfahrt</a>
+      </div>
+      <p class="heute" id="heute" aria-live="polite"><span class="punkt" aria-hidden="true"></span><span id="heute-text">Di bis Fr 9.30 bis 12.30 und 15 bis 18 Uhr, Sa 9 bis 12.30 Uhr</span></p>
+      <figure class="karte">
+        <img src="/entwurf/traumausstattung-k2s5/img/laden.webp" width="496" height="442" alt="Das Ladengeschäft der TRaumausstattung Pullach: blaues Holzhaus mit Ziegelsockel">
+        <figcaption>Das blaue Haus, Jaiserstraße 15</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tisch" id="leistungen" aria-labelledby="l-titel">
+    <div class="innen">
+      <div class="kopfzeile zeig">
+        <span class="zeile">Produkte und Dienstleistungen</span>
+        <h2 id="l-titel">Sieben Muster aus unserem Musterbuch</h2>
+        <p>Von der Beratung im Showroom bis zur fertigen Arbeit bei Ihnen zu Hause.</p>
+      </div>
+      <ol class="muster">
+        <li class="lappen zeig"><div class="tuch w-vorhang"><div class="etikett"><span class="nr" aria-hidden="true">01</span>
+          <h3>Vorhänge und Dekoration</h3>
+          <p>Gardinen und Dekostoffe, nach Ihren Wünschen in unserem Nähatelier gefertigt. Dazu passende Vorhangstangen und Schienensysteme.</p>
+          <p class="dazu"><b>Kollektionen:</b> JAB, Saum &amp; Viebahn, Südbund, ADO Goldkante, nya nordiska, Kobe, Indes Fuggerhaus, Interstil</p>
+        </div></div></li>
+        <li class="lappen zeig"><div class="tuch w-polster"><div class="etikett"><span class="nr" aria-hidden="true">02</span>
+          <h3>Polster&shy;arbeiten</h3>
+          <p>Klassische und moderne Polsterarbeiten aus unserer eigenen Polsterwerkstatt. Die Bezugsstoffe suchen Sie im Showroom aus.</p>
+          <p class="dazu"><b>Kollektionen:</b> JAB, Saum &amp; Viebahn, ADO Goldkante, Indes Fuggerhaus, Hadler + Hollerbuhl, Fine</p>
+        </div></div></li>
+        <li class="lappen zeig"><div class="tuch w-boden"><div class="etikett"><span class="nr" aria-hidden="true">03</span>
+          <h3>Bodenbelag</h3>
+          <p>Wir verlegen Teppichböden, PVC und Linoleum, Designbeläge, Parkett und Laminat. Mit Mustern namhafter Hersteller.</p>
+          <p class="dazu"><b>Kollektionen:</b> JAB, Das Teppich Werk, Südbund, tretford, Infloor Girloon, Object Carpet</p>
+        </div></div></li>
+        <li class="lappen zeig"><div class="tuch w-sonne"><div class="etikett"><span class="nr" aria-hidden="true">04</span>
+          <h3>Sonnenschutz</h3>
+          <p>Sonnenschutzsysteme für Wohnung und Objekt. Wir beraten Sie zu Verwendungszweck, Bedienung und Montage.</p>
+          <p class="dazu"><b>Kollektionen:</b> Leha, MHZ, Saum &amp; Viebahn</p>
+        </div></div></li>
+        <li class="lappen zeig"><div class="tuch w-schlaf"><div class="etikett"><span class="nr" aria-hidden="true">05</span>
+          <h3>Schlafsysteme</h3>
+          <p>Schlafsysteme und Bettwaren, abgestimmt auf Ihre Bedürfnisse. Eine Schlafplatzberatung machen wir gern nach Terminabsprache.</p>
+          <p class="dazu"><b>Kollektionen:</b> Vidairflex, Hefel</p>
+        </div></div></li>
+        <li class="lappen zeig"><div class="tuch w-rein"><div class="etikett"><span class="nr" aria-hidden="true">06</span>
+          <h3>Reinigungs&shy;service</h3>
+          <p>Fachgerechte Reinigung für Bodenbeläge, Polster und Betten mit unserem Trocken- und Nasssaugesystem. Besonders geeignet für Haushalte mit Allergikern und Tieren.</p>
+          <p class="dazu"><b>Ihr Ansprechpartner:</b> Michael Baur, <a href="tel:+4917661371276">0176 61371276</a></p>
+        </div></div></li>
+        <li class="lappen zeig"><div class="tuch w-naehen"><div class="etikett"><span class="nr" aria-hidden="true">07</span>
+          <h3>Änderungs&shy;schneiderei</h3>
+          <p>Hose zu lang, Bluse zu weit, Reißverschluss klemmt? In der Änderungsschneiderei von Frau Baur wird Ihnen geholfen.</p>
+          <p class="dazu"><b>Annahmetage:</b> Dienstag, Donnerstag und Samstag</p>
+        </div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="schau" aria-labelledby="s-titel">
+    <div class="innen">
+      <div class="text zeig">
+        <h2 id="s-titel">Erst anfassen, dann entscheiden.</h2>
+        <p>Im Showroom liegen zahlreiche Musterkollektionen in unterschiedlichsten Materialien und Designs. So finden Sie in der Beratung die richtige Dekoration für Ihren Raum.</p>
+        <div class="knoepfe">
+          <a class="knopf knopf--rot" href="tel:+498979369500"><span>Termin im Showroom<small>089 793 69 500</small></span></a>
+        </div>
+      </div>
+      <div class="platz zeig" role="img" aria-label="Platzhalter für ein Foto"><span>Hier: Ihr Foto aus dem Showroom<small>Stoffmuster, Musterbücher, Beratungstisch</small></span></div>
+    </div>
+  </section>
+
+  <section class="familie" id="familie" aria-labelledby="f-titel">
+    <div class="innen">
+      <div class="zeig">
+        <span class="zeile">Familienbetrieb</span>
+        <h2 id="f-titel">Drei Generationen, ein Handwerk</h2>
+      </div>
+      <ol class="zeit">
+        <li class="zeig"><b>1928</b>Franz Xaver Baur kommt im Bayerischen Wald zur Welt. Er wird später der Gründer der Firma.</li>
+        <li class="zeig"><b>1959</b>Nach Wanderjahren im Schwarzwald und in der Schweiz legt er in München die Meisterprüfung als Raumausstatter ab.</li>
+        <li class="zeig"><b>1963</b>Die Firma Baur wird in Pullach gegründet. Im selben Jahr wird Sohn Franz Josef geboren.</li>
+        <li class="zeig"><b>1988</b>Franz Baur, im elterlichen Betrieb ausgebildet, besteht die Meisterprüfung.</li>
+        <li class="zeig"><b>1991</b>Franz Baur übernimmt den Betrieb. Mit seiner Frau Barbara, einer gelernten Schneiderin, eröffnet er das Ladengeschäft.</li>
+        <li class="zeig jetzt"><b>2017</b>Die Söhne Simon und Michael bestehen ihre Gesellenprüfung. Seitdem ist der Familienbetrieb komplett.</li>
+      </ol>
+      <div class="wer">
+        <div class="zeig">
+          <h3>Wer Sie berät</h3>
+          <p>Franz und Barbara Baur führen den Betrieb gemeinsam mit ihren Söhnen Simon und Michael und ihren Mitarbeitern. Mit Geschick und Freude am Handwerk.</p>
+        </div>
+        <div class="platz platz--hell zeig" role="img" aria-label="Platzhalter für ein Foto"><span>Hier: Ihr Foto der Familie Baur<small>am besten in der Werkstatt</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="besuch" id="besuch" aria-labelledby="b-titel">
+    <div class="holz">
+      <div class="zeig">
+        <span class="zeile">Besuchen Sie uns</span>
+        <h2 id="b-titel">Öffnungszeiten und Anfahrt</h2>
+        <table class="zeiten">
+          <caption class="sr">Öffnungszeiten</caption>
+          <tbody>
+            <tr data-tag="2"><th scope="row">Dienstag<span class="marke-heute">heute</span></th><td>9.30 bis 12.30 Uhr<br>15.00 bis 18.00 Uhr</td></tr>
+            <tr data-tag="3"><th scope="row">Mittwoch<span class="marke-heute">heute</span></th><td>9.30 bis 12.30 Uhr<br>15.00 bis 18.00 Uhr</td></tr>
+            <tr data-tag="4"><th scope="row">Donnerstag<span class="marke-heute">heute</span></th><td>9.30 bis 12.30 Uhr<br>15.00 bis 18.00 Uhr</td></tr>
+            <tr data-tag="5"><th scope="row">Freitag<span class="marke-heute">heute</span></th><td>9.30 bis 12.30 Uhr<br>15.00 bis 18.00 Uhr</td></tr>
+            <tr data-tag="6"><th scope="row">Samstag<span class="marke-heute">heute</span></th><td>9.00 bis 12.30 Uhr</td></tr>
+          </tbody>
+        </table>
+        <p class="hinweis">Außerdem nach individueller Vereinbarung.</p>
+      </div>
+    </div>
+    <div class="stein">
+      <div class="schild zeig">
+        <address class="adresse">
+          <b>TRaumausstattung Pullach GbR</b>
+          Jaiserstraße 15<br>82049 Pullach
+        </address>
+        <ul class="kontaktliste">
+          <li><span>Telefon</span><a href="tel:+498979369500">089 793 69 500</a></li>
+          <li><span>E-Mail</span><a href="mailto:baur@traumausstattung.de">baur@traumausstattung.de</a></li>
+          <li><span>Reinigung</span><a href="tel:+4917661371276">Michael Baur, 0176 61371276</a></li>
+        </ul>
+        <a class="knopf knopf--rot" href="https://www.google.com/maps/search/?api=1&amp;query=TRaumausstattung+Pullach%2C+Jaiserstra%C3%9Fe+15%2C+82049+Pullach" target="_blank" rel="noopener">Route in Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="schluss" aria-labelledby="k-titel">
+    <div class="innen zeig">
+      <h2 id="k-titel">Wohnwünsche werden Wirklichkeit.</h2>
+      <p>Rufen Sie an und vereinbaren Sie einen Beratungstermin. Oder kommen Sie während der Öffnungszeiten einfach vorbei.</p>
+      <a class="knopf knopf--rot" href="tel:+498979369500">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        089 793 69 500
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="innen">
+    <b>TRaumausstattung Pullach GbR</b>
+    <span>Inhaber: Franz Baur, Michael Baur, Simon Baur · Jaiserstraße 15, 82049 Pullach</span>
+    <span>Impressum und Datenschutz folgen mit der fertigen Website.</span>
+    <span class="foav">Diese Website ab 399 € · <a href="https://www.foav.de">foav.de</a></span>
+  </div>
+</footer>
+
+<div class="leiste">
+  <a class="an" href="tel:+498979369500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</a>
+  <a class="ro" href="https://www.google.com/maps/search/?api=1&amp;query=TRaumausstattung+Pullach%2C+Jaiserstra%C3%9Fe+15%2C+82049+Pullach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Route</a>
+</div>
+
+<script>
+(function(){
+  // Öffnungszeiten: heutigen Tag hervorheben (Zeit in Pullach)
+  var zeiten={2:[[570,750],[900,1080]],3:[[570,750],[900,1080]],4:[[570,750],[900,1080]],5:[[570,750],[900,1080]],6:[[540,750]]};
+  var tage=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+  function uhr(m){var h=Math.floor(m/60),r=m%60;return h+"."+(r<10?"0":"")+r}
+  try{
+    var teile=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    var w={},i;for(i=0;i<teile.length;i++)w[teile[i].type]=teile[i].value;
+    var tag=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(w.weekday);
+    var jetzt=(parseInt(w.hour,10)%24)*60+parseInt(w.minute,10);
+    var zeile=document.querySelector('.zeiten tr[data-tag="'+tag+'"]');
+    if(zeile)zeile.classList.add("ist-heute");
+    var box=document.getElementById("heute"),text=document.getElementById("heute-text"),heute=zeiten[tag]||[],s="";
+    for(i=0;i<heute.length;i++){
+      if(jetzt>=heute[i][0]&&jetzt<heute[i][1]){s="Jetzt geöffnet, bis "+uhr(heute[i][1])+" Uhr";box.classList.add("offen");break}
+      if(jetzt<heute[i][0]){s="Heute wieder ab "+uhr(heute[i][0])+" Uhr geöffnet";break}
+    }
+    if(!s){
+      for(var d=1;d<=7;d++){var n=(tag+d)%7;if(zeiten[n]){s="Wieder geöffnet am "+tage[n]+" ab "+uhr(zeiten[n][0][0])+" Uhr";break}}
+    }
+    text.textContent=s;
+  }catch(e){}
+
+  // Abschnitte sanft einblenden
+  var el=document.querySelectorAll(".zeig");
+  if(!("IntersectionObserver" in window)){for(var k=0;k<el.length;k++)el[k].classList.add("da");return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("da");io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px -6% 0px"});
+  el.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

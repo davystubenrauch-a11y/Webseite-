@@ -26,3 +26,8 @@ Gefunden per Websuche, Website per Screenshot geprüft (Computer-Ansicht). Konta
 
 ## Eher nicht (Website ordentlich)
 Teatro Solln, Schreinerei Plank, Herzog Gesundheit, Chic Beautysalon, Praxis Jeschke, Viva Trainingsraum. Restaurants (Donatelli, Teatro): höchstens NFC-Platten.
+
+
+## Nachtrag 24.12.2026
+- Idee e Complementi hat eine neue, gute Seite (complementi.eu): keine Website-Chance mehr.
+- Für zehn Betriebe gibt es Verkaufsentwürfe mit Vergleichsseite: `marketing/akquise/2026-12-24-entwuerfe.md`.

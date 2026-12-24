@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Andrea Angel · Physiotherapie und Osteopathie in München-Solln</title>
+<meta name="description" content="Privatpraxis für ganzheitliche Physiotherapie und Osteopathie in München-Solln. Andrea Angel, staatlich anerkannte Physiotherapeutin und Heilpraktikerin, Littmannstraße 9.">
+<link rel="preload" href="/entwurf/andrea-angel-t2k9/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/entwurf/andrea-angel-t2k9/fonts/mulish-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("/entwurf/andrea-angel-t2k9/fonts/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("/entwurf/andrea-angel-t2k9/fonts/newsreader-latin-wght-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Mulish";src:url("/entwurf/andrea-angel-t2k9/fonts/mulish-latin-wght-normal.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+
+:root{
+  --leinen:#f2f3ee;
+  --salbei:#dfe6dc;
+  --salbei-2:#cdd8cb;
+  --tanne:#1d3a30;
+  --tanne-2:#48605a;
+  --linie:#c3cfc3;
+  --weiss:#fbfcf9;
+  --rot:#b23a2e;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rand:clamp(22px,5vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--leinen);color:var(--tanne);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0;letter-spacing:-.005em}
+p{margin:0 0 1em}
+ul,ol{margin:0;padding:0;list-style:none}
+.innen{max-width:1080px;margin:0 auto;padding:0 var(--rand)}
+.schmal{max-width:680px;margin:0 auto;padding:0 var(--rand)}
+:focus-visible{outline:2px solid var(--tanne);outline-offset:3px;border-radius:4px}
+
+/* Entwurfs-Band */
+.band{background:var(--tanne);color:#d5dfd6;font-size:14px;line-height:1.4;padding:7px var(--rand);text-align:center}
+.band a{color:#fff;white-space:nowrap}
+.ohne-band .band{display:none}
+
+/* Kopf: still und mittig */
+.kopf{text-align:center;padding:22px var(--rand) 0}
+.marke{font-family:var(--serif);font-size:23px;text-decoration:none;letter-spacing:.01em}
+.marke i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rot);margin-left:6px;vertical-align:.12em}
+.kopf nav{display:none}
+
+/* Erster Bildschirm */
+.start{text-align:center;padding:26px var(--rand) 56px}
+.bild{position:relative;width:204px;height:204px;margin:0 auto 26px}
+.bild img{position:absolute;inset:14px;width:176px;height:176px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.bild svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.bild circle{fill:none;stroke:var(--rot);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:630;stroke-dashoffset:630;animation:ring 2.2s cubic-bezier(.5,0,.2,1) .35s forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+h1{font-size:clamp(30px,7.6vw,50px);max-width:15em;margin:0 auto;line-height:1.12}
+.start-text{font-size:clamp(17px,2vw,20px);color:var(--tanne-2);max-width:22em;margin:16px auto 26px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 34px;border-radius:8px;background:var(--tanne);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:opacity .2s ease}
+.knopf:hover{opacity:.88}
+.knopf svg{width:18px;height:18px;flex:none}
+.darunter{margin:18px 0 0;font-size:17px;color:var(--tanne-2);line-height:1.7}
+.darunter a{color:var(--tanne);font-weight:700;text-decoration:none;display:inline-block;padding:4px 0}
+@keyframes still{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.start > *{animation:still 1s ease both}
+.start > :nth-child(2){animation-delay:.15s}.start > :nth-child(3){animation-delay:.3s}.start > :nth-child(4){animation-delay:.45s}.start > :nth-child(5){animation-delay:.55s}
+
+/* Abschnitte */
+section{padding:clamp(56px,8vw,108px) 0}
+h2{font-size:clamp(28px,4.6vw,42px)}
+.vorspann{font-size:clamp(17px,1.9vw,19px);color:var(--tanne-2);margin-top:14px}
+
+/* 1 Zwei Gründe: zwei Hälften mit „oder“ */
+.gruende{background:var(--salbei)}
+.gruende h2{text-align:center}
+.oder{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:34px;text-align:center}
+.oder div{padding:6px 0}
+.oder h3{font-size:25px;margin-bottom:8px}
+.oder p{margin:0 auto;color:var(--tanne-2);max-width:22em}
+.oder .wort{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--tanne-2);display:flex;align-items:center;gap:16px;padding:20px 0}
+.oder .wort::before,.oder .wort::after{content:"";flex:1;height:1px;background:var(--salbei-2)}
+
+/* 2 So arbeite ich: Titel links, Zeilen rechts */
+.arbeit-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.zeilen li{padding:22px 0;border-top:1px solid var(--linie)}
+.zeilen li:last-child{border-bottom:1px solid var(--linie)}
+.zeilen h3{font-size:24px;margin-bottom:6px}
+.zeilen p{margin:0;color:var(--tanne-2)}
+
+/* 3 Zitat */
+.zitat-band{background:var(--tanne);color:#eef3ec;text-align:center;padding:clamp(60px,9vw,120px) 0}
+.zitat-band blockquote{margin:0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(24px,3.7vw,38px);line-height:1.32}
+.zitat-band footer{font-family:var(--sans);font-style:normal;font-size:16px;color:#b9c9be;margin-top:22px}
+.zitat-band footer::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--rot);margin:0 auto 14px}
+
+/* 4 Therapien */
+.th-liste{margin-top:28px}
+.th-liste li{padding:11px 0;border-bottom:1px solid var(--linie);font-size:18px;line-height:1.35;break-inside:avoid}
+.th-liste li:first-child{border-top:1px solid var(--linie)}
+.zu .th-liste li:nth-child(n+9){display:none}
+.mehr{margin-top:22px;background:none;border:1px solid var(--tanne);color:var(--tanne);font:700 16px var(--sans);min-height:50px;padding:0 22px;border-radius:8px;cursor:pointer}
+
+/* 5 Anwendungsgebiete: ruhiger Kasten */
+.gebiete{padding-top:0}
+.kasten{background:var(--weiss);border:1px solid var(--linie);border-radius:6px;padding:clamp(26px,5vw,56px)}
+.geb-liste{margin-top:24px}
+.geb-liste li{position:relative;padding:7px 0 7px 20px;line-height:1.4;break-inside:avoid}
+.geb-liste li::before{content:"";position:absolute;left:2px;top:1.05em;width:5px;height:5px;border-radius:50%;background:var(--tanne-2)}
+.zu .geb-liste li:nth-child(n+8){display:none}
+.hinweis{color:var(--tanne-2);margin:22px 0 0}
+
+/* 6 Über mich: Berufsweg als Linie */
+.ueber{background:var(--salbei)}
+.ueber-kopf{text-align:center}
+.ueber-kopf p{color:var(--tanne-2);text-align:left;margin-top:18px}
+.ueber-kopf p strong{color:var(--tanne)}
+.weg{position:relative;margin-top:40px;padding-left:28px}
+.weg::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--salbei-2)}
+.weg::after{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--tanne);transform-origin:top;transform:scaleY(var(--weg,1))}
+.weg li{position:relative;padding:0 0 22px;opacity:.4;transition:opacity .5s ease}
+.weg li.an{opacity:1}
+.weg li::before{content:"";position:absolute;left:-28px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--salbei);border:2px solid var(--tanne);z-index:1}
+.weg li.an::before{background:var(--tanne)}
+.weg li:last-child{padding-bottom:0}
+.weg li:last-child.an::before{background:var(--rot);border-color:var(--rot)}
+.weg .jahr{display:block;font-family:var(--serif);font-size:23px;line-height:1.25}
+.weg .was{display:block;font-size:16px;line-height:1.45;color:var(--tanne-2)}
+
+/* 7 Praxis */
+.praxis-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px}
+.platz{min-height:210px;border-radius:6px;border:1px dashed #9fb1a3;background:var(--salbei);display:grid;place-items:center;text-align:center;padding:20px;color:var(--tanne-2);font-size:16px;line-height:1.4}
+.platz b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--tanne);margin-bottom:4px}
+.offen{border:1px dashed #9fb1a3;border-radius:6px;padding:14px 16px;font-size:16px;color:var(--tanne-2);line-height:1.5}
+.offen b{color:var(--tanne)}
+
+/* 8 Kontakt */
+.kontakt{background:var(--tanne);color:#e7eee7;text-align:center}
+.kontakt h2{color:#fff}
+.gross-tel{font-family:var(--serif);font-size:clamp(36px,10vw,72px);line-height:1.1;text-decoration:none;color:#fff;display:inline-block;margin-top:18px;white-space:nowrap}
+.kontakt .mail{display:inline-block;margin-top:8px;padding:6px 0;color:#e7eee7}
+.kontakt dl{margin:44px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:26px;text-align:left;border-top:1px solid #3c574d;padding-top:30px}
+.kontakt dt{font-weight:700;color:#fff;margin-bottom:3px}
+.kontakt dd{margin:0;color:#cddad0}
+.kontakt .offen{border-color:#5d776c;color:#cddad0;margin:0}
+.kontakt .offen b{color:#fff}
+
+/* Fuß */
+.fuss{background:var(--tanne);color:#b9c9be;padding:26px 0 30px;font-size:16px;border-top:1px solid #3c574d}
+.fuss .innen{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+.fuss a{color:#fff}
+
+/* Leiste am Handy, erscheint nach dem ersten Bildschirm */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(242,243,238,.97);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .35s ease}
+.leiste.da{transform:none}
+.leiste a{min-height:54px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:17px;text-decoration:none}
+.leiste svg{width:18px;height:18px;flex:none}
+.leiste .l1{background:var(--tanne);color:#fff}
+.leiste .l2{border:1px solid var(--tanne);color:var(--tanne);background:var(--weiss)}
+body{padding-bottom:76px}
+
+.zeig{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.zeig.da{opacity:1;transform:none}
+
+@media (min-width:760px){
+  body{font-size:18px;padding-bottom:0}
+  .leiste{display:none}
+  .kopf{padding-top:30px}
+  .marke{font-size:26px}
+  .kopf nav{display:flex;justify-content:center;gap:34px;margin-top:10px}
+  .kopf nav a{text-decoration:none;font-size:16px;color:var(--tanne-2);padding:6px 0;border-bottom:1px solid transparent}
+  .kopf nav a:hover{color:var(--tanne);border-bottom-color:var(--tanne)}
+  .start{padding-top:34px;padding-bottom:84px}
+  .bild{width:236px;height:236px;margin-bottom:30px}
+  .bild img{inset:16px;width:204px;height:204px}
+  .oder{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 40px}
+  .oder .wort{flex-direction:column;padding:0;align-self:stretch}
+  .oder .wort::before,.oder .wort::after{width:1px;height:auto;min-height:36px}
+  .arbeit-raster{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}
+  .arbeit-raster > div:first-child{position:sticky;top:40px}
+  .th-liste{columns:3;column-gap:44px}
+  .th-liste li:first-child{border-top:0}
+  .zu .th-liste li:nth-child(n+9){display:block}
+  .zu .geb-liste li:nth-child(n+8){display:block}
+  .geb-liste{columns:2;column-gap:56px}
+  .mehr{display:none}
+  .praxis-raster{grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:20px;align-items:end}
+  .platz:first-child{min-height:380px}
+  .platz{min-height:250px}
+  .kontakt dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:48px}
+}
+@media (min-width:1240px){
+  /* Berufsweg liegt am Computer quer */
+  .weg-breit{max-width:1380px}
+  .weg .was{hyphens:auto}
+  .weg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 28px;padding:30px 0 0;margin-top:56px}
+  .weg::before{left:0;right:0;top:5px;bottom:auto;width:auto;height:1px}
+  .weg::after{left:0;right:0;top:4px;bottom:auto;width:auto;height:3px;transform-origin:left;transform:scaleX(var(--weg,1))}
+  .weg li{padding:0}
+  .weg li::before{left:0;top:-30px}
+  .weg .jahr{font-size:21px;margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bild circle{animation:none;stroke-dashoffset:0}
+  .start > *{animation:none}
+  .zeig{opacity:1;transform:none;transition:none}
+  .weg li{opacity:1;transition:none}
+  .leiste{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="band">Entwurf von FOAV · unverbindlich · nicht die offizielle Website von Andrea Angel · <a href="/entwurf/andrea-angel-t2k9/vergleich.html">Vergleich ansehen</a></div>
+
+<header class="kopf">
+  <a class="marke" href="/entwurf/andrea-angel-t2k9" aria-label="Andrea Angel, Startseite">Andrea Angel<i aria-hidden="true"></i></a>
+  <nav aria-label="Hauptmenü">
+    <a href="#therapien">Therapien</a>
+    <a href="#anwendung">Anwendungsgebiete</a>
+    <a href="#ueber">Über mich</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+<div class="start" id="start">
+  <div class="bild">
+    <svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="100"/></svg>
+    <img src="/entwurf/andrea-angel-t2k9/img/portrait.webp" width="376" height="396" alt="Andrea Angel, Physiotherapeutin und Heilpraktikerin">
+  </div>
+  <h1>Ganzheitliche Physiotherapie und Osteopathie in <span style="white-space:nowrap">München-Solln</span></h1>
+  <p class="start-text">In meiner Privatpraxis behandle ich allein. So bleibt Ruhe für Sie.</p>
+  <div>
+    <a class="knopf" href="tel:+498960807727">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      Termin anfragen
+    </a>
+  </div>
+  <p class="darunter"><a href="tel:+498960807727">089 60 80 77 27</a><br>Littmannstraße 9, 81477 München</p>
+</div>
+
+<section class="gruende" aria-labelledby="h-gruende">
+  <div class="innen">
+    <h2 id="h-gruende" class="zeig">Zwei Gründe, zu mir zu kommen</h2>
+    <div class="oder zeig">
+      <div>
+        <h3>Ihr Arzt rät Ihnen dazu</h3>
+        <p>Zum Beispiel wegen einer akuten Verletzung oder zur Linderung chronischer Schmerzen.</p>
+      </div>
+      <span class="wort">oder</span>
+      <div>
+        <h3>Sie möchten vorbeugen</h3>
+        <p>Vielleicht, weil Sie eine Tätigkeit ausüben, die Ihren Körper einseitig oder überdurchschnittlich belastet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ablauf">
+  <div class="innen arbeit-raster">
+    <div class="zeig">
+      <h2 id="h-ablauf">Erst zuhören, dann behandeln</h2>
+      <p class="vorspann">So arbeite ich mit jedem Patienten.</p>
+    </div>
+    <ol class="zeilen zeig">
+      <li>
+        <h3>Ihre Geschichte</h3>
+        <p>Ich nehme Ihre Krankheitsgeschichte genau auf. Die Anamnese ist für mich ein elementares Fundament.</p>
+      </li>
+      <li>
+        <h3>Der Befund</h3>
+        <p>Muskeln, Sehnen, Bänder, Gelenke, Faszien, Organbeweglichkeit, cranio-sacraler Zustand und ihr Zusammenspiel.</p>
+      </li>
+      <li>
+        <h3>Ihre Behandlung</h3>
+        <p>Sie erfolgt sehr individuell und ist auf jeden Patienten genau abgestimmt.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<div class="zitat-band">
+  <div class="schmal" style="max-width:820px">
+    <blockquote class="zeig">
+      „Seit 2007 behandle ich alleine in meiner Praxis in München-Solln und habe dadurch die Ruhe einer sehr individuellen und persönlichen Betreuung und Behandlung meiner Patienten.“
+      <footer>Andrea Angel</footer>
+    </blockquote>
+  </div>
+</div>
+
+<section class="therapien zu" id="therapien" aria-labelledby="h-therapien">
+  <div class="innen">
+    <h2 id="h-therapien" class="zeig">Was ganzheitliche Physiotherapie bei mir beinhaltet</h2>
+    <ul class="th-liste" id="th-liste">
+      <li>hnc®</li>
+      <li>Osteopathie</li>
+      <li>Cranio-sacrale Therapie</li>
+      <li>Manuelle Therapie</li>
+      <li>Bobath-Therapie</li>
+      <li>Biovalent System nach Frank Lowen</li>
+      <li>Dorn-Hock-Therapie</li>
+      <li>Bowen-Therapie</li>
+      <li>Neurologische Behandlungen nach Bobath</li>
+      <li>Spezielle Atem-Therapien</li>
+      <li>Kinesiologie</li>
+      <li>Hippotherapie</li>
+      <li>Akupunkt-Massage nach Penzel (APM)</li>
+      <li>Meridian-Energie-Technik (MET)</li>
+      <li>Schröpf-Therapie</li>
+      <li>Farb-Therapie</li>
+      <li>Bioenergetische Therapie</li>
+      <li>Gemeinsame Erforschung weiterer Schmerzursachen</li>
+      <li>Spezielle Therapien zur allgemeinen Harmonisierung</li>
+      <li>Begleitung in der Umsetzung von gesundheitsfördernden Lebenskonzepten</li>
+    </ul>
+    <button class="mehr" type="button" aria-controls="th-liste" aria-expanded="false" data-mehr="Alle 20 Therapien zeigen">Alle 20 Therapien zeigen</button>
+  </div>
+</section>
+
+<section class="gebiete zu" id="anwendung" aria-labelledby="h-anwendung">
+  <div class="innen">
+    <div class="kasten">
+      <h2 id="h-anwendung">Anwendungsgebiete</h2>
+      <p class="vorspann" style="max-width:36em">Bei folgenden Beschwerden kann die ganzheitliche Physiotherapie, hnc-Behandlung und Osteopathie allein oder ergänzend zu anderen Therapien angewendet werden.</p>
+      <ul class="geb-liste" id="geb-liste">
+        <li>Migräne, Kopfschmerz und Schwindel</li>
+        <li>Schleudertraumata</li>
+        <li>Hals-, Brust- und Lendenwirbelsäulenbeschwerden</li>
+        <li>Schulter- und Armsyndrom</li>
+        <li>Hexenschuß, Ischialgie</li>
+        <li>Skoliosen</li>
+        <li>Akute und chronische Beschwerden des Bewegungsapparates</li>
+        <li>Nachbehandlung nach Frakturen, Knochenbrüchen, Bänderverletzungen und Operationen</li>
+        <li>Rheumatische Erkrankungen</li>
+        <li>Koordinationsprobleme nach Unfällen oder Erkrankungen, aber auch für Sportler</li>
+        <li>Lern- und Konzentrationsprobleme</li>
+        <li>Verdauungsprobleme</li>
+        <li>Psychische Erkrankungen, die zu körperlichen Problemen geführt haben</li>
+        <li>Geburtstraumen bei Säuglingen</li>
+        <li>Lageanomalien in der Gebärmutter</li>
+        <li>Schädeldeformitäten nach der Geburt</li>
+        <li>Schreikinder</li>
+      </ul>
+      <button class="mehr" type="button" aria-controls="geb-liste" aria-expanded="false">Alle Anwendungsgebiete zeigen</button>
+      <p class="hinweis">Sie haben Fragen dazu? Rufen Sie mich gern an: <a href="tel:+498960807727">089 60 80 77 27</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="ueber" id="ueber" aria-labelledby="h-ueber">
+  <div class="schmal ueber-kopf">
+    <h2 id="h-ueber" class="zeig">Physiotherapeutin seit 1985, Heilpraktikerin seit 1997</h2>
+    <div class="zeig">
+      <p><strong>Liebe Patienten,</strong> seit 1987 bin ich bestrebt, die Erkrankungen meiner Patienten in all ihren Facetten zu erfassen. Viele nationale und internationale Fortbildungen tragen dazu bei, immer ganzheitlicher zu arbeiten. Seit 1998 habe ich daraus ein ganzheitliches, osteopathisches hnc-Behandlungskonzept entwickelt.</p>
+      <p>Ich freue mich auf Sie.<br><strong>Ihre Andrea Angel</strong></p>
+    </div>
+  </div>
+  <div class="innen weg-breit">
+    <ol class="weg" id="weg">
+      <li><span class="jahr">1982 bis 1984</span><span class="was">Ausbildung zur Physiotherapeutin, Sebastian-Kneipp-Schule in Bad Wörishofen</span></li>
+      <li><span class="jahr">1984 bis 1985</span><span class="was">Berufsbezogenes Praktikum im Klinikum Großhadern</span></li>
+      <li><span class="jahr">1985</span><span class="was">Staatliche Anerkennung zur Physiotherapeutin</span></li>
+      <li><span class="jahr">1985 bis 1987</span><span class="was">Angestellt in zwei Physiotherapie-Praxen</span></li>
+      <li><span class="jahr">1987</span><span class="was">Beginn der Selbstständigkeit mit eigener Praxis</span></li>
+      <li><span class="jahr">1997</span><span class="was">Staatliche Anerkennung zur Heilpraktikerin</span></li>
+      <li><span class="jahr">2007</span><span class="was">Seitdem allein in der Praxis in München-Solln</span></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="h-praxis">
+  <div class="innen">
+    <h2 id="h-praxis" class="zeig">Die Praxis in Solln</h2>
+    <p class="offen zeig" style="max-width:36em;margin-top:18px"><b>Hinweis zum Entwurf:</b> Auf der heutigen Seite gibt es 14 Fotos der Praxis, aber nur als kleine Vorschaubilder. Hier bekommen sie Platz.</p>
+    <div class="praxis-raster">
+      <div class="platz zeig"><span><b>Hier: Ihr Foto</b>vom Behandlungsraum</span></div>
+      <div class="platz zeig"><span><b>Hier: Ihr Foto</b>vom Eingang mit Praxisschild</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="innen">
+    <h2 id="h-kontakt" class="zeig">So kommen Sie zu mir</h2>
+    <div class="zeig">
+      <a class="gross-tel" href="tel:+498960807727">089 60 80 77 27</a><br>
+      <a class="mail" href="mailto:kontakt@andrea-angel.de">kontakt@andrea-angel.de</a>
+    </div>
+    <dl class="zeig">
+      <div>
+        <dt>Adresse</dt>
+        <dd>Andrea Angel<br>Littmannstraße 9<br>81477 München-Solln<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Littmannstra%C3%9Fe+9%2C+81477+M%C3%BCnchen" target="_blank" rel="noopener">Route in Google Maps öffnen</a></dd>
+      </div>
+      <div>
+        <dt>Mit dem Bus</dt>
+        <dd>Buslinie 134<br>Haltestelle Eberlestraße</dd>
+        <dt style="margin-top:16px">Fax</dt>
+        <dd>089 60 80 77 26</dd>
+      </div>
+      <div>
+        <dd class="offen"><b>Sprechzeiten:</b> stehen auf der heutigen Seite nicht. Hier tragen wir Ihre Zeiten ein, mit dem heutigen Tag hervorgehoben.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="innen">
+    <span>Andrea Angel · Physiotherapeutin und Heilpraktikerin</span>
+    <span><a href="https://www.andrea-angel.de/impressum/" rel="noopener">Impressum</a> · <a href="https://www.andrea-angel.de/datenschutz/" rel="noopener">Datenschutz</a></span>
+    <span>Diese Website ab 399 € · <a href="https://www.foav.de">foav.de</a></span>
+  </div>
+</footer>
+
+<div class="leiste" id="leiste" role="navigation" aria-label="Schnellkontakt">
+  <a class="l1" href="tel:+498960807727">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    Anrufen
+  </a>
+  <a class="l2" href="https://www.google.com/maps/dir/?api=1&amp;destination=Littmannstra%C3%9Fe+9%2C+81477+M%C3%BCnchen" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+    Route
+  </a>
+</div>
+
+<script>
+(function(){
+  if(/[?&]ohneband/.test(location.search)) document.documentElement.classList.add('ohne-band');
+  var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.mehr').forEach(function(k){
+    k.addEventListener('click',function(){
+      var s = k.closest('section'), zu = s.classList.toggle('zu');
+      k.setAttribute('aria-expanded', String(!zu));
+      k.textContent = zu ? (k.dataset.mehr || 'Alle Anwendungsgebiete zeigen') : 'Weniger zeigen';
+    });
+  });
+
+  var z = document.querySelectorAll('.zeig');
+  if(ruhig || !('IntersectionObserver' in window)){ z.forEach(function(e){e.classList.add('da')}); }
+  else{
+    var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    z.forEach(function(e){io.observe(e)});
+  }
+
+  var weg = document.getElementById('weg'), li = weg.querySelectorAll('li');
+  var leiste = document.getElementById('leiste'), start = document.getElementById('start');
+  var quer = matchMedia('(min-width:1240px)'), warten = false;
+  function mal(){
+    warten = false;
+    leiste.classList.toggle('da', start.getBoundingClientRect().bottom < innerHeight*0.55);
+    if(ruhig){ li.forEach(function(l){l.classList.add('an')}); return; }
+    var r = weg.getBoundingClientRect(), p;
+    if(quer.matches){
+      // quer: füllt sich, während die Linie von unten bis zur Bildschirmmitte wandert
+      p = (innerHeight*0.92 - r.top) / (innerHeight*0.5);
+      p = Math.max(0, Math.min(1, p));
+      li.forEach(function(l,i){ l.classList.toggle('an', p >= (i+0.02)/li.length && p > 0); });
+    }else{
+      var ziel = innerHeight*0.68;
+      p = Math.max(0, Math.min(1, (ziel - r.top) / r.height));
+      li.forEach(function(l){ l.classList.toggle('an', l.getBoundingClientRect().top + 12 < ziel); });
+    }
+    weg.style.setProperty('--weg', p.toFixed(3));
+  }
+  addEventListener('scroll',function(){ if(!warten){warten=true;requestAnimationFrame(mal)} },{passive:true});
+  addEventListener('resize',mal);
+  mal();
+})();
+</script>
+</body>
+</html>

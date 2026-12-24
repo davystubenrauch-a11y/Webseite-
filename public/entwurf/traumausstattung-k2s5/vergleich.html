@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vergleich: Website der TRaumausstattung Pullach heute und als Entwurf | FOAV</title>
+<meta name="description" content="Unverbindlicher Vergleich von FOAV: die heutige Website der TRaumausstattung Pullach am Handy und ein Entwurf für eine neue Startseite.">
+<style>
+@font-face{font-family:"DM Sans";src:url("/entwurf/traumausstattung-k2s5/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--papier:#fafafa;--flaeche:#f3f3f5;--tinte:#141416;--grau:#5f5f64;--linie:#d9d9de;--rand:clamp(1.25rem,5vw,3rem)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--tinte);outline-offset:3px}
+.innen{max-width:66rem;margin-inline:auto;padding-inline:var(--rand)}
+.schmal{max-width:46rem}
+header.kopf{border-bottom:1px solid var(--linie)}
+header.kopf .innen{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.75rem;font-size:.95rem}
+header.kopf b{letter-spacing:.14em;font-weight:800}
+header.kopf span{color:var(--grau)}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2rem,6.4vw,3.5rem);font-weight:750}
+h2{font-size:clamp(1.6rem,4.6vw,2.4rem);font-weight:720}
+h3{font-size:1.25rem;font-weight:720;letter-spacing:-.01em}
+p{margin:0}
+section{padding-block:clamp(2.75rem,7vw,5rem)}
+.kicker{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grau);font-weight:700;margin-bottom:.9rem}
+.lead{margin-top:1.1rem;font-size:1.18rem;color:#2c2c30;max-width:44rem}
+.fair{margin-top:1.1rem;padding:1rem 1.15rem;background:var(--flaeche);border-left:3px solid var(--tinte);max-width:44rem}
+
+/* Handys */
+.handys{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;justify-items:center;margin-top:2.5rem}
+.handy{width:min(100%,19rem);margin:0}
+.handy .rahmen{border:.6rem solid var(--tinte);border-radius:2.4rem;overflow:hidden;background:#fff;aspect-ratio:390/844;box-shadow:0 30px 50px -30px rgba(0,0,0,.45)}
+.handy img{width:100%;height:100%;object-fit:cover;object-position:top}
+.handy figcaption{margin-top:1rem;text-align:center}
+.handy figcaption b{display:block;font-size:1.15rem}
+.handy figcaption span{color:var(--grau);font-size:.98rem}
+@media (min-width:46rem){.handys{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}.handy{width:min(100%,21rem)}}
+
+/* Punkte */
+.punkte{list-style:none;margin:2.25rem 0 0;padding:0;counter-reset:p}
+.punkte>li{counter-increment:p;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:2rem 0;border-top:1px solid var(--linie)}
+.punkte>li:last-child{border-bottom:1px solid var(--linie)}
+.punkte h3::before{content:counter(p) ". ";color:var(--grau)}
+.punkte dl{margin:0;display:grid;gap:.9rem}
+.punkte dt{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--grau)}
+.punkte dd{margin:.15rem 0 0}
+.punkte dd.neu{font-weight:620}
+.beleg{margin:0;width:min(100%,15rem);border:1px solid var(--linie);background:#fff}
+.beleg figcaption{font-size:.9rem;color:var(--grau);padding:.5rem .65rem;border-top:1px solid var(--linie)}
+@media (min-width:52rem){.punkte>li{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:3rem}.punkte>li.mit-beleg dl{grid-template-columns:minmax(0,1fr) 15rem;column-gap:2rem}.punkte>li.mit-beleg .beleg{grid-column:2;grid-row:1 / span 3}}
+
+.grau{background:var(--flaeche)}
+.drei{display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem;margin-top:2rem}
+.drei p{margin-top:.5rem;color:#2c2c30}
+@media (min-width:52rem){.drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}}
+
+.pakete{margin:1.75rem 0 0;padding:0;list-style:none;border-top:1px solid var(--linie)}
+.pakete li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;padding:1rem 0;border-bottom:1px solid var(--linie)}
+.pakete b{font-weight:720}
+.pakete .preis{font-weight:720;white-space:nowrap}
+.pakete span.t{grid-column:1 / -1;color:var(--grau);font-size:.98rem}
+.pakete li.passt{background:var(--tinte);color:#fff;padding-inline:1rem;margin-inline:-1rem;border-bottom-color:var(--tinte)}
+.pakete li.passt span.t{color:#d6d6da}
+.weiter p{margin-top:1rem;max-width:44rem}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3.4rem;padding:.8rem 1.8rem;background:var(--tinte);color:#fff;text-decoration:none;font-weight:700;border-radius:.5rem;margin-top:1.75rem;font-size:1.08rem}
+.knopf:hover{background:#000}
+.kontakt{margin-top:1.5rem;font-style:normal}
+footer{border-top:1px solid var(--linie);padding:1.5rem 0 2.5rem;color:var(--grau);font-size:.92rem}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="innen"><b>FOAV</b><span>Vergleich für TRaumausstattung Pullach</span></div>
+</header>
+
+<main>
+  <section>
+    <div class="innen">
+      <p class="kicker">Stand: 24. Dezember 2026</p>
+      <h1>TRaumausstattung Pullach: Was Besucher heute am Handy zuerst sehen</h1>
+      <p class="lead">Wer traumausstattung.de am Handy öffnet, sieht zuerst ein Datenschutz-Fenster mit vier schwarzen Knöpfen. Ihr Name, Ihre Leistungen und Ihre Telefonnummer liegen dahinter.</p>
+      <p class="fair">Fair gesagt: Ihre Seite ist technisch auf einem aktuellen Stand und am Computer ordentlich. Unsere Punkte betreffen vor allem das Handy und den ersten Eindruck.</p>
+
+      <div class="handys">
+        <figure class="handy">
+          <div class="rahmen"><img src="/entwurf/traumausstattung-k2s5/img/alt-handy.png" width="360" height="800" alt="Heutige Startseite von traumausstattung.de am Handy: Ein Fenster mit dem Titel Datenschutz-Präferenz verdeckt fast den ganzen Bildschirm."></div>
+          <figcaption><b>Heute</b><span>traumausstattung.de, erster Bildschirm</span></figcaption>
+        </figure>
+        <figure class="handy">
+          <div class="rahmen"><img src="/entwurf/traumausstattung-k2s5/img/neu-handy.png" width="780" height="1688" alt="Entwurf der neuen Startseite am Handy: Zwischen blauen Vorhängen stehen die Überschrift Vorhänge, Polster und Böden, seit 1963 und ein großer Knopf für den Beratungstermin."></div>
+          <figcaption><b>Entwurf</b><span>derselbe Bildschirm, neu gedacht</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="grau">
+    <div class="innen">
+      <h2>Was uns aufgefallen ist</h2>
+      <ol class="punkte">
+        <li>
+          <h3>Das Datenschutz-Fenster verdeckt den Start</h3>
+          <dl>
+            <div><dt>Beobachtung</dt><dd>Beim ersten Besuch am Handy steht dort: „Wir benötigen Ihre Einwilligung, bevor Sie unsere Website weiter besuchen können.“ Darunter folgen vier Knöpfe. Von Ihrer Seite sieht man nur einen schmalen Streifen.</dd></div>
+            <div><dt>Was das kostet</dt><dd>Der erste Blick entscheidet, ob jemand bleibt. Wer erst lesen und wählen muss, bevor er überhaupt Ihren Namen sieht, geht leichter wieder.</dd></div>
+            <div><dt>Im Entwurf</dt><dd class="neu">Der Entwurf lädt nichts von fremden Anbietern: keine Google-Schriften, keine eingebettete Karte, kein reCAPTCHA. Die Route öffnet sich als normaler Link in Google Maps. So startet die Seite direkt mit Ihrem Angebot.</dd></div>
+          </dl>
+        </li>
+        <li class="mit-beleg">
+          <h3>Ihre Familiengeschichte beginnt mit einem Buchstaben pro Zeile</h3>
+          <dl>
+            <div><dt>Beobachtung</dt><dd>Neben dem Foto Ihres Hauses bleibt am Handy nur ein schmaler Spalt. Der Satz „Die Firma besteht seit 1963“ läuft dort senkrecht nach unten. Im Text fehlen außerdem Leerzeichen nach dem Punkt, zum Beispiel „Isartal.Der“.</dd></div>
+            <div><dt>Was das kostet</dt><dd>Über sechzig Jahre Handwerk in drei Generationen sind Ihr stärkstes Argument. So liest es am Handy kaum jemand zu Ende.</dd></div>
+            <div><dt>Im Entwurf</dt><dd class="neu">Die Geschichte steht als Zeitleiste mit sechs Jahreszahlen, von 1928 bis 2017. Jede Station ist ein kurzer Satz, gut lesbar auf jedem Bildschirm.</dd></div>
+            <figure class="beleg">
+              <img src="/entwurf/traumausstattung-k2s5/img/alt-buchstaben.png" width="360" height="640" loading="lazy" alt="Ausschnitt der heutigen Seite am Handy: Links neben dem Foto stehen die Buchstaben des ersten Satzes einzeln untereinander.">
+              <figcaption>Ausschnitt von heute, 360 Pixel breit</figcaption>
+            </figure>
+          </dl>
+        </li>
+        <li>
+          <h3>Die Telefonnummer steht ganz unten und lässt sich nicht antippen</h3>
+          <dl>
+            <div><dt>Beobachtung</dt><dd>Oben gibt es den Knopf „Kontakt“, der zum Ende der Seite springt. Dort steht „Telefon: 0049 89 793 69 500“ als einfacher Text. Antippbar ist nur die Mobilnummer beim Reinigungsservice. Auch die Öffnungszeiten stehen erst am Seitenende.</dd></div>
+            <div><dt>Was das kostet</dt><dd>Wer am Handy sucht, will meist anrufen oder wissen, ob geöffnet ist. Jeder Umweg ist eine Gelegenheit, es zu lassen.</dd></div>
+            <div><dt>Im Entwurf</dt><dd class="neu">Ein großer Knopf „Beratungstermin vereinbaren“ im ersten Bildschirm, dazu eine feste Leiste unten mit „Anrufen“ und „Route“. Die Seite zeigt außerdem, ob gerade geöffnet ist, und hebt den heutigen Tag hervor.</dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3>Die Bilder zeigen Kataloge, nicht Ihre Werkstatt</h3>
+          <dl>
+            <div><dt>Beobachtung</dt><dd>Die großen Fotos bei den Leistungen tragen Dateinamen von Herstellern, etwa „bodenbelaege_jab“ oder „sonnenschutz_erfal_Produktfotos“. Ein Bild aus Ihrem Nähatelier, der Polsterwerkstatt oder von Ihrer Familie haben wir nicht gefunden. Das einzige eigene Foto ist das kleine Bild Ihres Hauses.</dd></div>
+            <div><dt>Was das kostet</dt><dd>Katalogbilder kann jeder Händler zeigen. Was Sie unterscheidet, sind eigene Werkstätten und die Menschen darin.</dd></div>
+            <div><dt>Im Entwurf</dt><dd class="neu">Ihr blaues Haus steht gleich oben, die Farben der Seite kommen von seiner Fassade. Für Showroom und Familie sind zwei Plätze vorbereitet. Dafür reichen gute Handyfotos von Ihnen.</dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3>Der Aufbau kommt aus einer Vorlage</h3>
+          <dl>
+            <div><dt>Beobachtung</dt><dd>Im Quelltext heißt das Design „suedbund-light“. Die Seite folgt also einer Vorlage, in die Texte und Herstellerlogos eingesetzt wurden. Der Seitentitel lautet „Traumausstattung Pullach - Wohnwünsche werden Wirklichkeit.“, das Wort Raumausstatter kommt darin nicht vor.</dd></div>
+            <div><dt>Was das kostet</dt><dd>Eine Vorlage sieht bei jedem Betrieb ähnlich aus. Ihr Haus, Ihre Geschichte und Ihre zwei Werkstätten gehen darin unter.</dd></div>
+            <div><dt>Im Entwurf</dt><dd class="neu">Die Seite ist für Ihren Betrieb gezeichnet: Ein blauer Vorhang öffnet sich beim Laden wie vor einem Schaufenster, die sieben Leistungen liegen als Stoffmuster mit Zackenschnitt auf dem Tisch. Titel und Beschreibung nennen Raumausstatter, Pullach und Ihre Leistungen.</dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3>Das Kontaktformular fragt viel</h3>
+          <dl>
+            <div><dt>Beobachtung</dt><dd>Das Formular hat Felder für Straße, PLZ, Ort, Land und Betreff. Darunter steht ein Platzhalter für Google reCAPTCHA mit dem Knopf „Inhalt entsperren“.</dd></div>
+            <div><dt>Was das kostet</dt><dd>Je mehr Felder und Zwischenschritte, desto weniger Nachrichten kommen an.</dd></div>
+            <div><dt>Im Entwurf</dt><dd class="neu">Anruf und E-Mail mit einem Tipp. Ein kurzes Anfrageformular mit Name, Telefon und Anliegen kann in der fertigen Seite dazukommen.</dd></div>
+          </dl>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="innen">
+      <h2>Was das für Ihren Betrieb bedeutet</h2>
+      <div class="drei">
+        <div><h3>Wer am Handy sucht, findet Ihre Nummer sofort.</h3><p>Ein Tipp genügt für den Anruf oder die Route zu Ihnen in die Jaiserstraße.</p></div>
+        <div><h3>Man sieht gleich, wer Sie sind.</h3><p>Raumausstatter in Pullach, Familie Baur, seit 1963. Das steht im ersten Bildschirm und nicht erst nach einem Fenster.</p></div>
+        <div><h3>Ihre Geschichte wird gelesen.</h3><p>Drei Generationen, zwei Meisterprüfungen, eigene Werkstätten. Kurz erzählt, statt in einem langen Block.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grau weiter">
+    <div class="innen">
+      <h2>So geht es weiter</h2>
+      <p>Der Entwurf ist unverbindlich und kostet Sie nichts. Gefällt er Ihnen, bauen wir daraus Ihre Website. Texte, Fotos und Farben stimmen wir mit Ihnen ab.</p>
+      <ul class="pakete">
+        <li><b>Basis</b><span class="preis">399 €</span><span class="t">3 Seiten mit Ihren Texten, Kontaktformular, Anruf-Knopf</span></li>
+        <li class="passt"><b>Business, passt zu Ihnen</b><span class="preis">799 €</span><span class="t">Bis 6 Seiten, alle Texte von uns, Anfrageformular. Platz für eigene Seiten zu Vorhängen, Polstern und Böden.</span></li>
+        <li><b>Premium</b><span class="preis">1.499 €</span><span class="t">Bis 10 Seiten auf Deutsch und Englisch, mit Scroll-Animationen</span></li>
+      </ul>
+      <p>Das Hosting ist inklusive. Die Domain buchen Sie selbst, traumausstattung.de bleibt also Ihre. Datenschutzerklärung und AGB liefern Sie.</p>
+      <address class="kontakt"><b>FOAV</b><br><a href="mailto:info@foav.de">info@foav.de</a> · <a href="https://www.foav.de">www.foav.de</a></address>
+      <a class="knopf" href="/entwurf/traumausstattung-k2s5">Entwurf ansehen</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="innen">Dieser Vergleich ist ein unverbindlicher Vorschlag von FOAV und keine Seite der TRaumausstattung Pullach GbR. Alle Beobachtungen stammen vom 24. Dezember 2026.</div>
+</footer>
+</body>
+</html>
