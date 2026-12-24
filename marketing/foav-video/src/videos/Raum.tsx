@@ -14,7 +14,7 @@ import {POP, SCHRIFT, fed, kl, lauf, mix} from './Zeig';
  * Raum steckt in einem Handy. Kein Verkaufssatz; FOAV nur als kleine Adresse. Texte in INHALT, Zeiten in LVOR.raum.
  */
 const T = LVOR.raum;
-export const VERLAUF_RAUM = 'linear-gradient(115deg, #0A4D5C 0%, #12A594 30%, #9BE6D2 52%, #FFB59E 78%, #FF5A36 100%)';
+export const VERLAUF_RAUM = 'linear-gradient(115deg, #1A2BFF 0%, #2F5BFF 55%, #6E9BFF 100%)';
 export const INHALT = {
   wort: 'Leer', clip: 'plates/wohnung-verwandlung-60.mp4', start: 'plates/wohnung-verwandlung-0.jpg', tempo: 1.4,
   knopf: ['Einrichten', 'Eingerichtet'],
@@ -34,11 +34,20 @@ const KAMERA: readonly (readonly [number, number, number, number, number])[] = [
   [T.reihe + 34, 540 + AB * 0.2, 800, 0.72, 1.5], [T.reihe + T.schritt, 540 + AB, 800, 0.72, 0], [T.reihe + 2 * T.schritt, 540 + 2 * AB, 800, 0.72, 0], [T.reihe + 3 * T.schritt, 540 + 3 * AB, 800, 0.72, 0],
   [T.ende, 540 + 3 * AB, 1790, 0.47, -2.5], [T.frames, 540 + 3 * AB, 1830, 0.44, 0],
 ];
+const LOGZ = KAMERA.map((k) => Math.log(k[3]));
+const wert = (i: number, d: number) => (d === 3 ? LOGZ[i] : KAMERA[i][d]);
+/** Steigung am Punkt i (je Bild); 0 an den Punkten, an denen die Kamera wirklich ruht. */
+const RUHE = new Set([0, 1, 2, 3, 4, KAMERA.length - 1]);
+const steig = (i: number, d: number) => (RUHE.has(i) ? 0 : (0.8 * (wert(i + 1, d) - wert(i - 1, d))) / (KAMERA[i + 1][0] - KAMERA[i - 1][0]));
 const kamera = (f: number) => {
   let i = 0; while (i < KAMERA.length - 2 && f >= KAMERA[i + 1][0]) i++;
-  const a = KAMERA[i], b = KAMERA[i + 1]; const t = lauf(f, a[0], b[0], EASE.inOut);
-  const z = Math.exp(mix(Math.log(a[3]), Math.log(b[3]), t));
-  return {x: b[1] + ((a[1] - b[1]) * a[3] * (1 - t)) / z, y: b[2] + ((a[2] - b[2]) * a[3] * (1 - t)) / z, z, r: mix(a[4], b[4], t)};
+  const a = KAMERA[i], b = KAMERA[i + 1]; const dt = b[0] - a[0]; const u = kl((f - a[0]) / dt);
+  if (i < 4) { // Anfang: Ziel bleibt beim Zoomen ruhig im Bild
+    const t = EASE.inOut(u); const z = Math.exp(mix(LOGZ[i], LOGZ[i + 1], t));
+    return {x: b[1] + ((a[1] - b[1]) * a[3] * (1 - t)) / z, y: b[2] + ((a[2] - b[2]) * a[3] * (1 - t)) / z, z, r: mix(a[4], b[4], t)};
+  }
+  const h = (d: number) => { const u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * wert(i, d) + (u3 - 2 * u2 + u) * dt * steig(i, d) + (-2 * u3 + 3 * u2) * wert(i + 1, d) + (u3 - u2) * dt * steig(i + 1, d); };
+  return {x: h(1), y: h(2), z: Math.exp(h(3)), r: h(4)};
 };
 const voll: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'};
 const Schild: React.FC<{children: React.ReactNode; stil?: React.CSSProperties; gross?: number}> = ({children, stil, gross = 46}) => (
@@ -60,7 +69,8 @@ const Klappen: React.FC<{vor: string; nach: string; bw: number; bh: number; sp: 
 export const Raum: React.FC = () => {
   const f = useCurrentFrame();
   useFontReady();
-  const k = kamera(f);
+  const k = kamera(f); const k0 = kamera(f - 1);
+  const tempo = Math.hypot((k.x - k0.x) * k.z, (k.y - k0.y) * k.z) + Math.abs(Math.log(k.z / k0.z)) * 900; const unscharf = Math.min(7, Math.max(0, tempo - 14) * 0.16);
   // Punkt → Bild: der Kreis um das Raumbild öffnet sich, während die Kamera hineinfährt
   const offen = lauf(f, T.rein + 22, T.da, EASE.inOut);
   const eck = lauf(f, T.reihe, T.reihe + 30) * 80;
@@ -71,16 +81,16 @@ export const Raum: React.FC = () => {
   const clipBild = (f - T.klick - 4) * INHALT.tempo;
   return (
     <AbsoluteFill style={{background: F.hell, overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: 0, height: 0, transformOrigin: '0 0', transform: `translate(540px, 960px) scale(${k.z}) rotate(${k.r}deg) translate(${-k.x}px, ${-k.y}px)`}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 0, height: 0, transformOrigin: '0 0', transform: `translate(540px, 960px) scale(${k.z}) rotate(${k.r}deg) translate(${-k.x}px, ${-k.y}px)`, filter: unscharf > 0.3 ? `blur(${unscharf / k.z}px)` : undefined}}>
         {/* Riesenwort; sein Punkt ist das Raumbild */}
         {f < T.da + 6 && <div style={{position: 'absolute', left: -20300, width: 20000, top: 1500 - 0.77 * FS, textAlign: 'right', ...SCHRIFT, fontWeight: 800, fontSize: FS, color: F.tinte}}>
           {INHALT.wort.split('').map((b, i) => { const e = fed(f, 2 + i * 4, {stiffness: 220, damping: 17}); return <span key={i} style={{display: 'inline-block', opacity: kl(e * 3), transform: `translateY(${(1 - e) * (i % 2 ? 2600 : -2600)}px) rotate(${(1 - e) * (i % 2 ? 8 : -8)}deg)`}}>{b}</span>; })}
         </div>}
         {/* Reihe: drei weitere Räume, rechts vom Raumbild */}
         {f >= T.reihe - 10 && INHALT.reihe.map(([name, vor, nach, bw, bh, sp, ze], i) => { const an = T.reihe + (i + 1) * T.schritt; const w = lauf(f, an - 50, an + 4, EASE.inOut); const letzte = i === 2; const weg = letzte ? 0 : bezel; return (
-          <div key={i} style={{position: 'absolute', left: AB * (i + 1), top: 0, width: 1080, height: 1920, opacity: 1 - weg}}>
+          <div key={i} style={{position: 'absolute', left: AB * (i + 1), top: 0, width: 1080, height: 1920, opacity: 1 - weg, perspective: 3000}}>
             <div style={{position: 'absolute', left: 0, top: -330, ...SCHRIFT, fontWeight: 800, fontSize: 230, color: F.tinte, opacity: (1 - bezel) * kl(fed(f, an - 70, POP) * 3), transform: `translateY(${(1 - fed(f, an - 70, POP)) * 120}px)`}}>{name}</div>
-            <div style={{position: 'absolute', inset: 0, borderRadius: 80 + (letzte ? 40 * eng : 0), overflow: 'hidden', background: F.tinte, boxShadow: letzte ? undefined : '0 50px 120px rgba(10,11,14,.22)', clipPath: letzte ? `inset(0 ${98 * eng}px round ${80 + 40 * eng}px)` : undefined, opacity: letzte && f >= T.handy + 16 ? 0 : 1}}>
+            <div style={{position: 'absolute', inset: 0, transform: `rotateY(${Math.max(-26, Math.min(26, ((AB * (i + 1) + 540 - k.x) / AB) * -22)) * (1 - (letzte ? eng : 0))}deg) scale(${1 - 0.06 * Math.min(1, Math.abs(AB * (i + 1) + 540 - k.x) / AB)})`, borderRadius: 80 + (letzte ? 40 * eng : 0), overflow: 'hidden', background: F.tinte, boxShadow: letzte ? undefined : '0 50px 120px rgba(10,11,14,.22)', clipPath: letzte ? `inset(0 ${98 * eng}px round ${80 + 40 * eng}px)` : undefined, opacity: letzte && f >= T.handy + 16 ? 0 : 1}}>
               {letzte ? (<>
                 <Img src={staticFile(f < an - 62 ? vor : nach)} style={voll} />
                 {f >= an - 62 && f < an - 62 + 300 / INHALT.cafeTempo && <Sequence from={an - 62} layout="none"><OffthreadVideo muted src={staticFile(INHALT.cafeClip)} playbackRate={INHALT.cafeTempo} style={voll} /></Sequence>}
