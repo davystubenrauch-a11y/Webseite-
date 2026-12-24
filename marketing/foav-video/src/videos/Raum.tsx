@@ -50,9 +50,11 @@ const Tupfen: React.FC<{g: number}> = ({g}) => <span style={{width: g, height: g
 const Klappen: React.FC<{vor: string; nach: string; bw: number; bh: number; sp: number; ze: number; t: number}> = ({vor, nach, bw, bh, sp, ze, t}) => {
   const m = Math.max(1080 / bw, 1920 / bh); const gw = bw * m; const gh = bh * m; const ox = (1080 - gw) / 2; const oy = (1920 - gh) / 2; const kw = 1080 / sp; const kh = 1920 / ze;
   return (<>{Array.from({length: sp * ze}, (_, n) => { const c = n % sp; const r = Math.floor(n / sp); const d = (c / sp + (ze > 1 ? r / ze : 0)) / (ze > 1 ? 2 : 1); const e = kl((t * 1.7 - d) / 0.7); const w = EASE.inOut(e); const hoch = Math.sin(w * Math.PI);
-    const seite = (src: string, hinten: boolean): React.CSSProperties => ({position: 'absolute', inset: 0, backgroundImage: `url(${staticFile(src)})`, backgroundSize: `${gw}px ${gh}px`, backgroundPosition: `${ox - c * kw + 0.5}px ${oy - r * kh + 0.5}px`, backfaceVisibility: 'hidden', transform: hinten ? 'rotateY(180deg)' : undefined});
-    if (e <= 0 || e >= 1) return <div key={n} style={{...seite(e <= 0 ? vor : nach, false), inset: undefined, left: c * kw - 0.5, top: r * kh - 0.5, width: kw + 1, height: kh + 1}} />;
-    return <div key={n} style={{position: 'absolute', left: c * kw - 0.5, top: r * kh - 0.5, width: kw + 1, height: kh + 1, perspective: 1400, zIndex: 2}}><div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `scale(${1 - 0.14 * hoch}) rotateY(${w * 180}deg)`, boxShadow: hoch > 0.01 ? `0 ${30 * hoch}px ${60 * hoch}px rgba(0,0,0,${0.35 * hoch})` : undefined}}><div style={seite(vor, false)} /><div style={seite(nach, true)} /></div></div>; })}</>);
+    const bild = (src: string) => <Img src={staticFile(src)} style={{position: 'absolute', left: ox - c * kw + 0.5, top: oy - r * kh + 0.5, width: gw, height: gh, maxWidth: 'none'}} />;
+    const platz: React.CSSProperties = {position: 'absolute', left: c * kw - 0.5, top: r * kh - 0.5, width: kw + 1, height: kh + 1};
+    if (e <= 0 || e >= 1) return <div key={n} style={{...platz, overflow: 'hidden'}}>{bild(e <= 0 ? vor : nach)}</div>;
+    const seite = (hinten: boolean): React.CSSProperties => ({position: 'absolute', inset: 0, overflow: 'hidden', backfaceVisibility: 'hidden', transform: hinten ? 'rotateY(180deg)' : undefined});
+    return <div key={n} style={{...platz, perspective: 1400, zIndex: 2}}><div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `scale(${1 - 0.14 * hoch}) rotateY(${w * 180}deg)`, boxShadow: `0 ${30 * hoch}px ${60 * hoch}px rgba(0,0,0,${0.35 * hoch})`}}><div style={seite(false)}>{bild(vor)}</div><div style={seite(true)}>{bild(nach)}</div></div></div>; })}</>);
 };
 
 export const Raum: React.FC = () => {
