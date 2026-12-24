@@ -24,34 +24,34 @@ export const INHALT = {
   aufgaben: ['Texte schreiben', 'Fotos aufbereiten', 'Animationen bauen', 'Fürs Handy anpassen', 'Hosting einrichten', 'Impressum anlegen', 'Clips schneiden', 'Räume einrichten', 'Platten gravieren'],
   zusage: ['Entwurf', 'in', '7', 'Tagen.'], fest: ['Festpreis.', 'Kein', 'Abo.'], netz: 'foav.de',
 } as const;
-type Feder = {stiffness: number; damping: number};
-const WORT: Feder = {stiffness: 300, damping: 19}; const POP: Feder = {stiffness: 320, damping: 17}; const WEICH: Feder = {stiffness: 170, damping: 22};
-const mix = (a: number, b: number, t: number) => a + (b - a) * t; const kl = (v: number) => Math.min(1, Math.max(0, v));
-const fed = (f: number, at: number, c: Feder = WEICH) => (f < at ? 0 : spring({frame: f - at, fps: 60, config: {...c, mass: 1}}));
-const lauf = (f: number, a: number, b: number, e: (n: number) => number = EASE.inOut) => interpolate(f, [a, b], [0, 1], {easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-const SCHRIFT: React.CSSProperties = {fontFamily: FONT.family, fontWeight: 700, letterSpacing: '-0.045em', lineHeight: 1, whiteSpace: 'nowrap'};
-const verlaufText: React.CSSProperties = {backgroundImage: VERLAUF, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'};
+export type Feder = {stiffness: number; damping: number};
+export const WORT: Feder = {stiffness: 300, damping: 19}; export const POP: Feder = {stiffness: 320, damping: 17}; export const WEICH: Feder = {stiffness: 170, damping: 22};
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t; export const kl = (v: number) => Math.min(1, Math.max(0, v));
+export const fed = (f: number, at: number, c: Feder = WEICH) => (f < at ? 0 : spring({frame: f - at, fps: 60, config: {...c, mass: 1}}));
+export const lauf = (f: number, a: number, b: number, e: (n: number) => number = EASE.inOut) => interpolate(f, [a, b], [0, 1], {easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+export const SCHRIFT: React.CSSProperties = {fontFamily: FONT.family, fontWeight: 700, letterSpacing: '-0.045em', lineHeight: 1, whiteSpace: 'nowrap'};
+export const verlaufText: React.CSSProperties = {backgroundImage: VERLAUF, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'};
 
 /** Wörter kommen einzeln, abwechselnd von oben und unten. */
-const Woerter: React.FC<{f: number; an: number; w: readonly string[]; stil?: React.CSSProperties; takt?: number}> = ({f, an, w, stil, takt = 5}) => (
+export const Woerter: React.FC<{f: number; an: number; w: readonly string[]; stil?: React.CSSProperties; takt?: number}> = ({f, an, w, stil, takt = 5}) => (
   <div style={{display: 'flex', justifyContent: 'center', gap: '0.24em', ...SCHRIFT, ...stil}}>
     {w.map((t, i) => { const e = fed(f, an + i * takt, WORT); return <span key={i} style={{display: 'inline-block', opacity: kl(e * 3), transform: `translateY(${(1 - e) * (i % 2 ? 80 : -80)}px)`, filter: `blur(${(1 - kl(e * 1.6)) * 12}px)`}}>{t}</span>; })}
   </div>
 );
 /** Szene mit eigener Zeit; geht am Ende nach vorn weg. */
-const Szene: React.FC<{f: number; von: number; bis: number; grund?: string; children: (l: number, dauer: number) => React.ReactNode}> = ({f, von, bis, grund, children}) => {
+export const Szene: React.FC<{f: number; von: number; bis: number; grund?: string; children: (l: number, dauer: number) => React.ReactNode}> = ({f, von, bis, grund, children}) => {
   if (f < von || f >= bis) return null;
   const weg = lauf(f, bis - 9, bis, EASE.in);
   return <AbsoluteFill style={{background: grund}}><AbsoluteFill style={{opacity: 1 - weg, transform: `scale(${1 + 0.1 * weg})`, filter: weg > 0.01 ? `blur(${weg * 14}px)` : undefined}}>{children(f - von, bis - von)}</AbsoluteFill></AbsoluteFill>;
 };
 /** Farbfeld mit weichen Streifen, das atmet. */
-const Farbfeld: React.FC<{f: number; stil?: React.CSSProperties}> = ({f, stil}) => (
-  <div style={{position: 'absolute', overflow: 'hidden', background: F.blau, ...stil}}>
-    <div style={{position: 'absolute', inset: '-30%', backgroundImage: VERLAUF, transform: `rotate(${f * 0.5}deg) scale(1.4)`, filter: 'blur(40px)'}} />
+export const Farbfeld: React.FC<{f: number; stil?: React.CSSProperties; v?: string; grund?: string}> = ({f, stil, v = VERLAUF, grund = F.blau}) => (
+  <div style={{position: 'absolute', overflow: 'hidden', background: grund, ...stil}}>
+    <div style={{position: 'absolute', inset: '-30%', backgroundImage: v, transform: `rotate(${f * 0.5}deg) scale(1.4)`, filter: 'blur(40px)'}} />
     <div style={{position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, rgba(255,255,255,0) 2px 46px)', opacity: 0.5}} />
   </div>
 );
-const Clip: React.FC<{von: number; src: string; ab?: number; stil?: React.CSSProperties}> = ({von, src, ab = 0, stil}) => (
+export const Clip: React.FC<{von: number; src: string; ab?: number; stil?: React.CSSProperties}> = ({von, src, ab = 0, stil}) => (
   <Sequence from={von} layout="none"><OffthreadVideo muted src={staticFile(src)} startFrom={ab} style={{width: '100%', height: '100%', objectFit: 'cover', ...stil}} /></Sequence>
 );
 const ORTE: readonly [number, number, number, number][] = [[80, 330, 250, -7], [760, 300, 230, 6], [30, 570, 210, 5], [830, 1010, 220, -5], [120, 1180, 240, 6], [740, 1150, 260, -6], [420, 250, 200, 3], [440, 1330, 210, -3]];

@@ -45,6 +45,7 @@ import {Eins} from './videos/Eins';
 import {Satz} from './videos/Satz';
 import {Kreis} from './videos/Kreis';
 import {Zeig} from './videos/Zeig';
+import {Raum} from './videos/Raum';
 import {Tippen} from './licht/neu/Tippen';
 import {Spiel} from './licht/neu/Spiel';
 import {Linse2} from './licht/neu/Linse2';
@@ -161,6 +162,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Suche2" component={Suche2} durationInFrames={LNEU.suche.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Entsteht" component={Entsteht} durationInFrames={LVOR.entsteht.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Sonne" component={Sonne} durationInFrames={LVOR.sonne.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+        <Composition id="Raum" component={Raum} durationInFrames={LVOR.raum.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Zeig" component={Zeig} durationInFrames={LVOR.zeig.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Kreis" component={Kreis} durationInFrames={LVOR.kreis.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Satz" component={Satz} durationInFrames={LVOR.satz.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
