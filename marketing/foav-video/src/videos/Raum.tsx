@@ -55,7 +55,7 @@ export const Raum: React.FC = () => {
       <Szene f={f} von={T.s4} bis={T.s5}>{(l) => { const k = fed(l, 6, {stiffness: 130, damping: 18}); const gross = lauf(l, 150, 210); return (<>
         <Farbfeld f={l + 90} v={VERLAUF_RAUM} grund={GRUND} stil={{inset: 0, transform: `scale(${mix(0.3, 1, lauf(l, 0, 12, EASE.out))})`, borderRadius: mix(300, 0, lauf(l, 0, 12))}} />
         <div style={{position: 'absolute', left: mix(110, 40, gross), top: mix(470, 250, gross) + (1 - k) * 1700, width: mix(860, 1000, gross), height: mix(1300, 1560, gross), borderRadius: 70, overflow: 'hidden', boxShadow: '0 60px 120px rgba(2,40,50,.5)', transform: `rotate(${(1 - k) * 8 + 1.2 * Math.sin(l / 34) * (1 - gross)}deg)`}}><Clip von={T.s4} src={INHALT.clip} ab={0} /></div>
-        {l < 150 && <div style={{position: 'absolute', left: 0, width: 1080, top: 210, color: '#fff', opacity: 1 - lauf(l, 140, 150)}}><Woerter f={l} an={10} w={INHALT.titel4} stil={{fontSize: 150, fontWeight: 800}} /></div>}
+        {l < 150 && <div style={{position: 'absolute', left: 0, width: 1080, top: 210, color: '#fff', opacity: 1 - lauf(l, 140, 150)}}><Woerter f={l} an={10} w={INHALT.titel4} stil={{fontSize: 124, fontWeight: 800}} /></div>}
         {l >= 236 && <div style={{position: 'absolute', left: 90, top: 1540, background: '#fff', borderRadius: 80, padding: '30px 60px', boxShadow: '0 20px 50px rgba(0,0,0,.25)', transform: `scale(${fed(l, 236, POP)})`, color: F.tinte}}><Woerter f={l} an={238} w={INHALT.titel4b} stil={{fontSize: 120, fontWeight: 800}} /></div>}
       </>); }}</Szene>
       {/* 5 drei Räume, je ein Strich wischt von vorher zu nachher */}
@@ -83,7 +83,7 @@ export const Raum: React.FC = () => {
       {f >= T.s7 && (() => { const l = f - T.s7; const n = Math.round(INHALT.netz.length * lauf(l, 70, 100, (x) => x)); const p = fed(l, 60, POP); return (<>
         <Farbfeld f={l} v={VERLAUF_RAUM} grund={GRUND} stil={{left: 0, width: 1080, top: 1920 - fed(l, 10, WEICH) * 700, height: 900, filter: 'blur(30px)'}} />
         <div style={{position: 'absolute', left: 0, width: 1080, top: 620, color: F.tinte, transform: `scale(${1 + 0.0005 * l})`}}>
-          <Woerter f={l} an={2} w={INHALT.schluss.slice(0, 2)} stil={{fontSize: 150, fontWeight: 800}} /><div style={{height: 20}} /><Woerter f={l} an={14} w={INHALT.schluss.slice(2)} stil={{fontSize: 150, fontWeight: 800}} />
+          <Woerter f={l} an={2} w={INHALT.schluss.slice(0, 2)} stil={{fontSize: 124, fontWeight: 800}} /><div style={{height: 20}} /><Woerter f={l} an={14} w={INHALT.schluss.slice(2)} stil={{fontSize: 124, fontWeight: 800}} />
         </div>
         <div style={{position: 'absolute', left: 340, top: 1130, width: 400, height: 130, borderRadius: 65, background: F.tinte, transform: `scale(${p})`, display: 'flex', alignItems: 'center', justifyContent: 'center', ...SCHRIFT, fontSize: 76, color: '#fff'}}>{INHALT.netz.slice(0, n)}</div>
       </>); })()}
