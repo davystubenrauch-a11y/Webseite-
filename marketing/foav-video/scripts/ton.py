@@ -964,7 +964,37 @@ def satz():
     fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-11 / 20) / mup; print('Musik %.1f dB unter den Effekten (Spitzen)' % (20 * np.log10(fxp / np.abs(m.musik).max())))
     mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
 
+def kreis():
+    """Kreis: ein Kreis wandert durch vier Wörter. Schlag pro Wortteil, Pop für den Kreis, leerer dunkler Teil gedämpft, beim Füllen ein Anstieg und voller Einsatz der Musik, Logo auf betontem Schlag."""
+    m = Neu('kreis'); T = m.T; n = T['frames']; A = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]]
+    tap = lambda mm=45: weich(mm, .22) + .5 * np.pad(tupfer(), (0, int(.22 * SR) - int(.045 * SR)))[:int(.22 * SR)]
+    pop = lambda mm, f, g=.3, pan=0: (m.fx(plopp(mm), f, g, pan, raum=.3), m.fx(tupfer(), f, g * .5, pan))
+    b1 = T['dunkel'] / 4; b2 = (T['zurueck'] - T['farbe']) / 8
+    for k in range(4): m.mus(weich(A[0][0], .9), k * b1, .5, raum=.3); m.mus(zupf(A[0][1 + k % 3] + 12), k * b1 + b1 / 2, .1, pan=.3 if k % 2 else -.3, raum=.6)
+    m.mus(flaeche(A[0][1:], T['dunkel'] / FPS + .3, 900, .4, .4), -6, .34, raum=.4)
+    k = 0
+    while T['dunkel'] + k * b1 < T['farbe'] - 10: f = T['dunkel'] + k * b1; m.mus(kick(), f, .3, raum=.1); m.mus(weich(33, 1.), f, .5, raum=.2); k += 1
+    m.mus(flaeche([45, 52, 57], (T['farbe'] - T['dunkel']) / FPS + .2, 420, .3, .25), T['dunkel'], .5, raum=.5)
+    m.beat(T['farbe'], T['zurueck'] - 2, A, g=.85, achtel=b2 / 2); m.beat(T['zurueck'], n - 70, [A[2], A[3], A[0]], g=.8, achtel=b2 / 2); m.mus(flaeche(A[2][1:], 2.6, 1300, .05, 1.6), n - 110, .3, raum=.6)
+    i, j = int(T['dunkel'] / FPS * SR), int(T['farbe'] / FPS * SR); m.musik[i:j] = tief(m.musik[i:j], 520)
+    pop(72, 0, .34); m.fx(kick(), T['wort1'], .4, -.3, raum=.2); m.fx(tap(45), T['wort1'], .3, -.3); m.fx(kick(), T['wort1'] + 5, .4, .3, raum=.2); m.fx(tap(48), T['wort1'] + 5, .3, .3)
+    for k in range(3): m.fx(tap(52), T['unter1'] + k * 5, .16, raum=.25)
+    m.fx(schlag(1.8), T['dunkel'], .6, raum=.5); m.fx(hauch(.5), T['dunkel'] - 8, .2); m.fx(kick(), T['wort2'], .4, .3, raum=.2); m.fx(tap(40), T['wort2'], .3, .3)
+    for k in range(3): m.fx(tap(43), T['unter2'] + k * 5, .15, raum=.3)
+    m.fx(weich(38, 1.2), T['unter2'] + 12, .3, raum=.5)
+    m.fx(anstieg((T['farbe'] - T['fuellt']) / FPS), T['fuellt'], .3, raum=.3); pop(76, T['fuellt'] + 2, .3); m.fx(hauch(.9), T['waechst'], .34); m.fx(schlag(2.0), T['farbe'], .5, raum=.6)
+    m.fx(glocke(81, 1.5), T['farbe'], .15, raum=.8); m.fx(weich(69, .5), T['wort3'], .26, raum=.6); m.fx(weich(76, .6), T['wort3'] + 6, .22, raum=.6)
+    pop(71, T['pille'] + 2, .28)
+    for k in range(len('Café in der Nähe')): m.fx(taste(), T['tippt'] + k * 2.5, .16, pan=-.2 + .025 * k, raum=.08)
+    pop(74, T['treffer'] + 2, .3); m.fx(weich(76, .5), T['treffer'] + 4, .26, raum=.7); m.fx(weich(83, .8), T['treffer'] + 9, .24, raum=.7)
+    m.fx(hauch(.8), T['zurueck'] - 6, .3); m.fx(schlag(2.0), T['logo'], .5, raum=.7); m.fx(kick(), T['logo'], .5, -.3, raum=.2); m.fx(kick(), T['logo'] + 5, .5, .3, raum=.2); m.fx(weich(45, .5), T['logo'], .3, raum=.5); m.fx(weich(57, .5), T['logo'] + 5, .3, raum=.5)
+    for k in range(4): m.fx(tap(52), T['claim'] + k * 5, .16, raum=.25)
+    pop(79, T['pille2'] + 4, .32); m.fx(weich(72, .9), T['pille2'] + 10, .16, raum=.8)
+    fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-11 / 20) / mup
+    mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
+
 VIDEOS = {
+    'Kreis': kreis,
     'Satz': satz,
     'Eins': eins,
     'Klar': klar,
