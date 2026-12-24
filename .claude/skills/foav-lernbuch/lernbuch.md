@@ -380,3 +380,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Log:** Reels vom 21., 22. und 23.12. standen nicht in `published_log.json` (vor dem Master-Prompt eingeplant); nachgetragen. In der Caption von „Lena“ (20.12.) steht noch ein KI- und Beispiel-Hinweis; ändern können das nur die Gründer in der App.
 - **Google-Beitrag:** Freitag 25.12. fällt in die freie Zeit, deshalb als Freigabe für Mo 28.12. vorgelegt.
 - 24.12. (Davy schickt vier Referenzen: Holo, ElevenLabs × Bézier, Uber, Suchleiste): Sie leben von Farbe, bewegtem Bildmaterial und davon, dass ein Buchstabe zum Bild wird (O → Kugel, X → Kreuzung). Davy erlaubt Farbe in den Filmen, Credits möglichst gar nicht (Code, vorhandene Fotos, Raylight-Muster, Blender). Neuer Film `Kreis` (14 s, `src/videos/Kreis.tsx`, `LVOR.kreis`, Ton `kreis()`): ein Kreis ist das O in LOKAL (Foto), ONLINE? (leer), füllt als Blau das Bild (Gefunden.) und wird das O in FOAV. Große Farbflächen: Kugel in fester Größe bauen und per `scale` vergrößern, sonst wird der Weichzeichner sehr langsam.
+
+### 24.12. abends: Film „Zeig“ (Gründer: „bau die Referenzen einfach für FOAV um“)
+- „Kreis“ fiel durch: „da passiert ja gar nichts“. Eine einzige Idee über 14 s reicht nicht; die Gründer wollen, dass etwas gezeigt wird.
+- Neu `src/videos/Zeig.tsx` (36 s, `LVOR.zeig`, Ton `zeig()`): Ablauf der ersten Referenz Szene für Szene übernommen (Riesenwort, Farbfeld, Kacheln, Kugel, Liste mit Bild daneben, Schalter, laufende Liste, Adresse), Wörter, Fotos, Clips und Farben sind unsere. 0 Credits.
+- Offen: Schrift in drei Szenen zu klein, Kugel klein und flach; Urteil der Gründer steht aus. Die drei anderen Referenzen noch nicht umgebaut.
