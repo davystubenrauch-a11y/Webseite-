@@ -139,20 +139,20 @@ section{scroll-margin-top:12px}
 .raum li:last-child{border-bottom:1px solid var(--linie)}
 
 /* ---------- 4. Preise (ganze Fläche Weinrot) ---------- */
-.preise{background:var(--wein);color:#fff;padding:54px 0 58px}
+.preise{background:var(--kalk);color:var(--tinte);padding:54px 0 58px}
 .preise h2{font-size:clamp(30px,7.6vw,46px)}
-.preise .zahl{font-family:var(--serif);font-size:clamp(84px,25vw,150px);line-height:.95;margin:14px 0 6px;white-space:nowrap}
+.preise .zahl{color:var(--wein);font-family:var(--serif);font-size:clamp(84px,25vw,150px);line-height:.95;margin:14px 0 6px;white-space:nowrap}
 .preise .zahl small{font-size:.32em;font-style:italic;margin-right:.15em}
 .preise .zu{font-size:20px;margin:0}
 .preise .kind{margin:16px 0 22px}
-.preise .knopf{background:#fff;color:var(--wein-tief);width:100%}
-.spalten{display:grid;gap:30px;margin-top:40px;padding-top:30px;border-top:1px solid rgba(255,255,255,.4)}
-.spalten h3{font-style:italic;font-size:24px;color:var(--wand-hell);margin-bottom:8px}
+.preise .knopf{background:var(--wein);color:#fff;width:100%}
+.spalten{display:grid;gap:30px;margin-top:40px;padding-top:30px;border-top:1px solid var(--linie)}
+.spalten h3{font-style:italic;font-size:24px;color:var(--wein);margin-bottom:8px}
 .spalten ul{margin:0;padding:0;list-style:none}
 .spalten li{padding:8px 0 8px 28px;position:relative}
-.spalten li::before{content:"";position:absolute;left:2px;top:17px;width:13px;height:7px;border-left:2.5px solid var(--wand-hell);border-bottom:2.5px solid var(--wand-hell);transform:rotate(-45deg);transform-origin:left bottom}
+.spalten li::before{content:"";position:absolute;left:2px;top:17px;width:13px;height:7px;border-left:2.5px solid var(--laden);border-bottom:2.5px solid var(--laden);transform:rotate(-45deg);transform-origin:left bottom}
 .spalten p{margin:0 0 10px}
-.spalten a{color:#fff;font-weight:700}
+.spalten a{color:var(--wein-tief);font-weight:700}
 .spalten .hinweis{opacity:.95;margin-top:10px}
 
 /* ---------- 5. Frühstück ---------- */
