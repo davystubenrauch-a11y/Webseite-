@@ -115,7 +115,7 @@ export const Raum: React.FC = () => {
         <div style={{position: 'absolute', left: mix(voll.x, ziel.x, pille), top: mix(voll.y, ziel.y, pille), width: mix(voll.w, ziel.w, pille), height: mix(voll.h, ziel.h, pille), borderRadius: mix(r, 65, pille), background: F.tinte, display: 'flex', alignItems: 'center', justifyContent: 'center', ...SCHRIFT, fontSize: 76, color: '#fff'}}>{f >= T.pille + 20 ? INHALT.netz.slice(0, n) : ''}</div>
         {f < T.pille + 14 && <div style={{position: 'absolute', left: 0, width: 1080, top: 770, opacity: 1 - lauf(f, T.pille - 4, T.pille + 10), transform: `scale(${1 + 0.0008 * (f - T.dunkel)})`}}>
           <div style={{color: '#fff'}}><Woerter f={f} an={T.dunkel + 24} w={INHALT.titel6} stil={{fontSize: 170, fontWeight: 800}} /></div>
-          <div style={{...vt, marginTop: 20}}><Woerter f={f} an={T.dunkel + 36} w={INHALT.titel6b} stil={{fontSize: 170, fontWeight: 800}} /></div>
+          <div style={{...vt, marginTop: 20, opacity: f >= T.dunkel + 36 ? 1 : 0}}><Woerter f={f} an={T.dunkel + 36} w={INHALT.titel6b} stil={{fontSize: 170, fontWeight: 800}} /></div>
         </div>}
         {f >= T.pille + 8 && <div style={{position: 'absolute', left: 0, width: 1080, top: 640, color: F.tinte, transform: `scale(${1 + 0.0005 * (f - T.pille)})`}}>
           <Woerter f={f} an={T.pille + 10} w={INHALT.schluss.slice(0, 2)} stil={{fontSize: 134, fontWeight: 800}} /><div style={{height: 20}} /><Woerter f={f} an={T.pille + 22} w={INHALT.schluss.slice(2)} stil={{fontSize: 134, fontWeight: 800}} />
