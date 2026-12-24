@@ -1041,7 +1041,9 @@ def raum():
     A = [[45, 52, 57, 60], [41, 53, 57, 60], [48, 55, 60, 64], [43, 55, 59, 62]]; d = n / FPS / 4
     for k, a in enumerate(A): m.mus(flaeche(a, d + 1.2, 1000, 1.0, 1.4), k * d * FPS, .5, raum=.6)
     m.beat(K, T['fertig'], A, g=.3, achtel=30.0); m.beat(T['reihe'], T['handy'], [A[2], A[3], A[0]], g=.38, achtel=25.0)
-    m.fx(tief(kick(), 300), 4, .3, raum=.3); m.fx(anstieg((T['da'] - T['rein']) / FPS), T['rein'], .2, raum=.3); m.fx(hauch(1.0), T['rein'] + 8, .26); m.fx(tief(schlag(1.6), 500), T['da'] - 2, .34, raum=.5)
+    for k in range(3): m.fx(zupf(57 + k * 5, .35), 3 + k * 11, .16, pan=(-.3 + .3 * k), raum=.3)
+    m.fx(tief(kick(), 300), T['wort'] + 2, .3, raum=.3); m.fx(weich(45, .8), T['da'] - 4, .16, raum=.5); m.fx(weich(41, .8), T['da'] + 32, .16, raum=.5)
+    m.fx(anstieg((T['da'] - T['rein']) / FPS), T['rein'], .2, raum=.3); m.fx(hauch(1.0), T['rein'] + 8, .26); m.fx(tief(schlag(1.6), 500), T['da'] - 2, .34, raum=.5)
     m.fx(klick(), K, .36); m.fx(glocke(84, 1.2), K + 2, .08, raum=.8)
     an = lambda b: K + 4 + b / 1.4
     m.fx(tief(hauch(.9), 1800), an(20), .2, pan=-.2)                       # Teppich rollt aus
