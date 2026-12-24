@@ -3,6 +3,7 @@ import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame
 import {useFontReady} from '../components/font';
 import {EASE, LVOR} from '../tokens/foav-motion-tokens';
 import {F} from './Kreis';
+import {Geraet} from '../components/geraet';
 import {POP, SCHRIFT, fed, kl, lauf, mix} from './Zeig';
 
 /**
@@ -19,7 +20,9 @@ export const INHALT = {
   knopf: ['Einrichten', 'Eingerichtet'],
   // Schildchen: [Text, x, y, Bild im Clip (bei Tempo 1)]
   schilder: [['Teppich', 330, 1500, 50], ['Sofa', 120, 1180, 118], ['Tisch', 560, 1330, 150], ['Sessel', 800, 1130, 196], ['Vorhänge', 560, 640, 226], ['Licht', 150, 860, 262]] as const,
-  reihe: [['Bad', 'photos/haus/bad-vorher.jpg', 'photos/haus/bad-nachher.jpg'], ['Haus', 'photos/haus/haus-vorher.jpg', 'photos/haus/haus-nachher.jpg'], ['Café', 'photos/haus/cafe-vorher.jpg', 'photos/haus/cafe-nachher.jpg']] as const,
+  // [Name, vorher, nachher, Bildbreite, Bildhöhe, Spalten, Zeilen]: das Bild klappt in Kacheln um
+  reihe: [['Bad', 'photos/haus/bad-vorher.jpg', 'photos/haus/bad-nachher.jpg', 1200, 1500, 6, 10], ['Haus', 'photos/haus/haus-vorher.jpg', 'photos/haus/haus-nachher.jpg', 1600, 904, 9, 1], ['Café', 'plates/cafe-verwandlung-0.jpg', 'plates/cafe-verwandlung-ende.jpg', 1080, 1920, 0, 0]] as const,
+  cafeClip: 'plates/cafe-verwandlung-60.mp4', cafeTempo: 2.3,
   erste: 'Wohnung', marken: ['Vorher', 'Nachher'],
   schluss: ['Aus einem', 'Handyfoto.'], netz: 'foav.de',
 } as const;
@@ -34,7 +37,8 @@ const KAMERA: readonly (readonly [number, number, number, number, number])[] = [
 const kamera = (f: number) => {
   let i = 0; while (i < KAMERA.length - 2 && f >= KAMERA[i + 1][0]) i++;
   const a = KAMERA[i], b = KAMERA[i + 1]; const t = lauf(f, a[0], b[0], EASE.inOut);
-  return {x: mix(a[1], b[1], t), y: mix(a[2], b[2], t), z: Math.exp(mix(Math.log(a[3]), Math.log(b[3]), t)), r: mix(a[4], b[4], t)};
+  const z = Math.exp(mix(Math.log(a[3]), Math.log(b[3]), t));
+  return {x: b[1] + ((a[1] - b[1]) * a[3] * (1 - t)) / z, y: b[2] + ((a[2] - b[2]) * a[3] * (1 - t)) / z, z, r: mix(a[4], b[4], t)};
 };
 const voll: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'};
 const Schild: React.FC<{children: React.ReactNode; stil?: React.CSSProperties; gross?: number}> = ({children, stil, gross = 46}) => (
@@ -42,16 +46,26 @@ const Schild: React.FC<{children: React.ReactNode; stil?: React.CSSProperties; g
 );
 const Tupfen: React.FC<{g: number}> = ({g}) => <span style={{width: g, height: g, borderRadius: g, backgroundImage: VERLAUF_RAUM, display: 'inline-block'}} />;
 
+/** Bild klappt in Kacheln von vorher zu nachher um: jede Kachel dreht sich um ihre Achse, die Welle läuft von links oben. */
+const Klappen: React.FC<{vor: string; nach: string; bw: number; bh: number; sp: number; ze: number; t: number}> = ({vor, nach, bw, bh, sp, ze, t}) => {
+  const m = Math.max(1080 / bw, 1920 / bh); const gw = bw * m; const gh = bh * m; const ox = (1080 - gw) / 2; const oy = (1920 - gh) / 2; const kw = 1080 / sp; const kh = 1920 / ze;
+  return (<>{Array.from({length: sp * ze}, (_, n) => { const c = n % sp; const r = Math.floor(n / sp); const d = (c / sp + (ze > 1 ? r / ze : 0)) / (ze > 1 ? 2 : 1); const e = kl((t * 1.7 - d) / 0.7); const w = EASE.inOut(e); const hoch = Math.sin(w * Math.PI);
+    const seite = (src: string, hinten: boolean): React.CSSProperties => ({position: 'absolute', inset: 0, backgroundImage: `url(${staticFile(src)})`, backgroundSize: `${gw}px ${gh}px`, backgroundPosition: `${ox - c * kw + 0.5}px ${oy - r * kh + 0.5}px`, backfaceVisibility: 'hidden', transform: hinten ? 'rotateY(180deg)' : undefined});
+    if (e <= 0 || e >= 1) return <div key={n} style={{...seite(e <= 0 ? vor : nach, false), inset: undefined, left: c * kw - 0.5, top: r * kh - 0.5, width: kw + 1, height: kh + 1}} />;
+    return <div key={n} style={{position: 'absolute', left: c * kw - 0.5, top: r * kh - 0.5, width: kw + 1, height: kh + 1, perspective: 1400, zIndex: 2}}><div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `scale(${1 - 0.14 * hoch}) rotateY(${w * 180}deg)`, boxShadow: hoch > 0.01 ? `0 ${30 * hoch}px ${60 * hoch}px rgba(0,0,0,${0.35 * hoch})` : undefined}}><div style={seite(vor, false)} /><div style={seite(nach, true)} /></div></div>; })}</>);
+};
+
 export const Raum: React.FC = () => {
   const f = useCurrentFrame();
   useFontReady();
   const k = kamera(f);
   // Punkt → Bild: der Kreis um das Raumbild öffnet sich, während die Kamera hineinfährt
-  const offen = lauf(f, T.rein + 14, T.da - 4, EASE.inOut); const radius = mix(540, 1160, offen);
+  const offen = lauf(f, T.rein + 22, T.da, EASE.inOut);
   const eck = lauf(f, T.reihe, T.reihe + 30) * 80;
   const druck = fed(f, T.klick, {stiffness: 400, damping: 14}); const fertig = fed(f, T.fertig, POP);
   const cx = lauf(f, T.da + 4, T.klick - 2, EASE.out); const raus = lauf(f, T.klick + 10, T.klick + 40, EASE.in);
-  const bezel = fed(f, T.handy, {stiffness: 110, damping: 20});
+  const bezel = fed(f, T.handy, {stiffness: 110, damping: 20}); const eng = lauf(f, T.handy, T.handy + 14, EASE.inOut);
+  const kipp = lauf(f, T.handy + 22, T.frames, EASE.out); const da = fed(f, T.handy + 6, {stiffness: 200, damping: 20});
   const clipBild = (f - T.klick - 4) * INHALT.tempo;
   return (
     <AbsoluteFill style={{background: F.hell, overflow: 'hidden'}}>
@@ -61,22 +75,21 @@ export const Raum: React.FC = () => {
           {INHALT.wort.split('').map((b, i) => { const e = fed(f, 2 + i * 4, {stiffness: 220, damping: 17}); return <span key={i} style={{display: 'inline-block', opacity: kl(e * 3), transform: `translateY(${(1 - e) * (i % 2 ? 2600 : -2600)}px) rotate(${(1 - e) * (i % 2 ? 8 : -8)}deg)`}}>{b}</span>; })}
         </div>}
         {/* Reihe: drei weitere Räume, rechts vom Raumbild */}
-        {f >= T.reihe - 10 && INHALT.reihe.map(([name, vor, nach], i) => { const an = T.reihe + (i + 1) * T.schritt; const w = lauf(f, an - 44, an + 12, EASE.inOut); const letzte = i === 2; const weg = letzte ? 0 : bezel; return (
+        {f >= T.reihe - 10 && INHALT.reihe.map(([name, vor, nach, bw, bh, sp, ze], i) => { const an = T.reihe + (i + 1) * T.schritt; const w = lauf(f, an - 50, an + 4, EASE.inOut); const letzte = i === 2; const weg = letzte ? 0 : bezel; return (
           <div key={i} style={{position: 'absolute', left: AB * (i + 1), top: 0, width: 1080, height: 1920, opacity: 1 - weg}}>
             <div style={{position: 'absolute', left: 0, top: -330, ...SCHRIFT, fontWeight: 800, fontSize: 230, color: F.tinte, opacity: (1 - bezel) * kl(fed(f, an - 70, POP) * 3), transform: `translateY(${(1 - fed(f, an - 70, POP)) * 120}px)`}}>{name}</div>
-            {letzte && <div style={{position: 'absolute', left: -56 * bezel, top: -56 * bezel, right: -56 * bezel, bottom: -56 * bezel, borderRadius: 80 + 70 * bezel, background: F.tinte, boxShadow: `0 60px 140px rgba(10,11,14,${0.35 * bezel})`}} />}
-            <div style={{position: 'absolute', inset: 0, borderRadius: 80, overflow: 'hidden', background: '#ddd', boxShadow: letzte ? undefined : '0 50px 120px rgba(10,11,14,.22)'}}>
-              <Img src={staticFile(vor)} style={{...voll, transform: `scale(${1.04 + 0.0004 * (f - an)})`}} />
-              <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 ${(1 - w) * 100}% 0 0)`}}><Img src={staticFile(nach)} style={{...voll, transform: `scale(${1.04 + 0.0004 * (f - an)})`}} /></div>
-              <div style={{position: 'absolute', top: 0, bottom: 0, left: w * 1080 - 6, width: 12, background: '#fff', boxShadow: '0 0 40px rgba(0,0,0,.4)', opacity: w > 0.004 && w < 0.996 ? 1 : 0}}><div style={{position: 'absolute', left: -44, top: 900, width: 100, height: 100, borderRadius: 50, background: '#fff', boxShadow: '0 8px 24px rgba(0,0,0,.3)'}} /></div>
-              <Schild gross={62} stil={{left: 50, bottom: 50, opacity: 1 - (letzte ? bezel : 0)}}><Tupfen g={26} />{INHALT.marken[w > 0.5 ? 1 : 0]}</Schild>
+            <div style={{position: 'absolute', inset: 0, borderRadius: 80 + (letzte ? 40 * eng : 0), overflow: 'hidden', background: F.tinte, boxShadow: letzte ? undefined : '0 50px 120px rgba(10,11,14,.22)', clipPath: letzte ? `inset(0 ${98 * eng}px round ${80 + 40 * eng}px)` : undefined, opacity: letzte && f >= T.handy + 16 ? 0 : 1}}>
+              {letzte ? (<>
+                <Img src={staticFile(f < an - 62 ? vor : nach)} style={voll} />
+                {f >= an - 62 && f < an - 62 + 300 / INHALT.cafeTempo && <Sequence from={an - 62} layout="none"><OffthreadVideo muted src={staticFile(INHALT.cafeClip)} playbackRate={INHALT.cafeTempo} style={voll} /></Sequence>}
+              </>) : <Klappen vor={vor} nach={nach} bw={bw} bh={bh} sp={sp} ze={ze} t={lauf(f, an - 56, an + 16, (x) => x)} />}
+              <Schild gross={62} stil={{left: 50, bottom: 50, zIndex: 5, opacity: 1 - (letzte ? bezel : 0)}}><Tupfen g={26} />{INHALT.marken[w > 0.5 ? 1 : 0]}</Schild>
             </div>
-            {letzte && <div style={{position: 'absolute', left: 390, top: 34, width: 300, height: 76, borderRadius: 38, background: F.tinte, transform: `scale(${bezel})`}} />}
           </div>); })}
         {/* das Raumbild: Punkt des Worts, dann Vollbild, dann erste Karte der Reihe */}
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: 1 - bezel}}>
           {f >= T.reihe - 10 && <div style={{position: 'absolute', left: 0, top: -330, ...SCHRIFT, fontWeight: 800, fontSize: 230, color: F.tinte, opacity: kl(fed(f, T.reihe + 4, POP) * 3), transform: `translateY(${(1 - fed(f, T.reihe + 4, POP)) * 120}px)`}}>{INHALT.erste}</div>}
-          <div style={{position: 'absolute', inset: 0, clipPath: offen < 1 ? `circle(${radius}px at 540px 960px)` : undefined, borderRadius: eck, overflow: 'hidden', boxShadow: eck > 1 ? '0 50px 120px rgba(10,11,14,.22)' : undefined}}>
+          <div style={{position: 'absolute', inset: 0, clipPath: offen < 1 ? `inset(${(1 - offen) * 420}px 0px round ${(1 - offen) * 540}px)` : undefined, borderRadius: eck, overflow: 'hidden', boxShadow: eck > 1 ? '0 50px 120px rgba(10,11,14,.22)' : undefined}}>
             <Img src={staticFile(INHALT.start)} style={voll} />
             <Sequence from={T.klick + 4} layout="none"><OffthreadVideo muted src={staticFile(INHALT.clip)} playbackRate={INHALT.tempo} style={voll} /></Sequence>
             {/* Schildchen zu jedem Möbelstück */}
@@ -89,6 +102,10 @@ export const Raum: React.FC = () => {
             {f >= T.da && raus < 1 && <svg width={90} height={110} viewBox="0 0 18 22" style={{position: 'absolute', left: mix(980, 650, cx) + raus * 500, top: mix(2000, 1700, cx) + raus * 400, transform: `scale(${1 - 0.18 * Math.sin(Math.min(1, druck) * Math.PI)})`, transformOrigin: '0 0'}}><path d="M1 1 L1 17 L5.4 13.2 L8.4 20 L11.2 18.8 L8.3 12.2 L14 12 Z" fill={F.tinte} stroke="#fff" strokeWidth={1.4} strokeLinejoin="round" /></svg>}
           </div>
         </div>
+        {/* echtes Handy (Studio-Aufnahme): legt sich um das Café-Bild und kippt dann leicht nach hinten */}
+        {f >= T.handy + 6 && <div style={{position: 'absolute', left: 0, top: 0, opacity: kl(da * 2.5), transform: `scale(${1.12 - 0.12 * da})`, transformOrigin: `${AB * 3 + 540}px 960px`}}>
+          <Geraet reihe="handy-lieg" p={1 - 0.3 * kipp} x={AB * 3 + 540} y={960} breite={2237} W={884} H={1920} radius={120}><Img src={staticFile(INHALT.reihe[2][2])} style={{...voll, transform: `scale(${1.02 + 0.0004 * (f - T.handy)})`}} /></Geraet>
+        </div>}
         {/* Schluss: unter dem Handy */}
         {f >= T.handy + 10 && <div style={{position: 'absolute', left: AB * 3 - 600, top: 2190, width: 2280, textAlign: 'center', ...SCHRIFT, fontWeight: 800, fontSize: 290, lineHeight: 1.06}}>
           {INHALT.schluss.map((z, i) => { const e = fed(f, T.handy + 16 + i * 10, {stiffness: 220, damping: 19}); return <div key={i} style={{opacity: kl(e * 3), transform: `translateY(${(1 - e) * 200}px)`, ...(i ? {backgroundImage: VERLAUF_RAUM, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'} : {color: F.tinte})}}>{z}</div>; })}

@@ -1053,7 +1053,9 @@ def raum():
     pop(76, T['fertig'], .32); m.fx(weich(76, .5), T['fertig'] + 3, .26, raum=.7); m.fx(weich(83, .8), T['fertig'] + 9, .22, raum=.7)
     m.fx(hauch(.7), T['reihe'], .34); m.fx(tap(48), T['reihe'] + 4, .2)
     for i in range(3):
-        f = T['reihe'] + (i + 1) * st; m.fx(hauch(1.0), f - st + 10, .26, pan=.3); m.fx(tap(50 + i * 2), f - 70, .2); m.fx(hauch(.9), f - 44, .3); m.fx(klick(), f - 16, .2); m.fx(weich(72 + i * 2, .6), f + 10, .26, raum=.7); m.fx(weich(79 + i * 2, .8), f + 14, .2, raum=.7)
+        f = T['reihe'] + (i + 1) * st; m.fx(hauch(1.0), f - st + 10, .26, pan=.3); m.fx(tap(50 + i * 2), f - 70, .2); m.fx(hauch(.9), f - 50, .3)
+        for k in range(7): m.fx(klick(), f - 50 + k * 8, .13 + .01 * k, pan=(-.5 + k * .16))
+        m.fx(kick(), f + 6, .22, raum=.2); m.fx(weich(72 + i * 2, .6), f + 10, .26, raum=.7); m.fx(weich(79 + i * 2, .8), f + 14, .2, raum=.7)
     m.fx(hauch(.9), T['handy'], .36); m.fx(schlag(2.0), T['handy'] + 30, .5, raum=.7); m.fx(kick(), T['handy'] + 30, .4, raum=.2)
     for k in range(2): m.fx(tap(50 + k * 2), T['handy'] + 16 + k * 10, .2, raum=.25)
     pop(72, T['ende'] + 6, .32)
