@@ -1036,36 +1036,28 @@ def zeig():
     mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
 
 def raum():
-    """Raum: Renderings, ein Film ohne Schnitt. Hohler Anfang, jede Verwandlung bekommt Hauch + Schlag, beim Einrichten je Möbelstück ein Pop, je Wischer ein heller Ton."""
+    """Raum: eine Kamerafahrt. Langer Hauch bei jeder Fahrt, Klick auf den Knopf, je Möbelstück ein Pop, je Wischer ein heller Ton, am Handy ein tiefer Schlag."""
     m = Neu('raum'); T = m.T; n = T['frames']; A = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]]
     tap = lambda mm=45: weich(mm, .22) + .5 * np.pad(tupfer(), (0, int(.22 * SR) - int(.045 * SR)))[:int(.22 * SR)]
     pop = lambda mm, f, g=.3, pan=0: (m.fx(plopp(mm), f, g, pan, raum=.3), m.fx(tupfer(), f, g * .5, pan))
     b = 20.0; st = T['schritt']
-    m.mus(flaeche([45, 52, 57], T['fenster'] / FPS + .3, 500, .4, .4), 0, .4, raum=.6)
+    m.mus(flaeche([45, 52, 57], T['klick'] / FPS + .3, 500, .4, .4), 0, .4, raum=.6)
     k = 0
-    while k * 40 < T['fenster'] - 10: m.mus(weich(33, 1.), k * 40, .4, raum=.3); k += 1
-    i = int(T['fenster'] / FPS * SR); m.musik[:i] = tief(m.musik[:i], 600)
-    m.beat(T['fenster'], T['dunkel'] - 2, A, g=.9, achtel=b / 2); m.beat(T['dunkel'], n - 100, [A[2], A[3], A[0]], g=.8, achtel=b / 2); m.mus(flaeche(A[0][1:], 2.6, 1300, .05, 1.6), n - 140, .3, raum=.6)
-    def wandel(f, g=.45, d=.6): m.fx(hauch(d), f, .3); m.fx(schlag(1.6), f + int(d * 40), g, raum=.5)
-    m.fx(schlag(1.8), 0, .5, raum=.8); pop(69, 14, .3); wandel(T['iris'], .45); pop(64, T['iris'] + 24, .28)
-    for k in range(4): m.fx(tap(45), T['iris'] + 28 + k * 5, .18, raum=.5)
-    wandel(T['kachel'], .3, .4)
-    for k in range(3): pop(60 + k * 2, T['kachel'] + 8 + k * 5, .22, pan=(-.5 if k % 2 == 0 else .5))
-    for k in range(2): m.fx(tap(43), T['kachel'] + 14 + k * 5, .2, raum=.5)
-    for k in range(2): m.fx(tap(40), T['kachel'] + 60 + k * 5, .16, raum=.5)
-    m.fx(hauch(.4), T['foto'] - 16, .26); m.fx(tap(48), T['foto'] + 2, .2); m.fx(kick(), T['foto'] + 12, .4, raum=.2); pop(72, T['foto'] + 16, .3)
-    m.fx(anstieg(40 / FPS), T['fenster'], .3, raum=.3); m.fx(hauch(.7), T['fenster'], .34); m.fx(schlag(2.0), T['fenster'] + 38, .5, raum=.6); m.fx(glocke(81, 1.5), T['fenster'] + 38, .14, raum=.8)
-    for k, ff in enumerate([40, 80, 120, 165, 200, 240]): pop(67 + (k * 4) % 12, T['fenster'] + ff, .2, pan=(-.3 if k % 2 else .3))
-    pop(76, T['wohnt'], .32); m.fx(weich(76, .5), T['wohnt'] + 3, .24, raum=.7); m.fx(weich(83, .8), T['wohnt'] + 9, .2, raum=.7)
-    wandel(T['liste'], .4, .4)
-    for k in range(3): m.fx(tap(50 + k * 2), T['liste'] + 6 + k * 4, .16, raum=.25)
+    while k * 40 < T['klick'] - 10: m.mus(weich(33, 1.), k * 40, .4, raum=.3); k += 1
+    i = int(T['klick'] / FPS * SR); m.musik[:i] = tief(m.musik[:i], 600)
+    m.beat(T['klick'], T['handy'] - 2, A, g=.9, achtel=b / 2); m.beat(T['handy'], n - 100, [A[2], A[3], A[0]], g=.8, achtel=b / 2); m.mus(flaeche(A[0][1:], 2.6, 1300, .05, 1.6), n - 140, .3, raum=.6)
+    for k in range(4): m.fx(kick(), 2 + k * 4, .34, pan=(-.4 + .25 * k), raum=.2); m.fx(tap(45 + k), 2 + k * 4, .2)
+    m.fx(anstieg((T['da'] - T['rein']) / FPS), T['rein'], .3, raum=.3); m.fx(hauch(1.0), T['rein'], .36); m.fx(schlag(1.8), T['da'] - 4, .5, raum=.6); pop(64, T['da'] - 6, .28)
+    m.fx(klick(), T['klick'], .4); m.fx(kick(), T['klick'], .4, raum=.2); m.fx(glocke(81, 1.5), T['klick'] + 4, .12, raum=.8)
+    for k, bb in enumerate([50, 118, 150, 196, 226, 262]): pop(67 + (k * 4) % 12, T['klick'] + 4 + bb / 1.4, .24, pan=(-.3 if k % 2 else .3))
+    pop(76, T['fertig'], .32); m.fx(weich(76, .5), T['fertig'] + 3, .26, raum=.7); m.fx(weich(83, .8), T['fertig'] + 9, .22, raum=.7)
+    m.fx(hauch(.7), T['reihe'], .34); m.fx(tap(48), T['reihe'] + 4, .2)
     for i in range(3):
-        f = T['liste'] + 40 + i * st; m.fx(hauch(.6), f, .26, pan=(-.3 if i % 2 else .3)); pop(64 + i * 3, f + 8, .3); m.fx(hauch(.9), f + 30, .32); m.fx(klick(), f + 55, .2); m.fx(weich(72 + i * 2, .6), f + 80, .26, raum=.7); m.fx(weich(79 + i * 2, .8), f + 84, .2, raum=.7)
-    m.fx(hauch(.6), T['dunkel'], .34); m.fx(schlag(2.0), T['dunkel'] + 24, .5, raum=.7)
-    for k in range(3): m.fx(tap(50 + k * 2), T['dunkel'] + 24 + (k * 5 if k < 2 else 12), .2, raum=.25)
-    m.fx(hauch(.5), T['pille'], .3); pop(72, T['pille'] + 18, .32)
-    for k in range(3): m.fx(tap(52), T['pille'] + 10 + (k * 5 if k < 2 else 12), .18, raum=.25)
-    for k in range(len('foav.de')): m.fx(taste(), T['pille'] + 26 + k * 4.3, .18, raum=.08)
+        f = T['reihe'] + (i + 1) * st; m.fx(hauch(1.0), f - st + 10, .26, pan=.3); m.fx(tap(50 + i * 2), f - 70, .2); m.fx(hauch(.9), f - 44, .3); m.fx(klick(), f - 16, .2); m.fx(weich(72 + i * 2, .6), f + 10, .26, raum=.7); m.fx(weich(79 + i * 2, .8), f + 14, .2, raum=.7)
+    m.fx(hauch(.9), T['handy'], .36); m.fx(schlag(2.0), T['handy'] + 30, .5, raum=.7); m.fx(kick(), T['handy'] + 30, .4, raum=.2)
+    for k in range(2): m.fx(tap(50 + k * 2), T['handy'] + 16 + k * 10, .2, raum=.25)
+    pop(72, T['ende'] + 6, .32)
+    for k in range(len('foav.de')): m.fx(taste(), T['ende'] + 14 + k * 4.3, .18, raum=.08)
     fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-11 / 20) / mup
     mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
 
