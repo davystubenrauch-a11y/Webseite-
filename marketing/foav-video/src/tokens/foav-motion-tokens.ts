@@ -1179,6 +1179,7 @@ export const LVOR = {
   kreis: {frames: 840, wort1: 6, unter1: 44, dunkel: 130, wort2: 140, unter2: 186, fuellt: 296, waechst: 304, farbe: 344, wort3: 350, pille: 392, tippt: 400, treffer: 452, zurueck: 560, logo: 572, claim: 622, pille2: 690},
   zeig: {frames: 2160, s2: 150, s3: 290, s4: 450, s5: 520, s6: 660, s7: 760, s8: 900, schritt: 150, s9: 1500, s11: 1640, s12: 1800, s14: 1900, s16: 1990},
   raum: {frames: 993, wort: 46, rein: 74, da: 132, klick: 202, fertig: 460, reihe: 523, schritt: 100, handy: 830, ende: 891},
+  zimmer: {frames: 1140, wahl: 96, dreh: 168, halt: 214, foto: 292, tief: 330, rein: 500, drin: 572, voll: 850, raus: 866, flach: 1010},
   linien: {frames: 1200, linien: 96, satz: 0, voll: 236, nach: 268, gebaut: 384, raus: 486, satz3: 520, zu: 640, gang: 664, r1: 700, r2: 804, r3: 908, sog: 1010, marke: 1030, zurueck: 1112},
   tippen: {frames: 1190, handy: 118, kontakt: 196, sterne: [266, 279, 292, 305, 318], los: 344, gross: 396, satz2: 408, platten: 510, sorten: [530, 618, 706], feld: 798, satz3: 836, sog: 984, marke: 1004, zurueck: 1086},
   spiel: {frames: 1190, druck: 88, satz2: 124, milch: 262, makro: 372, band: 476, satz3: 520, handy: 770, satz4: 812, sog: 984, marke: 1004, zurueck: 1086},

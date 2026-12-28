@@ -1069,7 +1069,46 @@ def raum():
     fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-9 / 20) / mup
     mix = m.fertig(); k = int(.6 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5; return mix
 
+def zimmer():
+    """Zimmer: heller Anfang fast ohne Musik, dunkler Teil mit tiefer Fläche, beim Einrichten kommt je Möbelstück ein eigener Ton dazu. Harmonie steigt bis zum Licht."""
+    m = Neu('zimmer'); T = m.T; n = T['frames']; an = lambda b: T['drin'] - 4 + (b - 3) / 1.294
+    # Musik: hell - dunkel - warm - hell (Anfang = Ende)
+    m.mus(flaeche([57, 64, 69], T['halt'] / FPS + .6, 900, .02, .8), 0, .26, raum=.6)
+    m.mus(flaeche([33, 45, 52, 57], (T['drin'] - T['halt']) / FPS + .8, 620, .7, .9), T['halt'] - 10, .5, raum=.7)
+    A = [[41, 53, 57, 60, 64], [43, 55, 59, 62, 67], [45, 57, 60, 64, 67], [48, 55, 60, 64, 71]]; d = (T['raus'] - T['drin']) / 4
+    for k, a in enumerate(A): m.mus(flaeche(a, d / FPS + 1.0, 1000 + 350 * k, .35, .8), T['drin'] + k * d, .42 + .03 * k, raum=.6)
+    m.mus(flaeche([41, 53, 57, 60, 64, 69], (T['flach'] - T['raus']) / FPS + .8, 1900, .3, .8), T['raus'], .5, raum=.7)
+    m.mus(flaeche([57, 64, 69], (n - T['flach']) / FPS, 900, .5, .02), T['flach'], .26, raum=.6)
+    for k in range(int((T['raus'] - T['drin']) / 30)): m.mus(tief(kick(), 160), T['drin'] + k * 30, .26 if k % 2 == 0 else .12, raum=.1)
+    for k, no in enumerate((69, 72, 76, 72, 74, 79, 76, 74, 76, 81, 79, 76, 79, 84, 83, 79, 84, 88)): m.mus(zupf(no, .9), T['drin'] + k * 15 + 15, .075, pan=(-.35 if k % 2 else .35), raum=.8)
+    # Wahl
+    m.fx(weich(57, .5), 15, .24, pan=-.35, raum=.35); m.fx(weich(64, .5), 47, .24, pan=.35, raum=.35)
+    m.fx(taste(), T['wahl'], .5, raum=.1); m.fx(hauch(.55), T['wahl'] - 2, .34); m.fx(tief(schlag(.9), 420), T['wahl'] + 12, .3, raum=.4)
+    # Umdrehen: drei Luftzüge, werden langsamer; dann das tiefe Ankommen
+    for f, g in ((T['dreh'] + 2, .34), (T['dreh'] + 11, .26), (T['dreh'] + 26, .16)): m.fx(tief(hauch(.32), 3200), f, g, pan=(-.3 if g > .3 else .3), raum=.3)
+    m.fx(tief(schlag(2.0), 260), T['halt'] - 2, .62, raum=.7)
+    # Foto wird Raum: Papier löst sich, Tiefe zieht auf
+    m.fx(tief(hauch(1.5), 700), T['tief'] - 4, .55, raum=.5); m.fx(anstieg(1.0), T['tief'], .12, raum=.4)
+    for k in range(4): m.fx(weich(45 + (0, 7, 12, 16)[k], .8), T['tief'] + 14 + k * 12, .2, pan=-.4 + .26 * k, raum=.6)
+    m.fx(tief(hauch(.9), 1800), T['tief'] + 64, .24, raum=.5)                     # Decke hebt ab
+    m.fx(anstieg((T['drin'] - T['rein']) / FPS), T['rein'], .3, raum=.4); m.fx(hauch(.9), T['rein'] + 26, .46); m.fx(tief(schlag(1.8), 340), T['drin'] - 4, .6, raum=.5)
+    # Einrichten: jedes Stück klingt nach sich selbst
+    m.fx(tief(hauch(1.0), 1500), an(6), .34, pan=-.1)                              # Teppich rollt aus
+    m.fx(tief(schlag(.8), 230), an(98), .46, pan=-.35, raum=.25); m.fx(tief(hauch(.3), 900), an(97), .2, pan=-.35)
+    m.fx(plopp(55), an(121), .3, raum=.3); m.fx(tief(kick(), 300), an(121), .26, raum=.25)
+    m.fx(taste(), an(142), .4, pan=.35, raum=.25); m.fx(weich(62, .4), an(143), .2, pan=.35, raum=.3)
+    m.fx(tief(hauch(.8), 4200), an(174), .3, raum=.3)                              # Vorhänge
+    m.fx(klick(), an(227), .5, pan=-.35, raum=.15); m.fx(glocke(76, 2.6), an(228), .16, pan=-.3, raum=.95); m.fx(glocke(81, 2.6), an(230), .1, pan=-.3, raum=.95)   # Licht an
+    m.fx(tief(hauch(.35), 5200), an(254), .2, pan=-.2, raum=.3)                    # Pflanze
+    m.fx(tief(kick(), 220), an(279), .46, pan=.4, raum=.25); m.fx(taste(), an(281), .26, pan=.4, raum=.2)
+    # Zurück hinaus, Zusammenfalten, zweite Karte
+    m.fx(hauch(1.3), T['raus'] + 2, .46, raum=.4); m.fx(tief(schlag(2.2), 420), T['raus'] + 40, .5, raum=.7); m.fx(glocke(84, 2.2), T['raus'] + 42, .1, raum=.95)
+    m.fx(tief(hauch(.8), 900)[::-1], T['flach'] - 4, .46, raum=.3); m.fx(tief(schlag(.7), 500), T['flach'] + 36, .34, raum=.3); m.fx(tief(hauch(.5), 2600), T['flach'] + 22, .26, pan=-.5, raum=.3); m.fx(weich(57, .5), T['flach'] + 58, .2, pan=-.3, raum=.4)
+    fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-7 / 20) / mup
+    return m.fertig()
+
 VIDEOS = {
+    'Zimmer': zimmer,
     'Raum': raum,
     'Zeig': zeig,
     'Kreis': kreis,
