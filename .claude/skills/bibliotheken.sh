@@ -1,6 +1,6 @@
 #!/bin/bash
 # Holt die großen Skill-Bibliotheken in der geprüften Fassung (22.12.) nach ~/skill-bibliotheken.
-# Aufruf: bash .claude/skills/bibliotheken.sh lemo-opuscar|pixelfx|video-shotcraft|manim
+# Aufruf: bash .claude/skills/bibliotheken.sh lemo-opuscar|pixelfx|video-shotcraft|manim|ecc
 # Neue Fassung erst lesen, dann die Commit-Nummer hier ändern.
 set -euo pipefail
 Z="$HOME/skill-bibliotheken"; mkdir -p "$Z"
@@ -28,6 +28,9 @@ case "${1:-}" in
   video-shotcraft)
     hole video-shotcraft https://github.com/vincentwei1021/video-shotcraft ea1eaab4ede71761e7c12ae0ddfb00d364e845b0 \
       '/SKILL.md' '/LICENSE' '/references/' '/assets/lib/' '/assets/scripts/' '/demos/' '!/demos/_legacy/_textures/' '/template/*' '!/template/public/' '/gallery/api/' ;;
+  ecc)
+    hole ecc https://github.com/affaan-m/everything-claude-code 1ac9ecb1785281ed310d049b8561e09f8df6888e \
+      '/LICENSE' '/README.md' '/skills/' '/agents/' '/commands/' '/rules/' ;;
   manim)
     if ! "$HOME/.manim-venv/bin/manim" --version >/dev/null 2>&1; then
       pkg-config --exists pangocairo || { apt-get update -qq || true; apt-get install -y -qq libcairo2-dev libpango1.0-dev pkg-config >/dev/null; }
@@ -35,5 +38,5 @@ case "${1:-}" in
       uv pip install -q --python "$HOME/.manim-venv/bin/python" manim==0.22.1
     fi
     "$HOME/.manim-venv/bin/manim" --version ;;
-  *) echo "lemo-opuscar | pixelfx | video-shotcraft | manim"; exit 1 ;;
+  *) echo "lemo-opuscar | pixelfx | video-shotcraft | manim | ecc"; exit 1 ;;
 esac
