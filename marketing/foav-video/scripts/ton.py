@@ -1107,7 +1107,52 @@ def zimmer():
     fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-7 / 20) / mup
     return m.fertig()
 
+def verschluss():
+    """Kameraverschluss, trocken und kurz."""
+    t = t_(.07); r = rng.standard_normal(len(t)); return tief(hoch(r, 900), 6500) * (np.exp(-t * 170) + .7 * np.exp(-np.abs(t - .032) * 420)) * .8
+
+def stopp():
+    """Stopp: 120 Schläge pro Minute (30 Bilder). Wischen, Einschlag, Stille, Ball spielt eine Melodie, Bilderrad zieht an, dann läuft der Film und mit ihm der Takt."""
+    m = Neu('stopp'); T = m.T; n = T['frames']; A = HELL; k = T['klick']; b = lambda a, e, ak, g=1., **o: m.beat(a, e, ak, g=g, achtel=15, **o)
+    # Feed: jeder Wisch ein Luftzug, darunter ein leiser Puls, der drängt
+    for f, g, h in ((20, .34, 1.2), (40, .38, 1.35)): m.wisch(f + 5, 20, g, h); m.fx(tief(tipp(), 2400), f + 10, .3, raum=.1)
+    m.wisch(3, 20, .3, 1.1); m.anstieg(56, T['stopp'], .34)
+    for f in (0, 15, 30, 45, 60, 70, 78, 84): m.mus(tief(kick(), 300), f, .34, raum=.05)
+    # Stopp: ein Schlag, dann fast nichts
+    m.fx(schlag(2.6), T['stopp'], 1.05, raum=.7); m.fx(tief(kick(), 900), T['stopp'], .8, raum=.2); m.fx(glocke(57, 2.2), T['stopp'] + 1, .12, raum=.9)
+    m.mus(flaeche([33, 45, 52], 2.4, 420, .3, .6), T['stopp'] + 6, .24, raum=.6)
+    m.fx(hauch(.35), T['warum'] - 2, .26); [m.fx(weich(no, .5), T['warum'] + 6 + i * 3, .2, raum=.5) for i, no in enumerate((60, 64, 67))]
+    m.fx(plopp(62), T['warum'] + 34, .3, raum=.4); m.fx(tief(hauch(.3), 2600)[::-1], T['bew'] - 14, .34)
+    # Ball: acht Töne aufwärts, der neunte ist der Satzpunkt
+    for i, no in enumerate((57, 60, 64, 67, 69, 72, 76, 79)): m.fx(weich(no, .7), T['bew'] + 15 + i * 10, .46, pan=-.6 + .16 * i, raum=.45); m.fx(tief(kick(), 420), T['bew'] + 15 + i * 10, .2, raum=.05)
+    m.fx(weich(81, 1.1), T['bew'] + 95, .5, pan=.6, raum=.7); m.fx(tief(kick(), 600), T['bew'] + 95, .4)
+    # Kugel und Foto
+    m.fx(hauch(.9), T['gross'] - 8, .5, raum=.4); m.fx(schlag(1.8), T['gross'] + 8, .5, raum=.7); m.mus(flaeche(A[0], (k - T['gross']) / FPS + .3, 1700, .5, .4), T['gross'], .5, raum=.5)
+    m.fx(plopp(55), T['foto'] + 6, .5, raum=.35); m.wisch(T['foto'] + 6, 22, .3, 1.0)
+    b(T['foto'], k, A, .55, melodie=False, voll=False); m.fx(plopp(67), T['foto'] + 41, .26); m.fx(plopp(60), k - 16, .34, raum=.3)
+    # Klick, 24 Bilder, das Rad zieht an
+    m.fx(klick(), k, 1.0, raum=.15); m.fx(schlag(2.), k + 2, .7, raum=.6); m.mus(flaeche(A[2], (T['film'] - k) / FPS, 900, .3, .3), k, .5, raum=.5)
+    for i in range(24): m.fx(verschluss(), k + 16 + 46 * (i / 23) ** .82, .34, pan=-.6 + 1.2 * i / 23, raum=.15)
+    f = k + 72.; d = 6.
+    while f < T['film'] - 20: m.fx(verschluss(), f, .2 + .1 * (1 - d / 6), pan=.4 * np.sin(f), raum=.1); f += d; d = max(1.6, d * .93)
+    m.anstieg(k + 50, T['film'] - 18, .7)
+    # Der Film läuft: voller Takt
+    D = T['film'] - 18; m.fx(schlag(2.4), D, .9, raum=.6); b(T['film'], T['voll'], A, .95); m.wisch(T['film'] + 24, 24, .2, 1.4); m.fx(plopp(64), T['format'], .3)
+    for c, no in ((T['k2'], 69), (T['k3'], 72)): m.fx(klick(), c, .95, raum=.15); m.wisch(c + 14, 30, .42, 1.); m.fx(glocke(no, 1.5), c + 4, .13, raum=.8)
+    # Bildschirmfüllend: Takt weg, Raum auf
+    m.wisch(T['voll'] + 14, 40, .5, .8); m.fx(schlag(2.6), T['voll'] + 18, .85, raum=.8); m.mus(flaeche(A[3] + [71, 76], (T['punkt'] - T['voll']) / FPS + .3, 2000, .2, .5), T['voll'] + 8, .62, raum=.6)
+    for j in range(4): m.mus(tief(kick(), 260), T['voll'] + 30 + j * 30, .3, raum=.1)
+    m.fx(weich(64, .6), T['voll'] + 20, .2, raum=.6); m.fx(weich(67, .6), T['voll'] + 42, .2, raum=.6); m.fx(weich(76, 1.2), T['voll'] + 75, .42, raum=.8); m.fx(tief(kick(), 700), T['voll'] + 75, .45)
+    m.fx(tief(hauch(.6), 3000)[::-1], T['punkt'], .5); m.fx(plopp(72), T['punkt'] + 32, .4, raum=.4)
+    # FOAV
+    m.wisch(T['marke'] + 14, 28, .34, 1.3); m.fx(schlag(2.), T['marke'] + 28, .55, raum=.8); m.mus(flaeche(A[0] + [72], 2.5, 1500, .1, .9), T['marke'] + 10, .52, raum=.6)
+    for i, no in enumerate((65, 69, 72, 76)): m.fx(weich(no, .9), T['marke'] + 9 + i * 5, .26, pan=-.4 + .27 * i, raum=.7)
+    m.wisch(n - 6, 20, .3, 1.1)
+    fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-3.5 / 20) / mup
+    return m.fertig(still=((T['stopp'] - 4, T['stopp']),))
+
 VIDEOS = {
+    'Stopp': stopp,
     'Zimmer': zimmer,
     'Raum': raum,
     'Zeig': zeig,

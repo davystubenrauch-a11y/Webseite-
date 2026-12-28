@@ -4,7 +4,13 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Film: `Zimmer` (28.12., wartet auf Urteil der Gründer)
+## Neuester Film: `Stopp` (28.12., Schrift-Film nach den Vorbildern, wartet auf Urteil der Gründer)
+20 s, 1200 Bilder, 120 Schläge pro Minute (30 Bilder je Schlag), 0 Credits. Zeiten `LVOR.stopp`, Ablauf `src/videos/stopp/film.ts`, Zeichner `motor.ts` (WebGL2: Flächen, Buchstaben, Seidenkugel, Kreis-Masken, Zwischenbilder), Ton `stopp()` in `scripts/ton.py`.
+- Neuer Container: zuerst `bash scripts/stopp_material.sh` (Einzelbilder liegen nicht im Repo).
+- Neuer Film in dieser Machart: `motor.ts` unverändert nutzen, nur einen neuen Ablauf schreiben. Buchstaben mit `klapp()`, Hintergrundwechsel mit `grund(farbe, kreis)`, Text dabei zweimal zeichnen (innen und außen).
+- Vor dem Zeichnen immer eine neutrale Textur binden, sonst fällt die erste Fläche aus (Weiß wird grau).
+
+## Davor: `Zimmer` (28.12.; Gründer: „ja, aber es soll schon ein Motion-Video werden“)
 19 s, 1140 Bilder, 0 Credits. Zeiten `LVOR.zimmer`, Ablauf `src/videos/zimmer/plan.ts` (Kamera, Texte), Raum `szene.ts`, Karten und Endfarbe `film.ts`, Ton `zimmer()` in `scripts/ton.py`.
 - In einem neuen Container zuerst `pip install opencv-python-headless` und `python3 scripts/zimmer_material.py` (Clip-Bilder liegen nicht im Repo).
 - Anderes Foto: Werte `M` in `scripts/raumfoto.py` neu messen (Fluchtpunkt, vier Ecken der Rückwand), dazu `CLIP` in `szene.ts` und die Masken.

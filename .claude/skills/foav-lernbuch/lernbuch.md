@@ -420,3 +420,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Möbel in der Drehung:** Hinter den Möbeln muss ein Bild des leeren Raums mit demselben Licht liegen (nahtlos eingerechnet), sonst blitzen helle Kanten auf und es wirkt ausgeschnitten. Drehung klein halten, das Sofa verzieht sich ab etwa 25 Grad.
 - **Kontrolle:** Kontaktbogen reicht nicht. Die weißen Kanten waren erst in voller Größe zu sehen.
 - **Rechnen:** immer in vier Abschnitten gleichzeitig (`--range`, `--kerne=1`), dann ohne Neukodierung zusammensetzen.
+
+## 28.12. Film „Stopp“: Schrift-Film nach den Vorbildern
+- **Gründer zu „Zimmer“: „ja, aber es soll schon ein Motion-Video werden so wie die“** (fünf Vorbilder: Bézier für ElevenLabs, Suchleiste, HowDo, NestPay, evy.io). Eine Kamerafahrt durch ein Foto ist kein Motion-Video. Gemeint sind Schrift, Oberfläche und ein Element, das weiterlebt.
+- **Was alle fünf teilen:** ein Wort je Takt, das seine Bedeutung spielt; ein farbiger Punkt, der Satzpunkt, Kugel, Knopf und Abspielkopf ist; der Hintergrund kippt als wachsender Kreis und die Schrift dreht dabei die Farbe; ein Mauszeiger löst den nächsten Schritt aus; Takt 120 bis 130, Lautheit rund −13,5 LUFS.
+- **Bewegungsunschärfe entscheidet:** je Bild 10 bis 28 Zwischenbilder mitteln (`stopp/motor.ts`), bei schnellen Stellen mehr. Ohne sie wirkt dieselbe Bewegung billig.
+- Drehbuch: Der Film beschreibt, was der Zuschauer gerade tut („Weiter. Weiter. Stopp.“), und löst es am Ende auf („Du bist noch da.“). Urteil der Gründer steht noch aus.
