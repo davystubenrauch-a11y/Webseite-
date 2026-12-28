@@ -4,6 +4,12 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
+## Neuester Film: `Zimmer` (28.12., wartet auf Urteil der Gründer)
+19 s, 1140 Bilder, 0 Credits. Zeiten `LVOR.zimmer`, Ablauf `src/videos/zimmer/plan.ts` (Kamera, Texte), Raum `szene.ts`, Karten und Endfarbe `film.ts`, Ton `zimmer()` in `scripts/ton.py`.
+- In einem neuen Container zuerst `pip install opencv-python-headless` und `python3 scripts/zimmer_material.py` (Clip-Bilder liegen nicht im Repo).
+- Anderes Foto: Werte `M` in `scripts/raumfoto.py` neu messen (Fluchtpunkt, vier Ecken der Rückwand), dazu `CLIP` in `szene.ts` und die Masken.
+- Rechnen in vier Teilen gleichzeitig: `node scripts/final.mjs Zimmer --range=0-299 --kerne=1 --name=z1` usw., danach mit ffmpeg `concat` zusammensetzen.
+
 ## Aktueller Maßstab: „Sonne“ (23.12. nachmittags) – hier anfangen
 
 Verlauf: `Laeuft2`/`Linse2` = „zu stark Werbung“. `Entsteht` (kleine Café-Karte) = „nichts Besonderes, amateurhaft, AI-Slop“, verworfen, nicht wieder aufgreifen, auch den Namen Morgenrot nicht. Daraus:

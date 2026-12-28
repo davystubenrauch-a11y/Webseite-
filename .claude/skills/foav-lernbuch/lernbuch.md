@@ -413,3 +413,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Raum-Videos ziehen am besten** (Wohnung 1.022), die Website-Videos liegen bei 275 bis 322. Geteilt wurden nur „Wohnung“ (5) und „Passt doch“ (3).
 - Fünf Freigaben liegen seit einer Woche offen. Offene Karten nicht neu anlegen, sondern im Bericht einzeln nennen.
 - Die Akquise der Woche sind die zehn Verkaufsentwürfe vom 24.12., keine zweite Liste daneben.
+
+## 28.12. Film „Zimmer“: ein Handyfoto wird zum 3D-Raum
+- **Idee:** Frage zuerst („Welche nimmst du?“, zwei Fotos), Auflösung („Ist dieselbe.“), dann der Beweis: Das Foto bekommt Tiefe, die Decke hebt ab, die Kamera fliegt hinein, der Raum richtet sich ein, die Kamera fliegt wieder hinaus. Urteil der Gründer steht noch aus.
+- **Technik ohne KI-Kosten:** Ein gerade fotografiertes leeres Zimmer lässt sich in fünf Flächen entzerren (`scripts/raumfoto.py`) und als echter Raum aufstellen. Der Einrichtungs-Clip wird vom Standpunkt des Fotografen darauf projiziert.
+- **Möbel in der Drehung:** Hinter den Möbeln muss ein Bild des leeren Raums mit demselben Licht liegen (nahtlos eingerechnet), sonst blitzen helle Kanten auf und es wirkt ausgeschnitten. Drehung klein halten, das Sofa verzieht sich ab etwa 25 Grad.
+- **Kontrolle:** Kontaktbogen reicht nicht. Die weißen Kanten waren erst in voller Größe zu sehen.
+- **Rechnen:** immer in vier Abschnitten gleichzeitig (`--range`, `--kerne=1`), dann ohne Neukodierung zusammensetzen.

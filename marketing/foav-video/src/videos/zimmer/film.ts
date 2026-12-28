@@ -12,7 +12,7 @@ const ENDE = 355, REIN = 96;
 export const pfad = (n: number) => `studio/zimmer/${String(n).padStart(3, '0')}.jpg`;
 export const bilderFuer = (f: number) => [...new Set([pfad(ENDE), pfad(REIN), ...(f > T.drin - 8 && f < T.voll + 2 ? [pfad(clipBild(f))] : [])])];
 const FL = 'photos/zimmer/';
-export const FEST = [FL + 'wand.jpg', FL + 'boden.jpg', FL + 'decke.jpg', FL + 'links.jpg', FL + 'rechts.jpg', FL + 'maske-a.png', FL + 'maske-b.png', 'photos/wohnung-vorher.png'];
+export const FEST = [FL + 'wand.jpg', FL + 'boden.jpg', FL + 'decke.jpg', FL + 'links.jpg', FL + 'rechts.jpg', FL + 'maske-a.png', FL + 'maske-b.png', 'photos/wohnung-vorher.png', FL + 'leer.jpg'];
 
 const QUAD_V = 'varying vec2 u; void main(){u=uv; gl_Position=vec4(position.xy,0.,1.);}';
 const rund = (b: number, h: number, r: number) => { const s = new THREE.Shape(); const x = -b / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + b - r, y); s.quadraticCurveTo(x + b, y, x + b, y + r); s.lineTo(x + b, y + h - r); s.quadraticCurveTo(x + b, y + h, x + b - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return new THREE.ShapeGeometry(s, 8); };
@@ -64,7 +64,7 @@ export class Film {
     // Decke fährt ab, sobald der Raum steht, und kommt kurz vor dem Hineinfliegen zurück
     const auf = lauf(f, T.tief + 62, T.tief + 104, EASE.inOut) * (1 - lauf(f, T.rein + 14, T.drin - 8, EASE.inOut)) + lauf(f, T.raus + 12, T.raus + 60, EASE.inOut) * (1 - lauf(f, T.flach - 22, T.flach + 12, EASE.inOut));
     void heb;
-    const eingerichtet = f >= T.drin - 4; const cl = this.tex(pfad(f >= T.drin - 4 && f < T.voll ? clipBild(f) : ENDE)); const n = f < T.voll ? clipBild(f) : ENDE; const clean = this.tex(pfad(REIN));
+    const eingerichtet = f >= T.drin - 4; const cl = this.tex(pfad(f >= T.drin - 4 && f < T.voll ? clipBild(f) : ENDE)); const n = f < T.voll ? clipBild(f) : ENDE; const clean = this.tex(f < T.voll ? pfad(REIN) : FL + 'leer.jpg');
     const alle = [1, 1, 1, 1]; const nach = f >= T.voll ? alle : [0, 0, 0, 0]; void n;
     const licht = f >= T.voll ? 1 : lauf(n, 180, 240);
     const schnitt = f < T.flach ? lauf(f, T.tief, T.tief + 50) : 1 - lauf(f, T.flach + 4, T.flach + 38);
@@ -75,7 +75,7 @@ export class Film {
       g.dreh.rotation.set(0, kk.drehen * Math.PI * 3, 0);
     } else {
       g.hinten!.gruppe.visible = false; g.dreh.rotation.set(0, 0, 0);
-      g.vorn.stelle({tiefe: tief, schnitt, heb: decke, voll: eingerichtet ? lauf(f, T.drin - 4, T.drin + 14, EASE.drift) : 0, licht, an: nach, clip: cl, clean, hell: mix(0.72, 0.9, f > T.voll ? 1 : 0), vor: f > T.voll ? 1 - lauf(f, T.raus + 2, T.raus + 26) : lauf(f, T.drin - 24, T.drin - 6)});
+      g.vorn.stelle({tiefe: tief, schnitt, heb: decke, voll: eingerichtet ? lauf(f, T.drin - 4, T.drin + 14, EASE.drift) : 0, licht, an: nach, clip: cl, clean, hell: mix(0.72, 0.9, f > T.voll ? 1 : 0), alt: f < T.voll ? 1 : 0, vor: f > T.voll ? 1 - lauf(f, T.raus + 2, T.raus + 26) : lauf(f, T.drin - 24, T.drin - 6)});
     }
     const d3 = kl(tief * 1.4); const mx = (FOTO.x0 + FOTO.x1) / 2, my = (FOTO.y0 + FOTO.y1) / 2;
     const e = kk.e; const zu = f < T.flach ? lauf(f, T.tief - 10, T.tief + 40) : 1 - lauf(f, T.flach + 6, T.flach + 46); // Karte wandert auf den Platz des Raums
