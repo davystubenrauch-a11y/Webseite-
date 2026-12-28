@@ -1,8 +1,8 @@
-import {Buehne, EASE, F, gross, hex, kl, lauf, mix, pfad, raus, rein, rund, H, W, type Plan} from './basis';
+import {Buehne, PI, berg, dehn, huepf, EASE, F, gross, hex, kl, lauf, mix, pfad, raus, rein, rund, H, W, type Plan} from './basis';
 
 /** „BewegDich“ (KI-Werbevideo): Ein stehendes Foto. Nur in einem Rahmen bewegt es sich, dann sprengt der Rahmen das Bild. */
 const DUNKEL = hex('#1A110C'), CREME = hex('#F6EFE4'), MILCH0 = 150;
-const T = {frage: -20, leben: 60, hier: 84, cup: 132, alles: 186, karte: 264, war: 276, drei: 366, w1: 384, w2: 420, w3: 456, reicht: 504, marke: 600, ende: 726};
+const T = {frage: -20, leben: 60, hier: 90, cup: 135, alles: 180, karte: 270, war: 282, drei: 360, w1: 390, w2: 420, w3: 450, reicht: 510, marke: 600, ende: 720};
 const nM = (f: number) => Math.round(Math.min(368, MILCH0 + Math.max(0, f - T.leben) * .95 - (f >= T.karte ? (f - T.karte) * .95 : 0) + (f >= T.drei ? (f - T.drei) * 1 : 0))), nF = (f: number) => Math.round(Math.min(302, 60 + Math.max(0, f - T.drei) * 1.05)), nK = (f: number) => Math.round(Math.min(159, 1 + Math.max(0, f - T.drei) * .75));
 const FEST0 = pfad('milch', MILCH0);
 
@@ -14,12 +14,14 @@ class BewegDich extends Buehne {
   /** Außen steht das Foto still, im Rahmen läuft der Film. */
   private rahmenbild(f: number) {
     const m = this.m, zoom = 1.06 + .05 * lauf(f, -24, T.karte, EASE.drift), c = rund(f, T.cup, 40), al = gross(f, T.alles), puls = 1 + .03 * Math.exp(-Math.pow((f - T.leben - 6) / 8, 2)), hol = rein(f, T.alles - 12, 12) * (1 - kl((f - T.alles) / 4)) * .08;
-    const an = .5 + .5 * lauf(f, T.leben, T.leben + 20); m.kasten({x: 540, y: 960, w: W + 8, h: H + 14, bild: FEST0, zoom, dunkel: .5 * (.35 + .65 * lauf(f, T.leben - 6, T.leben + 24)) * (1 - kl(al))}); void an;
-    const x = mix(mix(560, 500, c), 540, al), y = mix(mix(830, 1130, c), 960, al), w = mix(mix(560, 760, c), W + 90, al) * puls * (1 - hol), h = mix(mix(560, 620, c), H + 90, al) * puls * (1 - hol);
+    const an = .5 + .5 * lauf(f, T.leben, T.leben + 20); m.kasten({x: 540, y: 960, w: W + 8, h: H + 14, bild: FEST0, zoom, dunkel: .62 * (.8 + .2 * lauf(f, T.leben - 6, T.leben + 24)) * (1 - kl(al))}); void an;
+    let x = mix(mix(560, 500, c), 540, al), y = mix(mix(830, 1130, c), 960, al), w = mix(mix(560, 760, c), W + 90, al) * puls * (1 - hol), h = mix(mix(560, 620, c), H + 90, al) * puls * (1 - hol);
+    { // Der Rahmen sucht das Bild ab, wird schmal um den Milchstrahl, dann breit um die Tasse
+      const u = rund(f, 2, 56), s = rund(f, 98, 22) * (1 - c); x += 230 * Math.sin(PI * 2 * u) - 60 * s; y += 190 * Math.sin(PI * u) + 20 * s; w -= (90 * Math.sin(PI * 2 * u) + 270 * s) * (1 - kl(al)); h += 90 * s; }
     m.schere({x: x - w / 2, y: y - h / 2, w, h}); m.kasten({x: 540, y: 960, w: W + 8, h: H + 14, bild: pfad('milch', nM(f)), zoom}); m.schere(null);
     if (al < .99) for (const [dx, dy, bw, bh] of [[0, -h / 2, w + 12, 12], [0, h / 2, w + 12, 12], [-w / 2, 0, 12, h], [w / 2, 0, 12, h]]) m.kasten({x: x + dx, y: y + dy, w: bw, h: bh, r: 2, farbe: CREME});
-    this.hebe(this.w('Bewegt sich', 172, 420), f, T.frage, T.leben + 12, CREME, {stufe: 1.4}); this.hebe(this.w('das?', 300, 1500), f, T.frage + 8, T.leben + 14, CREME, {stufe: 1.4});
-    this.scharf(this.w('Nur hier.', 230, 440), f, T.hier, T.alles - 8, CREME); this.knall(this.w('Alles.', 370, 460), f, T.alles + 4, T.karte - 10, DUNKEL);
+    this.tat = huepf(f, 26, 60, 2); this.hebe(this.w('Bewegt sich', 172, 420), f, T.frage, T.leben + 12, CREME, {stufe: 1.4}); this.tat = dehn(f, 10, .35, 4); this.hebe(this.w('das?', 300, 1500), f, T.frage + 8, T.leben + 14, CREME, {stufe: 1.4});
+    this.scharf(this.w('Nur hier.', 230, 440), f, T.hier, T.alles - 8, CREME); this.tat = dehn(f, T.alles + 34, .4, 3.4); this.knall(this.w('Alles.', 370, 460), f, T.alles + 4, T.karte - 10, DUNKEL);
   }
   /** Der Film hält an, der Rahmen zieht sich zur Fotokarte zusammen: Das war ein Foto. */
   private karte(f: number) {
@@ -40,9 +42,11 @@ class BewegDich extends Buehne {
   private schluss2(f: number) {
     const m = this.m, a = rund(f, T.marke, 28), aus = rund(f, T.ende - 28, 28); // Der Rahmen schließt sich um die Marke und geht am Ende wieder auf
     const w = mix(W + 60, 940, a), h = mix(H + 60, 600, a); m.schere(null); if (a < 1) { for (const [x, y, bw, bh] of [[540, (960 - h / 2) / 2, W + 40, 960 - h / 2], [540, 1920 - (960 - h / 2) / 2, W + 40, 960 - h / 2], [(540 - w / 2) / 2, 960, 540 - w / 2, H], [1080 - (540 - w / 2) / 2, 960, 540 - w / 2, H]]) if (bw > 0 && bh > 0) m.kasten({x, y, w: bw + 2, h: bh + 2, farbe: DUNKEL}); m.kasten({x: 540, y: 960, w, h, farbe: DUNKEL, alpha: lauf(f, T.marke + 6, T.marke + 26)}); } else this.flach(DUNKEL);
-    if (aus > 0) { const iw = 940 * mix(1, 1.4, aus), ih = mix(600, H + 80, aus); m.schere({x: 540 - iw / 2, y: 960 - ih / 2, w: iw, h: ih}); m.kasten({x: 540, y: 960, w: W + 8, h: H + 14, bild: FEST0, zoom: 1.06, dunkel: .175, alpha: lauf(f, T.ende - 28, T.ende - 18)}); m.schere(null); }
-    const rw = mix(w, 560, aus), rh = mix(h, 560, aus), rx = mix(540, 560, aus), ry = mix(960, 830, aus); for (const [dx, dy, bw, bh] of [[0, -rh / 2, rw + 12, 12], [0, rh / 2, rw + 12, 12], [-rw / 2, 0, 12, rh], [rw / 2, 0, 12, rh]]) m.kasten({x: rx + dx, y: ry + dy, w: bw, h: bh, r: 2, farbe: CREME});
-    if (f < T.ende - 8) this.foav(f, T.marke + 16, 'Videos aus einem Foto.', CREME, hex('#C9B8A3'), T.ende - 34); this.kam(540, 960, 1);
+    if (aus > 0) { const iw = 940 * mix(1, 1.4, aus), ih = mix(600, H + 80, aus); m.schere({x: 540 - iw / 2, y: 960 - ih / 2, w: iw, h: ih}); m.kasten({x: 540, y: 960, w: W + 8, h: H + 14, bild: FEST0, zoom: 1.06, dunkel: .496, alpha: lauf(f, T.ende - 28, T.ende - 18)}); m.schere(null); }
+    // Der Rahmen springt von Buchstabe zu Buchstabe: Was darin steht, bewegt sich
+    const q0 = this.w('FOAV', 300, 1010); let ex = 540, ew = w, ey = 960, eh = h; q0.b.forEach((b, i) => { const p = rund(f, T.marke + 50 + i * 10, 11); ex = mix(ex, b.x + b.w / 2, p); ew = mix(ew, b.w + 56, p); ey = mix(ey, 903, p); eh = mix(eh, 320, p); });
+    const rw = mix(ew, 560, aus), rh = mix(eh, 560, aus), rx = mix(ex, 560, aus), ry = mix(ey, 830, aus); for (const [dx, dy, bw, bh] of [[0, -rh / 2, rw + 12, 12], [0, rh / 2, rw + 12, 12], [-rw / 2, 0, 12, rh], [rw / 2, 0, 12, rh]]) m.kasten({x: rx + dx, y: ry + dy, w: bw, h: bh, r: 2, farbe: CREME});
+    this.tat = (i) => { const g = berg(f, T.marke + 60 + i * 10, 5); return {sy: 1 + .22 * g, sx: 1 - .06 * g}; }; if (f < T.ende - 8) this.foav(f, T.marke + 16, 'Videos aus einem Foto.', CREME, hex('#C9B8A3'), T.ende - 34); this.kam(540, 960, 1);
   }
 }
 export const plan: Plan = {art: BewegDich, bilder: (f0) => { const f = f0 >= T.ende ? f0 - 750 : f0; return [...(f < T.drei + 26 ? [pfad('milch', f >= T.karte ? nM(T.karte) : nM(f))] : []), ...(f >= T.karte && f < T.karte + 4 ? [pfad('milch', nM(T.karte))] : []), ...(f >= T.drei - 2 && f < T.marke + 30 ? [pfad('fahrt', nF(f)), pfad('makro', nK(f)), pfad('milch', nM(f))] : [])]; }, fest: [FEST0], frames: 750, fein: () => 10};

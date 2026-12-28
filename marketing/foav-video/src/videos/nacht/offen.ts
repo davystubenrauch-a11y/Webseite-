@@ -1,24 +1,38 @@
-import {Buehne, EASE, F, PI, gross, hex, kl, klein, lauf, mix, raus, rein, rund, wippe, type Farbe, type Plan} from './basis';
+import {Buehne, dehn, huepf, EASE, F, PI, gross, hex, kl, klein, lauf, mix, raus, rein, rund, wippe, type Farbe, type Plan} from './basis';
 
 /** „Offen“ (Websites): Ein Kreis trägt den Film: Sonne, Mond, Schalterknopf, Meldung, Sonne. Deine Seite hat offen, während du schläfst. */
 const TAG = hex('#DCEBFA'), ABEND = hex('#5B7FB8'), NACHT = hex('#0B1230'), SONNE = hex('#FFF6E3'), HELL = hex('#F7F8FA'), TINTE = hex('#0B1230'), GRUEN = hex('#1E7A5A'), KARTE = hex('#FFFFFF');
-const T = {uhr: 6, nacht: 78, such: 96, zu: 162, schlaf: 228, seite: 294, um: 348, karte: 408, karte2: 446, morgen: 510, guten: 548, marke: 630, ende: 756};
+const HAND = 'photos/platte-dreh/hand-nacht.jpg';
+const T = {uhr: 6, nacht: 75, such: 90, zu: 165, schlaf: 225, seite: 300, um: 345, karte: 405, karte2: 450, morgen: 510, guten: 555, marke: 630, ende: 750};
 const farbe = (a: Farbe, b: Farbe, p: number): Farbe => [mix(a[0], b[0], p), mix(a[1], b[1], p), mix(a[2], b[2], p)];
 
+const CAFE = (s: string, n: number) => `screens/morgenduft/${s}-${String(n).padStart(2, '0')}.jpg`;
+/** Clip-Bild (1–66) zum Filmbild; dazwischen wird übergeblendet, damit der Regen weich läuft. */
+const regen = (f: number) => mix(1, 65.9, kl((f - 44) / 330));
 class Offen extends Buehne {
   zeichne(f0: number) {
     const f = f0 >= T.ende ? f0 - 780 : f0, m = this.m; const nacht = kl((f - 10) / 62), hell = rund(f, T.morgen, 60);
     const himmel = hell > 0 ? (hell < .45 ? farbe(NACHT, ABEND, hell / .45) : farbe(ABEND, TAG, (hell - .45) / .55)) : nacht < .5 ? farbe(TAG, ABEND, nacht * 2) : farbe(ABEND, NACHT, nacht * 2 - 1); this.flach(himmel);
+    const cafe = () => { // Ein echtes Café im Abendregen schiebt sich vor die sinkende Sonne; bei „Zu.“ geht das Licht aus
+      if (f < 44 || f >= T.karte - 4) return; const hoch = raus(f, 44, 44), q = regen(f), n = Math.floor(q), aus = .55 * lauf(f, T.zu + 10, T.zu + 13) + .45 * lauf(f, T.zu + 22, T.zu + 27), y = 960 + (1 - hoch) * 1930, s = 1.10 - .06 * lauf(f, 60, T.karte, EASE.drift), b = {x: 540, y, w: 1080 * s, h: 1912 * s};
+      const lage = (art: string, a: number) => { m.kasten({...b, bild: CAFE(art, n), alpha: a}); m.kasten({...b, bild: CAFE(art, Math.min(n + 1, art === 'an' ? 30 : 66)), alpha: a * (q - n)}); };
+      if (aus < 1) lage('an', 1); if (aus > 0) lage('aus', aus); m.kasten({x: 540, y, w: 1200, h: 2110, farbe: NACHT, alpha: mix(.34, .20, aus)});
+    }; if (f >= T.nacht) cafe();
     const an = gross(f, T.um); // Schalter kippt: Farbe läuft vom Knopf aus
     if (f >= T.um && f < T.morgen + 24) this.flach(GRUEN, {x: 700, y: 1010, r: rund(f, T.um + 4, 26) * 1500 * (1 - rund(f, T.morgen - 6, 28)), innen: true, weich: 3});
+    // Die grüne Fläche ist der Bildschirm eines Handys, das nachts jemand in der Hand hält
+    if (f >= T.karte - 12 && f < T.morgen + 24) { const zur = rund(f, T.karte - 12, 40), s = mix(2.75, 1.42, zur) * (1 + .04 * lauf(f, T.karte + 28, T.morgen + 20, EASE.drift)), kr = 1500 * (1 - rund(f, T.morgen - 6, 28)); m.maske = {x: 700, y: 1010, r: kr, innen: true, weich: 3}; m.kasten({x: 540 + (.5 - .5035) * 1080 * s, y: mix(960, 1010, zur) + (.5 - .511) * 1935 * s, w: 1080 * s, h: 1935 * s, bild: HAND}); m.maske = undefined; }
     // Der Kreis
     const s0 = rund(f, 2, 74), sch = gross(f, T.seite - 8), weg = rein(f, T.karte - 14, 14), auf = raus(f, T.morgen + 2, 66), marke = gross(f, T.marke);
     let x = 540, y = mix(640, 2160, s0), r = 250, al = 1, fr = SONNE;
     if (f >= T.nacht && f < T.morgen) { const mo = raus(f, T.nacht, 46), a = mix(PI * .93, PI * .5, mo); x = mix(540 + Math.cos(a) * 620, mix(380, 700, an), sch); y = mix(1080 - Math.sin(a) * 620, 1010, sch); r = mix(120, 118, sch); al = 1 - weg; if (weg >= 1) r = 0; }
     if (f >= T.morgen) { const fall = marke; y = mix(mix(2200, 560, auf), 640, fall); r = 250; }
-    if (f >= T.morgen) r = 250 * (1 + .03 * Math.sin((f - T.morgen) / 30 * PI)) ; if (r > 0 && !(f >= T.seite - 8 && f < T.karte)) this.kugel(x, y, r, al, fr);
+    if (f >= T.morgen) r = 250 * (1 + .03 * Math.sin((f - T.morgen) / 30 * PI)) ; if (r > 0 && !(f >= T.seite - 8 && f < T.karte)) { if (f >= T.morgen + 40) this.strahlen(f, x, y); this.kugel(x, y, r, al, fr); }
+    if (f < T.nacht) cafe();
     if (f < T.nacht + 90) this.uhr(f, 1080, 18, 0, 23, 47, T.uhr, T.such + 58, farbe(TINTE, HELL, kl(nacht * 2 - .4)));
-    this.hebe(this.w('Jemand', 200, 1360), f, T.such, T.zu - 8, HELL); this.hebe(this.w('sucht dich.', 168, 1540), f, T.such + 10, T.zu - 6, HELL);
+    this.hebe(this.w('Jemand', 186, 1432), f, T.such, T.zu - 8, HELL); this.hebe(this.w('sucht dich.', 160, 1580), f, T.such + 10, T.zu - 6, HELL);
+    // Man sieht die Suche: Leiste klappt auf, jemand tippt
+    { const e = gross(f, T.nacht - 2), w = rein(f, T.zu - 8, 12); if (f >= T.nacht - 2 && w < 1) { const b = mix(120, 900, e) * (1 - w), by = 1184; m.schatten({x: 540, y: by, w: b, h: 112 * (1 - w), r: 56}, .4, 40, 20); m.kasten({x: 540, y: by, w: b, h: 112 * (1 - w), r: 56, farbe: KARTE}); const q = 'Café in der Nähe', n = Math.floor(kl((f - T.nacht - 14) / 40) * q.length), a = kl(e * 3 - 2) * (1 - kl(w * 3)); m.form(this.symbol.lupe, 74, 74, {x: 540 - b / 2 + 74, y: by, farbe: TINTE, alpha: a}); if (n) this.wort(q.slice(0, n), 212, by + 25, 74, TINTE, {alpha: a}); if (Math.floor(f / 14) % 2 === 0 || n < q.length) m.kasten({x: 224 + (n ? m.breite(q.slice(0, n), 74) : 0), y: by, w: 6, h: 70, r: 3, farbe: GRUEN, alpha: a}); } }
     if (f >= T.zu - 6 && f < T.schlaf + 14) this.schild(f);
     // „Du schläfst.“: Die Buchstaben legen sich hin
     if (f >= T.schlaf && f < T.seite + 16) {
@@ -33,10 +47,12 @@ class Offen extends Buehne {
     }
     // Anfragen kommen, während alles schläft
     if (f >= T.karte && f < T.morgen + 20) { const k2 = gross(f, T.karte2), ab = rein(f, T.morgen - 8, 14); this.kam(540, 960, 1 + .03 * lauf(f, T.karte, T.morgen, EASE.drift));
-      this.meldung(f, T.karte, mix(900, 760, k2), mix(1, .94, k2), 'Tisch für vier?', '23:48', ab); this.meldung(f, T.karte2, 1040, 1, 'Samstag noch frei?', '00:12', ab); this.kam(540, 960, 1); }
-    if (f >= T.morgen && f < T.marke + 20) { this.uhr(f, 1130, 0, 12, 7, 0, T.morgen + 4, T.marke - 8, farbe(HELL, TINTE, kl(hell * 2.4 - .9))); this.hebe(this.w('Guten', 220, 1380), f, T.guten, T.marke - 8, TINTE); this.hebe(this.w('Morgen.', 220, 1590), f, T.guten + 8, T.marke - 6, TINTE); }
-    if (f >= T.marke) { this.foav(f, T.marke + 10, 'Websites, die nachts offen haben.', TINTE, hex('#41527A'), T.ende - 12, 1190); this.kam(540, 960, 1); }
+      this.meldung(f, T.karte, mix(900, 790, k2), mix(1, .94, k2), 'Tisch für vier?', '23:48', ab); this.meldung(f, T.karte2, 1070, 1, 'Samstag noch frei?', '00:12', ab); this.kam(540, 960, 1); }
+    if (f >= T.morgen && f < T.marke + 20) { this.uhr(f, 1130, 0, 12, 7, 0, T.morgen + 4, T.marke - 8, farbe(HELL, TINTE, kl(hell * 2.4 - .9))); this.tat = dehn(f, T.guten + 38, .32, 4); this.hebe(this.w('Guten', 220, 1380), f, T.guten, T.marke - 8, TINTE); this.tat = dehn(f, T.guten + 46, .32, 4); this.hebe(this.w('Morgen.', 220, 1590), f, T.guten + 8, T.marke - 6, TINTE); }
+    if (f >= T.marke) { this.tat = huepf(f, T.marke + 64, 90, 5); this.foav(f, T.marke + 10, 'Websites, die nachts offen haben.', TINTE, hex('#41527A'), T.ende - 12, 1190); this.kam(540, 960, 1); }
   }
+  /** Sonnenstrahlen wachsen, wandern um die Sonne und ziehen sich vor der Schleife zurück. */
+  private strahlen(f: number, x: number, y: number) { const N = 20, d = .5 * rund(f, T.morgen + 44, 90) + .5 * rund(f, T.marke + 20, 80); for (let i = 0; i < N; i++) { const e = gross(f, T.morgen + 44 + (i % 5) * 3) * (1 - rund(f, T.ende - 40 + (i % 4) * 2, 18)), l = (i % 2 ? 90 : 170) * e * (1 + .25 * Math.sin(f / 9 + i * 2.4)), a = i / N * PI * 2 + d; if (e < .02) continue; const r0 = 300, r1 = 300 + l; this.m.kasten({x: x + Math.cos(a) * (r0 + r1) / 2, y: y + Math.sin(a) * (r0 + r1) / 2, w: l, h: 15 * e, r: 8, rz: a, farbe: SONNE}); } }
   private kugel(x: number, y: number, r: number, al: number, c: Farbe) { this.rundes(x, y, r * 1.9, c, {alpha: .16 * al, weich: r * 1.5}); this.rundes(x, y, r, c, {alpha: al}); }
   /** Rollende Ziffern: Minuten schnell, Stunden träge; jede Ziffer rastet federnd ein. */
   private uhr(f: number, y: number, h0: number, m0: number, h1: number, m1: number, a: number, aus: number, c: Farbe) {
@@ -54,4 +70,4 @@ class Offen extends Buehne {
   }
   private meldung(f: number, a: number, y: number, sk: number, t: string, zeit: string, ab: number) { const g = gross(f, a); if (f < a) return; const x = 540, w = mix(236, 900, g) * sk, h = mix(236, 236, g) * sk, yy = mix(y + 500, y, g) - ab * 1300; this.m.schatten({x, y: yy, w, h, r: 60}, .28, 60, 30); this.m.kasten({x, y: yy, w, h, r: 60, farbe: KARTE}); const l = kl((g - .7) * 4); this.rundes(x - w / 2 + 110 * sk, yy, 52 * sk * klein(f, a + 12), GRUEN); this.m.form(this.haken, 66 * sk, 66 * sk, {x: x - w / 2 + 110 * sk, y: yy, farbe: KARTE, alpha: l}); this.wort(t, x - w / 2 + 196 * sk, yy - 4 * sk, 68 * sk, TINTE, {alpha: l}); this.wort(zeit, x - w / 2 + 196 * sk, yy + 66 * sk, 56 * sk, F.grau, {alpha: l}); }
 }
-export const plan: Plan = {art: Offen, bilder: () => [], fest: [], frames: 780, fein: () => 12};
+export const plan: Plan = {art: Offen, bilder: (f0) => { if (f0 < 42 || f0 > T.karte) return []; const l = new Set<string>(); for (const d of [-1, 0, 1]) { const n = Math.floor(regen(f0 + d)); for (const k of [n, n + 1]) { if (f0 < T.zu + 30) l.add(CAFE('an', Math.min(k, 30))); if (f0 > T.zu + 6) l.add(CAFE('aus', Math.min(k, 66))); } } return [...l]; }, fest: [HAND], frames: 780, fein: () => 12};

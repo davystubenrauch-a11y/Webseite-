@@ -15,15 +15,54 @@ export const raus = (f: number, a: number, d = 26) => { const t = kl((f - a) / d
 export const rein = (f: number, a: number, d = 12) => { const t = kl((f - a) / d); return t * t * t; };
 export const rund = (f: number, a: number, d = 26) => lauf(f, a, a + d, EASE.inOut);
 
+/** Aktion eines Buchstabens, während das Wort steht. Wird mit `this.tat = …` gesetzt und gilt für das nächste Wort. */
+export type Zug = {dx?: number; dy?: number; sx?: number; sy?: number; rz?: number; ry?: number; farbe?: Farbe; alpha?: number; unscharf?: number};
+export type Tat = (i: number, n: number) => Zug;
+export const berg = (f: number, t: number, d = 7) => Math.exp(-Math.pow((f - t) / d, 2));
+export const misch = (a: Farbe, b: Farbe, p: number): Farbe => [mix(a[0], b[0], p), mix(a[1], b[1], p), mix(a[2], b[2], p)];
+/** Welle: Buchstaben strecken sich der Reihe nach in die Höhe. */
+export const dehn = (f: number, t: number, k = .45, st = 3): Tat => (i) => { const g = berg(f, t + i * st, 7); return {sy: 1 + k * g, sx: 1 - k * .22 * g}; };
+/** Buchstaben hüpfen der Reihe nach, stauchen beim Landen. */
+export const huepf = (f: number, t: number, h = 80, st = 3): Tat => (i) => { const a = t + i * st, p = kl((f - a) / 20), l = berg(f, a + 23, 4) * (f > a + 14 ? 1 : 0); return {dy: -h * 4 * p * (1 - p), sy: 1 - .16 * l, sx: 1 + .10 * l}; };
+/** Buchstaben drehen sich um die Hochachse, auf der Rückseite in anderer Farbe. */
+export const wende = (f: number, t: number, farbe: Farbe, st = 3): Tat => (i) => { const p = rund(f, t + i * st, 24); return {ry: (p < .5 ? p : p - 1) * PI, farbe: p > .5 ? farbe : undefined}; };
+/** Domino: Buchstaben kippen und richten sich wieder auf. */
+export const domino = (f: number, t: number, w = .3, st = 3): Tat => (i) => { const g = berg(f, t + i * st, 8); return {rz: w * g, dx: 26 * g}; };
+export const plus = (...t: Tat[]): Tat => (i, n) => t.map((x) => x(i, n)).reduce((a, b) => ({dx: (a.dx ?? 0) + (b.dx ?? 0), dy: (a.dy ?? 0) + (b.dy ?? 0), sx: (a.sx ?? 1) * (b.sx ?? 1), sy: (a.sy ?? 1) * (b.sy ?? 1), rz: (a.rz ?? 0) + (b.rz ?? 0), ry: (a.ry ?? 0) + (b.ry ?? 0), farbe: b.farbe ?? a.farbe, alpha: (a.alpha ?? 1) * (b.alpha ?? 1), unscharf: (a.unscharf ?? 0) + (b.unscharf ?? 0)}));
+
 type WortO = {schrift?: Schrift; stufe?: number; kreis?: Kreis; z?: number; mitte?: number; alpha?: number};
 export type {Plan} from '../Stopp';
 export abstract class Buehne extends Film {
+  /** Eigene Symbole (400er Raster): zeigen als Bild, was der Satz sagt. */
+  protected readonly symbol: Record<'kacheln' | 'lupe' | 'nadel' | 'schloss' | 'runter', WebGLTexture>;
   protected readonly stern: WebGLTexture; protected readonly haken: WebGLTexture;
   constructor(m: Motor) {
     super(m); const neu = (n: number, male: (x: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d')!; x.fillStyle = x.strokeStyle = '#fff'; x.lineJoin = x.lineCap = 'round'; male(x); return m.textur(c); };
     this.stern = neu(512, (x) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -PI / 2 + i * PI / 5, r = i % 2 ? 98 : 214; x.lineTo(256 + Math.cos(a) * r, 268 + Math.sin(a) * r); } x.closePath(); x.lineWidth = 34; x.stroke(); x.fill(); });
+    const sym = (male: (x: CanvasRenderingContext2D) => void) => neu(400, (x) => { x.lineWidth = 40; male(x); });
+    this.symbol = {
+      kacheln: sym((x) => { for (const [a, b] of [[62, 62], [214, 62], [62, 214], [214, 214]]) { x.beginPath(); x.roundRect(a, b, 124, 124, 34); x.fill(); } }),
+      lupe: sym((x) => { x.beginPath(); x.arc(176, 176, 104, 0, PI * 2); x.stroke(); x.beginPath(); x.moveTo(254, 254); x.lineTo(338, 338); x.stroke(); }),
+      nadel: sym((x) => { x.beginPath(); x.moveTo(200, 356); x.bezierCurveTo(130, 262, 78, 220, 78, 158); x.arc(200, 158, 122, PI, 0); x.bezierCurveTo(322, 220, 270, 262, 200, 356); x.closePath(); x.fill(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(200, 160, 48, 0, PI * 2); x.fill(); }),
+      schloss: sym((x) => { x.beginPath(); x.roundRect(84, 176, 232, 172, 36); x.fill(); x.beginPath(); x.moveTo(132, 180); x.lineTo(132, 134); x.arc(200, 134, 68, PI, 0); x.lineTo(268, 180); x.stroke(); }),
+      runter: sym((x) => { for (const y of [98, 208]) { x.beginPath(); x.moveTo(98, y); x.lineTo(200, y + 96); x.lineTo(302, y); x.stroke(); } }),
+    };
     this.haken = neu(400, (x) => { x.lineWidth = 46; x.beginPath(); x.moveTo(92, 212); x.lineTo(172, 290); x.lineTo(312, 122); x.stroke(); });
   }
+  protected tat?: Tat;
+  private nimm() { const t = this.tat; this.tat = undefined; return t; }
+  /** Buchstabe mit Aktion; gestreckt wird von der Grundlinie aus. */
+  private mitTat(t: Tat | undefined, i: number, n: number, ch: string, gr: number, l: Parameters<Motor['zeichen']>[2]) {
+    if (!t) { this.m.zeichen(ch, gr, l); return; } const z = t(i, n), hoch = /[acemnorsuvwxzgpqy.,]/.test(ch) ? .26 : .355, sy = z.sy ?? 1;
+    this.m.zeichen(ch, gr, {...l, x: l.x + (z.dx ?? 0), y: l.y + (z.dy ?? 0) - (sy - 1) * gr * hoch, sx: (l.sx ?? 1) * (z.sx ?? 1), sy: (l.sy ?? 1) * sy, rz: (l.rz ?? 0) + (z.rz ?? 0), ry: (l.ry ?? 0) + (z.ry ?? 0), farbe: z.farbe ?? l.farbe, alpha: (l.alpha ?? 1) * (z.alpha ?? 1), unscharf: (l.unscharf ?? 0) + (z.unscharf ?? 0)});
+  }
+  /** Schlauch: rund wirkender Strang aus drei Lagen (Schatten, Farbe, Glanz). */
+  protected schlauch(p: [number, number][], d: number, c: Farbe, alpha = 1) {
+    const strich = (dk: number, off: number, farbe: Farbe, al: number) => { for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); this.m.kasten({x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 + off, w: l + dk * .9, h: dk, r: dk / 2, rz: Math.atan2(b[1] - a[1], b[0] - a[0]), farbe, alpha: al}); } };
+    strich(d, 0, misch(c, F.schwarz, .5), alpha); strich(d * .74, -d * .10, c, alpha); strich(d * .16, -d * .27, misch(c, F.weiss, .72), alpha);
+  }
+  /** Offener Rahmen aus vier Strichen. */
+  protected rahmen(x: number, y: number, w: number, h: number, d: number, farbe: Farbe, alpha = 1) { for (const [dx, dy, bw, bh] of [[0, -h / 2, w + d, d], [0, h / 2, w + d, d], [-w / 2, 0, d, h], [w / 2, 0, d, h]]) this.m.kasten({x: x + dx, y: y + dy, w: bw, h: bh, r: 2, farbe, alpha}); }
   get motor() { return this.m; }
   abstract override zeichne(f: number): void;
   protected w(t: string, gr: number, y: number, o: {mitte?: number; punkt?: number; schrift?: Schrift} = {}) { return this.satz(t, gr, y, {punkt: 0, ...o}); }
@@ -32,19 +71,19 @@ export abstract class Buehne extends Film {
   protected kam(x: number, y: number, zoom: number, rz = 0) { this.m.kam = {x, y, zoom, rz}; }
   /** Wort steigt Buchstabe für Buchstabe aus einer Kante und geht nach oben hinaus. */
   protected hebe(s: Satz, f: number, ein: number, aus: number, farbe: Farbe, o: WortO = {}) {
-    if (f < ein || f > aus + 20 + s.b.length * 1.2) return; const st = o.stufe ?? 2; this.m.schere({x: -20, y: s.y - s.gr * .98, w: W + 40, h: s.gr * 1.24});
-    s.b.forEach((b, i) => { const a = raus(f, ein + i * st, 30), w = rein(f, aus + i * 1, 11); if (f < ein + i * st || w >= 1) return; this.m.zeichen(b.ch, s.gr, {x: b.x, y: s.y + (1 - a) * s.gr * 1.15 - w * s.gr * 1.2, farbe, kreis: o.kreis, schrift: o.schrift, alpha: o.alpha}); });
+    const tat = this.nimm(); if (f < ein || f > aus + 20 + s.b.length * 1.2) return; const st = o.stufe ?? 2; const frei = tat && f > ein + 30 + s.b.length * st && f < aus; if (!frei) this.m.schere({x: -20, y: s.y - s.gr * .98, w: W + 40, h: s.gr * 1.24});
+    s.b.forEach((b, i) => { const a = raus(f, ein + i * st, 30), w = rein(f, aus + i * 1, 11); if (f < ein + i * st || w >= 1) return; this.mitTat(tat, i, s.b.length, b.ch, s.gr, {x: b.x, y: s.y + (1 - a) * s.gr * 1.15 - w * s.gr * 1.2, farbe, kreis: o.kreis, schrift: o.schrift, alpha: o.alpha}); });
     this.m.schere(null);
   }
   /** Wort kommt unscharf und etwas zu groß, rastet scharf ein; geht genauso schnell wieder. */
   protected scharf(s: Satz, f: number, ein: number, aus: number, farbe: Farbe, o: WortO = {}) {
-    if (f < ein || f > aus + 8) return; const a = raus(f, ein, 24), w = rein(f, aus, 8), st = o.stufe ?? .8, mx = o.mitte ?? 540, my = s.y - s.gr * .34;
-    s.b.forEach((b, i) => { const e = raus(f, ein + i * st, 22), k = 1 + (1 - a) * .16 - w * .1; if (f < ein + i * st) return; this.m.zeichen(b.ch, s.gr, {x: mx + (b.x + b.w / 2 - mx) * k - b.w / 2, y: my + (s.y - my) * k, sx: k, sy: k, farbe, unscharf: (1 - e) * 30 + w * 22, alpha: kl((f - ein - i * st) / 5) * (1 - w) * (o.alpha ?? 1), kreis: o.kreis, schrift: o.schrift}); });
+    const tat = this.nimm(); if (f < ein || f > aus + 8) return; const a = raus(f, ein, 24), w = rein(f, aus, 8), st = o.stufe ?? .8, mx = o.mitte ?? 540, my = s.y - s.gr * .34;
+    s.b.forEach((b, i) => { const e = raus(f, ein + i * st, 22), k = 1 + (1 - a) * .16 - w * .1; if (f < ein + i * st) return; this.mitTat(tat, i, s.b.length, b.ch, s.gr, {x: mx + (b.x + b.w / 2 - mx) * k - b.w / 2, y: my + (s.y - my) * k, sx: k, sy: k, farbe, unscharf: (1 - e) * 30 + w * 22, alpha: kl((f - ein - i * st) / 5) * (1 - w) * (o.alpha ?? 1), kreis: o.kreis, schrift: o.schrift}); });
   }
   /** Wort schlägt ein: kommt von vorn, staucht und federt. */
   protected knall(s: Satz, f: number, ein: number, aus: number, farbe: Farbe, o: WortO = {}) {
-    if (f < ein || f > aus + 9) return; const e = klein(f, ein), w = rein(f, aus, 9), k = mix(1.5, 1, e) * (1 - w * .35), mx = o.mitte ?? 540, my = s.y - s.gr * .34;
-    for (const b of s.b) this.m.zeichen(b.ch, s.gr, {x: mx + (b.x + b.w / 2 - mx) * k - b.w / 2, y: my + (s.y - my) * k, sx: k, sy: k, farbe, alpha: kl((f - ein) / 3) * (1 - w) * (o.alpha ?? 1), schrift: o.schrift, kreis: o.kreis});
+    const tat = this.nimm(); if (f < ein || f > aus + 9) return; const e = klein(f, ein), w = rein(f, aus, 9), k = mix(1.5, 1, e) * (1 - w * .35), mx = o.mitte ?? 540, my = s.y - s.gr * .34;
+    s.b.forEach((b, i) => this.mitTat(tat, i, s.b.length, b.ch, s.gr, {x: mx + (b.x + b.w / 2 - mx) * k - b.w / 2, y: my + (s.y - my) * k, sx: k, sy: k, farbe, alpha: kl((f - ein) / 3) * (1 - w) * (o.alpha ?? 1), schrift: o.schrift, kreis: o.kreis}));
   }
   /** Tippen mit Cursor. Gibt die x-Stelle des Cursors zurück. */
   protected tippe(s: Satz, f: number, ein: number, takt: number, farbe: Farbe, o: WortO & {weg?: number; cursor?: Farbe} = {}) {
