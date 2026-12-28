@@ -407,3 +407,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Alte Befunde veralten schnell:** Idee e Complementi hatte nach sechs Wochen eine neue Seite, Andrea Angel war inzwischen fürs Handy angepasst. Vor jedem Entwurf neu prüfen, und im Vergleich offen sagen, was an der alten Seite gut ist.
 - **Fotos:** die Bildserver der Betriebe sind aus der Sitzung meist gesperrt (Proxy 403). Ausschnitte aus Firecrawl-Screenshots gehen, aber nur klein zeigen, nie über ihre Schärfe.
 - **Ganzseiten-Screenshot täuscht:** Inhalte, die erst beim Scrollen einblenden, und klebende Szenen erscheinen leer. Vor der Aufnahme die Seite in Schritten durchscrollen.
+
+## 28.12. Marketing-Runde „Woche“ (KW 53)
+- **TikTok schlägt Instagram:** jeder TikTok-Beitrag hat 237 bis 1.022 Aufrufe, die Instagram-Reels erreichen 58 bis 218 Konten und wachsen nach drei Tagen nicht mehr. Bei zwei Kanälen zuerst für TikTok denken.
+- **Raum-Videos ziehen am besten** (Wohnung 1.022), die Website-Videos liegen bei 275 bis 322. Geteilt wurden nur „Wohnung“ (5) und „Passt doch“ (3).
+- Fünf Freigaben liegen seit einer Woche offen. Offene Karten nicht neu anlegen, sondern im Bericht einzeln nennen.
+- Die Akquise der Woche sind die zehn Verkaufsentwürfe vom 24.12., keine zweite Liste daneben.

@@ -96,15 +96,15 @@
       "format": "F",
       "hook_mechanik": "Aussage „Du entscheidest blind.“ über dem alten Bad",
       "einstieg": "altes Badezimmer, Nahaufnahme Fenster",
-      "status": "APPROVED_SCHEDULED",
+      "status": "PUBLISHED",
       "approved": "2026-12-20 (Gründer im Chat: „Reel einplanen“)",
       "metricool_id": 477443693,
       "export": "marketing/pipeline/exports/2026-12-20_renderings-sanierung/",
       "platforms": {
-        "instagram": "geplant",
-        "tiktok": "geplant"
+        "instagram": "https://www.instagram.com/reel/DhdcAYsTd4t/",
+        "tiktok": "https://www.tiktok.com/@foav.de/video/7724033130251685142"
       },
-      "hinweis": "Links nach dem Posten nachtragen."
+      "hinweis": "Am 27.12. 18:13 veröffentlicht (Metricool meldet beide Kanäle als veröffentlicht). Zahlen lagen am 28.12. morgens noch nicht vor."
     }
   ]
 }
