@@ -4,6 +4,11 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
+## Zuerst lesen: `MOTION-REGELN.md` (Gründer, 28.12., gilt für jedes neue Motion-Video)
+Ablauf mit STOPP nach jedem Schritt: 3 Ideen → Storyboard → 8 bis 10 Standbilder → erste 5 bis 6 s → Rest und Ton. Nichts überspringen.
+- **Ton:** Gründer am selben Tag zu über 90 Geräuschen in `Stopp`: „katastrophal, die stören“. Also höchstens eine Handvoll, weich und ohne Rauschen; `stopp()` ist jetzt reine Musik.
+- **Angefangen: `Gedreht`** (`src/videos/stopp/gedreht.ts`, erbt Szenen aus `film.ts`): Ratespiel „Wie wurde das gedreht?“, Rücklauf zum Foto, Linse, Vorher/Nachher. Rohfassung vor den Regeln; nicht weiterbauen, bis die Idee freigegeben ist. Verstößt noch gegen: Hauptwörter ab 200 px, höchstens 3 Wörter, unten 350 px frei, drehender Text.
+
 ## Neuester Film: `Stopp` (28.12., Schrift-Film nach den Vorbildern, wartet auf Urteil der Gründer)
 20 s, 1200 Bilder, 120 Schläge pro Minute (30 Bilder je Schlag), 0 Credits. Zeiten `LVOR.stopp`, Ablauf `src/videos/stopp/film.ts`, Zeichner `motor.ts` (WebGL2: Flächen, Buchstaben, Seidenkugel, Kreis-Masken, Zwischenbilder), Ton `stopp()` in `scripts/ton.py`.
 - Neuer Container: zuerst `bash scripts/stopp_material.sh` (Einzelbilder liegen nicht im Repo).

@@ -3,53 +3,56 @@ import {H, Motor, W, hex, type Farbe, type Kreis, type Schrift} from './motor';
 
 /** „Stopp“ (KI-Werbevideos): Der blaue Punkt ist Daumen, Satzpunkt, Ball, Kugel, Play-Knopf, Abspielkopf und am Ende der Punkt hinter FOAV. */
 export const T = LVOR.stopp;
-const WEISS = hex('#FAFAFA'), DUNKEL = hex('#0A0B0E'), GRAU = hex('#6E6E73'), HELL = hex('#F4F5F7'), LINIE = hex('#2A2C33');
-const PI = Math.PI;
-const kl = (v: number) => Math.min(1, Math.max(0, v)); const mix = (a: number, b: number, p: number) => a + (b - a) * p;
-const lauf = (f: number, a: number, b: number, e: (t: number) => number = EASE.out) => e(kl((f - a) / (b - a)));
+export const WEISS = hex('#FAFAFA'), DUNKEL = hex('#0A0B0E'), GRAU = hex('#6E6E73'), HELL = hex('#F4F5F7'), LINIE = hex('#2A2C33');
+export const PI = Math.PI;
+export const kl = (v: number) => Math.min(1, Math.max(0, v)); export const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+export const lauf = (f: number, a: number, b: number, e: (t: number) => number = EASE.out) => e(kl((f - a) / (b - a)));
 /** Feder von 0 auf 1: hz = Schwingungen pro Sekunde, d = Dämpfung (1 = kein Überschwingen). */
-const feder = (f: number, a: number, hz = 2.6, d = 0.55) => { const t = (f - a) / 60; if (t <= 0) return 0; const w = hz * 2 * PI; if (d >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - d * d); return 1 - Math.exp(-d * w * t) * (Math.cos(wd * t) + (d * w / wd) * Math.sin(wd * t)); };
+export const feder = (f: number, a: number, hz = 2.6, d = 0.55) => { const t = (f - a) / 60; if (t <= 0) return 0; const w = hz * 2 * PI; if (d >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - d * d); return 1 - Math.exp(-d * w * t) * (Math.cos(wd * t) + (d * w / wd) * Math.sin(wd * t)); };
 /** Stoß, der ausschwingt. */
-const stoss = (f: number, a: number, ab = 8, w = 3) => (f <= a ? 0 : Math.exp(-(f - a) / ab) * Math.sin((f - a) / w));
-const hopp = (p: number) => 4 * p * (1 - p);
+export const stoss = (f: number, a: number, ab = 8, w = 3) => (f <= a ? 0 : Math.exp(-(f - a) / ab) * Math.sin((f - a) / w));
+export const hopp = (p: number) => 4 * p * (1 - p);
 
 export const pfad = (clip: string, n: number) => `studio/stopp/${clip}/${String(Math.round(n)).padStart(3, '0')}.jpg`;
 const FILM0 = 606; const nF = (f: number) => Math.min(303, Math.max(1, Math.floor(f) - FILM0 + 1));
-const nM = (f: number) => Math.min(368, Math.max(1, 20 + Math.floor(f) - T.k2));
-const nK = (f: number) => Math.min(158, Math.max(1, 6 + Math.floor(f) - T.k3));
+export const nM = (f: number) => Math.min(368, Math.max(1, 20 + Math.floor(f) - T.k2));
+export const nK = (f: number) => Math.min(158, Math.max(1, 6 + Math.floor(f) - T.k3));
 export const FEST = [...Array.from({length: 24}, (_, k) => pfad('ring', k + 1)), pfad('fahrt', 1)];
 export const bilderFuer = (f: number) => [...(f >= FILM0 - 8 && f < T.k2 + 45 ? [pfad('fahrt', nF(f))] : []), ...(f >= T.k2 - 2 && f < T.marke + 4 ? [pfad('milch', nM(f))] : []), ...(f >= T.k3 - 2 && f < T.voll + 40 ? [pfad('makro', nK(f))] : [])];
 
-type B = {ch: string; x: number; w: number};
-type Satz = {b: B[]; px: number; py: number; pr: number; gr: number; y: number; breite: number};
-type Dot = {x: number; y: number; r: number; sx?: number; sy?: number; rz?: number};
+export type B = {ch: string; x: number; w: number};
+export type Satz = {b: B[]; px: number; py: number; pr: number; gr: number; y: number; breite: number};
+export type Dot = {x: number; y: number; r: number; sx?: number; sy?: number; rz?: number};
 
 export class Film {
-  private saetze = new Map<string, Satz>(); private zeiger: WebGLTexture; private dreieck: WebGLTexture;
-  constructor(private m: Motor) {
+  /** Stellschrauben für Filme, die Szenen von hier übernehmen (siehe `gedreht.ts`). */
+  protected knopf = true; protected idx(f: number) { return nF(f); }
+  protected einstieg(f: number) { const g = feder(f, FILM0 - 12, 1.9, .7); return {y: mix(860, 780, g), w: 600 * mix(.26, 1, g), h: 1066 * mix(.26, 1, g), r: 46}; }
+  protected saetze = new Map<string, Satz>(); private zeiger: WebGLTexture; private dreieck: WebGLTexture;
+  constructor(protected m: Motor) {
     const c = document.createElement('canvas'); c.width = 240; c.height = 300; const x = c.getContext('2d')!; const pf = new Path2D('M30 20 L30 226 L78 182 L112 262 L150 246 L116 168 L182 164 Z');
     x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 16; x.shadowOffsetY = 8; x.lineJoin = 'round'; x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineWidth = 24; x.stroke(pf); x.shadowColor = 'transparent'; x.fillStyle = '#0A0B0E'; x.fill(pf); this.zeiger = m.textur(c);
     const d = document.createElement('canvas'); d.width = d.height = 200; const y = d.getContext('2d')!; y.fillStyle = y.strokeStyle = '#fff'; y.lineJoin = 'round'; y.lineWidth = 26; const p = new Path2D('M72 52 L72 148 L154 100 Z'); y.stroke(p); y.fill(p); this.dreieck = m.textur(d);
   }
   /** Wort mittig setzen, der blaue Punkt gehört zur Breite. */
-  private satz(t: string, gr: number, y: number, o: {mitte?: number; punkt?: number; schrift?: Schrift} = {}): Satz {
+  protected satz(t: string, gr: number, y: number, o: {mitte?: number; punkt?: number; schrift?: Schrift} = {}): Satz {
     const k = [t, gr, y, o.mitte, o.punkt, o.schrift].join('|'); const da = this.saetze.get(k); if (da) return da;
     const pr = gr * 0.104, luecke = o.punkt ?? gr * 0.045 + pr * 2, br = this.m.breite(t, gr, o.schrift), x0 = (o.mitte ?? 540) - (br + luecke) / 2;
     const b = [...t].map((ch, i) => { const a = this.m.breite(t.slice(0, i), gr, o.schrift), e = this.m.breite(t.slice(0, i + 1), gr, o.schrift); return {ch, x: x0 + a, w: e - a}; });
     const s = {b, px: x0 + br + luecke - pr, py: y - pr, pr, gr, y, breite: br}; this.saetze.set(k, s); return s;
   }
-  private punkt(d: Dot, z: number, alpha = 1, kreis?: Kreis) { this.m.kasten({x: d.x, y: d.y, w: d.r * 2, h: d.r * 2, r: d.r, sx: d.sx, sy: d.sy, rz: d.rz, seide: 1, kugel: 1, zeit: z, alpha, kreis}); }
+  protected punkt(d: Dot, z: number, alpha = 1, kreis?: Kreis) { this.m.kasten({x: d.x, y: d.y, w: d.r * 2, h: d.r * 2, r: d.r, sx: d.sx, sy: d.sy, rz: d.rz, seide: 1, kugel: 1, zeit: z, alpha, kreis}); }
   /** Buchstaben klappen von unten herein bzw. nach oben hinaus. */
-  private klapp(s: Satz, f: number, ein: number, aus: number, farbe: Farbe, o: {kreis?: Kreis; stufe?: number; schrift?: Schrift; seide?: number; von?: number; bis?: number} = {}) {
+  protected klapp(s: Satz, f: number, ein: number, aus: number, farbe: Farbe, o: {kreis?: Kreis; stufe?: number; schrift?: Schrift; seide?: number; von?: number; bis?: number} = {}) {
     const st = o.stufe ?? 1.7;
     s.b.forEach((b, i) => { if (i < (o.von ?? 0) || i >= (o.bis ?? 99)) return; const a = feder(f, ein + i * st, 2.9, 0.62), w = lauf(f, aus + i * st * .7, aus + i * st * .7 + 13, EASE.in); if (f < ein + i * st || w >= 1) return;
       this.m.zeichen(b.ch, s.gr, {x: b.x, y: s.y + (1 - a) * s.gr * .72 - w * s.gr * .7, rx: (1 - a) * 1.25 - w * 1.35, alpha: kl((f - ein - i * st) / 7) * (1 - w * w), farbe, kreis: o.kreis, schrift: o.schrift, seide: o.seide, zeit: f / 60}); });
   }
-  private grund(farbe: Farbe, kreis?: Kreis) { this.m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe, kreis}); }
-  private zeigen(x: number, y: number, druck: number, alpha: number) { const s = .46 * (1 - druck * .18); this.m.stempel(this.zeiger, 240, 300, {x: x + 90 * s, y: y + 130 * s, sx: s, sy: s, alpha}); }
+  protected grund(farbe: Farbe, kreis?: Kreis) { this.m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe, kreis}); }
+  protected zeigen(x: number, y: number, druck: number, alpha: number) { const s = .46 * (1 - druck * .18); this.m.stempel(this.zeiger, 240, 300, {x: x + 90 * s, y: y + 130 * s, sx: s, sy: s, alpha}); }
 
   /** Standbilder gibt es nicht: Die Kamera kriecht immer ein wenig. */
-  private atem(f: number, a: number, b: number, um = 960) { this.m.kam = {x: 540, y: um, zoom: 1 + .055 * lauf(f, a, b, EASE.drift) * (1 - lauf(f, b, b + 22, EASE.inOut)), rz: 0}; }
+  protected atem(f: number, a: number, b: number, um = 960) { this.m.kam = {x: 540, y: um, zoom: 1 + .055 * lauf(f, a, b, EASE.drift) * (1 - lauf(f, b, b + 22, EASE.inOut)), rz: 0}; }
 
   zeichne(f: number) {
     if (f < T.warum) this.feed(f);
@@ -61,7 +64,7 @@ export class Film {
   }
 
   /** 0–2,5 s: Wörter im Feed. Zeile −1 ist FOAV, damit die Schleife schließt. */
-  private feed(f: number) {
+  protected feed(f: number) {
     const m = this.m, A = 420, ZIEL = 10; const zeile = (k: number) => (k === -1 ? this.satz('FOAV', 300, 0) : k >= ZIEL ? this.satz('Stopp', 290, 0) : this.satz('Weiter', 280, 0));
     const wisch = [[-14, 1], [20, 1], [40, 2]] as const; let s = -1; for (const [a, n] of wisch) s += n * lauf(f, a, a + 24);
     s += (ZIEL - 3) * Math.pow(kl((f - 60) / (T.stopp - 60)), 1.7) + .16 * stoss(f, T.stopp, 6, 3.6);
@@ -82,16 +85,16 @@ export class Film {
     const y = 1040 - r - daumen * 300 - fall * 620; const st = Math.min(.5, daumen * .28 + (f > 74 && f < T.stopp ? .4 : 0));
     this.punkt({x: px, y: y + Math.max(0, platt) * r * .4, r, sx: 1 - st * .5 + platt * .55, sy: 1 + st - platt * .42}, f / 60);
   }
-  private unterzeile(y: number, f: number, alpha = 1, farbe = GRAU) { const t = 'Aus deinem Foto wird ein Film.', s = this.satz(t, 58, y, {punkt: 0}); let w = 0; s.b.forEach((b) => { const a = feder(f, w * 3.5, 2.2, .8); this.m.zeichen(b.ch, 58, {x: b.x, y: y + (1 - a) * 46, alpha: alpha * kl((f - w * 3.5) / 9), farbe}); if (b.ch === ' ') w++; }); }
+  protected unterzeile(y: number, f: number, alpha = 1, farbe = GRAU) { const t = 'Aus deinem Foto wird ein Film.', s = this.satz(t, 58, y, {punkt: 0}); let w = 0; s.b.forEach((b) => { const a = feder(f, w * 3.5, 2.2, .8); this.m.zeichen(b.ch, 58, {x: b.x, y: y + (1 - a) * 46, alpha: alpha * kl((f - w * 3.5) / 9), farbe}); if (b.ch === ' ') w++; }); }
 
   /** Fragezeichen wächst aus dem Punkt heraus. */
-  private frage(x: number, y: number, gr: number, p: number, z: number) {
+  protected frage(x: number, y: number, gr: number, p: number, z: number, kreis?: Kreis) {
     if (p <= 0) return; const N = 150, R = gr * .175, cy = -gr * .545; const pt = (t: number): [number, number] => { if (t < .16) return [0, -gr * mix(.19, .27, t / .16)]; if (t < .34) { const u = (t - .16) / .18, a = 52 * PI / 180, e = [R * Math.cos(a), cy + R * Math.sin(a)], s = -gr * .27, c = [0, -gr * .355]; return [2 * u * (1 - u) * c[0] + u * u * e[0], (1 - u) * (1 - u) * s + 2 * u * (1 - u) * c[1] + u * u * e[1]]; } const a = mix(52, -188, (t - .34) / .66) * PI / 180; return [R * Math.cos(a), cy + R * Math.sin(a)]; };
-    for (let i = 0; i <= N * p; i++) { const [dx, dy] = pt(i / N), q = i / N; this.m.kasten({x: x + dx, y: y + dy, w: gr * .13, h: gr * .13, r: gr, farbe: [mix(.006, .10, q), mix(.09, .42, q), mix(.85, 1, q)], zeit: z}); }
+    for (let i = 0; i <= N * p; i++) { const [dx, dy] = pt(i / N), q = i / N; this.m.kasten({x: x + dx, y: y + dy, w: gr * .13, h: gr * .13, r: gr, farbe: [mix(.006, .10, q), mix(.09, .42, q), mix(.85, 1, q)], zeit: z, kreis}); }
   }
 
   /** 2,5–5,5 s: „Warum?“ und der Ball, der „Bewegung“ schreibt. */
-  private fragen(f: number) {
+  protected fragen(f: number) {
     const m = this.m, st = this.satz('Stopp', 290, 1040), wa = this.satz('Warum', 226, 1030, {punkt: 226 * .46}), wx = wa.b[4].x + wa.b[4].w + 226 * .235, be = this.satz('Bewegung', 188, 1030); const S0 = T.bew + 15, SCH = 10;
     const kreis: Kreis = {x: wx, y: wa.py, r: lauf(f, T.bew - 4, T.bew + 26, EASE.inOut) * 1750, weich: 14}; const hell = f > T.bew - 4;
     this.grund(DUNKEL); if (hell) this.grund(WEISS, {...kreis, innen: true});
@@ -115,15 +118,15 @@ export class Film {
     this.punkt(d, f / 60);
   }
 
-  private wellen(f: number, a: number) { if (a > .01) for (let k = 0; k < 5; k++) { const p: [number, number][] = []; for (let i = 0; i <= 60; i++) { const u = i / 60, h = Math.sin(u * PI); p.push([u * 1120 - 20, 800 + (k - 2) * 16 * h + Math.sin(u * 6 + f / 22 + k * .28) * 74 * (.3 + h) + Math.sin(u * 11 - f / 31 + k * .5) * 26]); } this.m.linie(p, 2.2, [.02, .09, .55], a * (.5 - Math.abs(k - 2) * .13)); } }
+  protected wellen(f: number, a: number) { if (a > .01) for (let k = 0; k < 5; k++) { const p: [number, number][] = []; for (let i = 0; i <= 60; i++) { const u = i / 60, h = Math.sin(u * PI); p.push([u * 1120 - 20, 800 + (k - 2) * 16 * h + Math.sin(u * 6 + f / 22 + k * .28) * 74 * (.3 + h) + Math.sin(u * 11 - f / 31 + k * .5) * 26]); } this.m.linie(p, 2.2, [.02, .09, .55], a * (.5 - Math.abs(k - 2) * .13)); } }
 
-  private fenster(o: {x: number; y: number; w: number; h: number; r: number; bild: string; seide?: number; kugel?: number; mix?: number; f: number; ry?: number; rz?: number; schatten?: number; rand?: number; kreis?: Kreis; fokus?: [number, number]; zoom?: number}) {
+  protected fenster(o: {x: number; y: number; w: number; h: number; r: number; bild: string; seide?: number; kugel?: number; mix?: number; f: number; ry?: number; rz?: number; schatten?: number; rand?: number; kreis?: Kreis; fokus?: [number, number]; zoom?: number}) {
     if (!o.kreis && (o.schatten ?? .4) > 0) this.m.schatten({x: o.x, y: o.y, w: o.w * .94, h: o.h * .96, r: o.r, ry: o.ry, rz: o.rz}, o.schatten ?? .4, 80, 56);
     this.m.kasten({x: o.x, y: o.y, w: o.w, h: o.h, r: o.r, seide: o.seide ?? 0, kugel: o.kugel ?? 0, zeit: o.f / 60, bild: o.bild, bildMix: o.mix ?? 1, ry: o.ry, rz: o.rz, rand: o.rand, kreis: o.kreis, fokus: o.fokus, zoom: o.zoom});
   }
 
   /** 5,5–10 s: Kugel, Foto, Klick, Bilderrad. */
-  private foto(f: number) {
+  protected foto(f: number) {
     const m = this.m, FW = 600, FH = 1066, FY = 780; const p = feder(f, T.foto, 2.1, .6), k = T.klick; const s = this.satz('Ein Foto', 200, 1530), z = this.satz('24 Bilder', 200, 1530);
     m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, seide: 1, ton: 1, zeit: f / 90}); this.wellen(f, 1 - lauf(f, T.foto + 40, T.klick, EASE.inOut) * .6);
     const kreis: Kreis = {x: 540, y: FY, r: lauf(f, k + 2, k + 36, EASE.inOut) * 1750, weich: 14}; if (f > k + 2) this.grund(DUNKEL, {...kreis, innen: true});
@@ -139,9 +142,10 @@ export class Film {
     } else {
       const R = 520 * (1 + weit * 2.2), kippen = .62 * auf * (1 - weit * .6), kw = mix(FW, 138, klein), kh = mix(FH, 245, klein), yM = FY + 20; const karten = Array.from({length: 24}, (_, i) => { const a = ((i / 24) * 2 * PI) * auf + dreh, zt = Math.cos(a) * R * auf - R * auf + (klein * 200), xt = Math.sin(a) * R * auf; return {i, a, x: 540 + xt, z: zt * Math.cos(kippen) , y: yM + (zt - klein * 200 + R * auf) * Math.sin(kippen) * .62}; });
       karten.sort((a, b) => a.z - b.z || b.i - a.i); for (const c of karten) { const hinten = Math.cos(c.a) < 0; if (auf < .01 && c.i > 0) continue; m.kasten({x: c.x, y: c.y + Math.sin(c.i * 1.7 + f / 14) * 7 * auf, z: c.z, w: kw, h: kh, r: mix(46, 16, klein), ry: c.a, rx: kippen * .35, bild: pfad('ring', c.i + 1), dunkel: (hinten ? .62 : .3 * (1 - Math.max(0, Math.cos(c.a)))) * auf, rand: .5 * klein, alpha: 1 - weit}); }
-      if (f >= FILM0 - 12) { const g = feder(f, FILM0 - 12, 1.9, .7); this.fenster({x: 540, y: mix(yM + 60, FY, g), w: FW * mix(.26, 1, g), h: FH * mix(.26, 1, g), r: 46 * mix(.4, 1, g), bild: pfad('fahrt', nF(f)), f, mix: 1, rand: .5}); }
+      if (f >= FILM0 - 12) { const g = feder(f, FILM0 - 12, 1.9, .7); this.fenster({x: 540, y: mix(yM + 60, FY, g), w: FW * mix(.26, 1, g), h: FH * mix(.26, 1, g), r: 46 * mix(.4, 1, g), bild: pfad('fahrt', this.idx(f)), f, mix: 1, rand: .5}); }
     }
     // Punkt: Satzpunkt, Play-Knopf, wieder Satzpunkt
+    if (!this.knopf) return;
     const ein = T.foto + 32, sp = k - 34; let d: Dot = {x: s.px, y: s.py, r: s.pr};
     if (f < sp) { if (f > ein) { const t = f - ein, q = kl(t / 9); d.y -= (1 - q * q) * 260; const g = t > 9 ? Math.exp(-(t - 9) / 5) * Math.cos((t - 9) / 2.6) : 0; d.sx = 1 + g * .4; d.sy = 1 - g * .34; this.punkt(d, f / 60, kl(t / 4)); } }
     else if (f < k + 8) { const q = lauf(f, sp, sp + 17, EASE.inOut), gr = feder(f, sp + 10, 2.6, .5), druck = Math.exp(-Math.pow((f - k - 1) / 3.2, 2)); d = {x: mix(s.px, 540, q), y: mix(s.py, FY, q) - hopp(q) * 110, r: mix(s.pr, 82, kl(gr) + Math.max(0, gr - 1)) * (1 - .2 * druck)}; if (q > .8) m.schatten({x: d.x, y: d.y, w: d.r * 2, h: d.r * 2, r: d.r}, .4, 40, 22); this.punkt(d, f / 60); const tg = feder(f, sp + 16, 3, .55); m.stempel(this.dreieck, 200, 200, {x: d.x, y: d.y, sx: d.r / 118 * tg, sy: d.r / 118 * tg, alpha: kl(tg * 2)}); }
@@ -150,13 +154,13 @@ export class Film {
   }
 
   /** 10–15 s: laufender Film, Zeitleiste, Formate. */
-  private film(f: number) {
-    const m = this.m, FY = 780, a2 = feder(f, T.k2 + 1, 2.3, .62), a3 = feder(f, T.k3 + 1, 2.3, .62), g = feder(f, FILM0 - 12, 1.9, .7); const px = [345, 540, 735], PY = 1690;
+  protected film(f: number) {
+    const m = this.m, FY = 780, a2 = feder(f, T.k2 + 1, 2.3, .62), a3 = feder(f, T.k3 + 1, 2.3, .62), e0 = this.einstieg(f); const px = [345, 540, 735], PY = 1690;
     const k2: Kreis = {x: px[1], y: PY, r: lauf(f, T.k2 + 1, T.k2 + 34, EASE.inOut) * 2200, weich: 14}, k3: Kreis = {x: px[2], y: PY, r: lauf(f, T.k3 + 1, T.k3 + 34, EASE.inOut) * 2200, weich: 14}; const z2 = f > T.k2 + 1, z3 = f > T.k3 + 1;
     this.grund(DUNKEL); m.kasten({x: 540, y: FY, w: 1900, h: 1500, r: 700, farbe: [.004, .05, .5], weich: 520, alpha: .5}); if (z2) this.grund(WEISS, {...k2, innen: true}); if (z3) m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, seide: 1, zeit: f / 80 + 4, kreis: {...k3, innen: true}});
     const b = mix(mix(600, 820, a2), 960, a3), h = mix(mix(1066, 820, a2), 540, a3), r = 46, y = mix(mix(FY, 800, a2), 830, a3); const rz = stoss(f, T.k2 + 2, 8, 4) * .035 - stoss(f, T.k3 + 2, 8, 4) * .035, ry = stoss(f, T.k2 + 2, 10, 5) * .22 - stoss(f, T.k3 + 2, 10, 5) * .22;
-    const w0 = {x: 540, y: f < T.k2 ? mix(860, FY, g) : y, w: b * (f < T.k2 ? mix(.26, 1, g) : 1), h: h * (f < T.k2 ? mix(.26, 1, g) : 1), r, f, rz, ry, rand: .5}; const o2 = lauf(f, T.k2 + 3, T.k2 + 30, EASE.inOut) * 1050, o3 = lauf(f, T.k3 + 3, T.k3 + 30, EASE.inOut) * 1050; const mi = {x: 540, y: w0.y + h / 2, weich: 5};
-    this.fenster({...w0, bild: f < T.k2 + 34 ? pfad('fahrt', nF(f)) : pfad('milch', nM(f)), fokus: [.5, .55]});
+    const w0 = {x: 540, y: f < T.k2 ? e0.y : y, w: f < T.k2 ? e0.w : b, h: f < T.k2 ? e0.h : h, r: f < T.k2 ? e0.r : r, f, rz, ry, rand: .5}; const o2 = lauf(f, T.k2 + 3, T.k2 + 30, EASE.inOut) * 1050, o3 = lauf(f, T.k3 + 3, T.k3 + 30, EASE.inOut) * 1050; const mi = {x: 540, y: w0.y + h / 2, weich: 5};
+    this.fenster({...w0, bild: f < T.k2 + 34 ? pfad('fahrt', this.idx(f)) : pfad('milch', nM(f)), fokus: [.5, .55]});
     if (z2 && f < T.k2 + 34) this.fenster({...w0, bild: pfad('milch', nM(f)), fokus: [.5, .62], kreis: {...mi, r: o2, innen: true}});
     else if (z2 && f < T.k3 + 34) this.fenster({...w0, bild: pfad('milch', nM(f)), fokus: [.5, .62], schatten: 0});
     if (z3) this.fenster({...w0, bild: pfad('makro', nK(f)), fokus: [.5, .6], kreis: f < T.k3 + 34 ? {...mi, r: o3, innen: true} : undefined, schatten: 0});
@@ -177,8 +181,8 @@ export class Film {
   }
 
   /** 15–20 s: Bildschirmfüllend, „Du bist noch da.“, alles fällt in den Punkt, FOAV. */
-  private schluss(f: number) {
-    const m = this.m, v = lauf(f, T.voll, T.voll + 34, EASE.inOut), zu = lauf(f, T.punkt, T.punkt + 34, EASE.inOut); const z1 = this.satz('Du bist', 236, 900, {punkt: 0}), z2 = this.satz('noch da', 236, 1130), mk = this.satz('FOAV', 300, 1040);
+  protected schluss(f: number) {
+    const m = this.m, v = lauf(f, T.voll, T.voll + 34, EASE.inOut), zu = lauf(f, T.punkt, T.punkt + 34, EASE.inOut); const z1 = this.satz('Du bist', 236, 900, {punkt: 0}), z2 = this.satz('noch da', 236, 1130);
     const kr: Kreis = {x: z2.px, y: z2.py, r: mix(2100, z2.pr, zu), innen: true, weich: mix(14, 1.2, zu)}; this.grund(WEISS);
     if (f < T.punkt + 34) {
       const kreis = f > T.punkt ? kr : undefined; if (v < 1) m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, seide: 1, zeit: f / 80 + 4});
@@ -188,12 +192,14 @@ export class Film {
       this.klapp(z1, f, T.voll + 18, T.punkt + 2, WEISS, {kreis}); this.klapp(z2, f, T.voll + 40, T.punkt + 2, WEISS, {kreis});
       const e = f - (T.voll + 66); if (e > 0 && f < T.punkt + 30) { const q = kl(e / 9), g = e > 9 ? Math.exp(-(e - 9) / 5) * Math.cos((e - 9) / 2.6) : 0; this.punkt({x: z2.px, y: z2.py - (1 - q * q) * 420, r: z2.pr, sx: 1 + g * .4, sy: 1 - g * .34}, f / 60, kl(e / 4)); }
     }
-    if (f >= T.punkt + 30) { // Punkt fährt los und zieht FOAV hinter sich her
-      const S = T.marke + 2, li = mk.b[0].x - mk.pr, p0 = lauf(f, T.punkt + 30, S, EASE.inOut), p1 = lauf(f, S, S + 26, EASE.inOut), tempo = Math.sin(p1 * PI); const x = p1 > 0 ? mix(li, mk.px, p1) : mix(z2.px, li, p0), e = f - S - 26, g = e > 0 ? Math.exp(-e / 5) * Math.cos(e / 2.6) : 0;
-      mk.b.forEach((b, i) => { const t0 = S + 26 * (.22 + .19 * i); if (f < t0) return; const a = feder(f, t0, 3, .5); m.zeichen(b.ch, mk.gr, {x: b.x + (1 - a) * 90, y: mk.y, rz: 0, sx: .55 + .45 * a, alpha: kl((f - t0) / 5), farbe: DUNKEL}); });
-      if (f > S + 34) this.unterzeile(mk.y + 132, f - S - 34);
-      this.punkt({x, y: mix(z2.py, mk.py, p0) - (p1 > 0 ? hopp(p1) * 0 : hopp(p0) * 90), r: mk.pr * mix(z2.pr / mk.pr, 1, p0), sx: 1 + tempo * .7 + g * .3, sy: 1 - tempo * .3 - g * .3}, f / 60);
-    }
+    if (f >= T.punkt + 30) this.marke(f, T.marke + 2, T.punkt + 30, {x: z2.px, y: z2.py, r: z2.pr});
+  }
+  /** Punkt fährt los und zieht FOAV hinter sich her. */
+  protected marke(f: number, S: number, von: number, ab: {x: number; y: number; r: number}) {
+    const m = this.m, mk = this.satz('FOAV', 300, 1040), li = mk.b[0].x - mk.pr, p0 = lauf(f, von, S, EASE.inOut), p1 = lauf(f, S, S + 26, EASE.inOut), tempo = Math.sin(p1 * PI); const x = p1 > 0 ? mix(li, mk.px, p1) : mix(ab.x, li, p0), e = f - S - 26, g = e > 0 ? Math.exp(-e / 5) * Math.cos(e / 2.6) : 0;
+    mk.b.forEach((b, i) => { const t0 = S + 26 * (.22 + .19 * i); if (f < t0) return; const a = feder(f, t0, 3, .5); m.zeichen(b.ch, mk.gr, {x: b.x + (1 - a) * 90, y: mk.y, rz: 0, sx: .55 + .45 * a, alpha: kl((f - t0) / 5), farbe: DUNKEL}); });
+    if (f > S + 34) this.unterzeile(mk.y + 132, f - S - 34);
+    this.punkt({x, y: mix(ab.y, mk.py, p0) - (p1 > 0 ? hopp(p1) * 0 : hopp(p0) * 90), r: mk.pr * mix(ab.r / mk.pr, 1, p0), sx: 1 + tempo * .7 + g * .3, sy: 1 - tempo * .3 - g * .3}, f / 60);
   }
 }
 /** Zwischenbilder je Bild: schnelle Stellen brauchen mehr, sonst sieht man einzelne Kopien. */

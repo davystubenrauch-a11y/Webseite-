@@ -1107,49 +1107,62 @@ def zimmer():
     fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-7 / 20) / mup
     return m.fertig()
 
-def verschluss():
-    """Kameraverschluss, trocken und kurz."""
-    t = t_(.07); r = rng.standard_normal(len(t)); return tief(hoch(r, 900), 6500) * (np.exp(-t * 170) + .7 * np.exp(-np.abs(t - .032) * 420)) * .8
+# ── Nur Musik, keine Geräusche (Gründer 28.12.: „Die Soundeffekte sind katastrophal, die stören“) ──
+def piano(m, s=2.4, v=.6):
+    """Weiches E-Piano: Grundton mit kurzem, leisem Anschlag. v = Anschlagstärke, stärker heißt etwas heller."""
+    t = t_(s); f = hz(m); hell = v * min(1.2, 420 / f) ; aus = np.exp(-t * (1.1 + f / 700))
+    y = np.sin(2 * np.pi * f * t + hell * 1.5 * np.exp(-t * 4.5) * np.sin(2 * np.pi * f * t)) + .16 * np.sin(4 * np.pi * f * t) * np.exp(-t * 3) + .035 * v * np.sin(2 * np.pi * f * 7 * t) * np.exp(-t * 26)
+    y = y * aus * (1 - np.exp(-t * 260)) * np.minimum(1, (s - t) * 12) * v; w = .16 * np.sin(2 * np.pi * 2.6 * t); return np.stack([y * (1 + w), y * (1 - w)], 1)
+def trommel():
+    """Runde, leise Bassdrum ohne Klick."""
+    t = t_(.42); return np.sin(2 * np.pi * np.cumsum(47 + 62 * np.exp(-t * 26)) / SR) * np.exp(-t * 8.5) * (1 - np.exp(-t * 500))
+def besen(s=.09):
+    """Besen auf Fell: weich, ohne Zischen."""
+    t = t_(s); return tief(hoch(rng.standard_normal(len(t)), 2200), 5200) * np.sin(np.pi * np.minimum(1, t / s)) ** 1.5
+def tiefbass(m, s):
+    t = t_(s); f = hz(m); return (np.sin(2 * np.pi * f * t) + .22 * np.sin(4 * np.pi * f * t) * np.exp(-t * 3) + .06 * np.sin(6 * np.pi * f * t) * np.exp(-t * 6)) * np.exp(-t * .9) * (1 - np.exp(-t * 90)) * np.minimum(1, (s - t) * 22)
 
 def stopp():
-    """Stopp: 120 Schläge pro Minute (30 Bilder). Wischen, Einschlag, Stille, Ball spielt eine Melodie, Bilderrad zieht an, dann läuft der Film und mit ihm der Takt."""
-    m = Neu('stopp'); T = m.T; n = T['frames']; A = HELL; k = T['klick']; b = lambda a, e, ak, g=1., **o: m.beat(a, e, ak, g=g, achtel=15, **o)
-    # Feed: jeder Wisch ein Luftzug, darunter ein leiser Puls, der drängt
-    for f, g, h in ((20, .34, 1.2), (40, .38, 1.35)): m.wisch(f + 5, 20, g, h); m.fx(tief(tipp(), 2400), f + 10, .3, raum=.1)
-    m.wisch(3, 20, .3, 1.1); m.anstieg(56, T['stopp'], .34)
-    for f in (0, 15, 30, 45, 60, 70, 78, 84): m.mus(tief(kick(), 300), f, .34, raum=.05)
-    # Stopp: ein Schlag, dann fast nichts
-    m.fx(schlag(2.6), T['stopp'], 1.05, raum=.7); m.fx(tief(kick(), 900), T['stopp'], .8, raum=.2); m.fx(glocke(57, 2.2), T['stopp'] + 1, .12, raum=.9)
-    m.mus(flaeche([33, 45, 52], 2.4, 420, .3, .6), T['stopp'] + 6, .24, raum=.6)
-    m.fx(hauch(.35), T['warum'] - 2, .26); [m.fx(weich(no, .5), T['warum'] + 6 + i * 3, .2, raum=.5) for i, no in enumerate((60, 64, 67))]
-    m.fx(plopp(62), T['warum'] + 34, .3, raum=.4); m.fx(tief(hauch(.3), 2600)[::-1], T['bew'] - 14, .34)
-    # Ball: acht Töne aufwärts, der neunte ist der Satzpunkt
-    for i, no in enumerate((57, 60, 64, 67, 69, 72, 76, 79)): m.fx(weich(no, .7), T['bew'] + 15 + i * 10, .46, pan=-.6 + .16 * i, raum=.45); m.fx(tief(kick(), 420), T['bew'] + 15 + i * 10, .2, raum=.05)
-    m.fx(weich(81, 1.1), T['bew'] + 95, .5, pan=.6, raum=.7); m.fx(tief(kick(), 600), T['bew'] + 95, .4)
-    # Kugel und Foto
-    m.fx(hauch(.9), T['gross'] - 8, .5, raum=.4); m.fx(schlag(1.8), T['gross'] + 8, .5, raum=.7); m.mus(flaeche(A[0], (k - T['gross']) / FPS + .3, 1700, .5, .4), T['gross'], .5, raum=.5)
-    m.fx(plopp(55), T['foto'] + 6, .5, raum=.35); m.wisch(T['foto'] + 6, 22, .3, 1.0)
-    b(T['foto'], k, A, .55, melodie=False, voll=False); m.fx(plopp(67), T['foto'] + 41, .26); m.fx(plopp(60), k - 16, .34, raum=.3)
-    # Klick, 24 Bilder, das Rad zieht an
-    m.fx(klick(), k, 1.0, raum=.15); m.fx(schlag(2.), k + 2, .7, raum=.6); m.mus(flaeche(A[2], (T['film'] - k) / FPS, 900, .3, .3), k, .5, raum=.5)
-    for i in range(24): m.fx(verschluss(), k + 16 + 46 * (i / 23) ** .82, .34, pan=-.6 + 1.2 * i / 23, raum=.15)
-    f = k + 72.; d = 6.
-    while f < T['film'] - 20: m.fx(verschluss(), f, .2 + .1 * (1 - d / 6), pan=.4 * np.sin(f), raum=.1); f += d; d = max(1.6, d * .93)
-    m.anstieg(k + 50, T['film'] - 18, .7)
-    # Der Film läuft: voller Takt
-    D = T['film'] - 18; m.fx(schlag(2.4), D, .9, raum=.6); b(T['film'], T['voll'], A, .95); m.wisch(T['film'] + 24, 24, .2, 1.4); m.fx(plopp(64), T['format'], .3)
-    for c, no in ((T['k2'], 69), (T['k3'], 72)): m.fx(klick(), c, .95, raum=.15); m.wisch(c + 14, 30, .42, 1.); m.fx(glocke(no, 1.5), c + 4, .13, raum=.8)
-    # Bildschirmfüllend: Takt weg, Raum auf
-    m.wisch(T['voll'] + 14, 40, .5, .8); m.fx(schlag(2.6), T['voll'] + 18, .85, raum=.8); m.mus(flaeche(A[3] + [71, 76], (T['punkt'] - T['voll']) / FPS + .3, 2000, .2, .5), T['voll'] + 8, .62, raum=.6)
-    for j in range(4): m.mus(tief(kick(), 260), T['voll'] + 30 + j * 30, .3, raum=.1)
-    m.fx(weich(64, .6), T['voll'] + 20, .2, raum=.6); m.fx(weich(67, .6), T['voll'] + 42, .2, raum=.6); m.fx(weich(76, 1.2), T['voll'] + 75, .42, raum=.8); m.fx(tief(kick(), 700), T['voll'] + 75, .45)
-    m.fx(tief(hauch(.6), 3000)[::-1], T['punkt'], .5); m.fx(plopp(72), T['punkt'] + 32, .4, raum=.4)
-    # FOAV
-    m.wisch(T['marke'] + 14, 28, .34, 1.3); m.fx(schlag(2.), T['marke'] + 28, .55, raum=.8); m.mus(flaeche(A[0] + [72], 2.5, 1500, .1, .9), T['marke'] + 10, .52, raum=.6)
-    for i, no in enumerate((65, 69, 72, 76)): m.fx(weich(no, .9), T['marke'] + 9 + i * 5, .26, pan=-.4 + .27 * i, raum=.7)
-    m.wisch(n - 6, 20, .3, 1.1)
-    fxp, mup = np.abs(m.trocken).max(), np.abs(m.musik).max(); m.musik *= fxp * 10 ** (-3.5 / 20) / mup
-    return m.fertig(still=((T['stopp'] - 4, T['stopp']),))
+    """Stopp: ein Musikstück, 120 Schläge pro Minute, F-Dur. Die Musik hört bei „Stopp.“ selbst auf; mehr Effekt gibt es nicht."""
+    n = 1200; m = Mischung(n + 180); m.T = {'frames': n}
+    Dm, B, F, C, G = [50, 60, 64, 65, 69], [46, 57, 62, 65, 69], [41, 57, 60, 64, 67], [48, 58, 62, 64, 67], [43, 58, 62, 65, 69]
+    def griff(a, f, v=.5, s=2.4, roll=.9):  # Akkord, leicht gebrochen gespielt
+        for i, no in enumerate(a[1:]): m.mus(piano(no, s, v * (.86 + .1 * (i == len(a) - 2))), f + i * roll + rng.uniform(-.25, .25), .30, pan=0, raum=.5)
+    def tr(f, g=.5):
+        m.mus(trommel(), f, g, raum=.02); i = int(f / FPS * SR); d = 1 - .28 * np.exp(-t_(.35) * 9); e = min(len(d), m.duck.size - i); m.duck[i:i + e] = np.minimum(m.duck[i:i + e], d[:e])
+    ba = lambda no, f, l, g=.46: m.mus(tiefbass(no - 12 if no > 47 else no, l / FPS), f, g, raum=.02)
+    fl = lambda a, von, bis, g, hell=700, an=.6, ab=.7: m.mus(flaeche(a[1:], (bis - von) / FPS + ab, hell, an, ab), von, g, raum=.5)
+    be = lambda f, g: m.mus(besen(), f - 2, g, pan=.2, raum=.15)
+    # Feed: kleines, treibendes Motiv, das mitten in der Bewegung abbricht
+    for f, a, v in ((0, Dm, .5), (22, Dm, .34), (45, B, .48), (67, B, .36)): griff(a, f, v, .55 if f else .8, .4)
+    for f, no in ((0, 50), (22, 50), (45, 46), (67, 46), (82, 48)): ba(no, f, 16)
+    for f in (0, 30, 60): tr(f, .42)
+    for f in range(15, 90, 15): be(f, .10)
+    # Stopp: ein tiefer Akkord, ausklingen lassen
+    tr(90, .6); ba(41, 90, 100, .5); griff([41, 53, 60, 64, 67], 90, .5, 3., 0)
+    # Warum? offene Frage; Ball: die Melodie spielt, was man sieht
+    m.mus(piano(69, 2, .34), 156, .34, raum=.6); m.mus(piano(72, 2, .34), 171, .34, raum=.6); m.mus(piano(74, 2.4, .4), 186, .34, raum=.7)
+    for i, no in enumerate((65, 67, 69, 72, 74, 72, 76, 77)): m.mus(piano(no, 1.5, .4 + .02 * i), 225 + i * 10, .36, pan=0, raum=.55)
+    m.mus(piano(81, 2.6, .5), 305, .36, raum=.7); fl(B, 210, 330, .17, 520)
+    # Kugel und Foto: Wärme, ruhiger Puls
+    for f, a in ((330, F), (390, C), (450, Dm)): fl(a, f, f + 60, .2, 800, .25, .5); griff(a, f, .46, 2.2, 1.4); ba(a[0], f, 56)
+    for f, no in ((360, 72), (375, 76), (420, 74), (435, 72)): m.mus(piano(no, 1.4, .34), f, .3, raum=.6)
+    for f in (330, 390, 420, 450): tr(f, .36)
+    # 24 Bilder: gleiche Harmonie, das Muster wird dichter, die Fläche öffnet sich
+    for f, a in ((480, B), (540, C)): fl(a, f, f + 60, .22 if f < 500 else .27, 700 if f < 500 else 1200, .1, .3); ba(a[0], f, 40); griff(a, f, .46, 1.4)
+    for i, f in enumerate(range(480, 600, 15)): m.mus(piano((B + [74] if f < 540 else C + [76])[1 + (i * 3) % 5], .8, .26 + .025 * i), f, .26, raum=.4); be(f + 7.5, .04 + .008 * i)
+    for f in (480, 510, 540, 570): tr(f, .4)
+    # Der Film läuft: voller, aber weicher Takt
+    for j, a in enumerate((F, C, Dm, B, F)):
+        f = 600 + j * 60; fl(a, f, f + 60, .2, 1100, .06, .25); griff(a, f, .52, 1.2, .5); griff(a, f + 37.5, .36, .7, .3); ba(a[0], f, 30); ba(a[0], f + 37.5, 18, .38); tr(f); tr(f + 30, .44)
+        for k in range(4): be(f + 7.5 + k * 15, .11 if k % 2 else .07)
+        for o, no in zip((15, 30, 52.5), ((72, 76, 79), (74, 76, 79), (77, 76, 72), (74, 77, 81), (79, 76, 72))[j]): m.mus(piano(no, 1.1, .4), f + o, .27, pan=0, raum=.5)
+    # Du bist noch da: Schlagzeug weg, nur Klavier und Bass
+    fl(B, 900, 960, .22, 800, .2, .6); griff(B, 900, .46, 3, 2); ba(46, 900, 58); m.mus(piano(77, 2, .4), 922, .32, raum=.7); m.mus(piano(74, 2, .38), 945, .32, raum=.7)
+    fl(C, 960, 1040, .2, 800, .3, .5); griff(C, 960, .42, 2.6, 2); ba(48, 960, 70); m.mus(piano(76, 2.6, .44), 975, .34, raum=.7)
+    # FOAV: Auflösung, verklingt in den Anfang
+    fl(F, 1050, 1150, .24, 900, .25, 1.); griff([41, 53, 60, 64, 67], 1052, .5, 3.4, 5); tr(1078, .4); ba(41, 1078, 80); m.mus(piano(72, 2.6, .4), 1095, .3, raum=.7); m.mus(piano(77, 3, .4), 1110, .3, raum=.8)
+    y = m.fertig(); k = int(n / FPS * SR); y[:len(y) - k] += y[k:]; return y[:k]  # Ausklang läuft in den Anfang der Schleife
 
 VIDEOS = {
     'Stopp': stopp,
