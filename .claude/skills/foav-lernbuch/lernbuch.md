@@ -428,3 +428,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Drehbuch: Der Film beschreibt, was der Zuschauer gerade tut („Weiter. Weiter. Stopp.“), und löst es am Ende auf („Du bist noch da.“). Urteil der Gründer steht noch aus.
 - **Gründer zu „Stopp“:** „an sich gut, aber noch nicht perfekt“. Es fehlen eine echte Hook, ein Grund dranzubleiben und ein Ergebnis. Ton: „Soundeffekte katastrophal, die stören“. Über 90 Geräusche mit Rauschen waren schuld; jetzt nur Musik. Bild und Ton zuerst mit dem Spektrum vergleichen: senkrechte Streifen bis 9 kHz sind Lärm.
 - **Feste Motion-Regeln der Gründer** liegen in `marketing/foav-video/MOTION-REGELN.md`, mit STOPP nach Ideen, Storyboard, Standbildern und den ersten 5 s.
+
+## 28.12. nachts: zehn Motion-Filme
+- **Was die Vorbilder mitreißend macht** (Bild für Bild angesehen): Die Kamera fliegt wirklich. Sie gleitet flach über einen Handy-Bildschirm, taucht in einen Buchstaben, sinkt wie eine Drohne auf eine Straße, Dinge ziehen an ihr vorbei. Schieben und Zoomen allein wirkt dagegen schlicht. Seitdem hat `motor.ts` eine echte Kamera mit Tiefenschärfe (Anleitung in `ZEHN-FILME.md`).
+- **Jeder Satz braucht sein Ding im Bild.** Gründer: „was gesagt wird, wird bildlich dargestellt“, weil später eine Stimme darüber kommt. Leere Farbfläche mit Wort reicht höchstens einen Schlag lang.
+- **Amateurhaft wirkten:** gestauchte, hüpfende und taumelnde Buchstaben, Schlussbild nur mit Wortmarke. Besser: Schärfe-Welle durchs Wort, Verschwimmen, echte Bilder oder Platten, die aus der Tiefe um die Marke schweben.
+- **Fallen:** feine Raster zeigen bei viel Linsen-Unschärfe Doppellinien; Flächen enden in der Schräge sichtbar; beim Wechsel Flug zu frontal springt der Hintergrund, wenn Farbe und Deckkraft nicht gleich sind. Kleine Fotos (700 px) vor bildfüllendem Einsatz durch den Ausschnitt aus dem großen Original ersetzen.
+- **Qualität:** Zwischenbilder verlustfrei (`final.mjs --png`), H.264 CRF 14.

@@ -9,7 +9,13 @@ Ablauf mit STOPP nach jedem Schritt: 3 Ideen → Storyboard → 8 bis 10 Standbi
 - **Ton:** Gründer am selben Tag zu über 90 Geräuschen in `Stopp`: „katastrophal, die stören“. Also höchstens eine Handvoll, weich und ohne Rauschen; `stopp()` ist jetzt reine Musik.
 - **Angefangen: `Gedreht`** (`src/videos/stopp/gedreht.ts`, erbt Szenen aus `film.ts`): Ratespiel „Wie wurde das gedreht?“, Rücklauf zum Foto, Linse, Vorher/Nachher. Rohfassung vor den Regeln; nicht weiterbauen, bis die Idee freigegeben ist. Verstößt noch gegen: Hauptwörter ab 200 px, höchstens 3 Wörter, unten 350 px frei, drehender Text.
 
-## Neuester Film: `Stopp` (28.12., Schrift-Film nach den Vorbildern, wartet auf Urteil der Gründer)
+## Neuester Stand: zehn Motion-Filme (28.12. nachts, warten auf Urteil der Gründer)
+Liste, Ablauf und Kamera-Anleitung: **`ZEHN-FILME.md`**. Kompositionen `M-Kurz` … `M-BewegDich`, Code `src/videos/nacht/`, Musik `scripts/ton_nacht.py`, 0 Credits. Vorgaben der Gründer dazu, gelten weiter:
+- Jeder Satz wird bildlich gezeigt (Suchleiste, Handy, Symbol, echtes Foto), weil später eine Stimme darüber kommt. Eigene Symbole statt fremder Logos.
+- Echte Kamerafahrten wie eine Drohne (an der Schrift entlang, flach übers Handy, durch einen Buchstaben), je Film eine andere. Profi-Effekte, keine hüpfenden, gestauchten oder taumelnden Buchstaben.
+- Hintergrund und Gegenstände wechseln ständig; kein Schlussbild nur mit Wortmarke auf leerer Fläche.
+
+## Davor: `Stopp` (28.12., Schrift-Film nach den Vorbildern, wartet auf Urteil der Gründer)
 20 s, 1200 Bilder, 120 Schläge pro Minute (30 Bilder je Schlag), 0 Credits. Zeiten `LVOR.stopp`, Ablauf `src/videos/stopp/film.ts`, Zeichner `motor.ts` (WebGL2: Flächen, Buchstaben, Seidenkugel, Kreis-Masken, Zwischenbilder), Ton `stopp()` in `scripts/ton.py`.
 - Neuer Container: zuerst `bash scripts/stopp_material.sh` (Einzelbilder liegen nicht im Repo).
 - Neuer Film in dieser Machart: `motor.ts` unverändert nutzen, nur einen neuen Ablauf schreiben. Buchstaben mit `klapp()`, Hintergrundwechsel mit `grund(farbe, kreis)`, Text dabei zweimal zeichnen (innen und außen).

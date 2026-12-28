@@ -8,7 +8,7 @@ Antworten an die Gründer: Deutsch, kurz, einfach. Website-Texte „Sie“, Soci
 
 ## Wo was steht
 - Lernbuch `.claude/skills/foav-lernbuch/lernbuch.md`: zu Beginn lesen, nach jedem Projekt ergänzen.
-- `foav-website` (Kunden-Websites), `foav-selbstpruefung` (**Pflicht vor jeder Übergabe**), `foav-marketing` (Marketing-Runden), `foav-video-lernen`. `foav-roomtour` ist veraltet.
+- `foav-website` (Kunden-Websites), `foav-selbstpruefung` (**Pflicht vor jeder Übergabe**), `foav-marketing` (Marketing-Runden), `foav-video-lernen`, `ton-pruefung` (**Pflicht vor jedem Video mit Ton**). `foav-roomtour` ist veraltet.
 - Reels: **`marketing/foav-video/CLAUDE.md`** (Regeln, Stand je Video, offene Fragen; dort nichts selbst entscheiden, was als offene Frage steht).
 - Marketing: `marketing/brain/` (Ton, No-Gos, Belege), `marketing/pipeline/MASTER-PROMPT.md` (gilt für jedes Video), `config.json`, Log `history/published_log.json`. Marketing-Zentrale (Freigaben, Wochenbrief, per ArtifactData): https://claude.ai/artifact/TZrCkWuKw4fuQhAWw5mCtF. Geplante Runden Mo + Do 07:13 (`trig_014hzKu5Lcs5A1cNaZwNUxbD`).
 - Verträge `docs/vertraege/`, Umzug/Hosting `docs/cloudflare-umzug.md`, Social-Profile `marketing/social-media/PROFIL.md`, Google-Profil `marketing/google-profil/GOOGLE.md`.

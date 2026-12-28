@@ -1,16 +1,28 @@
-# Zehn Motion-Filme (Nacht 28.12.)
-Regeln: `MOTION-REGELN.md`. Jeder Film: eine Aussage, ein Leitelement, eigene Farbwelt, eigene Musik. Code: `src/videos/nacht/<id>.ts`, je 16 s, Ende führt in den Anfang. Nichts wird ohne OK gepostet.
-Vorbild 28.12. abends (Schrift-Film ohne Material): ein Wort pro Schlag, Hintergrund kippt mit, Wort kommt unscharf und zu groß, rastet in 4–6 Bildern ein.
+# Zehn Motion-Filme (28.12., Nacht)
+Regeln: `MOTION-REGELN.md`. Je Film eine Aussage, ein Leitelement, eine Farbwelt, ein Musikstück, **eine eigene Kamerafahrt**. Code: `src/videos/nacht/<id>.ts`, 12 bis 13 s (720 bis 780 Bilder, 60 fps), Ende führt in den Anfang. Ohne Stimme gebaut; die Musik lässt Platz dafür. Nichts posten ohne OK der Gründer.
 
-| Id | Für | Aussage | Hook | Leitelement | Wendung → Ergebnis | Material |
-|---|---|---|---|---|---|---|
-| Kurz | Website | Drei Wörter reichen | Textwand, „Liest du das?“ – „Eben.“ | roter Cursor → Marker → Satzpunkt → Knopf | alles wird gelöscht, drei Wörter bleiben und werden zur Seite | Croissant |
-| Naeher | Website | Niemand zoomt | „Was steht da?“ in einem winzigen Punkt | Punkt, in dem immer das nächste Wort steckt | Seite baut sich fürs Handy um | Morgenduft-Seite |
-| Offen | Website | Seite hat offen, wenn du schläfst | Uhr rollt auf 23:47, „Jemand sucht dich.“ | Kreis: Sonne → Lupe → Schalter → Sonne | Schild dreht auf „Offen“, Anfrage kommt | keins |
-| Welche | Website | Keine Seite wie die der anderen | Raster gleicher Seiten, „Welche ist deine?“ | eine Kachel | reißt sich los und füllt das Bild | Villa-Seite |
-| Leise | FOAV | Eine Sache zeigen | NEU! JETZT! MEGA! hämmern | Lärm fällt → Fokusring | „Psst.“, ein Wort wird scharf | keins |
-| EinTipp | NFC | Ein Tipp statt fünf Schritte | „Kurz bewerten?“, Schritte stapeln sich | Karte/Tipp-Punkt | Turm kippt, „Vergessen.“, dann Platte | Platte aus Blender |
-| SchwarzWeiss | NFC mit Logo | Weiß oder Schwarz, mit deinem Logo | „Weiß.“ „Nein, Schwarz.“ | Platte als Münze | Münzwurf, beide nebeneinander | Platte aus Blender |
-| NochNicht | Rendering | Sehen, was noch nicht steht | „Hier steht nichts.“ | Linie am Boden | Linie zeichnet das Haus, wird Tag und Nacht | Neubau |
-| Quadrat | Rendering | Bad sehen, bevor es umgebaut wird | „Was ist das?“ ein Quadrat | Fliese | Fliesen drehen sich, altes Bad wird neu | Bad |
-| BewegDich | KI-Werbevideo | Foto, das sich bewegt | „Bewegt sich das?“ | Bildrahmen | Foto fängt an zu leben, sprengt den Rahmen | Milch, Fahrt |
+| Id | Für | Aussage | Hook | Kamerafahrt |
+|---|---|---|---|---|
+| Kurz | Website | Drei Wörter reichen | Textwand, „Liest du das?“ „Eben.“ | flach an der Schrift entlang, während sie entsteht, dann über die rote Satzwand |
+| Naeher | Website | Passt sich ans Handy an | „Was steht da?“ | Sturz durch Satzpunkte, später Tiefflug über das Handy |
+| Offen | Website | Hat nachts offen | Uhr rollt auf 23:47, „Jemand sucht dich.“ | Nachtflug über das Handy, Meldungen schweben darüber |
+| Welche | Website | Deine ist nicht wie alle | „Welche ist deine?“ | aus einer Seite heraus über die endlose Seitenwand |
+| Leise | FOAV | Eine Sache zeigen | NEU! JETZT! MEGA! | durch die Schläuche, am Ende durch das O |
+| EinTipp | NFC | Ein Tipp statt sechs Schritte | „Kurz bewerten?“ | am Kartenturm hinauf, dann über das Handy in die Hand |
+| SchwarzWeiss | NFC mit Logo | Beides, mit deinem Logo | „Weiß?“ „Schwarz?“ | durch das o von „Logo“ zu FOAV |
+| NochNicht | Rendering | Sehen, bevor gebaut wird | „Hier steht nichts.“ | Drohne kreist über dem Bauplan und richtet sich mit dem Haus auf |
+| Quadrat | Rendering | Erst sehen, dann fliesen | „Was ist das?“ | Tiefflug über den Fliesenboden |
+| BewegDich | KI-Werbevideo | Ein Foto reicht | „Bewegt sich das?“ | schräg an drei Filmtafeln vorbei |
+
+## Neu rechnen
+1. `python3 scripts/nacht_material.py` (Bilder, die nicht im Repo liegen; dazu `bash scripts/stopp_material.sh`).
+2. `node scripts/ueberblick.mjs M-<Id> --jedes=12` zum Durchsehen, `node scripts/stills.mjs M-<Id> 455 470 --only --scale=0.45` für Einzelbilder.
+3. `python3 scripts/ton_nacht.py <Id>` (Musik; ändern sich Zeiten `T` im Film, dort nachziehen).
+4. `bash scripts/nacht_alle.sh Offen:780 Quadrat:750 …` rechnet in vier Teilen gleichzeitig, setzt zusammen, legt den Ton dazu.
+5. `python3 scripts/ton-pruefung.py film out/final/M-<Id>.mp4`.
+
+## Kamera (`motor.ts`, `basis.ts`)
+- `this.fliege(f, FLUG)` schaltet die Drohne ein, `this.fliege()` aus. `FLUG` ist eine Liste `[Bild, {x, y, rx, ry, rz, nah, linse}]`: Blickpunkt, Neigung (Bogenmaß), Weg nach vorn, Unschärfe der Linse. Vor der ersten und nach der letzten Station steht die Kamera frontal.
+- `rx` 0,8 bis 1,05 = flach über die Fläche. `linse` 30 bis 45 bei Rastern und Linien, sonst sieht man Doppellinien; 60 bis 90 nur bei großen Formen. Im Flug `fein` auf 20 bis 26.
+- Im Flug wirkt `schere` nicht: Text dort mit `scharf`, nicht mit `hebe`. Was über der Fläche schweben soll: `m.hoch`.
+- Flächen müssen über das Bild hinausreichen (Raster, Linien, Schläuche), sonst sieht man in der Schräge ihr Ende.
