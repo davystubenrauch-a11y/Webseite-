@@ -1,0 +1,49 @@
+import {Buehne, EASE, F, PI, gross, hex, kl, lauf, mix, raus, rein, rund, stoss, H, W, type Plan} from './basis';
+
+/** „Welche“ (Websites): Eine Wand aus lauter gleichen Seiten. Eine Kachel reißt sich los, dreht sich um, und mit ihr die ganze Wand. */
+const S = hex('#0C0D10'), P = hex('#EDEEF0'), WEISS = hex('#FAFAFA'), LILA = hex('#1F5BFF');
+const GLEICH = 'screens/klar/alt.jpg', SEITE = ['cafe', 'altbau', 'haus', 'bad', 'back'].map((n) => `screens/nacht/${n}.jpg`);
+const T = {frage: 54, lauf: 144, alle: 160, stopp: 236, los: 252, dreh: 276, voll: 296, zurueck: 372, welle: 392, zwei: 480, deine: 498, marke: 600, ende: 744};
+const KW = 300, KH = 533, LX = 336, LY = 569, N = 9, M = 9;
+
+class Welche extends Buehne {
+  private jetzt = 0;
+  zeichne(f0: number) {
+    const f = f0 >= T.ende ? f0 - 780 : f0; this.jetzt = f;
+    if (f < T.marke + 26) {
+      this.flach(P); const zurueck = rund(f, T.zurueck, 34), voll = gross(f, T.voll);
+      // Kamera: ganz nah an einer Seite, dann die Wand, später noch einmal in eine andere hinein
+      const nah = 1 - rund(f, 4, 60), hin = rund(f, T.zwei, 36), z = mix(mix(.9, 3.6, nah), 3.9 + .1 * lauf(f, T.zwei + 30, T.marke, EASE.drift), hin), kx = mix(540, 540 + LX, hin), ky = mix(960, 960 - LY, hin); const kipp = -.10 * Math.sin(kl((f - T.zurueck) / 110) * PI) * (1 - hin);
+      const still = 1 + .03 * lauf(f, T.frage, T.lauf, EASE.drift) * (1 - lauf(f, T.lauf, T.lauf + 20)); this.kam(kx, ky, z * still, kipp);
+      const dunkel = .78 * lauf(f, T.los - 14, T.los) * (1 - lauf(f, T.welle, T.welle + 24)), frage = lauf(f, T.frage - 4, T.frage + 6) * (1 - lauf(f, T.los - 12, T.los));
+      for (let i = 0; i < N; i++) {
+        // Spalten rasen gegeneinander und rasten wieder genau ein
+        const s = i - 4, richt = s % 2 ? 1 : -1, ruck = richt * LY * 6 * lauf(f, T.lauf + Math.abs(s) * 3, T.stopp + Math.abs(s) * 2, EASE.inOut);
+        for (let j = 0; j < M; j++) {
+          const span = LY * M; let y = (j - 4) * LY + ruck; y = ((y + span / 2) % span + span) % span - span / 2; const x = 540 + s * LX, yy = 960 + y; if (Math.abs((x - kx) * z) > 540 + KW * z || Math.abs((yy - ky) * z) > 960 + KH * z) continue; const mitte = s === 0 && Math.abs(y) < 5; if (mitte && f >= T.los - 14) continue;
+          const zeile = Math.round(y / LY), w = T.welle + Math.hypot(s, zeile) * 9, d = raus(f, w, 34), n = ((s + zeile * 2) % 5 + 5) % 5; this.kachel(x, yy, d, SEITE[(s === 1 && zeile === -1) ? 4 : n], dunkel);
+        }
+      }
+      if (f >= T.los - 14) { // die eine
+        const zit = f < T.los + 14 ? Math.sin(f * 1.9) * .035 * kl((f - T.los + 14) / 16) : 0, heb = gross(f, T.los), d = raus(f, T.dreh, 34), v = voll * (1 - zurueck); const kz = mix(1 + .16 * heb * (1 - zurueck), 1, 0); this.kachel(540, 960, d, SEITE[2], 0, kz, v, zit, heb * (1 - zurueck), z);
+      }
+      this.kam(540, 960, 1);
+      if (frage > 0) this.m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: P, alpha: frage * mix(.93, .8, lauf(f, T.lauf, T.lauf + 20))});
+    }
+    this.schrift(f); if (f >= T.marke) this.foavSchluss(f);
+  }
+  private kachel(x: number, y: number, d: number, seite: string, dunkel: number, kz = 1, voll = 0, rz = 0, heb = 0, z = 1) {
+    const a = d * PI, vorn = d < .5, w = mix(KW * kz, W / z + 2, voll), h = mix(KH * kz, H / z + 2, voll), r = mix(16, 0, voll); if (heb > 0) this.m.schatten({x, y, w: w * Math.abs(Math.cos(a)), h, r}, .5 * heb, 46, 34);
+    this.m.kasten({x, y, w, h, r, rz, ry: vorn ? a : a - PI, z: Math.sin(a) * 160, bild: vorn ? GLEICH : seite, dunkel, farbe: WEISS, zoom: voll > 0 ? 1 + .08 * voll * lauf(this.jetzt, T.voll, T.zurueck + 20, EASE.drift) : 1});
+  }
+  private schrift(f: number) {
+    const zeig = (s: ReturnType<Welche['w']>, a: number, b: number, c: typeof S) => this.scharf(s, f, a, b, c);
+    zeig(this.w('Welche ist', 196, 930), T.frage, T.lauf - 4, S); zeig(this.w('deine?', 330, 1200), T.frage + 8, T.lauf - 2, LILA);
+    zeig(this.w('Alle', 330, 900), T.alle, T.los - 18, S); zeig(this.w('gleich.', 300, 1170), T.alle + 12, T.los - 16, LILA);
+    if (f >= T.deine - 8 && f < T.marke + 6) { const al = lauf(f, T.deine - 8, T.deine + 10); this.m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: S, alpha: .42 * al}); this.scharf(this.w('Deine', 330, 930), f, T.deine, T.marke - 4, WEISS); this.scharf(this.w('nicht.', 330, 1230), f, T.deine + 24, T.marke - 2, WEISS); }
+  }
+  private foavSchluss(f: number) {
+    const a = rund(f, T.marke, 26), zu = rund(f, T.ende - 26, 26); if (a < 1) this.m.maske = {x: 540, y: 960, r: a * 1300, innen: true, weich: 3}; this.flach(P); this.foav(f, T.marke + 12, 'Websites, die nur zu dir passen.', S, F.grau, T.ende - 12); this.kam(540, 960, 1); this.m.maske = undefined; if (zu > 0) this.m.kasten({x: 540, y: 960 + (H + 60) * (1 - zu), w: W + 4, h: H + 4, r: 50 * (1 - zu), bild: GLEICH}); void rein; void stoss;
+  }
+}
+export const plan: Plan = {art: Welche, bilder: () => [GLEICH, ...SEITE], fest: [GLEICH, ...SEITE], frames: 780, fein: (f) => (f > 130 && f < 250 ? 16 : 10)};

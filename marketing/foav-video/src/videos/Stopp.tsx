@@ -2,7 +2,7 @@ import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {AbsoluteFill, getInputProps, staticFile, useCurrentFrame, useDelayRender} from 'remotion';
 import {fontReady} from '../components/font';
 import {CANVAS} from '../tokens/foav-motion-tokens';
-import {FEST, Film, bilderFuer, feinheit} from './stopp/film';
+import {FEST as FEST_STOPP, Film, bilderFuer, feinheit} from './stopp/film';
 import {GedrehtFilm, bilderGedreht, feinheitGedreht} from './stopp/gedreht';
 import {Motor} from './stopp/motor';
 
@@ -11,11 +11,12 @@ const schnell = Boolean((getInputProps() as {schnell?: boolean}).schnell);
 const roh = new Map<string, ImageBitmap>();
 const hole = async (p: string) => { if (!roh.has(p)) roh.set(p, await createImageBitmap(await (await fetch(staticFile(p))).blob())); };
 
-type Plan = {art: typeof Film; bilder: (f: number) => string[]; fein: (f: number) => number};
-const Leinwand: React.FC<{plan: Plan}> = ({plan}) => {
+export type Plan = {art: typeof Film; bilder: (f: number) => string[]; fein: (f: number) => number; fest?: string[]; frames?: number};
+export const Leinwand: React.FC<{plan: Plan}> = ({plan}) => {
+  const FEST = plan.fest ?? FEST_STOPP;
   const f = useCurrentFrame(); const {delayRender, continueRender, cancelRender} = useDelayRender();
   const ref = useRef<HTMLCanvasElement>(null); const st = useRef<{motor: Motor; film: Film; tex: Map<string, {t: WebGLTexture; w: number; h: number}>; gl: WebGL2RenderingContext} | null>(null); const [bereit, setBereit] = useState(false); const [halt] = useState(() => delayRender('Material'));
-  useEffect(() => { Promise.all([fontReady, ...FEST.map(hole)]).then(() => { setBereit(true); continueRender(halt); }).catch(cancelRender); }, [halt, continueRender, cancelRender]);
+  useEffect(() => { Promise.all([fontReady, ...FEST.map(hole)]).then(() => { setBereit(true); continueRender(halt); }).catch(cancelRender); }, [halt, continueRender, cancelRender, FEST]);
   useLayoutEffect(() => {
     if (!bereit || !ref.current) return; const h = delayRender(`Stopp ${f}`, {timeoutInMilliseconds: 240000}); let gilt = true;
     (async () => { try {
@@ -25,7 +26,7 @@ const Leinwand: React.FC<{plan: Plan}> = ({plan}) => {
       s.motor.bild(zeiten, (t) => s.film.zeichne(t), f); continueRender(h);
     } catch (e) { cancelRender(e as Error); } })();
     return () => { gilt = false; continueRender(h); };
-  }, [f, bereit, plan, delayRender, continueRender, cancelRender]);
+  }, [f, bereit, plan, FEST, delayRender, continueRender, cancelRender]);
   return <AbsoluteFill><canvas ref={ref} width={CANVAS.width} height={CANVAS.height} style={{width: '100%', height: '100%'}} /></AbsoluteFill>;
 };
 const STOPP: Plan = {art: Film, bilder: bilderFuer, fein: feinheit}; const GEDREHT: Plan = {art: GedrehtFilm, bilder: bilderGedreht, fein: feinheitGedreht};

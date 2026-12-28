@@ -47,6 +47,7 @@ import {Kreis} from './videos/Kreis';
 import {Zeig} from './videos/Zeig';
 import {Raum} from './videos/Raum';
 import {Zimmer} from './videos/Zimmer';
+import {NACHT} from './videos/Nacht';
 import {Gedreht, Stopp} from './videos/Stopp';
 import {Tippen} from './licht/neu/Tippen';
 import {Spiel} from './licht/neu/Spiel';
@@ -168,6 +169,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Zimmer" component={Zimmer} durationInFrames={LVOR.zimmer.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Stopp" component={Stopp} durationInFrames={LVOR.stopp.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Gedreht" component={Gedreht} durationInFrames={LVOR.gedreht.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
+        {NACHT.map(({id, C, frames}) => <Composition key={id} id={id} component={C} durationInFrames={frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />)}
         <Composition id="Zeig" component={Zeig} durationInFrames={LVOR.zeig.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Kreis" component={Kreis} durationInFrames={LVOR.kreis.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
         <Composition id="Satz" component={Satz} durationInFrames={LVOR.satz.frames} fps={CANVAS.fps} width={CANVAS.width} height={CANVAS.height} />
