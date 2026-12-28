@@ -19,7 +19,7 @@ class NochNicht extends Buehne {
       const auf = rund(f, T.haus, 50);
       const flieg = bahn(f, FLUG); if (f < T.haus + 60) bild(GRUND, undefined, flieg ? 1 - lauf(f, T.plan + 4, T.plan + 14) : 1); if (flieg) { this.flach(misch(PLAN, HELL, .02), undefined); if (f < T.plan + 14) bild(GRUND, undefined, 1 - lauf(f, T.plan + 4, T.plan + 14)); m.flug = flieg; }
       // Bauplan: das Foto wird dunkelblau, die Linie zeichnet
-      const pl = lauf(f, T.plan - 6, T.plan + 16) * (1 - lauf(f, T.haus + 34, T.haus + 54)); if (pl > 0 && f < T.haus + 60) { if (!flieg) m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: PLAN, alpha: .86 * pl}); if (flieg) for (let i = -14; i < 24; i++) { if (i < 0 || i > 8) m.kasten({x: i * 135, y: 960, w: 2, h: 5400, farbe: HELL, alpha: .10 * pl}); m.kasten({x: 540, y: 120 + (i - 4) * 210 + (i > 3 && i < 13 ? 9999 : 0), w: 4900, h: 2, farbe: HELL, alpha: .10 * pl}); } for (let i = 0; i < 9; i++) { const g = raus(f, T.plan + i * 3, 30); m.kasten({x: 540, y: 120 + i * 210, w: W * g, h: 2, farbe: HELL, alpha: .10 * pl}); m.kasten({x: i * 135, y: 960, w: 2, h: H * g, farbe: HELL, alpha: .10 * pl}); }
+      const pl = lauf(f, T.plan - 6, T.plan + 16) * (1 - lauf(f, T.haus + 34, T.haus + 54)); if (pl > 0 && f < T.haus + 60) { if (!flieg) m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: misch(PLAN, HELL, .02), alpha: mix(1, .86, lauf(f, T.haus + 2, T.haus + 20)) * pl}); if (flieg) for (let i = -14; i < 24; i++) { if (i < 0 || i > 8) m.kasten({x: i * 135, y: 960, w: 2, h: 5400, farbe: HELL, alpha: .10 * pl}); m.kasten({x: 540, y: 120 + (i - 4) * 210 + (i > 3 && i < 13 ? 9999 : 0), w: 4900, h: 2, farbe: HELL, alpha: .10 * pl}); } for (let i = 0; i < 9; i++) { const g = raus(f, T.plan + i * 3, 30); m.kasten({x: 540, y: 120 + i * 210, w: W * g, h: 2, farbe: HELL, alpha: .10 * pl}); m.kasten({x: i * 135, y: 960, w: 2, h: H * g, farbe: HELL, alpha: .10 * pl}); }
         const teil = lauf(f, T.plan + 4, T.haus - 14, EASE.inOut); m.zeichnung({x: 540, y: 960, w: W * z, h: H * z, bild: LIN, teil, farbe: HELL, alpha: pl});
         // Maßlinien fahren aus, wie auf einem echten Plan
         for (const [t, x, y, l, hoch] of [[178, 540, 1450, 900, 0], [186, 120, 860, 820, 1], [194, 540, 230, 620, 0]] as number[][]) { const e = raus(f, t, 26) * l, a = pl * kl((f - t) / 6); if (f < t) continue; m.kasten({x, y, w: hoch ? 6 : e, h: hoch ? e : 6, farbe: HELL, alpha: a}); for (const s of [-1, 1]) m.kasten({x: x + (hoch ? 0 : s * e / 2), y: y + (hoch ? s * e / 2 : 0), w: hoch ? 54 : 6, h: hoch ? 6 : 54, rz: .5, farbe: HELL, alpha: a}); }
@@ -27,7 +27,7 @@ class NochNicht extends Buehne {
       this.fliege();
       // Das Haus steigt aus der Linie: unten Bild, oben noch Zeichnung
       const yL = mix(960 + (BODEN - 960) * z, -20, auf);
-      if (f >= T.haus) { m.schere({x: -20, y: yL, w: W + 40, h: H + 60 - yL}); if (auf < 1 || f < T.nacht + 60) { if (auf >= 1) m.schere(null); bild(TAG); } m.schere(null); }
+      if (f >= T.haus) { m.schere({x: -20, y: yL, w: W + 40, h: H + 60 - yL}); if (auf < 1 || f < T.nacht + 60) { if (auf >= 1) m.schere(null); bild(TAG, undefined, lauf(f, T.haus, T.haus + 16)); } m.schere(null); }
       if (f >= T.abend) { const r = rund(f, T.abend, 46); bild(ABEND, r < 1 ? {x: 455, y: 960 + (880 - 960) * z, r: r * 1500, weich: 220} : undefined); }
       if (f >= T.nacht) { const r = rund(f, T.nacht, 46); bild(NACHT, r < 1 ? {x: 540, y: 1560, r: r * 1700, weich: 220} : undefined); }
       // Linie

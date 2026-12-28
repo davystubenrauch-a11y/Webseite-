@@ -30,8 +30,8 @@ class EinTipp extends Buehne {
         const w = (schief + kipp) * (i + .5) * .55, fp = Math.max(0, f - T.fall - (5 - i) * 2.2), dreh = w + fp * .012 * (1 + i * .35) * (i === 2 ? -1 : 1), dx = Math.sin(schief + kipp) * i * KH * 1.1 + fp * (5 + i * 5.2) * (i === 2 ? -.8 : 1), dy = fp * fp * (.26 + i * .015) - fp * (2 + i * 1.6), b = {x: 540 + (i % 2 ? 14 : -12) + dx, y: y + dy, w: 900 * (1 + nach), h: KH * (1 - nach - last), r: 44, rz: dreh};
         if (b.y > H + 700) return; m.schatten(b, .28, 34, 16); m.kasten({...b, farbe: CREME}); this.karteText(t, i, b.x, b.y, dreh);
       }); this.kam(540, 960, 1); this.fliege(); }
-    // Das Wort wird selbst vergessen: Buchstabe um Buchstabe fällt heraus
-    this.tat = (i) => { const p = kl((f - T.vergessen - 28 - [5, 1, 7, 3, 9, 0, 4, 8, 2, 6][i] * 3) / 26); return {dy: 1300 * p * p, rz: (i % 2 ? 1 : -1) * 1.1 * p, alpha: 1 - kl(p * 1.6 - .5)}; };
+    // Das Wort wird selbst vergessen: Buchstabe um Buchstabe verschwimmt
+    this.tat = (i) => { const p = kl((f - T.vergessen - 28 - [5, 1, 7, 3, 9, 0, 4, 8, 2, 6][i] * 3) / 26); return {dy: -14 * p, unscharf: 46 * p, alpha: 1 - p * p * (3 - 2 * p)}; };
     this.knall(this.w('Vergessen.', 192, 1010), f, T.vergessen, T.hell + 6, CREME);
   }
   private karteText(t: string, i: number, x: number, y: number, rz: number) {

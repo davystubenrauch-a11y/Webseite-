@@ -43,7 +43,7 @@ class Welche extends Buehne {
     zeig(this.w('Welche ist', 196, 930), T.frage, T.lauf - 4, S); this.tat = wende(f, T.frage + 38, S, 3); zeig(this.w('deine?', 330, 1200), T.frage + 8, T.lauf - 2, LILA);
     zeig(this.w('Alle', 330, 900), T.alle, T.los - 18, S); this.tat = dehn(f, T.alle + 40, .35, 3); zeig(this.w('gleich.', 300, 1170), T.alle + 12, T.los - 16, LILA);
     if (f >= T.deine - 8 && f < T.marke + 6) { const al = lauf(f, T.deine - 8, T.deine + 10); // Hinter dem Satz rollen ganze Seiten durch
-      [2, 1, 3, 0, 4].forEach((n, k) => { const t = T.deine + 22 + k * 13, p = raus(f, t, 20); if (f < t || raus(f, t + 13, 20) >= 1) return; this.m.kasten({x: 540, y: 960 + (1 - p) * 2080, w: 1170, h: 2079, bild: SEITE[n], zoom: 1.12 - .12 * raus(f, t, 40)}); }); this.m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: S, alpha: .42 * al}); this.scharf(this.w('Deine', 330, 930), f, T.deine, T.marke - 4, WEISS); this.scharf(this.w('nicht.', 330, 1230), f, T.deine + 24, T.marke - 2, WEISS); }
+      [2, 1, 3, 0, 4].forEach((n, k) => { const t = T.deine + 22 + k * 13, p = raus(f, t, 20); if (f < t || raus(f, t + 13, 20) >= 1) return; this.m.kasten({x: 540, y: 960 + (1 - p) * 2080, w: 1170, h: 2079, bild: SEITE[n], zoom: 1.12 - .12 * raus(f, t, 40)}); }); this.m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: S, alpha: .60 * al}); this.scharf(this.w('Deine', 330, 930), f, T.deine, T.marke - 4, WEISS); this.scharf(this.w('nicht.', 330, 1230), f, T.deine + 24, T.marke - 2, WEISS); }
   }
   private foavSchluss(f: number) {
     const a = rund(f, T.marke, 26), zu = rund(f, T.ende - 26, 26); if (a < 1) this.m.maske = {x: 540, y: 960, r: a * 1300, innen: true, weich: 3}; this.flach(P); // Jeder Buchstabe dreht sich um und ist kurz eine Website

@@ -37,7 +37,9 @@ class SchwarzWeiss extends Buehne {
     beide(this.w('Beides.', 270, 460), T.beide, T.logo - 8); if (f < T.marke + 13) { beide(this.w('Dein', 250, 440), T.logo, T.marke + 20); beide(this.w('Logo.', 330, 1600), T.logo + 8, T.marke + 20); } this.kam(540, 960, 1);
     if (f >= T.marke) {
       const s = this.w('FOAV', 300, 1010), zeig = (c: Farbe) => { this.scharf(s, f, T.marke + 6, T.ende - 34, c, {stufe: 2}); const e = raus(f, T.marke + 30, 28), w = rein(f, T.ende - 38, 10); this.mittig('NFC-Platten mit deinem Logo', 540, 1150 + (1 - e) * 40, 60, c, {alpha: kl((f - T.marke - 30) / 12) * (1 - w) * .72}); };
-      this.kam(540, 960, mix(.12, 1, raus(f, T.marke - 6, 50)) * (1 + .03 * lauf(f, T.marke, T.ende, EASE.drift) * (1 - weg))); zeig(P); this.zweifarbig(tx, zeig); this.kam(540, 960, 1);
+      this.kam(540, 960, mix(.12, 1, raus(f, T.marke - 6, 50)) * (1 + .03 * lauf(f, T.marke, T.ende, EASE.drift) * (1 - weg))); for (const [fa, x, y, gr, wi, d, logo] of [['s', 250, 470, 430, 26, 0, 'kruste'], ['w', 835, 440, 370, -24, 5, 'altbau'], ['s', 215, 1490, 380, 30, 10, 'altbau'], ['w', 810, 1500, 470, -20, 15, 'steinwerk']] as ['s' | 'w', number, number, number, number, number, string][]) { // vier Platten schwingen aus der Tiefe herein und drehen sich langsam
+        const t0 = T.marke + 24 + d, e = raus(f, t0, 44), w2 = rein(f, T.ende - 44 + d * .5, 16), dr = (f - T.marke) / 60; if (f < t0 || w2 >= 1) continue; platte(this, fa, mix(wi > 0 ? 78 : -78, wi - Math.sign(wi) * 34 * EASE.inOut(kl((f - t0 - 20) / 90)), e), x + (x < 540 ? -1 : 1) * (520 * (1 - e) + 700 * w2), y + 14 * Math.sin(dr * 1.3 + d), gr * (1 + .04 * dr), {logo, schatten: fa === 'w' ? 0 : .28, alpha: kl((f - t0) / 6)}); }
+      zeig(P); this.zweifarbig(tx, zeig); this.kam(540, 960, 1);
       if (weg > .3) { const p = gross(f, T.ende - 22); platte(this, 'w', mix(-88, 0, p), 540, 1090, 860 * mix(.8, 1, p), {schatten: .22 * p, alpha: 1}); }
     }
   }

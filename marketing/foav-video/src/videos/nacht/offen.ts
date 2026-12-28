@@ -23,7 +23,7 @@ class Offen extends Buehne {
     const an = gross(f, T.um); // Schalter kippt: Farbe läuft vom Knopf aus
     if (f >= T.um && f < T.morgen + 24) this.flach(GRUEN, {x: 700, y: 1010, r: rund(f, T.um + 4, 26) * 1500 * (1 - rund(f, T.morgen - 6, 28)), innen: true, weich: 3});
     // Die grüne Fläche ist der Bildschirm eines Handys, das nachts jemand in der Hand hält
-    if (f >= T.karte - 12 && f < T.morgen + 24) { const zur = rund(f, T.karte - 12, 40), s = mix(2.75, 1.42, zur) * (1 + .04 * lauf(f, T.karte + 28, T.morgen + 20, EASE.drift)), kr = 1500 * (1 - rund(f, T.morgen - 6, 28)); m.maske = {x: 700, y: 1010, r: kr, innen: true, weich: 3}; this.fliege(f, FLUG); m.kasten({weich: m.flug ? 200 : undefined, x: 540 + (.5 - .5035) * 1080 * s, y: mix(960, 1010, zur) + (.5 - .511) * 1935 * s, w: 1080 * s, h: 1935 * s, bild: HAND}); this.fliege(); m.maske = undefined; }
+    if (f >= T.karte - 12 && f < T.morgen + 24) { const zur = rund(f, T.karte - 12, 40), s = mix(2.75, 1.42, zur) * (1 + .04 * lauf(f, T.karte + 28, T.morgen + 20, EASE.drift)), kr = 1500 * (1 - rund(f, T.morgen - 6, 28)); m.maske = {x: 700, y: 1010, r: kr, innen: true, weich: 3}; this.fliege(f, FLUG); m.kasten({weich: m.flug ? 200 : undefined, x: 540 + (.5 - .5035) * 1080 * s, y: mix(960, 1010, zur) + (.5 - .511) * 1935 * s, w: 1080 * s, h: 1935 * s, bild: HAND}); { const u2 = raus(f, T.karte + 4, 24) * (1 - rein(f, T.morgen - 10, 10)), wx = lauf(f, T.karte2 - 4, T.karte2 + 8); this.mittig('23:48', 540, 545 - 30 * wx, 140, HELL, {alpha: u2 * (1 - wx), unscharf: 20 * wx}); this.mittig('00:12', 540, 575 - 30 * wx, 140, HELL, {alpha: u2 * wx, unscharf: 20 * (1 - wx)}); } this.fliege(); m.maske = undefined; }
     // Der Kreis
     const s0 = rund(f, 2, 74), sch = gross(f, T.seite - 8), weg = rein(f, T.karte - 14, 14), auf = raus(f, T.morgen + 2, 66), marke = gross(f, T.marke);
     let x = 540, y = mix(640, 2160, s0), r = 250, al = 1, fr = SONNE;
@@ -36,10 +36,10 @@ class Offen extends Buehne {
     // Man sieht die Suche: Leiste klappt auf, jemand tippt
     { const e = gross(f, T.nacht - 2), w = rein(f, T.zu - 8, 12); if (f >= T.nacht - 2 && w < 1) { const b = mix(120, 900, e) * (1 - w), by = 1184; m.schatten({x: 540, y: by, w: b, h: 112 * (1 - w), r: 56}, .4, 40, 20); m.kasten({x: 540, y: by, w: b, h: 112 * (1 - w), r: 56, farbe: KARTE}); const q = 'Café in der Nähe', n = Math.floor(kl((f - T.nacht - 14) / 40) * q.length), a = kl(e * 3 - 2) * (1 - kl(w * 3)); m.form(this.symbol.lupe, 74, 74, {x: 540 - b / 2 + 74, y: by, farbe: TINTE, alpha: a}); if (n) this.wort(q.slice(0, n), 212, by + 25, 74, TINTE, {alpha: a}); if (Math.floor(f / 14) % 2 === 0 || n < q.length) m.kasten({x: 224 + (n ? m.breite(q.slice(0, n), 74) : 0), y: by, w: 6, h: 70, r: 3, farbe: GRUEN, alpha: a}); } }
     if (f >= T.zu - 6 && f < T.schlaf + 14) this.schild(f);
-    // „Du schläfst.“: Die Buchstaben legen sich hin
+    // „Du schläfst.“: Die Buchstaben schlafen ein: dunkler, weich, atmend
     if (f >= T.schlaf && f < T.seite + 16) {
       this.hebe(this.w('Du', 300, 830), f, T.schlaf, T.seite - 6, HELL); const s = this.w('schläfst', 236, 1120, {punkt: 40}), atem = Math.sin((f - T.schlaf) / 11);
-      s.b.forEach((b, i) => { const e = raus(f, T.schlaf + 8 + i * 2, 24), l = wippe(f, T.schlaf + 26 + (7 - i) * 2.4), w = rein(f, T.seite - 6 + i, 10); if (f < T.schlaf + 8 + i * 2) return; m.zeichen(b.ch, 236, {x: b.x, y: s.y + (1 - e) * 140 + 20 * l * atem * .35 + w * 160, rz: 0, sy: mix(1, .46 + .05 * atem, l), sx: mix(1, 1.05, l), farbe: HELL, alpha: e * (1 - w)}); });
+      s.b.forEach((b, i) => { const e = raus(f, T.schlaf + 8 + i * 2, 24), l = wippe(f, T.schlaf + 26 + (7 - i) * 2.4), w = rein(f, T.seite - 6 + i, 10); if (f < T.schlaf + 8 + i * 2) return; m.zeichen(b.ch, 236, {x: b.x, y: s.y + (1 - e) * 140 + 9 * l * atem + w * 160, farbe: HELL, unscharf: l * (9 + 5 * atem), alpha: e * (1 - w) * mix(1, .44 + .10 * atem, l)}); });
     }
     if (f >= T.seite - 8 && f < T.karte + 12) {
       const w = T.karte - 12; this.scharf(this.w('Deine', 230, 560), f, T.seite + 8, w - 2, HELL); this.scharf(this.w('Website', 260, 800), f, T.seite + 16, w, HELL);
