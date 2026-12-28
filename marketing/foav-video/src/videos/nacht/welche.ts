@@ -1,4 +1,4 @@
-import {Buehne, dehn, wende, EASE, F, PI, gross, hex, kl, lauf, mix, raus, rein, rund, stoss, H, W, type Plan} from './basis';
+import {Buehne, type Station, dehn, wende, EASE, F, PI, gross, hex, kl, lauf, mix, raus, rein, rund, stoss, H, W, type Plan} from './basis';
 
 /** „Welche“ (Websites): Eine Wand aus lauter gleichen Seiten. Eine Kachel reißt sich los, dreht sich um, und mit ihr die ganze Wand. */
 const S = hex('#0C0D10'), P = hex('#EDEEF0'), WEISS = hex('#FAFAFA'), LILA = hex('#1F5BFF');
@@ -6,6 +6,8 @@ const GLEICH = 'screens/klar/alt.jpg', SEITE = ['cafe', 'altbau', 'haus', 'bad',
 const T = {frage: 60, lauf: 150, alle: 165, stopp: 240, los: 255, dreh: 270, voll: 300, zurueck: 375, welle: 390, zwei: 480, deine: 495, marke: 600, ende: 750};
 const KW = 300, KH = 533, LX = 336, LY = 569, N = 9, M = 9;
 
+/** Start in einer Seite, dann flach über die endlose Wand; im Rennen der Spalten legt sich die Kamera auf die andere Seite. */
+const FLUG: Station[] = [[8, {}], [44, {y: 980, rx: .86, rz: .52, nah: 500, linse: 70}], [120, {y: 900, rx: .74, rz: .34, nah: 340, linse: 60}], [198, {y: 940, rx: .80, rz: -.46, nah: 620, linse: 60}], [T.los - 8, {}]];
 class Welche extends Buehne {
   private jetzt = 0;
   zeichne(f0: number) {
@@ -14,21 +16,21 @@ class Welche extends Buehne {
       this.flach(P); const zurueck = rund(f, T.zurueck, 34), voll = gross(f, T.voll);
       // Kamera: ganz nah an einer Seite, dann die Wand, später noch einmal in eine andere hinein
       const nah = 1 - rund(f, 4, 60), hin = rund(f, T.zwei, 36), z = mix(mix(.9, 3.6, nah), 3.9 + .1 * lauf(f, T.zwei + 30, T.marke, EASE.drift), hin), kx = mix(540, 540 + LX, hin), ky = mix(960, 960 - LY, hin); const kipp = -.10 * Math.sin(kl((f - T.zurueck) / 110) * PI) * (1 - hin);
-      const still = 1 + .03 * lauf(f, T.frage, T.lauf, EASE.drift) * (1 - lauf(f, T.lauf, T.lauf + 20)); this.kam(kx, ky, z * still, kipp);
+      const still = 1 + .03 * lauf(f, T.frage, T.lauf, EASE.drift) * (1 - lauf(f, T.lauf, T.lauf + 20)); this.kam(kx, ky, z * still, kipp); const flieg = this.fliege(f, FLUG);
       const dunkel = .78 * lauf(f, T.los - 14, T.los) * (1 - lauf(f, T.welle, T.welle + 24)), frage = lauf(f, T.frage - 4, T.frage + 6) * (1 - lauf(f, T.los - 12, T.los));
       for (let i = 0; i < N; i++) {
         // Spalten rasen gegeneinander und rasten wieder genau ein
         const s = i - 4, richt = s % 2 ? 1 : -1, ruck = richt * LY * 6 * lauf(f, T.lauf + Math.abs(s) * 3, T.stopp + Math.abs(s) * 2, EASE.inOut) - richt * LY * 3 * lauf(f, T.frage - 6, T.lauf + 4, EASE.inOut);
         for (let j = 0; j < M; j++) {
-          const span = LY * M; let y = (j - 4) * LY + ruck; y = ((y + span / 2) % span + span) % span - span / 2; const x = 540 + s * LX, yy = 960 + y; if (Math.abs((x - kx) * z) > 540 + KW * z || Math.abs((yy - ky) * z) > 960 + KH * z) continue; const mitte = s === 0 && Math.abs(y) < 5; if (mitte && f >= T.los - 14) continue;
+          const span = LY * M; let y = (j - 4) * LY + ruck; y = ((y + span / 2) % span + span) % span - span / 2; const x = 540 + s * LX, yy = 960 + y; if (!flieg && Math.abs((x - kx) * z) > 540 + KW * z || !flieg && Math.abs((yy - ky) * z) > 960 + KH * z) continue; const mitte = s === 0 && Math.abs(y) < 5; if (mitte && f >= T.los - 14) continue;
           const zeile = Math.round(y / LY), w = T.welle + Math.hypot(s, zeile) * 9, d = raus(f, w, 34), n = ((s + zeile * 2) % 5 + 5) % 5; this.kachel(x, yy, d, SEITE[(s === 1 && zeile === -1) ? 4 : n], dunkel);
         }
       }
       if (f >= T.los - 14) { // die eine
         const zit = f < T.los + 14 ? Math.sin(f * 1.9) * .035 * kl((f - T.los + 14) / 16) : 0, heb = gross(f, T.los), d = raus(f, T.dreh, 34), v = voll * (1 - zurueck); const kz = mix(1 + .16 * heb * (1 - zurueck), 1, 0); this.kachel(540, 960, d, SEITE[2], 0, kz, v, zit, heb * (1 - zurueck), z);
       }
-      this.kam(540, 960, 1);
-      if (frage > 0) this.m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: P, alpha: frage * mix(.80, .74, lauf(f, T.lauf, T.lauf + 20))});
+      this.kam(540, 960, 1); this.fliege();
+      if (frage > 0) this.m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: P, alpha: frage * mix(.70, .64, lauf(f, T.lauf, T.lauf + 20))});
     }
     this.schrift(f); if (f >= T.marke) this.foavSchluss(f);
   }
@@ -49,4 +51,4 @@ class Welche extends Buehne {
     const s = this.foav(f, T.marke + 12, 'Websites, die nur zu dir passen.', S, F.grau, T.ende - 12); s.b.forEach((b, i) => { const p = hin(i), q = her(i); if (p < .5 || q > .5) return; const k = {x: b.x + b.w / 2, y: 900, w: 206, h: 330, r: 18, ry: p < 1 ? (p - 1) * PI : q * PI, z: 60 * Math.sin((p < 1 ? p : q) * PI)}; this.m.schatten({...k, w: 206 * Math.cos(k.ry)}, .28, 34, 18); this.m.kasten({...k, bild: SEITE[[0, 2, 4, 1][i]], fokus: [.5, .2]}); }); this.kam(540, 960, 1); this.m.maske = undefined; if (zu > 0) this.m.kasten({x: 540, y: 960 + (H + 60) * (1 - zu), w: W + 4, h: H + 4, r: 50 * (1 - zu), bild: GLEICH}); void rein; void stoss;
   }
 }
-export const plan: Plan = {art: Welche, bilder: () => [GLEICH, ...SEITE], fest: [GLEICH, ...SEITE], frames: 780, fein: (f) => (f > 130 && f < 250 ? 16 : 10)};
+export const plan: Plan = {art: Welche, bilder: () => [GLEICH, ...SEITE], fest: [GLEICH, ...SEITE], frames: 780, fein: (f) => (f > 130 && f < 250 ? 20 : f < 252 ? 18 : 10)};

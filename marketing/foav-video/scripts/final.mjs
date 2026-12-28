@@ -19,6 +19,7 @@ await renderMedia({
   serveUrl,
   outputLocation,
   ...RENDER,
+  ...(flags.png ? {imageFormat: 'png', jpegQuality: undefined} : {}), // verlustfreie Zwischenbilder: saubere Verläufe
   crf: flags.crf ? Number(flags.crf) : RENDER.crf,
   frameRange: range,
   concurrency: flags.kerne ? Number(flags.kerne) : undefined,

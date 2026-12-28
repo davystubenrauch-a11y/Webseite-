@@ -1,4 +1,4 @@
-import {Buehne, berg, dehn, huepf, EASE, F, PI, gross, hex, kl, lauf, mix, raus, rein, rund, H, W, type Plan} from './basis';
+import {Buehne, type Station, berg, dehn, huepf, EASE, F, PI, gross, hex, kl, lauf, mix, raus, rein, rund, H, W, type Plan} from './basis';
 
 /** „Quadrat“ (Renderings): Eine einzelne Fliese. Aus ihr wird eine Wand, aus der Wand ein Bad, und jede Fliese kann sich umdrehen. */
 const P = 'photos/haus/bad-', ALT = P + 'vorher.jpg', NEU = P + 'nachher.jpg', DUNKEL = P + 'schiefer.jpg';
@@ -7,14 +7,16 @@ const SP = 8, ZE = 14, TW = W / SP, TH = H / ZE, U0 = .1484, UW = .7031; // Foto
 const CS = 3, CZ = 6, CX = (CS + .5) * TW, CY = (CZ + .5) * TH;
 const T = {wand: 75, alt: 120, heute: 150, tipp: 225, neu: 235, morgen: 270, tipp2: 345, dunkel: 353, oder: 390, zu: 450, erst: 480, dann: 510, marke: 600, ende: 720};
 
+/** Tiefflug über den Fliesenboden; aus dem Boden wird die Wand des Bads. */
+const FLUG: Station[] = [[T.wand - 2, {}], [T.wand + 24, {x: 560, y: 1240, rx: 1.06, rz: .50, nah: 1000, linse: 42}], [T.wand + 52, {x: 540, y: 900, rx: .90, rz: -.20, nah: 760, linse: 36}], [T.heute + 6, {}]];
 class Quadrat extends Buehne {
   zeichne(f0: number) {
     const f = f0 >= T.ende ? f0 - 750 : f0; this.flach(PETROL); const fern = f < T.wand ? 0 : gross(f, T.wand), zu = rund(f, T.zu, 30), z = mix(mix(3.5, 1, fern), 3.5, zu), sch = .03 * lauf(f, T.alt, T.zu, EASE.drift) * (1 - zu), atmen = f < T.wand ? .05 * (1 - Math.pow(1 - kl((f + 30) / 110), 2)) : 0;
-    const kx = mix(mix(CX, 540, fern), CX, zu), ky = mix(mix(CY + 34, 960, fern), CY - 58, zu); if (f < T.marke + 30) { this.kam(kx, ky, z * (1 + atmen) + sch); this.fliesen(f, fern, zu); }
+    const kx = mix(mix(CX, 540, fern), CX, zu), ky = mix(mix(CY + 34, 960, fern), CY - 58, zu); if (f < T.marke + 30) { this.kam(kx, ky, z * (1 + atmen) + sch); this.fliege(f, FLUG); this.fliesen(f, fern, zu); this.fliege(); }
     this.kam(540, 960, 1); this.texte(f); if (f >= T.marke) this.schluss2(f);
   }
   private fliesen(f: number, fern: number, zu: number) {
-    const m = this.m, r0 = 1;
+    const m = this.m, r0 = 1; if (m.flug) for (let i = -7; i < SP + 7; i++) for (let j = -12; j < ZE + 7; j++) { if (i >= 0 && i < SP && j >= 0 && j < ZE) continue; const d = Math.hypot(i - CS, j - CZ), da = gross(f, T.wand + d * 2) * (1 - rein(f, T.alt + 4 + d * .6, 16)); if (da > .02) m.kasten({x: (i + .5) * TW, y: (j + .5) * TH, w: (TW - 7) * da, h: (TH - 7) * da, r: 9, farbe: KERAMIK}); }
     for (let i = 0; i < SP; i++) for (let j = 0; j < ZE; j++) {
       const ich = i === CS && j === CZ, d = Math.hypot(i - CS, j - CZ), da = ich ? r0 : gross(f, T.wand + d * 2.2) * (1 - rein(f, T.zu + 16 - d * 1.6, 12)); if (da < .02) continue;
       const x = (i + .5) * TW, y = (j + .5) * TH;
@@ -46,7 +48,7 @@ class Quadrat extends Buehne {
     const m = this.m, a = gross(f, T.marke), aus = rund(f, T.ende - 24, 26), g = a * (1 - aus), x = 540, y = mix(f < T.ende - 40 ? 1163 : 841, 960, g); if (f < T.ende + 4) { m.kasten({x, y, w: mix(448, W + 60, g), h: mix(455, H + 60, g), r: mix(32, 0, kl(g)), farbe: KERAMIK}); }
     // Fliesenwelle läuft von der Mitte über die Fläche
     if (f > T.marke + 48 && f < T.ende - 24) for (let i = 0; i < SP; i++) for (let j = 0; j < ZE; j++) { const p = rund(f, T.marke + 50 + Math.hypot(i - 3.5, j - 6.5) * 2.6, 24); if (p <= 0 || p >= 1) continue; const xx = (i + .5) * TW, yy = (j + .5) * TH; m.kasten({x: xx, y: yy, w: TW + 1, h: TH + 1, farbe: hex('#9CC4C2')}); m.kasten({x: xx, y: yy, w: TW * (1 - .08 * Math.sin(p * PI)), h: TH * (1 - .08 * Math.sin(p * PI)), r: 8, farbe: KERAMIK, ry: (p < .5 ? p : p - 1) * PI, z: 70 * Math.sin(p * PI)}); }
-    this.tat = (i) => { const g = berg(f, T.marke + 58 + Math.abs(i - 1.5) * 8, 7); return {sy: 1 + .16 * g, sx: 1 + .06 * g}; }; this.foav(f, T.marke + 14, 'Renderings aus Plan oder Foto.', TINTE, F.grau, T.ende - 34); this.kam(540, 960, 1);
+    this.tat = (i) => { const g = berg(f, T.marke + 58 + Math.abs(i - 1.5) * 8, 7); return {dy: -8 * g, unscharf: 12 * g}; }; this.foav(f, T.marke + 14, 'Renderings aus Plan oder Foto.', TINTE, F.grau, T.ende - 34); this.kam(540, 960, 1);
   }
 }
-export const plan: Plan = {art: Quadrat, bilder: () => [ALT, NEU, DUNKEL], fest: [ALT, NEU, DUNKEL], frames: 750, fein: () => 8};
+export const plan: Plan = {art: Quadrat, bilder: () => [ALT, NEU, DUNKEL], fest: [ALT, NEU, DUNKEL], frames: 750, fein: (f) => (f > 72 && f < 158 ? 26 : 8)};

@@ -1,4 +1,4 @@
-import {Buehne, berg, EASE, F, gross, hex, kl, klein, lauf, mix, raus, rein, rund, type Farbe, type Plan} from './basis';
+import {Buehne, type Station, type Karte, berg, EASE, F, gross, hex, kl, klein, lauf, mix, raus, rein, rund, type Farbe, type Plan} from './basis';
 
 /** „Näher“ (Websites): ein einziger Zoom. In jedem Satzpunkt steckt das nächste Wort. Am Ende passt sich die Seite selbst an, niemand muss zoomen. */
 const BLAU = hex('#1F5BFF'), HELL = hex('#FAFAFA'), NACHT = hex('#0A0B0E'), SEITE = 'screens/klar/neu.jpg', BREIT = 'screens/klar/desktop.jpg', HAND = 'photos/platte-dreh/hand-weiss.jpg';
@@ -16,6 +16,10 @@ const T = {spreiz: 330, zurueck: 390, bau: 435, tipp: 495, wort: 540, marke: 615
 // Seite: Ausschnitte im Bildschirmfoto des Computers (3024 × 1964) und des Handys (1170 × 2532)
 const FOTO_B = [1597, 300, 1277, 1518] as const, TEXT_B = [140, 670, 1300, 610] as const;
 
+/** Echte Bilder rund um FOAV im Schluss. */
+const KARTEN: Karte[] = [{bild: 'screens/nacht/cafe.jpg', x: 200, y: 430, w: 250, h: 450, t: 1, rz: -0.05}, {bild: 'screens/nacht/altbau.jpg', x: 560, y: 330, w: 220, h: 400, t: 0.75, rz: 0.02}, {bild: 'screens/nacht/haus.jpg', x: 900, y: 470, w: 260, h: 470, t: 1.1, rz: 0.06}, {bild: 'screens/nacht/back.jpg', x: 240, y: 1500, w: 260, h: 470, t: 1.1, rz: 0.05}, {bild: 'screens/nacht/bad.jpg', x: 830, y: 1490, w: 250, h: 450, t: 0.95, rz: -0.05}];
+/** Flug: taucht zur Tischkante ab, gleitet über Überschrift und Knopf, richtet sich auf. */
+const FLUG: Station[] = [[T.bau + 3, {}], [T.bau + 34, {x: 420, y: 1420, rx: .98, rz: .34, nah: 760, linse: 70}], [T.tipp + 6, {x: 380, y: 1600, rx: .80, rz: -.20, nah: 900, linse: 70}], [T.wort - 1, {}]];
 class Naeher extends Buehne {
   constructor(m: ConstructorParameters<typeof Buehne>[0]) { super(m); E.forEach((e, k) => { if (!k) return; const [t, gr, y] = e.zeilen[e.zeilen.length - 1], r = gr * .104; e.punkt = [510 + m.breite(t, gr) / 2 + r + gr * .045, y - r, r]; }); }
   zeichne(f0: number) {
@@ -53,10 +57,10 @@ class Naeher extends Buehne {
       return;
     }
     // Umbau: dieselben Teile fahren an ihren Platz fürs Handy
-    const sch = f > T.bau + 40 ? 1 + .02 * lauf(f, T.bau + 40, T.wort, EASE.drift) : 1; this.kam(540, 960, sch); const t = gross(f, T.bau + 5), k = f < T.bau + 15 ? 0 : 1, kg = k ? klein(f, T.bau + 20) : 1 - rein(f, T.bau + 2, 10), S = 1080 / 1170;
+    const sch = f > T.bau + 40 ? 1 + .02 * lauf(f, T.bau + 40, T.wort, EASE.drift) : 1; this.kam(540, 960, sch); if (this.fliege(f, FLUG)) { this.m.kasten({x: 540 + (.5 - .5048) * 2644, y: 960 + (.5 - .5117) * 4737, w: 2644, h: 4737, bild: HAND, weich: 260}); const fl = kl(this.m.flug!.rx / .5); this.m.kasten({x: 540, y: 960, w: 1090, h: 2300, farbe: HELL, alpha: 1 - fl}); this.kam(mix(540, 534, fl), 960, mix(1, .955, fl) * sch); } const t = gross(f, T.bau + 5), k = f < T.bau + 15 ? 0 : 1, kg = k ? klein(f, T.bau + 20) : 1 - rein(f, T.bau + 2, 10), S = 1080 / 1170;
     const X = this.bx(FOTO_B[0]), Y = this.by0 + this.bx(FOTO_B[1]), W0 = this.bx(FOTO_B[2]), H0 = this.bx(FOTO_B[3]);
     // Kopfzeile geht
-    this.m.schere({x: 0, y: this.by0, w: 1080, h: 110 * (1 - b)}); this.breiteSeite(0); this.m.schere(null);
+    if (b < .98) this.stueck(BREIT, 3024, 1964, [0, 0, 3024, 308 * (1 - b)], 0, this.by0, 1080, 110 * (1 - b));
     const nf = lauf(f, T.bau + 3, T.bau + 12); const fw = mix(W0, 1080, b), fh = mix(H0, 1318 * S, b), fxx = mix(X, 0, b), fyy = mix(Y, -20, b); this.stueck(BREIT, 3024, 1964, FOTO_B, fxx, fyy, fw, fh, 24 * (1 - b)); this.stueck(SEITE, 1170, 2532, [0, 0, 1170, 1318], fxx, fyy, fw, fh, 24 * (1 - b), nf);
     const tw = mix(this.bx(TEXT_B[2]), 980, t), th = tw * 280 / 980, tx = mix(this.bx(TEXT_B[0]), 60, t), ty = mix(this.by0 + this.bx(TEXT_B[1]), 1395, t); void th;
     const alt = 1 - lauf(f, T.bau + 6, T.bau + 13); if (alt > 0) this.stueck(BREIT, 3024, 1964, TEXT_B, mix(this.bx(TEXT_B[0]), 60, t), ty, mix(this.bx(TEXT_B[2]), 900, t), mix(this.bx(TEXT_B[3]), 420, t), 0, alt); void tw; void tx;
@@ -71,10 +75,10 @@ class Naeher extends Buehne {
       this.kam(540, 960, rw / 980); this.scharf(this.w('Passt', 300, 900), f, T.wort + 12, T.marke - 2, HELL); this.scharf(this.w('von selbst.', 196, 1130), f, T.wort + 26, T.marke, HELL); this.kam(540, 960, 1); m.maske = undefined; }
     if (f < T.marke) return; const zu = rund(f, T.marke, 26); if (zu < 1) m.maske = {x: 540, y: 960, r: zu * 1300, innen: true, weich: 3}; this.flach(HELL);
     // Der Punkt springt über die Buchstaben, jeder gibt nach
-    const s0 = this.w('FOAV', 300, 1010), HP = [62, 74, 86, 98].map((n) => T.marke + n), ziel = [3, 2, 1, 0].map((i) => s0.b[i].x + s0.b[i].w / 2); this.tat = (i) => { const l = berg(f, HP[3 - i] + 13, 4) * (f > HP[3 - i] + 9 ? 1 : 0); return {sy: 1 - .20 * l, sx: 1 + .08 * l}; };
+    this.umkreis(f, T.marke + 24, T.ende - 26, KARTEN, 'seite'); const s0 = this.w('FOAV', 300, 1010), HP = [62, 74, 86, 98].map((n) => T.marke + n), ziel = [3, 2, 1, 0].map((i) => s0.b[i].x + s0.b[i].w / 2); this.tat = (i) => { const l = berg(f, HP[3 - i] + 13, 4) * (f > HP[3 - i] + 9 ? 1 : 0); return {sy: 1 - .10 * l}; };
     this.foav(f, T.marke + 10, 'Websites, die jeder lesen kann.', NACHT, F.grau, T.ende - 14); this.kam(540, 960, 1);
     // Der Punkt hinter FOAV wird wieder der winzige Punkt vom Anfang
     const p = klein(f, T.marke + 34), v = rund(f, T.ende - 22, 34), s = this.w('FOAV', 300, 1010); let dx = s.b[3].x + s.b[3].w + 40, dy = 982; HP.forEach((t, k) => { const q = kl((f - t) / 12); if (q <= 0) return; dx = mix(k ? ziel[k - 1] : s.b[3].x + s.b[3].w + 40, ziel[k], q); dy = mix(k ? 768 : 982, 768, q) - 4 * q * (1 - q) * (k ? 80 : 60); }); if (f > T.marke + 34) this.rundes(mix(dx, 540, v), mix(dy, 1010, v) - 90 * Math.sin(v * Math.PI), 26 * p, NACHT); m.maske = undefined; void rein; void raus;
   }
 }
-export const plan: Plan = {art: Naeher, bilder: () => [SEITE, BREIT], fest: [SEITE, BREIT, HAND], frames: 780, fein: (f) => (f < 300 ? 16 : 12)};
+export const plan: Plan = {art: Naeher, bilder: () => [SEITE, BREIT], fest: [...KARTEN.map((k) => k.bild), SEITE, BREIT, HAND], frames: 780, fein: (f) => (f > T.bau && f < T.wort ? 22 : f < 300 ? 16 : 12)};

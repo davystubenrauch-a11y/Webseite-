@@ -1,4 +1,4 @@
-import {Buehne, PI, berg, dehn, huepf, EASE, F, gross, hex, kl, lauf, mix, pfad, raus, rein, rund, H, W, type Plan} from './basis';
+import {Buehne, type Station, PI, berg, dehn, huepf, EASE, F, gross, hex, kl, lauf, mix, pfad, raus, rein, rund, H, W, type Plan} from './basis';
 
 /** „BewegDich“ (KI-Werbevideo): Ein stehendes Foto. Nur in einem Rahmen bewegt es sich, dann sprengt der Rahmen das Bild. */
 const DUNKEL = hex('#1A110C'), CREME = hex('#F6EFE4'), MILCH0 = 150;
@@ -6,6 +6,8 @@ const T = {frage: -20, leben: 60, hier: 90, cup: 135, alles: 180, karte: 270, wa
 const nM = (f: number) => Math.round(Math.min(368, MILCH0 + Math.max(0, f - T.leben) * .95 - (f >= T.karte ? (f - T.karte) * .95 : 0) + (f >= T.drei ? (f - T.drei) * 1 : 0))), nF = (f: number) => Math.round(Math.min(302, 60 + Math.max(0, f - T.drei) * 1.05)), nK = (f: number) => Math.round(Math.min(159, 1 + Math.max(0, f - T.drei) * .75));
 const FEST0 = pfad('milch', MILCH0);
 
+/** Schräg an den drei Filmtafeln entlang, bis sie zu einem Bild zusammenrücken. */
+const FLUG: Station[] = [[T.drei - 1, {ry: .9, rx: .2, nah: -500, linse: 60}], [T.drei, {ry: .9, rx: .2, rz: -.1, nah: -500, linse: 60}], [T.drei + 20, {x: 480, y: 900, ry: .62, rx: .30, rz: -.10, nah: 260, linse: 60}], [T.w1 + 10, {}]];
 class BewegDich extends Buehne {
   zeichne(f0: number) {
     const f = f0 >= T.ende ? f0 - 750 : f0;
@@ -33,8 +35,8 @@ class BewegDich extends Buehne {
   /** Drei Streifen, drei Filme; jeder wächst für sein Wort. */
   private drei(f: number) {
     const m = this.m, zu = rund(f, T.marke, 28); if (zu >= 1) return; const g = [T.w1, T.w2, T.w3].map((t, i, a) => gross(f, t) * (1 - (i < 2 ? gross(f, a[i + 1]) : gross(f, T.reicht)))), s = g.map((x) => 1 + 2.6 * Math.max(0, x)), su = s[0] + s[1] + s[2], bilder = [pfad('fahrt', nF(f)), pfad('makro', nK(f)), pfad('milch', nM(f))]; let y = 0; if (f > T.drei + 22) this.flach(DUNKEL);
-    const alt = m.maske;
-    s.forEach((q, i) => { const h = H * q / su, e = gross(f, T.drei - 2 + i * 4), dx = (1 - e) * (i % 2 ? -1 : 1) * 1200; m.kasten({x: 540 + dx, y: y + h / 2, w: W + 8, h: h - 10, bild: bilder[i], dunkel: .3 * kl(g[i]), fokus: [.5, [.42, .45, .6][i]], zoom: 1.04 + .05 * lauf(f, T.drei, T.marke, EASE.drift)}); y += h; });
+    const alt = m.maske; this.fliege(f, FLUG);
+    s.forEach((q, i) => { const h = H * q / su, e = gross(f, T.drei - 2 + i * 4), dx = (1 - e) * (i % 2 ? -1 : 1) * 1500, tief = 1 - rund(f, T.w1 - 16, 26); m.kasten({x: 540 + dx, y: y + h / 2, w: W + 8, h: h - 10, bild: bilder[i], dunkel: .3 * kl(g[i]), fokus: [.5, [.42, .45, .6][i]], zoom: 1.04 + .05 * lauf(f, T.drei, T.marke, EASE.drift), z: tief * (1 - i) * 520}); y += h; }); this.fliege();
     ([['Dampf.', T.w1, T.w2], ['Krümel.', T.w2, T.w3], ['Milch.', T.w3, T.reicht]] as [string, number, number][]).forEach(([t, a, b], i) => { let yy = 0; for (let k = 0; k < i; k++) yy += H * s[k] / su; const h = H * s[i] / su; this.knall(this.w(t, this.passt(t, 860, 330), yy + h / 2 + 100), f, a + 3, b - 7, CREME); });
     const d = lauf(f, T.reicht, T.reicht + 14); if (d > 0) { m.kasten({x: 540, y: 960, w: W + 40, h: H + 40, farbe: DUNKEL, alpha: .5 * d}); this.hebe(this.w('Ein Foto', 240, 900), f, T.reicht + 4, T.marke - 6, CREME); this.hebe(this.w('reicht.', 330, 1180), f, T.reicht + 14, T.marke - 4, CREME); }
     m.maske = alt; void rein; void kl; void raus; void F;
@@ -46,7 +48,7 @@ class BewegDich extends Buehne {
     // Der Rahmen springt von Buchstabe zu Buchstabe: Was darin steht, bewegt sich
     const q0 = this.w('FOAV', 300, 1010); let ex = 540, ew = w, ey = 960, eh = h; q0.b.forEach((b, i) => { const p = rund(f, T.marke + 50 + i * 10, 11); ex = mix(ex, b.x + b.w / 2, p); ew = mix(ew, b.w + 56, p); ey = mix(ey, 903, p); eh = mix(eh, 320, p); });
     const rw = mix(ew, 560, aus), rh = mix(eh, 560, aus), rx = mix(ex, 560, aus), ry = mix(ey, 830, aus); for (const [dx, dy, bw, bh] of [[0, -rh / 2, rw + 12, 12], [0, rh / 2, rw + 12, 12], [-rw / 2, 0, 12, rh], [rw / 2, 0, 12, rh]]) m.kasten({x: rx + dx, y: ry + dy, w: bw, h: bh, r: 2, farbe: CREME});
-    this.tat = (i) => { const g = berg(f, T.marke + 60 + i * 10, 5); return {sy: 1 + .22 * g, sx: 1 - .06 * g}; }; if (f < T.ende - 8) this.foav(f, T.marke + 16, 'Videos aus einem Foto.', CREME, hex('#C9B8A3'), T.ende - 34); this.kam(540, 960, 1);
+    this.tat = (i) => { const g = berg(f, T.marke + 60 + i * 10, 5); return {dy: -6 * g}; }; if (f < T.ende - 8) this.foav(f, T.marke + 16, 'Videos aus einem Foto.', CREME, hex('#C9B8A3'), T.ende - 34); this.kam(540, 960, 1);
   }
 }
-export const plan: Plan = {art: BewegDich, bilder: (f0) => { const f = f0 >= T.ende ? f0 - 750 : f0; return [...(f < T.drei + 26 ? [pfad('milch', f >= T.karte ? nM(T.karte) : nM(f))] : []), ...(f >= T.karte && f < T.karte + 4 ? [pfad('milch', nM(T.karte))] : []), ...(f >= T.drei - 2 && f < T.marke + 30 ? [pfad('fahrt', nF(f)), pfad('makro', nK(f)), pfad('milch', nM(f))] : [])]; }, fest: [FEST0], frames: 750, fein: () => 10};
+export const plan: Plan = {art: BewegDich, bilder: (f0) => { const f = f0 >= T.ende ? f0 - 750 : f0; return [...(f < T.drei + 26 ? [pfad('milch', f >= T.karte ? nM(T.karte) : nM(f))] : []), ...(f >= T.karte && f < T.karte + 4 ? [pfad('milch', nM(T.karte))] : []), ...(f >= T.drei - 2 && f < T.marke + 30 ? [pfad('fahrt', nF(f)), pfad('makro', nK(f)), pfad('milch', nM(f))] : [])]; }, fest: [FEST0], frames: 750, fein: (f) => (f > 356 && f < 402 ? 20 : 10)};

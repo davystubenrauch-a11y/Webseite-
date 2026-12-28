@@ -1,4 +1,4 @@
-import {Buehne, dehn, huepf, EASE, F, PI, gross, hex, kl, klein, lauf, mix, raus, rein, rund, wippe, type Farbe, type Plan} from './basis';
+import {Buehne, type Station, dehn, huepf, EASE, F, PI, gross, hex, kl, klein, lauf, mix, raus, rein, rund, wippe, type Farbe, type Plan} from './basis';
 
 /** „Offen“ (Websites): Ein Kreis trägt den Film: Sonne, Mond, Schalterknopf, Meldung, Sonne. Deine Seite hat offen, während du schläfst. */
 const TAG = hex('#DCEBFA'), ABEND = hex('#5B7FB8'), NACHT = hex('#0B1230'), SONNE = hex('#FFF6E3'), HELL = hex('#F7F8FA'), TINTE = hex('#0B1230'), GRUEN = hex('#1E7A5A'), KARTE = hex('#FFFFFF');
@@ -9,6 +9,8 @@ const farbe = (a: Farbe, b: Farbe, p: number): Farbe => [mix(a[0], b[0], p), mix
 const CAFE = (s: string, n: number) => `screens/morgenduft/${s}-${String(n).padStart(2, '0')}.jpg`;
 /** Clip-Bild (1–66) zum Filmbild; dazwischen wird übergeblendet, damit der Regen weich läuft. */
 const regen = (f: number) => mix(1, 65.9, kl((f - 44) / 330));
+/** Nachtflug über das Handy: Die Meldungen schweben über dem Glas. */
+const FLUG: Station[] = [[T.karte - 10, {}], [T.karte + 24, {x: 560, y: 1060, rx: .82, rz: -.40, nah: 420, linse: 70}], [T.karte2 + 18, {x: 520, y: 980, rx: .52, rz: .26, nah: 200, linse: 50}], [T.morgen - 8, {}]];
 class Offen extends Buehne {
   zeichne(f0: number) {
     const f = f0 >= T.ende ? f0 - 780 : f0, m = this.m; const nacht = kl((f - 10) / 62), hell = rund(f, T.morgen, 60);
@@ -21,7 +23,7 @@ class Offen extends Buehne {
     const an = gross(f, T.um); // Schalter kippt: Farbe läuft vom Knopf aus
     if (f >= T.um && f < T.morgen + 24) this.flach(GRUEN, {x: 700, y: 1010, r: rund(f, T.um + 4, 26) * 1500 * (1 - rund(f, T.morgen - 6, 28)), innen: true, weich: 3});
     // Die grüne Fläche ist der Bildschirm eines Handys, das nachts jemand in der Hand hält
-    if (f >= T.karte - 12 && f < T.morgen + 24) { const zur = rund(f, T.karte - 12, 40), s = mix(2.75, 1.42, zur) * (1 + .04 * lauf(f, T.karte + 28, T.morgen + 20, EASE.drift)), kr = 1500 * (1 - rund(f, T.morgen - 6, 28)); m.maske = {x: 700, y: 1010, r: kr, innen: true, weich: 3}; m.kasten({x: 540 + (.5 - .5035) * 1080 * s, y: mix(960, 1010, zur) + (.5 - .511) * 1935 * s, w: 1080 * s, h: 1935 * s, bild: HAND}); m.maske = undefined; }
+    if (f >= T.karte - 12 && f < T.morgen + 24) { const zur = rund(f, T.karte - 12, 40), s = mix(2.75, 1.42, zur) * (1 + .04 * lauf(f, T.karte + 28, T.morgen + 20, EASE.drift)), kr = 1500 * (1 - rund(f, T.morgen - 6, 28)); m.maske = {x: 700, y: 1010, r: kr, innen: true, weich: 3}; this.fliege(f, FLUG); m.kasten({weich: m.flug ? 200 : undefined, x: 540 + (.5 - .5035) * 1080 * s, y: mix(960, 1010, zur) + (.5 - .511) * 1935 * s, w: 1080 * s, h: 1935 * s, bild: HAND}); this.fliege(); m.maske = undefined; }
     // Der Kreis
     const s0 = rund(f, 2, 74), sch = gross(f, T.seite - 8), weg = rein(f, T.karte - 14, 14), auf = raus(f, T.morgen + 2, 66), marke = gross(f, T.marke);
     let x = 540, y = mix(640, 2160, s0), r = 250, al = 1, fr = SONNE;
@@ -46,8 +48,8 @@ class Offen extends Buehne {
       this.finger(f, T.um, 400, 1030, HELL);
     }
     // Anfragen kommen, während alles schläft
-    if (f >= T.karte && f < T.morgen + 20) { const k2 = gross(f, T.karte2), ab = rein(f, T.morgen - 8, 14); this.kam(540, 960, 1 + .03 * lauf(f, T.karte, T.morgen, EASE.drift));
-      this.meldung(f, T.karte, mix(900, 790, k2), mix(1, .94, k2), 'Tisch für vier?', '23:48', ab); this.meldung(f, T.karte2, 1070, 1, 'Samstag noch frei?', '00:12', ab); this.kam(540, 960, 1); }
+    if (f >= T.karte && f < T.morgen + 20) { const k2 = gross(f, T.karte2), ab = rein(f, T.morgen - 8, 14); this.kam(540, 960, 1 + .03 * lauf(f, T.karte, T.morgen, EASE.drift)); this.fliege(f, FLUG); m.hoch = m.flug ? 190 * lauf(f, T.karte, T.karte + 20) * (1 - lauf(f, T.morgen - 34, T.morgen - 12, EASE.inOut)) : 0;
+      this.meldung(f, T.karte, mix(900, 790, k2), mix(1, .94, k2), 'Tisch für vier?', '23:48', ab); this.meldung(f, T.karte2, 1070, 1, 'Samstag noch frei?', '00:12', ab); m.hoch = 0; this.fliege(); this.kam(540, 960, 1); }
     if (f >= T.morgen && f < T.marke + 20) { this.uhr(f, 1130, 0, 12, 7, 0, T.morgen + 4, T.marke - 8, farbe(HELL, TINTE, kl(hell * 2.4 - .9))); this.tat = dehn(f, T.guten + 38, .32, 4); this.hebe(this.w('Guten', 220, 1380), f, T.guten, T.marke - 8, TINTE); this.tat = dehn(f, T.guten + 46, .32, 4); this.hebe(this.w('Morgen.', 220, 1590), f, T.guten + 8, T.marke - 6, TINTE); }
     if (f >= T.marke) { this.tat = huepf(f, T.marke + 64, 90, 5); this.foav(f, T.marke + 10, 'Websites, die nachts offen haben.', TINTE, hex('#41527A'), T.ende - 12, 1190); this.kam(540, 960, 1); }
   }
@@ -70,4 +72,4 @@ class Offen extends Buehne {
   }
   private meldung(f: number, a: number, y: number, sk: number, t: string, zeit: string, ab: number) { const g = gross(f, a); if (f < a) return; const x = 540, w = mix(236, 900, g) * sk, h = mix(236, 236, g) * sk, yy = mix(y + 500, y, g) - ab * 1300; this.m.schatten({x, y: yy, w, h, r: 60}, .28, 60, 30); this.m.kasten({x, y: yy, w, h, r: 60, farbe: KARTE}); const l = kl((g - .7) * 4); this.rundes(x - w / 2 + 110 * sk, yy, 52 * sk * klein(f, a + 12), GRUEN); this.m.form(this.haken, 66 * sk, 66 * sk, {x: x - w / 2 + 110 * sk, y: yy, farbe: KARTE, alpha: l}); this.wort(t, x - w / 2 + 196 * sk, yy - 4 * sk, 68 * sk, TINTE, {alpha: l}); this.wort(zeit, x - w / 2 + 196 * sk, yy + 66 * sk, 56 * sk, F.grau, {alpha: l}); }
 }
-export const plan: Plan = {art: Offen, bilder: (f0) => { if (f0 < 42 || f0 > T.karte) return []; const l = new Set<string>(); for (const d of [-1, 0, 1]) { const n = Math.floor(regen(f0 + d)); for (const k of [n, n + 1]) { if (f0 < T.zu + 30) l.add(CAFE('an', Math.min(k, 30))); if (f0 > T.zu + 6) l.add(CAFE('aus', Math.min(k, 66))); } } return [...l]; }, fest: [HAND], frames: 780, fein: () => 12};
+export const plan: Plan = {art: Offen, bilder: (f0) => { if (f0 < 42 || f0 > T.karte) return []; const l = new Set<string>(); for (const d of [-1, 0, 1]) { const n = Math.floor(regen(f0 + d)); for (const k of [n, n + 1]) { if (f0 < T.zu + 30) l.add(CAFE('an', Math.min(k, 30))); if (f0 > T.zu + 6) l.add(CAFE('aus', Math.min(k, 66))); } } return [...l]; }, fest: [HAND], frames: 780, fein: (f) => (f > 390 && f < 505 ? 20 : 12)};
