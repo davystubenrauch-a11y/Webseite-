@@ -11,3 +11,4 @@ Stand 29.12. nachmittags: lange Fassung (22 s, 30 fps, ohne Ton) geschickt, Urte
 ## Fassung 3 (29.12.): große Website, Paar mit Pizza (ersetzt `ende.html`/`r2.js` durch `web.html`/`r3.js`)
 Kritik Davy: Freunde trinken Kaffee statt Pizza zu essen; Website zu klein und nicht hochwertig. Jetzt: Suchleiste → Website füllt den Bildschirm → Einstieg mit Mehlwolke → Pizza fährt in den Steinofen → Karte → „Tisch für zwei?“ → Paar isst Pizza, „Gefunden.“ (`paar.py`: Wand nach oben verlängert, Tiefenkarte, Kamerafahrt).
 Fotos (Unsplash-Lizenz, kostenlos): Paar 1648003901348 (Pamela Buenrostro), Ofen 1772758631701 (Yasin Onus), Mehl 1609976881703 (Giordano Rossoni; Brot in der Mitte entfernt).
+Fassung 3 geschickt (27 s, 30 fps, ohne Ton), Urteil offen. 60 fps rechnet, danach Ton.
