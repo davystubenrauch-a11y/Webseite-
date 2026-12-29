@@ -452,3 +452,7 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Davy lehnte drei Pizzen ab: Videobild („eklig“ neben sauberer Grafik), blasser Rand, Handyfoto mit hartem Blitzlicht („wie Handyfoto, nicht wie ein Shooting fürs Restaurant“).
 - Regel: weiches Seitenlicht, Aufsicht, sauberer Teller, luftiger Rand. Bei Geschmack früh 3 Bilder im Film-Look zur Auswahl zeigen, nicht einzeln raten.
 - Freie Fotos: Unsplash über Firecrawl (`unsplash-com`, `photos/search_photos`, `license: free`), Bilder von images.unsplash.com.
+
+### 29.12. – Eine Referenz Schritt für Schritt nachbauen
+- Weg: eine Referenz in Takte zerlegen, Ablauf und Übergänge übernehmen, eigene Geschichte, Bilder und Texte einsetzen. Vorne Canvas-Seite Bild für Bild, hinten Blender-Stadt, Nahtbild pixelgenau angleichen. 0 Credits. Teil 1 gab Davy sofort frei.
+- An jeder Naht zwischen zwei Programmen beide Nachbarbilder vergleichen: Dort tauchten Autos plötzlich auf.
