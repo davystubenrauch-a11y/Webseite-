@@ -27,7 +27,9 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "Ungültige Anfrage." }, { status: 400 });
   }
-  if (data.website) return NextResponse.json({ ok: true, id: "FOAV-000000" });
+  // Browsers and password managers sometimes fill the hidden field for real people, so never drop the message:
+  // deliver it marked, without a confirmation to the given address (which a bot could abuse).
+  const flag = data.website ? "[Spam-Verdacht] " : "";
   if (!(data.kind in kindLabels)) return NextResponse.json({ ok: false, error: "Ungültige Anfrage." }, { status: 400 });
   data.answers = (data.answers ?? []).slice(0, 160).map((a) => ({ section: String(a.section), label: String(a.label), value: String(a.value).slice(0, 4000) }));
   // only files from our own upload (R2, /api/datei/…) on our own host
@@ -40,7 +42,7 @@ export async function POST(req: Request) {
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
   const id = `FOAV-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-  const subject = `${kindLabels[data.kind]} ${id}: ${data.name}`;
+  const subject = `${flag}${kindLabels[data.kind]} ${id}: ${data.name}`;
   const text = `${summarizeBriefing(data)}\n\nReferenz: ${id}`;
 
   const next: Record<string, string[]> = {
@@ -50,7 +52,7 @@ export async function POST(req: Request) {
     nfc: ["1. Falls noch nicht geschehen: Platten im Warenkorb bestellen (foav.de/shop).", "2. Innerhalb von 2 Werktagen schicken wir Ihnen eine Design-Vorschau Ihrer Platte zur Freigabe.", "3. Nach Ihrer Freigabe verknüpfen wir jede Platte mit Ihrem Google-Profil, testen sie und schicken sie per Post."],
   };
   const visible = { ...data, photos: [] as typeof data.photos };
-  const copy = data.email ? {
+  const copy = data.email && !flag ? {
     to: data.email,
     subject: `Ihre Angaben sind bei uns (${id})`,
     text: [

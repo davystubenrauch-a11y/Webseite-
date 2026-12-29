@@ -29,20 +29,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Ungültige Anfrage." }, { status: 400 });
   }
 
-  // Bots fill the hidden field; pretend success so they don't retry.
-  if (data.website) return NextResponse.json({ ok: true, id: "FOAV-000000" });
+  // Browsers and password managers sometimes fill the hidden field for real people, so never drop the message:
+  // deliver it marked, without a confirmation to the given address (which a bot could abuse).
+  const flag = data.website ? "[Spam-Verdacht] " : "";
 
   data.services = (data.services ?? []).filter((s) => s in serviceLabels);
   const errors = validate(data);
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
   const id = `FOAV-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-  const subject = `Anfrage ${id}: ${data.services.map((s) => serviceLabels[s]).join(" + ")}`;
+  const subject = `${flag}Anfrage ${id}: ${data.services.map((s) => serviceLabels[s]).join(" + ")}`;
   const text = `${summarize(data)}\n\nReferenz: ${id}`;
 
   const rendering = /^\[Rendering\]/.test(data.message ?? "");
   const asked = list(data.services.map((s) => (s === "shots" ? (rendering ? "Renderings" : "KI-Werbevideos") : serviceLabels[s])));
-  const copy = data.email ? {
+  const copy = data.email && !flag ? {
     to: data.email,
     subject: `Danke für Ihre Anfrage bei FOAV (${id})`,
     text: [

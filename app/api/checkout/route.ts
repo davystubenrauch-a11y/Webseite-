@@ -18,7 +18,8 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "Ungültige Bestellung." }, { status: 400 });
   }
-  if (o.website) return NextResponse.json({ ok: true });
+  // The hidden field can be autofilled for real customers: never drop the order, deliver it marked (see /api/inquiry).
+  const flag = o.website ? "[Spam-Verdacht] " : "";
   const cart: Cart = {};
   for (const p of products) {
     const q = Math.floor(Number(o.cart?.[p.id] ?? 0));
@@ -105,7 +106,7 @@ export async function POST(req: Request) {
     o.address ? `Adresse: ${o.address}` : "",
     o.early ? "Sofortiger Beginn verlangt, Hinweis zum Erlöschen des Widerrufsrechts bestätigt." : "",
   ].filter(Boolean).join("\n");
-  const copy = {
+  const copy = flag ? undefined : {
     to: o.email.trim(),
     subject: `Ihre Bestellung bei FOAV (${id})`,
     text: [
@@ -126,6 +127,6 @@ export async function POST(req: Request) {
       signature,
     ].join("\n"),
   };
-  if (await deliver({ id, kind: "bestellung", subject: `Bestellung ${id}: ${euro(t.total)}`, text, replyTo: o.email, data: { ...o, website: undefined }, copy })) return NextResponse.json({ ok: true, id, manual: true });
+  if (await deliver({ id, kind: "bestellung", subject: `${flag}Bestellung ${id}: ${euro(t.total)}`, text, replyTo: o.email, data: { ...o, website: undefined }, copy })) return NextResponse.json({ ok: true, id, manual: true });
   return NextResponse.json({ ok: false, error: "Die Bestellung konnte gerade nicht übermittelt werden. Bitte versuchen Sie es in einer Minute noch einmal oder rufen Sie uns an.", id }, { status: 503 });
 }
