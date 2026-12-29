@@ -160,7 +160,7 @@ def bewegdich():  # A-Dur, gerader Puls, hell und warm
 
 # ── 29.12.: Film „Worauf habt ihr Bock?“ mit gezupfter Gitarre und E-Piano (beides berechnet) ──
 def gitarre(no, s=1.6, v=.6, weich=.5):  # BOCK=klavier: dieselben Noten auf dem Klavier. Sonst Saite als Verzögerungsschleife, dazu ein kleiner Holzkörper
-    if os.environ.get('BOCK') == 'klavier': y = piano(no, max(s, .8), v); return (y.mean(1) if y.ndim > 1 else y) * .42
+    if os.environ.get('SPIEL', 'klavier') == 'klavier': y = piano(no, max(s, .8), v); return (y.mean(1) if y.ndim > 1 else y) * .42
     from scipy.signal import lfilter, butter
     f = hz(no); n = int(s * SR); N = SR / f - .5; k = int(N); d = N - k; r = np.random.default_rng(int(no * 7)); a = r.uniform(-1, 1, k)
     b_, a_ = butter(2, min(.9, (float(os.environ.get('SAITE', 700)) * (1 + 2.3 * v)) / (SR / 2))); a = lfilter(b_, a_, np.tile(a, 3))[-k:]; a -= a.mean(); w = max(1, int(k * .18)); a = a - .7 * np.roll(a, w)  # Zupfstelle
@@ -171,6 +171,58 @@ def gitarre(no, s=1.6, v=.6, weich=.5):  # BOCK=klavier: dieselben Noten auf dem
     return v * y / (np.abs(y).max() + 1e-9) * huelle(t_(n / SR)[:n], float(os.environ.get('ANSCHLAG', .004))) * np.minimum(1, (n - np.arange(n)) / SR * 12)
 def epiano(no, s=2., v=.5): t = t_(s); f = hz(no); z = 1 + .06 * np.sin(2 * np.pi * 4.6 * t); return v * z * (np.sin(2 * np.pi * f * t + (1.1 * v) * np.exp(-t * 3) * np.sin(2 * np.pi * f * t)) * np.exp(-t * 1.5) + .1 * np.sin(2 * np.pi * f * 7 * t) * np.exp(-t * 16)) * huelle(t, .004) * np.minimum(1, (s - t) * 10)
 
+# ── Bewegungstöne: Luft ohne Zischen (tiefes, wanderndes Band unter 1,6 kHz) plus ein leiser Körper darunter. Stereo wandert mit ──
+def luft(s, von=220, mitte=750, bis=260, spitze=.55, pan=(0, 0), ton=0, samen=1):
+    from scipy.signal import butter, sosfilt
+    n = int(s * SR); q = np.arange(n) / n; r = np.random.default_rng(samen); h = np.where(q < spitze, np.abs(np.sin(np.pi / 2 * q / spitze)) ** 2.4, np.cos(np.pi / 2 * (q - spitze) / (1 - spitze)) ** 2)
+    F = np.exp(np.interp(q, [0, spitze, 1], np.log([von, mitte, bis]))); aus = []
+    for k in range(2):
+        x = r.standard_normal(n); y = np.zeros(n); lo = np.log(F)
+        for m in np.geomspace(110, 1500, 12): y += sosfilt(butter(2, [m * .82, m * 1.2], 'band', fs=SR, output='sos'), x) * np.exp(-.5 * ((lo - np.log(m)) / .34) ** 2)
+        aus.append(y / (np.abs(y).max() + 1e-9))
+    P = np.interp(q, [0, 1], pan); y = np.stack([aus[0] * np.minimum(1, 1 - P), aus[1] * np.minimum(1, 1 + P)], 1) * h[:, None]
+    if ton: y += (.35 * np.sin(2 * np.pi * np.cumsum(F * ton) / SR) * h)[:, None]
+    return y
+def satz(s=.5, f0=70, hub=1.1): t = t_(s); return np.sin(2 * np.pi * np.cumsum(f0 * (1 + hub * np.exp(-t * 34))) / SR) * np.exp(-t * 9) * huelle(t, .003) * np.minimum(1, (s - t) * 20) + .22 * np.sin(2 * np.pi * f0 * 3.1 * t) * np.exp(-t * 28) * huelle(t, .002)
+def schalter(f=900, s=.12): t = t_(s); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 95) + .6 * np.sin(2 * np.pi * f * .43 * t) * np.exp(-t * 55)) * huelle(t, .001) * np.minimum(1, (s - t) * 60)
+def spulen(s=.82):  # Band spult zurück: Flattern wird schneller und höher, dann Halt
+    t = t_(s); q = t / s; f = 180 * 2 ** (1.9 * q); y = sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k ** 1.4 for k in (1, 2, 3)) * (.55 + .45 * np.sin(2 * np.pi * np.cumsum(9 + 26 * q) / SR)); return tief(y, 1400) * np.sin(np.pi * np.minimum(1, q * 1.02)) ** .8 * .5
+def strom_aus(s=1.1): t = t_(s); f = 116 * 2 ** (-1.3 * t / s); return sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k for k in (1, 2, 3, 5)) * np.exp(-t * 2.6) * huelle(t, .01) * np.minimum(1, (s - t) * 8) * .6
+def feuer(s=2.):  # leises Glühen und Knacken
+    r = np.random.default_rng(5); n = int(s * SR); y = tief(np.cumsum(r.standard_normal(n)) * .01, 300); y = y - tief(y, 60); y /= np.abs(y).max() * 2.2
+    for i in r.integers(0, n - 3000, int(s * 9)): u = t_(.03); y[i:i + len(u)] += np.sin(2 * np.pi * r.uniform(500, 1300) * u) * np.exp(-u * 190) * r.uniform(.1, .5)
+    q = np.arange(n) / n; return y * np.minimum(1, q * 5) * np.minimum(1, (1 - q) * 3)
+def fall(*teile):  # mehrere Klänge mit Abstand in Bildern zu einem Ereignis
+    L = max(int(o / FPS * SR) + len(y) for o, y, g in teile); z = np.zeros((L, 2))
+    for o, y, g in teile: i = int(o / FPS * SR); z[i:i + len(y)] += (y if y.ndim > 1 else np.stack([y, y], 1)) * g
+    return z
+BETT = float(os.environ.get('BETT', .34))
+def bewegungen():  # (Name, Bild bei 60 fps, Klang, Pegel)
+    kl = lambda f=820: fall((0, schalter(f), .8), (4, schalter(f * 1.3), .35))
+    return [('Fenster geht auf', 38, fall((0, luft(.42, 200, 620, 300, .5, samen=1), .8), (16, satz(.45, 84), .5)), 0.61),
+     ('Fenster wird O', 89, fall((0, luft(.34, 500, 900, 240, .4, samen=2), .7), (15, plopp(65), .5)), 0.57),
+     ('Punkt fliegt', 150, fall((0, luft(.42, 400, 1300, 700, .6, (-.2, .3), .5, 3), .55), (25, plopp(74), .55)), 0.49),
+     ('Pizza dreht gross', 240, fall((0, luft(.5, 150, 480, 200, .5, (-.4, .2), samen=4), .9), (22, satz(.4, 78), .45)), 0.48),
+     ('Leiste zieht auf', 269, luft(.4, 260, 1000, 500, .55, (-.6, .6), samen=5), 0.34),
+     ('Klick Suche', 336, kl(), .30),
+     ('Nix', 354, fall((0, satz(.6, 58, .7), .9), (13, satz(.5, 52, .5), .6)), .40),
+     ('X wird Kreuzung', 394, fall((0, luft(.5, 160, 700, 180, .62, samen=6), 1.), (20, satz(.7, 52, 1.3), .8)), 0.44),
+     ('Haeuser wachsen', 470, luft(1.7, 110, 330, 150, .6, (.3, -.3), .5, 7), 0.37),
+     ('Kameraflug', 560, luft(1.5, 180, 720, 150, .42, (-.7, .5), samen=8), 0.76),
+     ('Direkt daneben', 658, luft(.45, 240, 560, 300, .5, samen=9), 0.44),
+     ('Text wechselt', 778, luft(.6, 420, 520, 240, .4, samen=10), 0.36),
+     ('Licht aus', 868, fall((0, schalter(700), .5), (8, schalter(620), .55), (17, schalter(540), .7), (17, strom_aus(), .8), (26, schalter(430), .5)), 0.27),
+     ('Zurueckspulen', 941, fall((0, spulen(), .8), (49, schalter(480), .8)), 0.41),
+     ('Klick Website', 1083, kl(), 0.48),
+     ('Website geht auf', 1078, fall((0, luft(.65, 170, 800, 260, .5, (-.3, .3), samen=11), .9), (32, satz(.5, 72), .4)), 0.72),
+     ('Wird bildschirmgross', 1144, fall((0, luft(.7, 140, 560, 160, .6, samen=12), 1.), (32, satz(.8, 50, 1.2), .6)), 0.67),
+     ('Fahrt in den Ofen', 1216, fall((0, luft(.72, 300, 760, 170, .5, samen=13), .8), (30, feuer(1.6), .55)), 0.80),
+     ('Scrollt zur Karte', 1300, luft(.68, 220, 980, 380, .5, (.3, -.2), samen=14), 0.54),
+     ('Margherita gewaehlt', 1360, plopp(69), 0.21),
+     ('Scrollt zum Tisch', 1392, luft(.66, 260, 700, 200, .5, (-.2, .3), samen=15), 0.54),
+     ('Uhrzeit', 1448, kl(980), 0.38), ('Klick Reservieren', 1477, kl(), 0.48),
+     ('Der Abend geht auf', 1475, fall((0, luft(.9, 150, 620, 200, .5, samen=16), 1.), (38, satz(.9, 48, 1.), .5)), 0.57)]
+
 def bock():  # F-Dur und d-Moll. Erste Hälfte: Schlag 0; ab dem Zurückspulen beginnt der Takt neu bei Bild 990
     m = Stueck(1630); F, B, G, C, D, A = [53, 60, 65, 69], [58, 62, 65, 70], [55, 58, 62, 67], [55, 60, 64, 70], [50, 57, 62, 65], [57, 60, 65, 69]
     ba_, tr_ = m.ba, m.tr  # Handy: Bass und Trommel weit zurück, die Saite trägt (gemessen über 250 Hz)
@@ -178,7 +230,8 @@ def bock():  # F-Dur und d-Moll. Erste Hälfte: Schlag 0; ab dem Zurückspulen b
     m.tr = lambda f, g=.46: tr_(f, g * .42)
     git = lambda a, f, v=.5, g=.3, roll=1.4, l=2.: [m.mus(gitarre(no, l, v), f + i * roll, g * 1.5, pan=-.22 + .12 * i, raum=.3) for i, no in enumerate(a)]
     ep = lambda a, f, l=2., g=.14, v=.45: [m.mus(epiano(no, l, v), f + i * .6, g, pan=.18, raum=.4) for i, no in enumerate(a)]
-    mel = lambda noten, f, g=.34, l=1.3: [m.mus(gitarre(no, l, .62), f + o, g * 1.9, pan=.12, raum=.35) for o, no in noten]
+    leiser = 1 if os.environ.get('BOCK') == 'nurmusik' else .4  # Melodie tritt zurück, dort liegt die Stimme
+    mel = lambda noten, f, g=.34, l=1.3: [m.mus(gitarre(no, l, .62), f + o, g * 1.9 * leiser, pan=.12, raum=.35) for o, no in noten]
     def zupfen(a, von, bis, g=.17, muster=(0, 2, 1, 3, 2, 1, 3, 2)):  # laufendes Zupfmuster auf Achteln
         for i, f in enumerate(np.arange(von, bis - 1, 15)): m.mus(gitarre(a[muster[i % 8]] + (12 if i % 8 in (3, 6) else 0), .9, .42 if i % 2 else .52), f, g * 1.7, pan=-.3, raum=.3)
     def bass(no, von, bis, g=.42):  # Grundton, dann kurzer Auftakt
@@ -217,6 +270,8 @@ def bock():  # F-Dur und d-Moll. Erste Hälfte: Schlag 0; ab dem Zurückspulen b
     for i, no in enumerate((60, 64, 67, 70, 72, 76)): m.mus(gitarre(no, .6, .5), 1500 + i * 5, .17 + .015 * i, pan=-.3 + .12 * i, raum=.35)
     # Gefunden.
     git([41, 53, 57, 60, 65, 69, 72], 1530, .68, .36, 1.6, 3.2); m.ba(29 + 12, 1530, 95, .48); m.tr(1530, .5); m.fl(F, 1530, 1610, .17, 1200, .05, .5); ep([57, 60, 65, 69], 1532, 2., .12); mel([(15, 77), (30, 81), (60, 77)], 1530, .28, 1.6)
+    if os.environ.get('BOCK') != 'nurmusik':  # Musik als Bett: Platz für Stimme und Bewegungen
+        m.musik *= BETT; m.hall *= BETT; return m, 'F-Dur / d-Moll', bewegungen()
     return m, 'F-Dur / d-Moll', [('Klick Suche', 338, 'holz', 77), ('Licht aus', 885, 'dumpf', 38), ('Klick Website', 1084, 'holz', 77), ('Klick Reservieren', 1478, 'holz', 72)]
 
 FILME = {'Bock': bock, 'Kurz': kurz, 'Naeher': naeher, 'Offen': offen, 'Welche': welche, 'Leise': leise, 'EinTipp': eintipp, 'SchwarzWeiss': schwarzweiss, 'NochNicht': nochnicht, 'Quadrat': quadrat, 'BewegDich': bewegdich}
@@ -226,6 +281,7 @@ def baue(name, mux):
     def runde(y): y = y.copy(); y[:len(y) - k] += y[k:]; return y[:k]  # Ausklang läuft in den Anfang der Schleife
     mu = runde(m.fertig()); sf.write(f'{d}/musik.wav', mu / max(1, np.abs(mu).max()) * .9, SR); L = []
     for i, (was, f, art, no) in enumerate(fx):
+        if not isinstance(art, str): y, g = art, no; mono = y if y.ndim == 1 else y.mean(1); sf.write(f'{d}/{i}.wav', mono / np.abs(mono).max() * .5, SR); m.fx(y, f, g, raum=.14); L.append({'name': was, 'bild': f, 'datei': f'{d}/{i}.wav'}); continue
         kl, g = ART[art]; y = kl(no); sf.write(f'{d}/{i}.wav', y / np.abs(y).max() * .5, SR); m.fx(y, f, g, raum=.22); L.append({'name': f'{was} ({art})', 'bild': f, 'datei': f'{d}/{i}.wav'})
     json.dump({'musik': f'{d}/musik.wav', 'bpm': 120, 'tonart': ton, 'effekte': L}, open(f'out/ton/M-{name}.json', 'w'), ensure_ascii=False, indent=1)
     y = runde(m.fertig()); wav = f'out/ton/M-{name}.wav'; lauter(y, wav); print(name, ton, len(fx), 'Töne')

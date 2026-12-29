@@ -16,3 +16,21 @@ Fassung 3 geschickt (27 s, 30 fps, ohne Ton), Urteil offen. 60 fps rechnet, dana
 ## Ton (29.12., Bild von Davy freigegeben: „ja passt, mach jetzt den ton“)
 Musik `bock()` in `scripts/ton_nacht.py`, 120 BPM, F-Dur/d-Moll, selbst berechnet; ab Bild 990 (nach dem Zurückspulen) beginnt der Takt neu. Vier leise Geräusche: Klick Suche 338, Licht aus 885, Klick Website 1084, Klick Reservieren 1478 (Bilder bei 60 fps).
 Stummen Film als `out/final/M-Bock.mp4` ablegen, dann `python3 scripts/ton_nacht.py Bock --mux` (Gitarre) oder `BOCK=klavier …` (Klavier). Beide Fassungen verschickt, Wahl offen. Danach dieselbe Tonspur unter die 60-fps-Fassung.
+
+### Tonfassung 2 (Davy: „es kommt eine Stimme dazu, eher die Bewegungen brauchen Sound“)
+Standard von `ton_nacht.py Bock` ist jetzt: Musik als Bett (`BETT=.34`, Klavier, Melodie zurückgenommen) und 24 Bewegungstöne (`bewegungen()`, Luft unter 1,6 kHz ohne Zischen). Reine Musikfassung: `BOCK=nurmusik`, Gitarre: `SPIEL=gitarre`.
+Stimme noch nicht erzeugt (wartet auf OK): „FOAV Sprecher“, Higgsfield `text2speech_v2` / `elevenlabs`, 0,9 Credits je Aufnahme, stability nur 0, 0.5 oder 1. Danach Musik und Töne unter der Stimme absenken, auf −14 LUFS.
+
+| Einsatz | Text |
+|---|---|
+| 0,1 s | Worauf habt ihr heute Bock? |
+| 3,0 s | Pizza! |
+| 4,6 s | Okay, kurz suchen. |
+| 6,1 s | Hm. Nix gefunden. |
+| 9,0 s | Dabei gibt es eine. |
+| 11,2 s | Direkt um die Ecke! |
+| 13,5 s | Nur eben ohne Website. |
+| 16,6 s | Also, nochmal. Diesmal mit Website. |
+| 19,8 s | Ihr seht die Pizza. Den Ofen. Die Karte. |
+| 23,6 s | Tisch für zwei? |
+| 25,5 s | Gefunden. |
