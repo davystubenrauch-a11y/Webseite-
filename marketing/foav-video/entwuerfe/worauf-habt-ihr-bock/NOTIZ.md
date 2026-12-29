@@ -34,3 +34,18 @@ Stimme noch nicht erzeugt (wartet auf OK): „FOAV Sprecher“, Higgsfield `text
 | 19,8 s | Ihr seht die Pizza. Den Ofen. Die Karte. |
 | 23,6 s | Tisch für zwei? |
 | 25,5 s | Gefunden. |
+
+### Tonfassung 3 (Davy zu Fassung 2: „komische Sounds, recherchiere, welche Sounds man bei welcher Bewegung nimmt“)
+Fassung 2 ist verworfen: 24 verschiedene Töne, 14 davon breite, dumpfe Rauschwolken während der Bewegung (klang nach Wind). Neu (`bewegungen()` in `ton_nacht.py`), fünf Sorten, gleiche Aktion = gleicher Ton, `BETT=.24`:
+
+| Aktion im Bild | Ton |
+|---|---|
+| Etwas fliegt, scrollt, öffnet sich | `wisch`, 0,3 s, Spitze auf dem schnellsten Bild |
+| Etwas Großes kommt an | `landung` |
+| Wort oder Punkt erscheint | `pop` |
+| Maus, Tipp, Lichtschalter | `klick` |
+| Tippen in der Suche | `tippen_`, sechs leise Tasten |
+| Einmalig | `band` (Zurückspulen), `anlauf` + `gefunden` (Schluss) |
+
+Quellen: shipdex.io/guides/video-sound-effects, infinitecreation.io/tutorial-sound-design-video, motiontheagency.com (Before/After). Dazu die neun Vorbild-Videos gemessen: `scripts/vorbild-ton.py <video> <name>`.
+Pizza auf dem i: Mitte aus der gemessenen Breite des Buchstabens (vorher 15 px zu weit links, berührte den Strich).

@@ -88,6 +88,6 @@ function szene(f){
       const hw=5.5*zb;c.fillRect((s>0?0:-hw)*k,(s*10.3-.2)*k,hw*k,.4*k)}c.restore()}}
   c.restore()}
 }
-let _ip;function iPunkt(){if(_ip)return _ip;const a=breit('P',SP),b=breit('ı',SP),z=breit('zza.',SP),x0=540-(a+b+z)/2,y=742;return _ip=[x0+a+b/2-SP*.02,y-SP*.70,x0,y]}
+let _ip;function iPunkt(){if(_ip)return _ip;const a=breit('P',SP),b=breit('ı',SP),z=breit('zza.',SP),x0=540-(a+b+z)/2,y=742;font(SP);const m=c.measureText('ı');return _ip=[x0+a+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,y-m.actualBoundingBoxAscent-64-14,x0,y]}
 async function bild(f,n=8,sh=.9){_ip=null;await vor(f);X.globalAlpha=1;for(let i=0;i<n;i++){szene(f+(i/n-.5)*sh*1.0);X.globalAlpha=1/(i+1);X.drawImage(off,0,0)}X.globalAlpha=1}
 </script>

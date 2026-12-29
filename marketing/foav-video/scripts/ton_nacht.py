@@ -171,58 +171,46 @@ def gitarre(no, s=1.6, v=.6, weich=.5):  # BOCK=klavier: dieselben Noten auf dem
     return v * y / (np.abs(y).max() + 1e-9) * huelle(t_(n / SR)[:n], float(os.environ.get('ANSCHLAG', .004))) * np.minimum(1, (n - np.arange(n)) / SR * 12)
 def epiano(no, s=2., v=.5): t = t_(s); f = hz(no); z = 1 + .06 * np.sin(2 * np.pi * 4.6 * t); return v * z * (np.sin(2 * np.pi * f * t + (1.1 * v) * np.exp(-t * 3) * np.sin(2 * np.pi * f * t)) * np.exp(-t * 1.5) + .1 * np.sin(2 * np.pi * f * 7 * t) * np.exp(-t * 16)) * huelle(t, .004) * np.minimum(1, (s - t) * 10)
 
-# ── Bewegungstöne: Luft ohne Zischen (tiefes, wanderndes Band unter 1,6 kHz) plus ein leiser Körper darunter. Stereo wandert mit ──
-def luft(s, von=220, mitte=750, bis=260, spitze=.55, pan=(0, 0), ton=0, samen=1):
-    from scipy.signal import butter, sosfilt
-    n = int(s * SR); q = np.arange(n) / n; r = np.random.default_rng(samen); h = np.where(q < spitze, np.abs(np.sin(np.pi / 2 * q / spitze)) ** 2.4, np.cos(np.pi / 2 * (q - spitze) / (1 - spitze)) ** 2)
-    F = np.exp(np.interp(q, [0, spitze, 1], np.log([von, mitte, bis]))); aus = []
-    for k in range(2):
-        x = r.standard_normal(n); y = np.zeros(n); lo = np.log(F)
-        for m in np.geomspace(110, 1500, 12): y += sosfilt(butter(2, [m * .82, m * 1.2], 'band', fs=SR, output='sos'), x) * np.exp(-.5 * ((lo - np.log(m)) / .34) ** 2)
-        aus.append(y / (np.abs(y).max() + 1e-9))
-    P = np.interp(q, [0, 1], pan); y = np.stack([aus[0] * np.minimum(1, 1 - P), aus[1] * np.minimum(1, 1 + P)], 1) * h[:, None]
-    if ton: y += (.35 * np.sin(2 * np.pi * np.cumsum(F * ton) / SR) * h)[:, None]
-    return y
-def satz(s=.5, f0=70, hub=1.1): t = t_(s); return np.sin(2 * np.pi * np.cumsum(f0 * (1 + hub * np.exp(-t * 34))) / SR) * np.exp(-t * 9) * huelle(t, .003) * np.minimum(1, (s - t) * 20) + .22 * np.sin(2 * np.pi * f0 * 3.1 * t) * np.exp(-t * 28) * huelle(t, .002)
-def schalter(f=900, s=.12): t = t_(s); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 95) + .6 * np.sin(2 * np.pi * f * .43 * t) * np.exp(-t * 55)) * huelle(t, .001) * np.minimum(1, (s - t) * 60)
-def spulen(s=.82):  # Band spult zurück: Flattern wird schneller und höher, dann Halt
-    t = t_(s); q = t / s; f = 180 * 2 ** (1.9 * q); y = sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k ** 1.4 for k in (1, 2, 3)) * (.55 + .45 * np.sin(2 * np.pi * np.cumsum(9 + 26 * q) / SR)); return tief(y, 1400) * np.sin(np.pi * np.minimum(1, q * 1.02)) ** .8 * .5
-def strom_aus(s=1.1): t = t_(s); f = 116 * 2 ** (-1.3 * t / s); return sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k for k in (1, 2, 3, 5)) * np.exp(-t * 2.6) * huelle(t, .01) * np.minimum(1, (s - t) * 8) * .6
-def feuer(s=2.):  # leises Glühen und Knacken
-    r = np.random.default_rng(5); n = int(s * SR); y = tief(np.cumsum(r.standard_normal(n)) * .01, 300); y = y - tief(y, 60); y /= np.abs(y).max() * 2.2
-    for i in r.integers(0, n - 3000, int(s * 9)): u = t_(.03); y[i:i + len(u)] += np.sin(2 * np.pi * r.uniform(500, 1300) * u) * np.exp(-u * 190) * r.uniform(.1, .5)
-    q = np.arange(n) / n; return y * np.minimum(1, q * 5) * np.minimum(1, (1 - q) * 3)
-def fall(*teile):  # mehrere Klänge mit Abstand in Bildern zu einem Ereignis
-    L = max(int(o / FPS * SR) + len(y) for o, y, g in teile); z = np.zeros((L, 2))
-    for o, y, g in teile: i = int(o / FPS * SR); z[i:i + len(y)] += (y if y.ndim > 1 else np.stack([y, y], 1)) * g
+# ── Bewegungstöne nach Recherche 29.12. (NOTIZ.md des Films): fünf Sorten, gleiche Aktion = gleicher Ton, kurz, Betonung auf dem ANKOMMEN ──
+def _moden(teile, s): t = t_(s); return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in teile) * huelle(t, .0015)  # Körper, der angeschlagen wird und ausklingt
+def _tick(f, s=.02, samen=1): from scipy.signal import butter, sosfilt; n = int(s * SR); return sosfilt(butter(2, [f * .6, min(f * 1.6, 9000)], 'band', fs=SR, output='sos'), np.random.default_rng(samen).standard_normal(n)) * np.exp(-np.arange(n) / SR * 420) * np.minimum(1, np.arange(n) / SR / .0012)
+def _plus(*teile):  # (Sekunden, Klang, Pegel) übereinander
+    L = max(int(o * SR) + len(y) for o, y, g in teile); z = np.zeros(L)
+    for o, y, g in teile: i = int(o * SR); z[i:i + len(y)] += y * g
     return z
-BETT = float(os.environ.get('BETT', .34))
-def bewegungen():  # (Name, Bild bei 60 fps, Klang, Pegel)
-    kl = lambda f=820: fall((0, schalter(f), .8), (4, schalter(f * 1.3), .35))
-    return [('Fenster geht auf', 38, fall((0, luft(.42, 200, 620, 300, .5, samen=1), .8), (16, satz(.45, 84), .5)), 0.61),
-     ('Fenster wird O', 89, fall((0, luft(.34, 500, 900, 240, .4, samen=2), .7), (15, plopp(65), .5)), 0.57),
-     ('Punkt fliegt', 150, fall((0, luft(.42, 400, 1300, 700, .6, (-.2, .3), .5, 3), .55), (25, plopp(74), .55)), 0.49),
-     ('Pizza dreht gross', 240, fall((0, luft(.5, 150, 480, 200, .5, (-.4, .2), samen=4), .9), (22, satz(.4, 78), .45)), 0.48),
-     ('Leiste zieht auf', 269, luft(.4, 260, 1000, 500, .55, (-.6, .6), samen=5), 0.34),
-     ('Klick Suche', 336, kl(), .30),
-     ('Nix', 354, fall((0, satz(.6, 58, .7), .9), (13, satz(.5, 52, .5), .6)), .40),
-     ('X wird Kreuzung', 394, fall((0, luft(.5, 160, 700, 180, .62, samen=6), 1.), (20, satz(.7, 52, 1.3), .8)), 0.44),
-     ('Haeuser wachsen', 470, luft(1.7, 110, 330, 150, .6, (.3, -.3), .5, 7), 0.37),
-     ('Kameraflug', 560, luft(1.5, 180, 720, 150, .42, (-.7, .5), samen=8), 0.76),
-     ('Direkt daneben', 658, luft(.45, 240, 560, 300, .5, samen=9), 0.44),
-     ('Text wechselt', 778, luft(.6, 420, 520, 240, .4, samen=10), 0.36),
-     ('Licht aus', 868, fall((0, schalter(700), .5), (8, schalter(620), .55), (17, schalter(540), .7), (17, strom_aus(), .8), (26, schalter(430), .5)), 0.27),
-     ('Zurueckspulen', 941, fall((0, spulen(), .8), (49, schalter(480), .8)), 0.41),
-     ('Klick Website', 1083, kl(), 0.48),
-     ('Website geht auf', 1078, fall((0, luft(.65, 170, 800, 260, .5, (-.3, .3), samen=11), .9), (32, satz(.5, 72), .4)), 0.72),
-     ('Wird bildschirmgross', 1144, fall((0, luft(.7, 140, 560, 160, .6, samen=12), 1.), (32, satz(.8, 50, 1.2), .6)), 0.67),
-     ('Fahrt in den Ofen', 1216, fall((0, luft(.72, 300, 760, 170, .5, samen=13), .8), (30, feuer(1.6), .55)), 0.80),
-     ('Scrollt zur Karte', 1300, luft(.68, 220, 980, 380, .5, (.3, -.2), samen=14), 0.54),
-     ('Margherita gewaehlt', 1360, plopp(69), 0.21),
-     ('Scrollt zum Tisch', 1392, luft(.66, 260, 700, 200, .5, (-.2, .3), samen=15), 0.54),
-     ('Uhrzeit', 1448, kl(980), 0.38), ('Klick Reservieren', 1477, kl(), 0.48),
-     ('Der Abend geht auf', 1475, fall((0, luft(.9, 150, 620, 200, .5, samen=16), 1.), (38, satz(.9, 48, 1.), .5)), 0.57)]
-
+def klick(tief_=.62): return _plus((0, _tick(2600 * tief_), .9), (0, _moden([(1850 * tief_, .5, 260), (3100 * tief_, .25, 380), (420 * tief_, .5, 120)], .06), .9), (.075, _tick(3300 * tief_, samen=2), .45), (.075, _moden([(2300 * tief_, .4, 300), (560 * tief_, .3, 150)], .05), .5))  # Maustaste: drücken, loslassen
+def pop(): t = t_(.12); f = 340 + 420 * (1 - np.exp(-t * 60)); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 44) * huelle(t, .0025) * np.minimum(1, (.12 - t) * 60)  # weicher Tropfen, Tonhöhe steigt
+def landung(holz=.3): t = t_(.5); return _plus((0, np.sin(2 * np.pi * np.cumsum(70 * (1 + 1.1 * np.exp(-t * 34))) / SR) * np.exp(-t * 9) * huelle(t, .003) * np.minimum(1, (.5 - t) * 20) + .22 * np.sin(2 * np.pi * 217 * t) * np.exp(-t * 28) * huelle(t, .002), 1.), (0, _moden([(290, .6, 34), (435, .3, 48)], .2), holz))  # etwas setzt sich: weicher Bass, etwas Holz, damit es am Handy hörbar bleibt
+def wisch(s=.3, von=500, mitte=1750, bis=650, spitze=.62, pan=(-.4, .4), samen=1):  # kurzer Luftzug; Rauschen mit wanderndem Band, oben weich
+    n = int(s * SR); q = np.arange(n) / n; N = 1024; hop = 128; r = np.random.default_rng(samen); w = np.hanning(N); fr = np.fft.rfftfreq(N, 1 / SR); aus = np.zeros((n + 2 * N, 2))
+    x = r.standard_normal((n + 2 * N, 2))
+    for a in range(0, n + N, hop):
+        z = np.clip((a) / n, 0, 1); F = np.exp(np.interp(z, [0, spitze, 1], np.log([von, mitte, bis]))); H = np.exp(-.5 * (np.log(np.maximum(fr, 20) / F) / .55) ** 2) / (1 + (fr / 5200) ** 4)
+        for k in range(2): aus[a:a + N, k] += np.fft.irfft(np.fft.rfft(x[a:a + N, k] * w) * H) * w
+    y = aus[N // 2:N // 2 + n]; h = np.where(q < spitze, (q / spitze) ** 2.6, np.maximum(0, 1 - (q - spitze) / (1 - spitze)) ** 2.2); P = np.interp(q, [0, 1], pan); y = y / np.abs(y).max() * h[:, None]
+    return np.stack([y[:, 0] * np.minimum(1, 1 - P), y[:, 1] * np.minimum(1, 1 + P)], 1)
+def tippen_(zeiten):  # wenige leise Tasten, ungleichmäßig
+    r = np.random.default_rng(4); return _plus(*[(z / FPS, _plus((0, _tick(r.uniform(1700, 2600), .016, i), .8), (0, _moden([(r.uniform(260, 330), .5, 95), (r.uniform(900, 1150), .2, 170)], .06), .8)), r.uniform(.65, 1)) for i, z in enumerate(zeiten)])
+def band(s=.8):  # Zurückspulen: Rädchen, das schneller wird, mit klarem Halt
+    z = [0.]; 
+    while z[-1] < s - .02: z.append(z[-1] + np.interp(z[-1] / s, [0, .75, 1], [.062, .024, .034]))
+    return _plus(*[(o, _plus((0, _tick(1900, .012, i), .6), (0, _moden([(480 + 420 * o / s, .5, 170)], .03), .9)), .45 + .4 * np.sin(np.pi * min(1, o / s))) for i, o in enumerate(z[:-1])], (s, klick(.7), 1.1))
+def anlauf(s=.75):  # einmal im Film: leises Anschwellen vor „Gefunden.“
+    t = t_(s); q = t / s; w = wisch(s, 400, 2600, 2600, .97, (0, 0), 9).mean(1); return w * .8 + sum(np.sin(2 * np.pi * f * t) for f in (174.6, 261.6, 349.2)) / 3 * q ** 2.4 * .35 * np.minimum(1, (s - t) * 60)
+def gefunden():  # einmal: weicher Zweiklang wie eine Bestätigung am Handy
+    g = lambda f: _moden([(f, 1, 7), (2 * f, .22, 12), (3.01 * f, .08, 22)], .9) * huelle(t_(.9), .004) * np.minimum(1, (.9 - t_(.9)) * 12); return _plus((0, landung(), .8), (0, g(698.5), .38), (.11, g(1046.5), .42))
+BETT = float(os.environ.get('BETT', .24))
+def bewegungen():  # (Name, Bild bei 60 fps, Klang, Pegel). W: Bild = schnellster Moment der Bewegung, der Wisch erreicht dort seine Spitze
+    def W(was, bild, g=.10, s=.3, **k): return (was, int(round(bild - .62 * s * FPS)), wisch(s, **k), g)
+    L = [W('Wisch: Fenster geht auf', 50), ('Landung: Fenster', 62, landung(), .30), ('Pop: Bock', 110, pop(), .22), W('Wisch: Punkt fliegt', 165, .06), ('Pop: Pizza auf dem i', 183, pop(), .26),
+     W('Wisch: Pizza wird gross', 262), ('Landung: Pizza', 270, landung(), .26), ('Tippen', 295, tippen_([0, 5, 9, 15, 19, 25]), .15), ('Klick: Suche', 336, klick(), .24), ('Landung: Nix', 358, landung(), .30),
+     W('Wisch: X wird Kreuzung', 414), ('Landung: Kreuzung', 420, landung(), .30), W('Wisch: Kameraflug', 598, .09, 1.1, von=250, mitte=1200, bis=350, pan=(-.6, .6)), ('Pop: Direkt daneben', 676, pop(), .20), ('Pop: Ohne Website', 805, pop(), .20),
+     ('Klick: Licht 1', 868, klick(.5), .20), ('Klick: Licht 2', 876, klick(.5), .22), ('Klick: Licht 3', 885, klick(.5), .28), ('Landung: dunkel', 887, landung(), .20),
+     ('Zurueckspulen', 941, band(), .20), ('Pop: Nochmal', 994, pop(), .20), ('Pop: Mit Website', 1046, pop(), .20), ('Klick: Treffer', 1083, klick(), .24), W('Wisch: Website geht auf', 1108), ('Landung: Website', 1122, landung(), .28),
+     W('Wisch: bildschirmgross', 1174), ('Landung: bildschirmgross', 1188, landung(), .30), W('Wisch: in den Ofen', 1237, .08, .42), W('Wisch: zur Karte', 1320, .08), ('Klick: Margherita', 1361, klick(), .18), W('Wisch: zum Tisch', 1410, .08),
+     ('Klick: Uhrzeit', 1448, klick(), .20), ('Klick: Reservieren', 1477, klick(), .26), ('Anlauf', 1469, anlauf(), .11), ('Gefunden', 1514, gefunden(), .32)]
+    laut = {'Wisch': 2.3, 'Pop': 1.25, 'Klick': 1.35, 'Landung': .62, 'Tippen': 1.7, 'Zurueckspulen': 1.5, 'Anlauf': 1.7}  # gegen das Bett gemessen (Klick und Wisch liegen über der Musik, Landung darin)
+    return [(w, f, y, g * laut.get(w.split(':')[0], 1.) * (1.35 if 1080 < f < 1500 and w[:3] != 'Anl' else 1)) for w, f, y, g in L]
 def bock():  # F-Dur und d-Moll. Erste Hälfte: Schlag 0; ab dem Zurückspulen beginnt der Takt neu bei Bild 990
     m = Stueck(1630); F, B, G, C, D, A = [53, 60, 65, 69], [58, 62, 65, 70], [55, 58, 62, 67], [55, 60, 64, 70], [50, 57, 62, 65], [57, 60, 65, 69]
     ba_, tr_ = m.ba, m.tr  # Handy: Bass und Trommel weit zurück, die Saite trägt (gemessen über 250 Hz)
