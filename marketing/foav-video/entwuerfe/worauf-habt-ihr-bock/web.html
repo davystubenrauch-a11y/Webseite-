@@ -91,53 +91,72 @@ function szene(f){
 let _ip;function iPunkt(){if(_ip)return _ip;const a=breit('P',SP),b=breit('ı',SP),z=breit('zza.',SP),x0=540-(a+b+z)/2,y=742;return _ip=[x0+a+b/2-SP*.02,y-SP*.70,x0,y]}
 async function bild(f,n=8,sh=.9){_ip=null;await vor(f);X.globalAlpha=1;for(let i=0;i<n;i++){szene(f+(i/n-.5)*sh*1.0);X.globalAlpha=1/(i+1);X.drawImage(off,0,0)}X.globalAlpha=1}
 
-// ================= ENDE: Nochmal. Mit Website. Gefunden. =================
-async function vor2(f){await vor(328);await lade('bg','teller2.jpg');for(const d of[-1,0,1]){if(f+d>=196){await lade('r'+rI(f+d),'fr/'+z3(rI(f+d))+'.jpg')}}}
-let _bf;function weichesFoto(){if(_bf)return _bf;const im=IMG.bg,o=new OffscreenCanvas(im.width,im.height),q=o.getContext('2d');q.drawImage(im,0,0);q.globalCompositeOperation='destination-in';let g=q.createLinearGradient(0,0,0,im.height);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.12,'#000');g.addColorStop(.80,'#000');g.addColorStop(.985,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,im.width,im.height);g=q.createLinearGradient(0,0,im.width,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.12,'#000');g.addColorStop(.88,'#000');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,im.width,im.height);return _bf=o}
-const rI=f=>cl(1+Math.floor((f-196)*.4),1,118);
-const FX=540,FY=1005,FW=940,FH=1150;
-function zeiger(x,y,k,al){c.save();c.globalAlpha=al;c.translate(x,y);c.scale(k,k);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=18;c.shadowOffsetY=8;c.beginPath();c.moveTo(0,0);c.lineTo(0,34);c.lineTo(9,26);c.lineTo(15,40);c.lineTo(21,37);c.lineTo(15,24);c.lineTo(27,23);c.closePath();c.fillStyle='#fff';c.fill();c.shadowColor='transparent';c.lineWidth=2.4;c.strokeStyle=INK;c.lineJoin='round';c.stroke();c.restore()}
+// ================= ENDE v2: Suche -> grosse Website -> Tisch fuer zwei =================
+const CR='#f4ebdf',DK='#0c0907',ENDE=492;
+const eI=f=>cl(Math.floor(f-ENDE),0,160);
+async function vor2(f){await vor(328);await lade('mehl','mehl2.jpg');await lade('ofen','ofen.jpg');for(const d of[-1,0,1])if(f+d>=ENDE)await lade('e'+eI(f+d),'pf/'+z3(eI(f+d))+'.jpg')}
+function zeiger(x,y,k,al){if(al<=0)return;c.save();c.globalAlpha=al;c.translate(x,y);c.scale(k,k);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=18;c.shadowOffsetY=8;c.beginPath();c.moveTo(0,0);c.lineTo(0,34);c.lineTo(9,26);c.lineTo(15,40);c.lineTo(21,37);c.lineTo(15,24);c.lineTo(27,23);c.closePath();c.fillStyle='#fff';c.fill();c.shadowColor='transparent';c.lineWidth=2.4;c.strokeStyle=INK;c.lineJoin='round';c.stroke();c.restore()}
 function mitte(t,y,s,o,col=INK){wort(t,540-breit(t,s)/2,y,s,0,{...o,col})}
-const PD=.735; // Pizza-Durchmesser im Verhaeltnis zur Breite des Tellerfotos
+const auf=(f,a,d=26,w=110)=>({...rein(f,a,d,0,w,22),dx:0});
+// Scrollstand und Weg der Pizza (beides in Seiten-Koordinaten des Bildschirms)
+const roll=f=>io(P(f,226,270))+io(P(f,308,350))+io(P(f,398,438));
+const WEG=[[138,540,1090,930,1,0],[226,540,1075,960,1,.10],[272,556,1150,370,.36,1.5],[306,556,1140,350,.36,1.6],[352,850,1590,880,1,4.2],[398,840,1580,896,1,4.32],[440,540,2010,1330,1,6.3],[500,540,2000,1340,1,6.42]];
+function weg(f){let i=0;while(i<WEG.length-2&&f>WEG[i+1][0])i++;const a=WEG[i],b=WEG[i+1],lin=[0,2,4,6].includes(i)?P(f,a[0],b[0]):io(P(f,a[0],b[0]));return a.map((v,j)=>mix(v,b[j],lin))}
+function nav(y,col,inv){font(64);c.fillStyle=col;c.fillText('Pizzeria',66,y);c.save();form(894,y-22,240,92,46);c.fillStyle=col;c.fill();font(48);c.fillStyle=inv;c.fillText('Tisch',894-breit('Tisch',48)/2,y-5);c.restore()}
+function seite(f,gross){ // 1080 x 1920
+ const s=roll(f),ny=mix(130,300,gross),p=weg(Math.max(138,f));
+ const teil=(i,mal)=>{const y=(i-s)*1920;if(y>1919||y<-1919)return;c.save();c.beginPath();c.rect(0,y,1080,1920);c.clip();c.translate(0,y);mal(y);c.restore();};
+ const navIn=(y,col,inv)=>{c.save();c.translate(0,-y);nav(ny,col,inv);c.restore()};
+ const piz=()=>{const[,x,y,d,sq,r]=p;c.save();c.translate(x,y);c.scale(1,sq);c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=d*.09;c.shadowOffsetY=d*.05;c.rotate(r);c.drawImage(IMG.pizza,-d/2,-d/2,d,d);c.restore();
+   const glut=P(f,256,276)*(1-P(f,312,334));if(glut>0){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=glut*.8;c.fillStyle='#ff9a45';c.beginPath();c.ellipse(x,y,d/2,d/2*sq,0,0,7);c.fill();c.restore()}};
+ // 1 Einstieg
+ teil(0,y=>{c.fillStyle=DK;c.fillRect(0,0,1080,1920);let g=c.createRadialGradient(540,1090,100,540,1090,1100);g.addColorStop(0,'#6a2c14');g.addColorStop(.45,'#2a130b');g.addColorStop(1,'rgba(12,9,7,0)');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+  const st=aus(P(f,120,176));const o=auf(f,112,30,160);const S=412;wort('Pizza',540-breit('Pizza',S)/2,mix(720,700,gross),S,0,{...o,col:CR,dy:o.dy-s*260});
+  const mw=mix(1050,1980,st)+Math.max(0,f-176)*1.2;c.save();c.globalCompositeOperation='screen';c.globalAlpha=.95*cl(P(f,116,128));c.translate(540,1090-s*160);c.rotate((f-120)*.0012);c.drawImage(IMG.mehl,-.497*mw,-.505*mw*1.5,mw,mw*1.5);c.restore();
+  navIn(y,CR,DK)});
+ // 2 Steinofen
+ teil(1,y=>{const q=1-s;const hh=2100,fl=.92+.05*Math.sin(f*.5)+.04*Math.sin(f*1.13);c.drawImage(IMG.ofen,-902,-100-q*230,hh*1.5,hh);
+  let g=c.createRadialGradient(556,1090-q*230,40,556,1090-q*230,620);g.addColorStop(0,`rgba(255,140,50,${.62*fl})`);g.addColorStop(.35,`rgba(240,95,25,${.30*fl})`);g.addColorStop(1,'rgba(200,60,10,0)');c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(0,0,1080,1920);c.restore();
+  g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'rgba(8,5,4,.85)');g.addColorStop(.36,'rgba(8,5,4,.25)');g.addColorStop(.7,'rgba(8,5,4,0)');g.addColorStop(1,'rgba(8,5,4,.7)');c.fillStyle=g;c.fillRect(0,0,1080,1920);navIn(y,CR,DK)});
+ // 3 Karte
+ teil(2,y=>{c.fillStyle=CR;c.fillRect(0,0,1080,1920);navIn(y,INK,CR);const L=['Margherita','Marinara','Diavola','Funghi'],w=io(P(f,366,380));L.forEach((t,i)=>{const o=auf(f,326+i*5,28,120),yy=590+i*190;const an=i==0?w:0,bl=i==0?1:mix(1,.24,w);c.save();c.globalAlpha=bl;wort(t,66+an*78,yy,172,0,{...o,col:INK});c.restore();if(an>0){c.save();c.globalAlpha=an;c.fillStyle=INK;c.beginPath();c.arc(66+24,yy-58,24*an,0,7);c.fill();c.restore()}});});
+ // 4 Tisch
+ teil(3,y=>{c.fillStyle=DK;c.fillRect(0,0,1080,1920);let g=c.createRadialGradient(540,2000,300,540,2000,1500);g.addColorStop(0,'#7a3216');g.addColorStop(.5,'#2c140b');g.addColorStop(1,'rgba(12,9,7,0)');c.fillStyle=g;c.fillRect(0,0,1080,1920);navIn(y,CR,DK)});
+ // Text Ofen ueber dem Bild, Pizza dazwischen
+ piz();
+ if(f>250&&f<352){const yy=(1-s)*1920*.0;let o=auf(f,262,24,130),o2=auf(f,268,24,130);const wv=P(f,308,330);o=raus(o,f,308,20,0,-420,20);o2=raus(o2,f,308,20,0,-420,20);mitte('Aus dem',520,182,{...o,dx:0},CR);mitte('Steinofen.',700,212,{...o2,dx:0},CR)}
+ if(f>404){const o=auf(f,418,24,130),o2=auf(f,424,24,130);mitte('Tisch für',560,218,o,CR);mitte('zwei?',772,218,o2,CR);
+  const zt=['19:00','19:30','20:00'],w=P(f,456,464);zt.forEach((t,i)=>{const k=feder(P(f,430+i*4,462+i*4)),an=i==1?w:0,dr=i==1?1-Math.sin(P(f,452,464)*Math.PI)*.07:1;if(k<=0)return;c.save();c.translate(224+i*316,930);c.scale(k*dr,k*dr);form(0,0,290,132,66);c.fillStyle=an>.5?CR:'rgba(244,235,223,.14)';c.fill();font(70);c.fillStyle=an>.5?DK:CR;c.fillText(t,-breit(t,70)/2,24);c.restore()});
+  const k=feder(P(f,440,474)),dr=1-Math.sin(P(f,482,494)*Math.PI)*.05;if(k>0){c.save();c.translate(540,1142);c.scale(k*dr,k*dr);form(0,0,922,176,88);c.fillStyle='#d8381e';c.fill();font(92);c.fillStyle='#fff';c.fillText('Reservieren',-breit('Reservieren',92)/2,32);c.restore()}}
+}
 function szene2(f){
  c.filter='none';c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(0,0,W,H);
- // warmer Lichtgrund wie bei der Suche
- {let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#e9dfd6');g.addColorStop(.5,'#f3ebe4');g.addColorStop(1,'#dccfc6');c.fillStyle=g;c.fillRect(0,0,W,H);c.save();c.filter='blur(26px)';c.translate(540+mix(-60,60,P(328,244,362))+f*.35,930);c.rotate(-.42);c.fillStyle='rgba(255,252,247,.85)';for(const[a,b]of[[-1,-1],[0,-1],[-1,0],[0,0]])c.fillRect(a*620+22,b*820+22,576,776);c.restore()}
- // Woerter
+ const gr=io(P(f,164,200));
+ if(gr<1){let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#e9dfd6');g.addColorStop(.5,'#f3ebe4');g.addColorStop(1,'#dccfc6');c.fillStyle=g;c.fillRect(0,0,W,H);c.save();c.filter='blur(26px)';c.translate(540+mix(-60,60,P(328,244,362))+f*.35,930);c.rotate(-.42);c.fillStyle='rgba(255,252,247,.85)';for(const[a,b]of[[-1,-1],[0,-1],[-1,0],[0,0]])c.fillRect(a*620+22,b*820+22,576,776);c.restore()}
  if(f<66)mitte('Nochmal.',640,226,raus(rein(f,2,22,0,120,30),f,46,16,0,-150,36));
- if(f>=54&&f<224){const q=io(P(f,98,132)),o=raus(rein(f,54,22,0,120,30),f,200,16,0,-140,36);mitte('Mit Website.',mix(640,372,q),mix(176,150,q),o)}
- if(f>=212)mitte('Gefunden.',372,196,rein(f,212,24,0,130,30));
- // Suchleiste -> Website
+ if(f>=54&&f<200){const q=io(P(f,98,132)),o=raus(rein(f,54,22,0,120,30),f,164,22,0,-330,30);mitte('Mit Website.',mix(640,372,q),mix(176,150,q),o)}
+ // Leiste -> Fenster -> ganzer Bildschirm
  const kl=Math.sin(P(f,88,100)*Math.PI)*.045,s=1-kl,m=io(P(f,98,136));
- const x=540,y=mix(930,FY,m),w=mix(980,FW,m),h=mix(236,FH,m),r=mix(118,66,m)-Math.sin(P(f,98,136)*Math.PI)*20,bog=Math.sin(P(f,100,140)*Math.PI)*26;
- const pd0=176,pd1=1010,px=mix(168,540,m),py=mix(930,835,m),pd=mix(pd0,pd1,io(P(f,98,138))),pr=1.0;
+ let w=mix(980,940,m),h=mix(236,1230,m),y=mix(930,1045,m),r=mix(118,66,m)-Math.sin(m*Math.PI)*20,bog=Math.sin(P(f,100,140)*Math.PI)*26;
+ w=mix(w,1084,gr);h=mix(h,1924,gr);y=mix(y,960,gr);r=mix(r,0,io(P(f,176,200)));
+ const sk=w/1080,ob=y-h/2;
  c.save();c.translate(540,930);c.scale(s,s);c.translate(-540,-930);
- c.save();c.shadowColor='rgba(40,20,10,.30)';c.shadowBlur=mix(60,90,m);c.shadowOffsetY=mix(30,44,m);c.fillStyle=INK;form(x,y,w,h,r,bog);c.fill();c.restore();
- c.save();form(x,y,w,h,r,bog);c.clip();
- // Suchtext geht
- const tw=P(f,98,110);if(tw<1){c.save();c.globalAlpha=1-tw;font(83);c.fillStyle='#fff';c.fillText('Pizza in der Nähe',-490+232+540-tw*60,960);c.restore()}
- if(f<98)pizza(168,930,176,4.5,1,0);
- // Foto der Website waechst um die Pizza
- if(f>=98){const br=pd/PD,im=weichesFoto(),k=br/im.width,zo=1+(f-138)*.0004*(f>138?1:0),fo=aus(P(f,108,136));
-  c.save();c.globalAlpha=fo;c.translate(px,py);c.scale(zo,zo);c.rotate(mix(-.5,0,m));c.drawImage(im,-.506*im.width*k,-.494*im.height*k,br,im.height*k);c.restore();
-  pizza(px,py,pd,4.5+(2*Math.PI-4.5)*io(P(f,98,136)),1-P(f,126,138),0);
-  const g=c.createLinearGradient(0,y-h/2,0,y+h/2);g.addColorStop(0,'rgba(12,8,6,.62)');g.addColorStop(.2,'rgba(12,8,6,0)');g.addColorStop(.52,'rgba(12,8,6,0)');g.addColorStop(.86,'rgba(12,8,6,.86)');g.addColorStop(1,'rgba(12,8,6,.94)');c.save();c.globalAlpha=fo;c.fillStyle=g;c.fillRect(x-w/2-40,y-h/2-40,w+80,h+80);c.restore();
-  const o1=rein(f,124,20,0,40,14),o2=rein(f,130,24,0,90,22);
-  wort('Pizzeria',x-w/2+62,y-h/2+104,62,0,{...o1,col:'#fff'});c.save();c.globalAlpha=o1.al;c.fillStyle='#fff';for(const j of[0,1])c.fillRect(x+w/2-138,y-h/2+68+j*22+o1.dy*.4,76,7);c.restore();
-  wort('Heute Pizza?',x-breit('Heute Pizza?',138)/2,y+h/2-262,138,0,{...o2,dx:0,col:'#fff'})}
- // Knopf
- const kn=feder(P(f,138,172)),k2=1-Math.sin(P(f,186,198)*Math.PI)*.08;
- if(kn>0){c.save();c.translate(540,FY+FH/2-126);c.scale(kn*k2,kn*k2);c.fillStyle='#fff';form(0,0,650,136,68);c.fill();font(68);c.fillStyle=INK;c.fillText('Tisch für zwei',-breit('Tisch für zwei',68)/2,23);c.restore()}
- // Freunde: der Knopf waechst zum ganzen Fenster
- if(f>=196){const e=io(P(f,196,232)),bw=mix(650,FW+60,e),bh=mix(136,FH+60,e),by=mix(FY+FH/2-126,FY,e);const im=IMG['r'+rI(f)];
-  c.save();form(540,by,bw,bh,mix(68,66,e),Math.sin(e*Math.PI)*60);c.fillStyle='#fff';c.fill();c.clip();c.globalAlpha=cl(P(f,198,212));const z=mix(1.35,1.02,aus(P(f,196,262)))+(f>232?(f-232)*.00025:0),sh=FH*z*1.0,sw=sh*im.width/im.height;c.drawImage(im,540-sw/2,FY-sh/2,sw,sh);c.restore()}
- c.restore();
- c.restore();
- // Pizza: Symbol -> Held der Website -> liegt vorn auf dem Tisch
- if(f>=220){const q=aus(P(f,220,262)),d=640;pizza(540,mix(2350,1560,q),d,mix(-2.6,.1,q)+(f-262)*.0012,1,1)}
+ if(gr<1){c.save();c.shadowColor='rgba(40,20,10,.34)';c.shadowBlur=mix(60,100,m);c.shadowOffsetY=mix(30,44,m);c.fillStyle=INK;form(540,y,w,h,r,bog);c.fill();c.restore()}
+ c.save();form(540,y,w,h,r,bog);c.clip();
+ const tw=P(f,98,110);if(tw<1){c.save();c.globalAlpha=1-tw;font(83);c.fillStyle='#fff';c.fillText('Pizza in der Nähe',282-tw*60,960);c.restore()}
+ if(f>=138){c.save();c.translate(540-w/2,ob);c.scale(sk,sk);seite(f,gr);c.restore()}
+ else if(f>=98){ // Seite blendet hinter der wachsenden Pizza auf
+  c.save();c.globalAlpha=cl(P(f,106,128));c.translate(540-w/2,ob);c.scale(sk,sk);const alt=IMG.pizza;IMG.pizza=leer;seite(f,gr);IMG.pizza=alt;c.restore();
+  const p=weg(138),zx=540-w/2+p[1]*sk,zy=ob+p[2]*sk,q=io(P(f,98,138));pizza(mix(168,zx,q),mix(930,zy,q),mix(176,p[3]*sk,q),mix(4.5,2*Math.PI,q),1,m>.3?1:0)}
+ else pizza(168,930,176,4.5,1,0);
+ c.restore();c.restore();
+ // Schluss: Knopf oeffnet den Abend
+ if(f>=ENDE){const e=io(P(f,ENDE,ENDE+40)),bw=mix(922,1100,e),bh=mix(176,1940,e);c.save();form(540,mix(1142,960,e),bw,bh,mix(88,0,io(P(f,ENDE+22,ENDE+40))),Math.sin(e*Math.PI)*60);c.fillStyle='#d8381e';c.fill();c.clip();c.globalAlpha=cl(P(f,ENDE,ENDE+14));const z=mix(1.22,1,aus(P(f,ENDE,ENDE+70)));c.translate(540,1300);c.scale(z,z);c.drawImage(IMG['e'+eI(f)],-540,-1300);c.restore();
+  if(f>=ENDE+24){const a=auf(f,ENDE+24,30,170);mitte('Gefunden.',620,216,a,CR)}}
  // Zeiger
- if(f<112){zeiger(800,985+Math.sin(P(f,88,100)*Math.PI)*8,2.5*(1-kl*2),1-P(f,100,112))}
- if(f>=150&&f<214){const q=io(P(f,152,184));zeiger(mix(1090,742,q),mix(1700,1470,q)+Math.sin(P(f,186,198)*Math.PI)*8,2.5*(1-Math.sin(P(f,186,198)*Math.PI)*.09),cl(P(f,150,160))*(1-P(f,198,210)))}
+ if(f<112)zeiger(800,985+Math.sin(P(f,88,100)*Math.PI)*8,2.5*(1-kl*2),1-P(f,100,112));
+ if(f>=432&&f<508){const q=io(P(f,434,454)),q2=io(P(f,464,482));let x=mix(1110,590,q),yy=mix(1500,960,q);x=mix(x,800,q2);yy=mix(yy,1180,q2);const dr=Math.max(Math.sin(P(f,452,464)*Math.PI),Math.sin(P(f,482,494)*Math.PI));zeiger(x,yy+dr*8,2.6*(1-dr*.09),cl(P(f,434,442))*(1-P(f,494,506)))}
 }
-async function bild2(f,n=8,sh=.9){await vor2(f);X.globalAlpha=1;for(let i=0;i<n;i++){szene2(f+(i/n-.5)*sh);X.globalAlpha=1/(i+1);X.drawImage(off,0,0)}X.globalAlpha=1}
+const leer=new OffscreenCanvas(2,2);
+async function bild2(f,n=8,sh=.9){_ip=null;await vor2(f);X.globalAlpha=1;for(let i=0;i<n;i++){szene2(f+(i/n-.5)*sh);X.globalAlpha=1/(i+1);X.drawImage(off,0,0)}X.globalAlpha=1}
 </script>
