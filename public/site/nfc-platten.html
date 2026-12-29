@@ -478,6 +478,19 @@ details p { padding: 0 50px 22px 0; max-width: 62ch; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form .btn { width: 100%; margin-top: 24px; }
 .status { margin-top: 14px; font-weight: 600; }
+/* confirmation: takes the place of the form after sending, so nobody misses it */
+.sent { display: grid; align-content: center; justify-items: center; text-align: center; scroll-margin-top: 96px; }
+.sent[hidden] { display: none; }
+.sent:focus { outline: none; }
+.sent__mark { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--obsidian); color: var(--on-dark); animation: sentPop .5s cubic-bezier(.2, 1.3, .4, 1) both; }
+.sent__mark svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; animation: sentDraw .4s .3s ease-out both; }
+.form.sent h3 { margin-top: 26px; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.sent p { max-width: 38ch; margin-top: 12px; color: var(--text); overflow-wrap: anywhere; }
+.sent .sent__small { font-size: .9375rem; color: var(--muted); }
+.form.sent .btn { width: auto; margin-top: 28px; }
+@keyframes sentPop { from { transform: scale(.4); opacity: 0; } }
+@keyframes sentDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sent__mark, .sent__mark svg { animation: none; } }
 .status.ok { color: var(--ok); } .status.bad { color: var(--bad); font-weight: 600; }
 
 /* footer */
@@ -2281,6 +2294,14 @@ img.lgw { opacity: 0; animation: lgSwap 9s ease-in-out infinite 2s; box-shadow: 
         <button class="btn btn--ink" type="submit" id="send">Kostenlose Beratung anfordern</button>
         <p class="status" id="status" role="status" hidden></p>
       </form>
+      <div class="form sent" id="sent" tabindex="-1" aria-labelledby="sentTitle" role="group" hidden>
+        <span class="sent__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span>
+        <h3 id="sentTitle">Ihre Anfrage ist gesendet.</h3>
+        <p id="sentText"></p>
+        <p class="sent__small" id="sentMail"></p>
+        <p class="sent__small" id="sentRef"></p>
+        <button class="btn btn--line" type="button" id="sentAgain">Weitere Anfrage senden</button>
+      </div>
     </div>
     <footer class="foot">
       <div class="wrap">
@@ -2700,6 +2721,19 @@ document.addEventListener("DOMContentLoaded", function () {
   if (qty) { qty.addEventListener("input", calcLink); $$("[data-color]").forEach(function (x) { x.addEventListener("click", calcLink); }); calcLink(); }
   function err(id, text, field) { $(id).textContent = text; if (field) field.parentNode.classList.toggle("bad", !!text); return !text; }
   function note(text, ok) { status.hidden = false; status.textContent = text; status.className = "status " + (ok ? "ok" : "bad"); }
+  /* confirmation panel in place of the form (same height, so the page does not jump) */
+  var sentBox = $("#sent");
+  function sent(b, id) {
+    $("#sentText").textContent = "Danke, " + b.name + ". Wir melden uns innerhalb von 24 Stunden " + (b.email ? "per E-Mail an " + b.email : "telefonisch unter " + b.phone) + ".";
+    $("#sentMail").textContent = (b.email ? "Sie bekommen gleich eine Bestätigung per E-Mail. Nichts da? Bitte auch im Spam-Ordner nachsehen." : "");
+    $("#sentMail").hidden = !b.email;
+    $("#sentRef").textContent = id ? "Ihre Referenz: " + id : "";
+    sentBox.style.minHeight = form.offsetHeight + "px";
+    form.hidden = true; form.style.display = "none"; sentBox.hidden = false;
+    sentBox.focus({ preventScroll: true });
+    sentBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  }
+  $("#sentAgain").addEventListener("click", function () { sentBox.hidden = true; form.hidden = false; form.style.display = ""; $("#fName").focus({ preventScroll: true }); form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
   form.addEventListener("submit", function (e) {
     e.preventDefault(); status.hidden = true;
     var picked = $$(".picks input:checked").map(function (c) { return c.value; });
@@ -2723,7 +2757,7 @@ document.addEventListener("DOMContentLoaded", function () {
     fetch("/api/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { r: r, d: d }; }); })
       .then(function (x) {
-        if (x.r.ok) { form.reset(); note("Danke! Ihre Nachricht ist bei uns. Wir melden uns innerhalb von 24 Stunden.", true); }
+        if (x.r.ok) { sent(body, x.d && x.d.id); form.reset(); }
         else if (x.r.status === 422 && x.d && x.d.errors) note(Object.keys(x.d.errors).map(function (k) { return x.d.errors[k]; })[0], false);
         else if (x.r.status === 429) note(x.d.error || "Zu viele Anfragen. Bitte später erneut versuchen.", false);
         else fail(x.d && x.d.error);
