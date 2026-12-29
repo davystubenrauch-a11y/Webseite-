@@ -77,7 +77,7 @@ class Kurz extends Buehne {
     if (f < T.marke) return; const zu = 1 - rund(f, T.marke, 24); if (zu > 0) this.m.maske = {x: 540, y: 1000, r: 1300 * (1 - zu), innen: true, weich: 3}; this.flach(PAPIER);
     // Der Cursor zieht die Marke auf, die Buchstaben kehren sich um, dann schnappt er zurück
     this.umkreis(f, T.marke + 22, T.ende - 26, KARTEN, 'vorbei'); const z0 = this.w('FOAV', 300, 1010), wahl = rund(f, T.marke + 58, 22) * (1 - rund(f, T.marke + 94, 18)), cx = z0.b[3].x + z0.b[3].w + 56, lx = mix(cx, z0.b[0].x - 46, wahl); if (wahl > 0) this.m.kasten({x: (lx + cx) / 2, y: 902, w: cx - lx, h: 286, r: 6, farbe: ROT}); this.tat = (i) => ({farbe: lx < z0.b[i].x + z0.b[i].w / 2 ? PAPIER : undefined});
-    const s = this.foav(f, T.marke + 8, 'Websites, die man versteht.', TINTE, F.grau, T.ende - 14); this.m.maske = undefined; const c = 1 - rein(f, T.ende - 12, 12);
+    const s = this.foav(f, T.marke + 12, 'Websites, die man versteht.', TINTE, F.grau, T.ende - 14); this.m.maske = undefined; const c = 1 - rein(f, T.ende - 12, 12);
     this.m.kasten({x: s.b[3].x + s.b[3].w + 56, y: 1010 - 108, w: 26 * raus(f, T.marke + 26, 12) * c, h: 226, r: 4, farbe: ROT, alpha: Math.floor((f - T.marke) / 30) % 2 && f > T.marke + 60 ? 0 : 1});
   }
 }
