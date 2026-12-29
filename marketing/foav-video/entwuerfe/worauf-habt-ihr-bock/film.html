@@ -1,0 +1,93 @@
+<meta charset=utf-8><style>@font-face{font-family:G;src:url(geist-bold.ttf)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas>
+<script>
+const W=1080,H=1920,INK='#0e0e0e',cv=document.getElementById('c'),X=cv.getContext('2d',{willReadFrequently:true}),off=new OffscreenCanvas(W,H),c=off.getContext('2d',{willReadFrequently:true});
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(f,a,b)=>cl((f-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t;
+const aus=t=>1-Math.pow(1-t,4),ein=t=>t*t*t,io=t=>t<.5?8*t**4:1-Math.pow(-2*t+2,4)/2,feder=t=>t<=0?0:t>=1?1:1-Math.exp(-6.2*t)*Math.cos(9*t)*(1-t);
+const IMG={};const lade=(k,s)=>IMG[k]?0:new Promise(r=>{const i=new Image;i.onload=()=>{IMG[k]=i;r()};i.onerror=()=>{throw s};i.src=s});
+const z3=n=>String(n).padStart(3,'0');
+const vidIdx=f=>cl(1+Math.floor((f-46)*.92),1,107), paarF=f=>cl(46+(f-150)*.4,1,119);
+async function vor(f){await document.fonts.load('100px G');await lade('pizza','pizza.png');await lade('teller','teller2.jpg');for(const d of[-1,0,1]){if(f>140&&f<285){const q=Math.floor(paarF(f+d));await lade('p'+q,'../film/pa/'+z3(q)+'.png');await lade('p'+(q+1),'../film/pa/'+z3(q+1)+'.png')}}}
+function font(s){c.font=s+'px G';c.letterSpacing=(-.045*s)+'px'}
+function breit(t,s){font(s);return c.measureText(t).width}
+// Wort mit Unschaerfe hinein und hinaus
+function wort(t,x,y,s,o,{dx=0,dy=0,bl=0,al=1,sc=1,rot=0,col=INK}={}){if(al<=.004)return;c.save();c.globalAlpha*=al;if(bl>.4)c.filter=`blur(${bl}px)`;c.translate(x+dx,y+dy);c.rotate(rot);c.scale(sc,sc);font(s);c.fillStyle=col;c.fillText(t,0,0);c.restore()}
+const rein=(f,a,d=20,dx=70,dy=60,b=26)=>{const p=P(f,a,a+d),q=aus(p);return{al:cl(p*2.2),dx:(1-q)*dx,dy:(1-q)*dy,bl:(1-q)*b}};
+const raus=(o,f,a,d,dx,dy,b=28)=>{const p=P(f,a,a+d),q=ein(p)*.6+p*p*.4;return{...o,al:(o.al??1)*(1-cl(p*1.25)),dx:(o.dx||0)+q*dx,dy:(o.dy||0)+q*dy,bl:(o.bl||0)+q*b}};
+// Form: Rechteck mit Rundung und Woelbung der Seiten
+function form(x,y,w,h,r,bog=0){r=Math.min(r,w/2,h/2);const l=x-w/2,R=x+w/2,t=y-h/2,b=y+h/2;c.beginPath();c.moveTo(l+r,t);c.quadraticCurveTo(x,t+bog,R-r,t);c.bezierCurveTo(R-r*.45,t,R,t+r*.45,R,t+r);c.quadraticCurveTo(R-bog*.4,y,R,b-r);c.bezierCurveTo(R,b-r*.45,R-r*.45,b,R-r,b);c.quadraticCurveTo(x,b-bog,l+r,b);c.bezierCurveTo(l+r*.45,b,l,b-r*.45,l,b-r);c.quadraticCurveTo(l+bog*.4,y,l,t+r);c.bezierCurveTo(l,t+r*.45,l+r*.45,t,l+r,t);c.closePath()}
+function deck(im,x,y,w,h,z=1,fx=.5,fy=.5){const s=Math.max(w/im.width,h/im.height)*z,iw=w/s,ih=h/s;c.drawImage(im,(im.width-iw)*fx,(im.height-ih)*fy,iw,ih,x-w/2,y-h/2,w,h)}
+// Ellipse mit Pizza
+function pizza(x,y,d,rot,al=1,sch=1){c.save();c.globalAlpha*=al;if(sch){c.shadowColor='rgba(40,20,10,.28)';c.shadowBlur=d*.10;c.shadowOffsetY=d*.05}c.translate(x,y);c.rotate(rot);c.drawImage(IMG.pizza,-d/2,-d/2,d,d);c.restore()}
+// Pizza auf dem Teller, Kamera zieht langsam auf
+function teller(x,y,w,h,f,b){const im=IMG.teller,q=aus(P(f,44,100)),br=mix(mix(2100,1075,q)-(f-44)*.55,w*1.12,b);const s=br/im.width,ax=.504,ay=mix(.44,.457,q);
+ c.save();c.translate(x,y);c.rotate(mix(-.16,.02,aus(P(f,44,112)))*(1-b));c.drawImage(im,-ax*im.width*s,-ay*im.height*s,im.width*s,im.height*s);c.restore()}
+const S1=236,SB=322,SP=352;
+function szene(f){
+ c.filter='none';c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(0,0,W,H);
+ // --- Hintergrund: Essen blass und weich
+ const hb=P(f,50,78)*(1-P(f,140,160));
+ if(hb>0){c.save();c.globalAlpha=hb*.26;c.filter='blur(60px)';c.drawImage(IMG.pizza,540-1100,930-1100+(f-50)*.6,2200,2200);c.restore();c.save();let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff');g.addColorStop(.3,'rgba(255,255,255,0)');g.addColorStop(.72,'rgba(255,255,255,0)');g.addColorStop(1,'#fff');c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()}
+ // --- A: Frage
+ if(f<82){const u=(t,x,y,a,i)=>{let o=rein(f,a);o.dy-=aus(P(f,44,66))*260;o=raus(o,f,50+i*2,14,(i-1)*70,-60,24);wort(t,x,y,S1,0,o)};
+  const w1=breit('Worauf',S1),w2=breit('habt',S1),g=62,w3=breit('ihr',S1),L=540-(w2+g+w3)/2;u('Worauf',540-w1/2,870,-9,0);u('habt',L,1096,8,1);u('ihr',L+w2+g,1096,19,2)}
+ // --- B: Fenster -> o in Bock?
+ const bw=breit('B',SB),kw=breit('ck?',SB),ow=breit('o',SB),ges=bw+ow+kw;
+ const oh=SB*.555,by=1010,oy=by-oh/2+SB*.012;           // Mitte des o
+ if(f>=44&&f<186){
+  const a=aus(P(f,44,80)),b=io(P(f,86,122)),ink=P(f,116,130);
+  const weit=mix(1,0,io(P(f,120,142)));                  // Fenster bleibt erst breit, dann echtes o
+  let ow2=mix(ow*.93,280,weit),g2=540-(bw+ow2+kw)/2, ox=g2+bw+ow2/2;
+  // Wort
+  if(f>=94){const q=aus(P(f,94,122));let o={al:cl(P(f,94,112)*1.4),bl:(1-q)*34};let l=raus({...o,dx:-(1-q)*330},f,144,20,-170,0,40),r=raus({...o,dx:(1-q)*330},f,144,20,200,0,40);
+   wort('B',g2,by,SB,0,l);wort('ck?',g2+bw+ow2,by,SB,0,r)}
+  // Form
+  let w=mix(mix(60,930,a),ow2*.96,b),h=mix(mix(44,700,a),mix(oh*1.04,oh*1.04,1),b),x=mix(540,ox,b),y=mix(mix(1430,930,a),oy,b),r=mix(mix(22,120,a),oh*.52,b),bog=Math.sin(P(f,70,98)*Math.PI)*34*(1-b)-Math.sin(P(f,96,120)*Math.PI)*16;
+  let rot=0,loch=aus(P(f,120,138));
+  // Tropfen fliegt zum i-Punkt
+  const fl=P(f,148,182),ziel=iPunkt();let e=io(fl);
+  if(fl>0){loch*=1-P(f,148,154);const px=mix(ox,ziel[0],e)+Math.sin(e*Math.PI)*190,py=mix(oy,ziel[1],e)-Math.sin(e*Math.PI)*210;const sp=Math.sin(e*Math.PI);x=px;y=py;w=mix(w,64,aus(P(f,148,160)))*(1+sp*1.5);h=mix(h,64,aus(P(f,148,160)))*(1-sp*.38);r=h/2;rot=mix(0,-1.1,P(f,148,164))+mix(0,2.5,P(f,160,182));bog=0;rot*=sp>.03?1:0}
+  if(f<184){c.save();c.globalAlpha=cl(P(f,44,54)*1.3);const bl=(1-P(f,44,62))*16;if(bl>.5)c.filter=`blur(${bl}px)`;c.translate(x,y);c.rotate(rot);
+   form(0,0,w,h,r,bog);if(fl==0&&ink<1){c.save();c.shadowColor='rgba(60,30,15,.30)';c.shadowBlur=70*(1-b);c.shadowOffsetY=34*(1-b);c.fillStyle='#ddd';c.fill();c.restore();c.save();c.clip();teller(0,0,w,h,f,b);c.restore()}
+   if(ink>0){c.globalAlpha*=ink;c.fillStyle=INK;c.fill()}c.restore();
+   if(loch>0){c.save();c.fillStyle='#fff';const hw=mix(w*.62,w*.44,P(f,120,142));form(x,y,hw*loch,h*.47*loch,h);if(hb>.1){c.fillStyle='rgba(255,250,246,1)'}c.fill();c.restore()}}
+ }
+ // --- D: Pizza-Punkt -> Suche
+ const li=P(f,244,268)*(1-P(f,342,362));if(li>0){c.save();c.globalAlpha=li;let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#e9dfd6');g.addColorStop(.5,'#f3ebe4');g.addColorStop(1,'#dccfc6');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.filter='blur(26px)';c.translate(540+mix(-60,60,P(f,244,362)),930);c.rotate(-.42);c.fillStyle='rgba(255,252,247,.85)';for(const[a,b]of[[-1,-1],[0,-1],[-1,0],[0,0]])c.fillRect(a*620+22,b*820+22,576,776);c.restore()}
+ // --- C: Freunde und Pizza.
+ if(f>150&&f<290){const ip=iPunkt();
+  const G=['P','ı','zza.'];let xx=ip[2];G.forEach((t,i)=>{let o=rein(f,166+i*4,20,40,90,30);o=raus(o,f,240+i*2,18,(i-1)*180,-40,40);wort(t,xx,ip[3],SP,0,o);xx+=breit(t,SP)});
+  const q=aus(P(f,152,184)),z=P(f,238,262),y=(1-q)*620+ein(z)*760,bl=(1-q)*22+z*26,sc=1.2+P(f,152,262)*.035;
+  if(z<1){const v=paarF(f),k=Math.floor(v),m=v-k;c.save();if(bl>.5)c.filter=`blur(${bl}px)`;const g=(i,al)=>{const im=IMG['p'+i];c.globalAlpha=al*cl(P(f,152,162)*1.5);c.drawImage(im,540-948*sc,H-1080*sc+4+y,1920*sc,1080*sc)};
+   if(m<.5)g(k,1);else g(k+1,1);c.restore()}
+ }
+ if(f>=180&&f<372){const ip=iPunkt(),land=feder(P(f,180,206)),gr=io(P(f,240,272)),kl=io(P(f,268,292));
+  const PX=540-490+118,PY=930; let d=mix(mix(64,146,land),830,gr);d=mix(d,176,kl);let x=mix(ip[0],540,gr),y=mix(ip[1],PY,gr);x=mix(x,PX,kl);
+  const klick=Math.sin(P(f,330,342)*Math.PI)*.045,weg=P(f,346,362);
+  const br=mix(190,980,io(P(f,276,300)));
+  if(f>=272){c.save();const s=1-klick;c.translate(540,PY-ein(weg)*140);c.scale(s,s);c.globalAlpha=cl(P(f,272,282))*(1-cl(weg*1.3));const bb=ein(weg)*30;if(bb>.5)c.filter=`blur(${bb}px)`;c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle=INK;form(-490+br/2,0,br,236,118);c.fill();c.restore();
+   const T='Pizza in der Nähe',n=Math.floor(P(f,294,324)*T.length+.001);font(83);c.fillStyle='#fff';c.fillText(T.slice(0,n),-490+232,30);if(n>0&&(f<328)){const cx=-490+232+c.measureText(T.slice(0,n)).width+8;c.fillRect(cx,-45,7,90)}
+   c.restore()}
+  c.save();if(weg>0)c.filter=`blur(${ein(weg)*30+.01}px)`;const s=1-klick;pizza(540+(x-540)*s,y-ein(weg)*140,d*s,P(f,180,240)*.9+gr*2.4+kl*1.2+io(P(f,334,362))*7,(f<184?P(f,180,184):1)*(1-cl(weg*1.3)),gr>0&&kl<.98?1:0);c.restore();
+  // Zeiger
+  if(f>300&&f<362){const q=io(P(f,302,330)),x=mix(1040,800,q),y=mix(1500,985,q)+Math.sin(P(f,330,342)*Math.PI)*8;c.save();c.globalAlpha=cl(P(f,302,312))*(1-P(f,346,358));c.translate(x,y);const k=2.5*(1-klick*2);c.scale(k,k);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=18;c.shadowOffsetY=8;c.beginPath();c.moveTo(0,0);c.lineTo(0,34);c.lineTo(9,26);c.lineTo(15,40);c.lineTo(21,37);c.lineTo(15,24);c.lineTo(27,23);c.closePath();c.fillStyle='#fff';c.fill();c.shadowColor='transparent';c.lineWidth=2.4;c.strokeStyle=INK;c.lineJoin='round';c.stroke();c.restore()}
+  const rg=P(f,334,356);if(rg>0&&rg<1){c.save();c.globalAlpha=(1-rg)*.5;c.lineWidth=5;c.strokeStyle='#fff';c.beginPath();c.arc(802,989,aus(rg)*110,0,7);c.stroke();c.restore()}
+ }
+ // --- E: Nix gefunden. -> x wird Kreuzung
+ if(f>=348){const SN=560,s2=214,nw=breit('Nix',SN),nx=540-nw/2,ny=960;const xo=nx+breit('Ni',SN);
+  const o=(a,dx)=>raus(rein(f,a,20,60,120,34),f,386,18,dx,0,46);
+  wort('Ni',nx,ny,SN,0,o(350,-300));const gw=breit('gefunden.',s2);let g=raus(rein(f,360,20,60,100,30),f,386,18,0,220,46);wort('gefunden.',540-gw/2,ny+250,s2,0,g);
+  // x als zwei Balken
+  const e=rein(f,354,20,60,120,34),u=SN/1000,m=io(P(f,390,436)),mx=xo+322*u,my=ny-268*u;const cx=mix(mx,540,io(P(f,386,420)))+e.dx,cyy=mix(my,960,io(P(f,386,420)))+e.dy;
+  const an=t=>t*Math.PI/180,A=mix(an(-126.6),an(-120),m),Bn=mix(an(-54),an(-30),m);const PXM=1920*38/36/92,wd=mix(125*u/2,5.5*PXM,m),hh=mix(268*u,2600,Math.pow(m,2.2));
+  c.save();c.globalAlpha=e.al;if(e.bl>.4)c.filter=`blur(${e.bl}px)`;c.translate(cx,cyy);c.fillStyle=INK;c.beginPath();
+  for(const a of[A,Bn]){const dx=Math.cos(a),dy=Math.sin(a),n=[-dy,dx];const pt=(s,q)=>{const t=(q*hh-s*wd*n[1])/dy;return[s*wd*n[0]+t*dx,s*wd*n[1]+t*dy]};const L=[pt(1,-1),pt(-1,-1),pt(-1,1),pt(1,1)];L.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()}c.fill();
+  // Markierung waechst mit
+  const mk=P(f,404,436);if(mk>0){const k=wd/5.5;for(const[a,i]of[[A,0],[Bn,1]]){c.save();c.rotate(a+Math.PI/2);c.fillStyle='#fff';const w=aus(P(f,404,430));for(let j=-16;j<=16;j++){const y=j*5.5;if(Math.abs(y)>13){const l=2.8*w;c.fillRect(-.07*k,(y-l/2)*k,.14*k,l*k)}}
+    const zb=aus(P(f,414,438));for(const s of[-1,1]){for(let j=0;j<9;j++){const q=-4.75+j*9.5/8,p=cl(zb*1.8-j*.09);c.fillRect((q-.27)*k,(s>0?6.6:-6.6-3*p)*k,.54*k,3*p*k)}
+      const hw=5.5*zb;c.fillRect((s>0?0:-hw)*k,(s*10.3-.2)*k,hw*k,.4*k)}c.restore()}}
+  c.restore()}
+}
+let _ip;function iPunkt(){if(_ip)return _ip;const a=breit('P',SP),b=breit('ı',SP),z=breit('zza.',SP),x0=540-(a+b+z)/2,y=742;return _ip=[x0+a+b/2-SP*.02,y-SP*.70,x0,y]}
+async function bild(f,n=8,sh=.9){_ip=null;await vor(f);X.globalAlpha=1;for(let i=0;i<n;i++){szene(f+(i/n-.5)*sh*1.0);X.globalAlpha=1/(i+1);X.drawImage(off,0,0)}X.globalAlpha=1}
+</script>

@@ -447,3 +447,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Was fehlt:** eigens gemachte Bildwelten (gezeichnete Figuren, 3D-Figur, spritzender Kaffee, eine ganze Stadt), eine kleine Geschichte mit Menschen und 24–48 s Zeit. Unsere Filme sind großes Wort auf Farbfläche plus kleines Foto, und alle zehn enden mit derselben Wortmarke zwischen Bildkärtchen.
 - **Regel:** Nie wieder zehn auf einmal. Ein Film, zuerst die Schlüsselbilder (Bildwelt) zeigen und freigeben lassen, dann 5 Sekunden, dann der Rest. Reine Schrift-auf-Fläche-Filme gelten als durchgefallen.
 - **Davy lehnt Higgsfield-Bilder für den Film ab (29.12.), will Material aus dem Netz.** Freie Archive nutzen: Coverr geht aus der Sitzung (Suche `coverr.co/s?q=`, Dateien `cdn.coverr.co`), ohne Namensnennung, auch für Werbung. Vorschaubögen ansehen, KI-Clips („user-ai-generation“) meiden, gleiche Personen über mehrere Szenen suchen. Ablauf und Quellen: `marketing/foav-video/entwuerfe/wo-essen-wir/NOTIZ.md`.
+
+### 29.12. – Essen im Film: nur Bilder aus echten Food-Shootings
+- Davy lehnte drei Pizzen ab: Videobild („eklig“ neben sauberer Grafik), blasser Rand, Handyfoto mit hartem Blitzlicht („wie Handyfoto, nicht wie ein Shooting fürs Restaurant“).
+- Regel: weiches Seitenlicht, Aufsicht, sauberer Teller, luftiger Rand. Bei Geschmack früh 3 Bilder im Film-Look zur Auswahl zeigen, nicht einzeln raten.
+- Freie Fotos: Unsplash über Firecrawl (`unsplash-com`, `photos/search_photos`, `license: free`), Bilder von images.unsplash.com.
