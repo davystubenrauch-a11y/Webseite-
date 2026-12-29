@@ -480,7 +480,8 @@ export function Submit({
             <input id="c-phone" type="tel" autoComplete="tel" value={phone2} onChange={(e) => setPhone2(e.target.value)} />
           </div>
           <div className="bf-hp" aria-hidden="true">
-            <label>Website<input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></label>
+            {/* checkbox: browsers autofill text fields, never checkboxes */}
+            <input type="checkbox" tabIndex={-1} autoComplete="off" checked={!!hp} onChange={(e) => setHp(e.target.checked ? "1" : "")} />
           </div>
           <div className="bf-q">
             <label className="bf-consent" style={{ fontWeight: 400, color: "var(--text)" }}>

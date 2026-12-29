@@ -2288,7 +2288,7 @@ img.lgw { opacity: 0; animation: lgSwap 9s ease-in-out infinite 2s; box-shadow: 
           <div class="f"><label for="fCompany">Firma</label><input id="fCompany" autocomplete="organization" autocapitalize="words" enterkeyhint="next"></div>
           <div class="f"><label for="fMsg">Nachricht</label><textarea id="fMsg" enterkeyhint="enter"></textarea></div>
         </details>
-        <input class="hp" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="hp" type="checkbox" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="consent"><input type="checkbox" id="fConsent" aria-describedby="eConsent"><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
         <p class="consent-more">Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a></p>
         <span class="err" id="eConsent" aria-live="polite"></span>
@@ -2726,7 +2726,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
     if (ok.indexOf(false) > -1) { var f = form.querySelector(".bad input") || (!picked.length ? $(".picks input") : consent); f.focus(); return; }
     var map = { "Website": "web", "KI-Werbevideos": "shots", "Renderings": "shots", "NFC-Platten": "nfc" }, services = picked.map(function (p) { return map[p]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
-    var body = { services: services, name: name.value.trim(), company: $("#fCompany").value.trim(), email: isMail ? cv : "", phone: isMail ? "" : cv, contactPref: isMail ? "email" : "phone", message: (picked.indexOf("Renderings") > -1 ? "[Rendering] " : "") + msg.value.trim(), consent: true, website: $("#fWeb").value, addOns: [] };
+    var body = { services: services, name: name.value.trim(), company: $("#fCompany").value.trim(), email: isMail ? cv : "", phone: isMail ? "" : cv, contactPref: isMail ? "email" : "phone", message: (picked.indexOf("Renderings") > -1 ? "[Rendering] " : "") + msg.value.trim(), consent: true, website: $("#fWeb").checked ? "1" : "", addOns: [] };
     body.web = { tier: services.indexOf("web") > -1 ? "Basis" : "", url: "" };
     body.shots = { tier: "" };
     var col = $("[data-color][aria-pressed=true]");
