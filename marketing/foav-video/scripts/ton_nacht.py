@@ -15,7 +15,8 @@ def stich(noten, s=.22): t = t_(s); y = sum(sum(np.sin(2 * np.pi * hz(n) * k * t
 def holz(no, s=.28): t = t_(s); f = hz(no); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 26) + .25 * np.sin(2 * np.pi * f * 2.4 * t) * np.exp(-t * 60)) * huelle(t, .0015) * np.minimum(1, (s - t) * 30)
 def plopp(no, s=.3): t = t_(s); f = hz(no); return np.sin(2 * np.pi * np.cumsum(f * (1 + .7 * np.exp(-t * 45))) / SR) * np.exp(-t * 17) * huelle(t, .003) * np.minimum(1, (s - t) * 30)
 def dumpf(no, s=.6): t = t_(s); f = hz(no); return np.sin(2 * np.pi * np.cumsum(f * (1 + .8 * np.exp(-t * 30))) / SR) * np.exp(-t * 8) * huelle(t, .003) * np.minimum(1, (s - t) * 20)
-def hell(no, s=1.6): return spieluhr(no, s, 1.)
+def marimba(no, s=1.): t = t_(s); f = hz(no); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 6.5) + .12 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t * 30)) * huelle(t, .004) * np.minimum(1, (s - t) * 10)
+def hell(no, s=1.6): return marimba(no - 12) if os.environ.get('GLOCKE') == 'marimba' else spieluhr(no - 12, s, 1.)  # eine Oktave tiefer: hoch klang laut CLAP nach Alarm (29.12.)
 ART = {'holz': (holz, .30), 'plopp': (plopp, .28), 'dumpf': (dumpf, .42), 'hell': (hell, .16)}
 
 class Stueck(Mischung):

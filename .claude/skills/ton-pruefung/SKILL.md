@@ -12,3 +12,9 @@ Skript: `marketing/foav-video/scripts/ton-pruefung.py` (im Ordner `marketing/foa
 6. Bericht: Tabelle Sound, Zeit, Messwert, Problem, Vorschlag. **Nie „klingt gut“ schreiben**, sondern was gemessen wurde und was nicht beurteilbar ist.
 
 Grenzen in `G` am Anfang des Skripts. Nach Änderungen am Skript `selbsttest` laufen lassen.
+
+## CLAP: Stand 29.12. (läuft)
+- Neuer Container: `pip install --break-system-packages torch transformers librosa soundfile` (torch kommt von PyPI). Das Modell (rund 1,2 GB auf der Platte) lädt beim ersten Aufruf; die Adressen von Hugging Face sind in der Umgebung freigegeben.
+- Ordner: `<ordner>/{klick,pop,schlag,glocke,whoosh,musik}/*.wav`. Immer einen absichtlich schlechten Klang dazulegen (Rechteck-Piep, Rauschen). Landet er nicht ganz unten, taugt die Beschreibung nicht.
+- Die Werte hängen stark von der Wortwahl ab. Fällt ein Klang durch, mit zwei weiteren Beschreibungen gegenprüfen, erst dann ändern.
+- Erster Fund: hohes Glöckchen (Note 82/87) klang nach Alarm, eine Oktave tiefer bei allen Beschreibungen besser. Zweite Fassung mit Holzklang: `GLOCKE=marimba python3 scripts/ton_nacht.py Offen --mux`.

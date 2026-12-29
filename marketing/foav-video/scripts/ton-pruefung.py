@@ -115,8 +115,9 @@ def bildchen(m, sr, eff, bew, ziel, name):
     if bew is not None: ax[1].plot(np.arange(len(bew)) / FPS, bew, 'k', lw=.8); [ax[1].axvline(e['bild'] / FPS, color='c', lw=1) for e in eff]
     ax[1].set_ylabel('Bewegung im Bild'); ax[1].set_xlabel('Sekunden'); f.tight_layout(); f.savefig(ziel, dpi=90); plt.close(f)
 
-ROLLEN = {'klick': ('soft warm wooden click, high quality', 'harsh cheap digital beep'), 'pop': ('soft round bubble pop, warm, high quality', 'thin cheap plastic click, distorted'), 'whoosh': ('gentle airy soft whoosh, cinematic, smooth', 'loud harsh white noise burst, hiss'), 'schlag': ('deep warm soft bass thump, cinematic', 'distorted clipped cheap kick'), 'musik': ('warm elegant minimal background music, professional production', 'cheap annoying ringtone, midi music')}
+ROLLEN = {'glocke': ('gentle warm notification chime', 'annoying shrill notification beep'), 'klick': ('soft warm wooden click, high quality', 'harsh cheap digital beep'), 'pop': ('soft round bubble pop, warm, high quality', 'thin cheap plastic click, distorted'), 'whoosh': ('gentle airy soft whoosh, cinematic, smooth', 'loud harsh white noise burst, hiss'), 'schlag': ('deep warm soft bass thump, cinematic', 'distorted clipped cheap kick'), 'musik': ('warm elegant minimal background music, professional production', 'cheap annoying ringtone, midi music')}
 def rollen(ordner):
+    os.environ.setdefault('HF_HUB_DISABLE_XET', '1')  # normaler Download über cas-bridge.xethub.hf.co
     try:
         import torch; from transformers import ClapModel, ClapProcessor
         q = os.environ.get('CLAP_MODELL', 'laion/clap-htsat-unfused'); mo = ClapModel.from_pretrained(q).eval(); pr = ClapProcessor.from_pretrained(q)
@@ -129,7 +130,7 @@ def rollen(ordner):
             try: i = pr(text=list(ROLLEN[rolle]), audio=y, sampling_rate=48000, return_tensors='pt', padding=True)
             except (TypeError, ValueError): i = pr(text=list(ROLLEN[rolle]), audios=y, sampling_rate=48000, return_tensors='pt', padding=True)
             with torch.no_grad(): s = mo(**i).logits_per_audio[0].softmax(-1)[0].item()
-            w.append((s, d, [a for a, _ in maengel(klang(x, sr))]))
+            w.append((s, d, [a for a, _ in maengel(klang(x, sr)) if not (rolle == 'musik' and 'Knacken am' in a)]))
         w.sort(reverse=True); print(f'\n{rolle}: gut = „{ROLLEN[rolle][0]}“, schlecht = „{ROLLEN[rolle][1]}“'); [print(f'  {i + 1}. {d}  {s:.2f}  {", ".join(p) or "keine Messfehler"}') for i, (s, d, p) in enumerate(w[:3])]
 
 FRAGE = 'Beschreibe jeden Sound mit Zeitpunkt. Welche wirken schrill, billig, unpassend oder störend? Passt der Klang zur Bewegung? Nenne die 3 schwächsten Stellen.'
