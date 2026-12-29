@@ -8,6 +8,8 @@ const WOLKE: [string, number, number, number][] = [['Angebote', 220, 470, 120], 
 
 /** Echte Bilder rund um FOAV im Schluss. */
 const KARTEN: Karte[] = [{bild: 'photos/ring/cafe.jpg', x: 185, y: 430, w: 270, h: 440, t: 1, rz: -0.05}, {bild: 'photos/ring/haus-abend.jpg', x: 590, y: 360, w: 400, h: 300, t: 0.75, rz: 0.03}, {bild: 'photos/nfc-1.jpg', x: 930, y: 560, w: 270, h: 330, t: 1.1, rz: 0.06}, {bild: 'screens/nacht/back.jpg', x: 170, y: 1440, w: 250, h: 430, t: 1.1, rz: 0.05}, {bild: 'photos/ring/bad.jpg', x: 520, y: 1500, w: 260, h: 330, t: 0.75, rz: -0.03}, {bild: 'photos/ring/wohnung.jpg', x: 885, y: 1420, w: 270, h: 440, t: 1, rz: -0.05}];
+/** Dünnt eine feine Linie aus: in Kurven dicht (höchstens 3° je Stück), auf Geraden weit. So bleiben Schläuche rund, ohne langsam zu werden. */
+const rund3 = (p: [number, number][]) => { const o = [p[0]]; let w0 = Math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0]); for (let i = 1; i < p.length - 1; i++) { const l = o[o.length - 1], w = Math.atan2(p[i + 1][1] - p[i][1], p[i + 1][0] - p[i][0]); if (Math.abs(w - w0) > .055 || Math.hypot(p[i][0] - l[0], p[i][1] - l[1]) > 90) { o.push(p[i]); w0 = w; } } o.push(p[p.length - 1]); return o; };
 /** Mitten durch die Schläuche: Die Kamera fliegt vorwärts, die vorderen ziehen an ihr vorbei. */
 const FLUG: Station[] = [[T.eine - 20, {y: 1240, nah: -2600, ry: .5, rz: .3, linse: 90}], [T.eine - 6, {y: 1240, nah: -1900, rx: .1, ry: .45, rz: .25, linse: 90}], [T.eine + 30, {x: 560, y: 1230, rx: .25, ry: -.12, rz: -.05, nah: 500, linse: 80}], [T.eine + 56, {}]];
 class Leise extends Buehne {
@@ -46,7 +48,7 @@ class Leise extends Buehne {
   /** Bunte Schläuche laufen durcheinander, bündeln sich zu einem Strang, und der zieht sich zum Punkt zusammen. */
   private straenge(f: number) {
     if (f > T.wolke - 2) return; const N = 13, b = rund(f, T.eine + 6, 40), z = rund(f, T.wolke - 34, 26), FA = [BUNT[0], BUNT[1], BUNT[3], BUNT[5], S]; const reihe = Array.from({length: N}, (_, i) => i).sort((p, q) => (p * 5) % 13 - (q * 5) % 13); this.fliege(f, FLUG);
-    for (const i of reihe) { const p: [number, number][] = []; for (let k = 0; k <= 48; k++) { const u = -.6 + k / 48 * 2.2, x = mix(-80 + u * 1240, 540 + (u - .5) * 40, z), wild = 1240 + (i - 6) * 105 + Math.sin(u * 6.2 + i * 1.9 + f * .035) * 300 + Math.sin(u * 11 + i * 3.1 - f * .02) * 120, glatt = 1240 + Math.sin(u * 5 + f * .06) * 70 * (1 - z) + (i - 6) * 4 * (1 - b); p.push([x, mix(wild, glatt, b)]); } this.schlauch(p, mix(mix(40, 52, b), 48, z), misch(FA[i % 5], S, z), 1, (((i * 5) % 13) - 6) * 230 * (1 - b)); } this.fliege();
+    for (const i of reihe) { const p: [number, number][] = []; for (let k = 0; k <= 240; k++) { const u = -.6 + k / 240 * 2.2, x = mix(-80 + u * 1240, 540 + (u - .5) * 40, z), wild = 1240 + (i - 6) * 105 + Math.sin(u * 6.2 + i * 1.9 + f * .035) * 300 + Math.sin(u * 11 + i * 3.1 - f * .02) * 120, glatt = 1240 + Math.sin(u * 5 + f * .06) * 70 * (1 - z) + (i - 6) * 4 * (1 - b); p.push([x, mix(wild, glatt, b)]); } this.schlauch(rund3(p), mix(mix(40, 52, b), 48, z), misch(FA[i % 5], S, z), 1, (((i * 5) % 13) - 6) * 230 * (1 - b)); } this.fliege();
   }
   /** Heller Raum: ein Punkt, eine Sache; der Punkt öffnet sich zum Ring. */
   private eine(f: number) {
