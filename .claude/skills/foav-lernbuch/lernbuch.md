@@ -440,3 +440,4 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Schleife:** Was am Filmende neu erscheint, muss hereinwachsen. Zwei Filme hatten im letzten Zehntel einen Sprung, den nur der Bild-zu-Bild-Vergleich zeigte.
 - **Klänge** auf das sichtbare Ereignis legen (Knopf wird blau, Seil spannt sich), nicht auf den Start der Bewegung im Code.
 - **Rechnen:** Hintergrundläufe enden nach 2 Stunden. In Teile zerlegen und nur geänderte Teile neu rechnen.
+- **Kreisblenden:** Der Mittelpunkt liegt auf dem Gegenstand, in dem sie verschwinden (in „Offen“ die Sonne), sonst schneiden sie Kanten an. Schrift erst zeigen, wenn der Kreis größer ist als das Wort.

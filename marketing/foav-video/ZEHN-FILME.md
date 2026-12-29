@@ -14,6 +14,8 @@ Regeln: `MOTION-REGELN.md`. Je Film eine Aussage, ein Leitelement, eine Farbwelt
 | Quadrat | Rendering | Erst sehen, dann fliesen | „Was ist das?“ | Tiefflug über den Fliesenboden |
 | BewegDich | KI-Werbevideo | Ein Foto reicht | „Bewegt sich das?“ | schräg an drei Filmtafeln vorbei |
 
+**Stand 29.12.:** alle zehn fertig, geprüft und den Gründern geschickt, warten auf Urteil. Dateien `out/final/M-<Id>.mp4` (nicht im Repo). Gemessen: 1080×1920, 60 fps, −13,9 bis −14,0 LUFS, Spitze höchstens −1,5 dBTP, keine Sprünge an der Schleife. Offen: Stimme, Geschmack der Musik, CLAP.
+
 ## Neu rechnen
 1. `python3 scripts/nacht_material.py` (Bilder, die nicht im Repo liegen; dazu `bash scripts/stopp_material.sh`).
 2. `node scripts/ueberblick.mjs M-<Id> --jedes=12` zum Durchsehen, `node scripts/stills.mjs M-<Id> 455 470 --only --scale=0.45` für Einzelbilder.
