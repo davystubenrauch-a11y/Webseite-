@@ -20,3 +20,5 @@ Material neben `film.html` legen (nicht im Repo, alles aus `public/`):
 - `wach`: `photos/cafe-nachher.png` als cafe.jpg, `handyfoto.png` als foto.jpg
 
 `leer2` ersetzt `leer` (990 Bilder, 14 Unterbilder). Material: hoch-{grund,tag,abend,nacht}.jpg, `wohnung-/cafe-vorher/nachher.png` als w0 w1 c0 c1.jpg (1296×2304), `haus/bad-schiefer.jpg` als bad.jpg, `platte-dreh/hand-weiss.jpg` mit durchsichtigem Bildschirm als hand.png, `neubau/hoch-linien.png` (Linien als Deckkraft) als linien.png, `plates/wohnung-verwandlung-60.mp4` mit 30 Bildern je Sekunde nach `k/%03d.jpg`.
+
+`leer3` ersetzt `leer2` (780 Bilder, 16 Unterbilder). Ein Hauptobjekt: Glaskugel mit dem Haus (WebGL-Shader in `glas()`: Brechung, Farbsaum, Spiegelung der Wiese). Material: `photos/neubau/hoch-*.jpg` und `tag/abend/nacht/grundstueck.jpg` als `quer-*.jpg`, `linien.png` wie bei leer2, Instrument Serif kursiv als `kursiv.woff2`. Regie in `teil2.js` (steht auch in `film.html`), Zeiten in `T`.
