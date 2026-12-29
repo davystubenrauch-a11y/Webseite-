@@ -19,7 +19,7 @@ function deck(im,x,y,w,h,z=1,fx=.5,fy=.5){const s=Math.max(w/im.width,h/im.heigh
 // Ellipse mit Pizza
 function pizza(x,y,d,rot,al=1,sch=1){c.save();c.globalAlpha*=al;if(sch){c.shadowColor='rgba(40,20,10,.28)';c.shadowBlur=d*.10;c.shadowOffsetY=d*.05}c.translate(x,y);c.rotate(rot);c.drawImage(IMG.pizza,-d/2,-d/2,d,d);c.restore()}
 // Pizza auf dem Teller, Kamera zieht langsam auf
-function teller(x,y,w,h,f,b){const im=IMG.teller,q=aus(P(f,44,100)),br=mix(mix(2100,1075,q)-(f-44)*.55,w*1.12,b);const s=br/im.width,ax=.504,ay=mix(.44,.457,q);
+function teller(x,y,w,h,f,b){const im=IMG.teller,q=aus(P(f,44,100)),br=mix(mix(2500,1330,q)-(f-44)*.7,w*1.36,b);const s=br/im.width,ax=.506,ay=mix(.49,.494,q);
  c.save();c.translate(x,y);c.rotate(mix(-.16,.02,aus(P(f,44,112)))*(1-b));c.drawImage(im,-ax*im.width*s,-ay*im.height*s,im.width*s,im.height*s);c.restore()}
 const S1=236,SB=322,SP=352;
 function szene(f){
@@ -62,7 +62,7 @@ function szene(f){
    if(m<.5)g(k,1);else g(k+1,1);c.restore()}
  }
  if(f>=180&&f<372){const ip=iPunkt(),land=feder(P(f,180,206)),gr=io(P(f,240,272)),kl=io(P(f,268,292));
-  const PX=540-490+118,PY=930; let d=mix(mix(64,146,land),830,gr);d=mix(d,176,kl);let x=mix(ip[0],540,gr),y=mix(ip[1],PY,gr);x=mix(x,PX,kl);
+  const PX=540-490+118,PY=930; let d=mix(mix(64,128,land),850,gr);d=mix(d,176,kl);let x=mix(ip[0],540,gr),y=mix(ip[1],PY,gr);x=mix(x,PX,kl);
   const klick=Math.sin(P(f,330,342)*Math.PI)*.045,weg=P(f,346,362);
   const br=mix(190,980,io(P(f,276,300)));
   if(f>=272){c.save();const s=1-klick;c.translate(540,PY-ein(weg)*140);c.scale(s,s);c.globalAlpha=cl(P(f,272,282))*(1-cl(weg*1.3));const bb=ein(weg)*30;if(bb>.5)c.filter=`blur(${bb}px)`;c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle=INK;form(-490+br/2,0,br,236,118);c.fill();c.restore();
