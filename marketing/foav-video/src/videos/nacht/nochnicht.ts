@@ -14,8 +14,8 @@ class NochNicht extends Buehne {
   zeichne(f0: number) {
     const f = f0 >= T.ende ? f0 - 750 : f0, m = this.m; const ende = f >= T.marke;
     if (!ende || f < T.marke + 26) {
-      const k = gross(f, T.karte), z = 1.02 + .05 * lauf(f, -24, T.plan, EASE.drift) * (1 - rund(f, T.plan, 30)) + .06 * lauf(f, T.haus, T.karte, EASE.drift) * (1 - k); this.flach(HELL); this.kam(540, 960, 1);
-      const bw = mix(W, 760, k), bh = mix(H, 900, k), by = mix(960, 1130, k), bild = (p: string, kr?: {x: number; y: number; r: number; weich: number}, al = 1) => m.kasten({x: 540, y: by, w: bw + 4 * (1 - k), h: bh + 4 * (1 - k), r: 40 * k, bild: p, zoom: z, fokus: [.5, mix(.5, .62, k)], alpha: al, kreis: kr ? {...kr, innen: true} : undefined});
+      const k = gross(f, T.karte), z = 1.02 + .05 * lauf(f, -24, T.plan, EASE.drift) * (1 - rund(f, T.plan, 30)) + .06 * lauf(f, T.haus, T.karte, EASE.drift) * (1 - k), zg = 1.02 + .20 * lauf(f, -34, T.plan + 16, EASE.drift); this.flach(HELL); this.kam(540, 960, 1);
+      const bw = mix(W, 760, k), bh = mix(H, 900, k), by = mix(960, 1130, k), bild = (p: string, kr?: {x: number; y: number; r: number; weich: number}, al = 1) => m.kasten({x: 540, y: by, w: bw + 4 * (1 - k), h: bh + 4 * (1 - k), r: 40 * k, bild: p, zoom: p === GRUND && !ende && f < T.haus ? zg : z, fokus: [.5, mix(.5, .62, k)], alpha: al, kreis: kr ? {...kr, innen: true} : undefined});
       const auf = rund(f, T.haus, 50);
       const flieg = bahn(f, FLUG); if (f < T.haus + 60) bild(GRUND, undefined, flieg ? 1 - lauf(f, T.plan + 4, T.plan + 14) : 1); if (flieg) { this.flach(misch(PLAN, HELL, .02), undefined); if (f < T.plan + 14) bild(GRUND, undefined, 1 - lauf(f, T.plan + 4, T.plan + 14)); m.flug = flieg; }
       // Bauplan: das Foto wird dunkelblau, die Linie zeichnet
