@@ -469,3 +469,5 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Farblicht aus Fotos wird schnell orange: Sättigung unter 0,85, leicht zu Braun drehen.
 - Erstes Bild fertig lesbar, aber höchstens 0,7 s ohne Bewegung.
 - Beim Schrumpfen einer Karte zum Punkt immer ein festes Zeichen (Haken) mitwandern lassen, sonst ist das Bild kurz leer.
+- **Urteil der Gründer zu „Leer.“ (Fassung 1): „passiert zu wenig, zu schlecht bildlich dargestellt, zu wenig Dynamik“.** Ursache: Wörter auf leerer weißer oder schwarzer Fläche, das Haus nur klein in einer Kugel. Regel für alle nächsten Filme: jedes Bild ist bildfüllend und echt, das Wort steht IN der Szene, alle 0,5 s ein neues Ereignis, die Kamera steht nie, jedes Wort zeigt genau das, was gerade passiert (Teppich, Sofa, Licht). Fassung 2 (`entwuerfe/leer2`): Haus wird aus echten Fotostücken Block für Block zusammengesetzt, Sturz durchs Fenster ins Zimmer, Handy in echter Hand, Haus fliegt wieder auseinander.
+- `wach` (Website) hat denselben Fehler, vor dem Rechnen umbauen. `foto` vorher auf leere Flächen prüfen.

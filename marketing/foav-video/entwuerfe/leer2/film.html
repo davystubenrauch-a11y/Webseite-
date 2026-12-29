@@ -1,0 +1,79 @@
+<meta charset=utf-8><style>@font-face{font-family:G;src:url(geist-bold.ttf)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script src=strecken.js></script>
+<script>
+const W=1080,H=1920,ENDE=990,cv=document.getElementById('c'),X=cv.getContext('2d',{willReadFrequently:true}),off=new OffscreenCanvas(W,H);let c=off.getContext('2d',{willReadFrequently:true});
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(f,a,b)=>cl((f-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t;
+const aus=t=>1-Math.pow(1-t,4),ein=t=>t*t*t,io=t=>t<.5?8*t**4:1-Math.pow(-2*t+2,4)/2,weich=t=>t*t*(3-2*t);
+const fed=(f,a,d=30)=>{const t=(f-a)/d;return t<=0?0:t>=1.6?1:1-Math.exp(-5.4*t)*(Math.cos(7.2*t)+.72*Math.sin(7.2*t))};
+const IMG={},KL={};const lade=(k,s,T=IMG)=>new Promise((r,x)=>{const i=new Image;i.onload=()=>{T[k]=i;r()};i.onerror=()=>x(s);i.src=s});
+async function start(){await document.fonts.load('100px G');for(const[k,s]of[['grund','hoch-grund.jpg'],['tag','hoch-tag.jpg'],['abend','hoch-abend.jpg'],['nacht','hoch-nacht.jpg'],['w0','w0.jpg'],['w1','w1.jpg'],['c0','c0.jpg'],['c1','c1.jpg'],['bad','bad.jpg'],['hand','hand.png'],['lin','linien.png']])await lade(k,s);
+ for(const k of['nacht','w1','bad','c1','abend']){const o=new OffscreenCanvas(54,96),x=o.getContext('2d');x.filter='blur(5px) saturate(1.3)';x.drawImage(IMG[k],-6,-6,66,108);IMG['g'+k]=o}}
+const clipNr=f=>Math.round(cl(4+(f-398)*1.95,1,182)),key=n=>String(n).padStart(3,'0');
+async function vor(f){const w=f>=385&&f<520?[key(clipNr(f))]:[];for(const k of Object.keys(KL))if(!w.includes(k))delete KL[k];await Promise.all(w.map(k=>KL[k]?0:lade(k,'k/'+k+'.jpg',KL)))}
+function font(s,l=-.045){c.font=s+'px G';c.letterSpacing=(l*s)+'px'}
+const breit=(t,s)=>{font(s);return c.measureText(t).width},passt=(t,w)=>w/breit(t,100)*100;
+function wort(t,x,y,s,{dx=0,dy=0,bl=0,al=1,sy=1,col='#fff',mitte=1,rot=0,sch=.35}={}){if(al<=.004||sy<=.01)return;c.save();c.globalAlpha*=cl(al);if(bl>.4)c.filter=`blur(${bl}px)`;font(s);c.translate(x+dx,y+dy);c.rotate(rot);c.scale(1,sy);if(sch){c.shadowColor=`rgba(0,0,0,${sch})`;c.shadowBlur=s*.22;c.shadowOffsetY=s*.03}c.fillStyle=col;c.fillText(t,mitte?-(c.measureText(t).width/2-s*.022):0,0);c.restore()}
+const kreis=(x,y,r)=>{c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2)};
+const voll=(im,x=0,y=0)=>c.drawImage(im,x,y,W,H);
+// Stueck eines Bildes in Bildkoordinaten 1080x1920
+const stk=(im,x,y,w,h)=>{const s=im.width/W;c.drawImage(im,x*s,y*s,w*s,h*s,x,y,w,h)};
+function deck(im,x,y,w,h,z=1,fx=.5,fy=.5){const s=Math.max(w/im.width,h/im.height)*z,iw=w/s,ih=h/s;c.drawImage(im,(im.width-iw)*fx,(im.height-ih)*fy,iw,ih,x-w/2,y-h/2,w,h)}
+// Bloecke des Hauses: x y w h, Start, woher (dx,dy), Groesse beim Anflug
+const BL=[[0,1206,1080,130,54,-1250,0,1,0],[0,822,740,390,62,0,620,1,0],[739,822,341,390,72,900,0,1,.0],[242,172,514,652,82,0,-1300,1.12,-.05],[341,346,313,392,98,0,0,2.3,.10],[0,352,243,472,108,-700,0,1,-.03],[755,331,325,492,116,760,0,1,.03],[755,149,325,184,126,200,-700,1.1,.12]];
+const D=15,POOL=134;
+function haus(u,im,s=1){// u = Bauzeit; Baeume versinken, Himmel wird frei
+ voll(IMG.grund);const be=io(P(u,128,156));if(be>0){c.save();c.beginPath();c.rect(0,0,W,1212);c.clip();c.beginPath();c.rect(0,0,W,1212);stk(im,0,0,W,1212);c.drawImage(IMG.grund,0,0,IMG.grund.width,1206*IMG.grund.width/W,0,be*1230,W,1206);c.restore()}
+ // Pool oeffnet sich von hinten nach vorn
+ const po=io(P(u,POOL,POOL+24));if(po>0){c.save();c.beginPath();c.rect(0,1334,W,590*po);c.clip();stk(im,0,1334,W,586);c.restore();if(po<1){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(0,1334+586*po-5,W,5)}}
+ for(const[x,y,w,h,a,dx,dy,z,r]of BL){const p=P(u,a,a+D);if(p<=0)continue;const q=ein(p)*.55+weich(p)*.45,e=1-q,nach=p>=1?Math.sin((u-a-D)*.62)*Math.exp(-(u-a-D)*.24):0;c.save();if(dy>0&&dx==0){c.beginPath();c.rect(0,0,W,1212);c.clip()}
+  c.translate(x+w/2+dx*e,y+h/2+dy*e+nach*5);c.rotate(r*e);const k=mix(1,z,e)+nach*.012;c.scale(k,k);if(p<1){c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=70*e+12;c.shadowOffsetY=50*e;c.fillStyle='#000';c.fillRect(-w/2,-h/2,w,h);c.restore()}const ss=im.width/W;c.drawImage(im,x*ss,y*ss,w*ss,h*ss,-w/2-.6,-h/2-.6,w+1.2,h+1.2);c.restore()}}
+const stoss=u=>BL.reduce((s,b)=>{const t=u-b[4]-D;return s+(t>0&&t<22?Math.sin(t*1.1)*Math.exp(-t*.24):0)},0);
+function kam(z,fx,fy,rot=0,ox=540,oy=960){c.translate(ox,oy);c.rotate(rot);c.scale(z,z);c.translate(-fx,-fy)}
+const L0=()=>passt('LEER.',800);
+function leer(f){// Buchstaben stehen auf der Wiese, werden vom Pool verschluckt; kommen am Ende von oben
+ const s=L0(),t='LEER.';let x=540-800/2-s*.01;[...t].forEach((ch,i)=>{const b=breit(ch,s),w=P(f,134+i*3,158+i*3),e=ein(w),k=f<-0.5||f>9e8?1:1;const an=fed(f,-52+i*4,30),oben=(1-an)*-1500;if(w<1&&an>0){c.save();c.translate(x+b/2,1550+oben+e*900);c.rotate(e*(i%2?.8:-.7));c.save();c.globalAlpha=.38*(1-e)*cl(an);c.filter='blur(9px)';c.transform(1,0,-.55,-.34,0,8-oben*.2);font(s);c.fillStyle='#0b1a06';c.fillText(ch,-b/2,0);c.restore();font(s);const g=c.createLinearGradient(0,-s*.72,0,0);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dfe6e2');c.fillStyle=g;c.fillText(ch,-b/2,0);c.restore()}x+=b})}
+function linien(p,al){if(al<=0||p<=0)return;const o=linien.o||(linien.o=new OffscreenCanvas(W,H)),x=o.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.drawImage(IMG.lin,0,0,W,H);x.globalCompositeOperation='destination-in';const m=mix(H+100,-500,io(p)),g=x.createLinearGradient(0,m,0,m+320);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=g;x.fillRect(0,0,W,H);c.save();c.globalAlpha*=al;c.shadowColor='#a9d2ff';c.shadowBlur=18;c.drawImage(o,0,0);c.restore();c.save();c.globalAlpha=al*Math.sin(p*Math.PI);c.fillStyle='#fff';c.shadowColor='#cfe6ff';c.shadowBlur=60;c.fillRect(-200,m+150,W+400,5);c.restore()}
+// rollendes Wort: Liste [text, start]
+function rolle(l,f,y,wmax,ende,o={}){l.forEach(([t,a],i)=>{const n=i<l.length-1?l[i+1][1]:ende,e=fed(f,a,28),r=ein(P(f,n-2,n+9)),s=Math.min(o.s||300,passt(t,wmax));if(f<a||r>=1)return;wort(t,540,y,s,{dy:(1-e)*190-r*210,al:P(f,a,a+6)*(1-r),bl:(1-P(f,a,a+9))*20+r*16,sy:mix(.55,1,cl(e,0,1.1)),...o})})}
+const punch=(f,l)=>l.reduce((s,a)=>{const t=f-a;return s+(t>0&&t<30?Math.sin(t*.5)*Math.exp(-t*.17)*.045:0)},0);
+const FX=497,FY=541;
+function szene(f){c.filter='none';c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,W,H);
+ // ---- 1 Bau, Tag bis Nacht
+ if(f<372){const u=f,j=stoss(u),t1=io(P(f,214,246)),t2=io(P(f,250,282)),st=ein(P(f,300,358))*.6+weich(P(f,300,358))*.4,za=mix(1.20,1.02,weich(P(f,-30,150)))+P(f,150,300)*.07,z=Math.exp(mix(Math.log(za),Math.log(5.6),st));
+  c.save();const fr=mix(0,1,P(st,0,.75));kam(z+j*.006,mix(mix(540,540+Math.sin(P(f,150,300)*Math.PI)*24,1),FX,weich(fr)),mix(mix(1095,960,weich(P(f,-30,150))),FY,weich(fr))-j*5,mix(mix(-.022,.0,weich(P(f,-30,150)))+j*.0025,0,1)+Math.sin(st*Math.PI)*.05);
+  if(f<214)haus(u,IMG.tag);else{const wisch=(a,b,p)=>{voll(a);if(p>0){const o=wisch.o||(wisch.o=new OffscreenCanvas(W,H)),x=o.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.drawImage(b,0,0,W,H);x.globalCompositeOperation='destination-in';const m=mix(-500,W+H*.35+500,p),g=x.createLinearGradient(m-420,0,m,150);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);c.drawImage(o,0,0)}};f<248?wisch(IMG.tag,IMG.abend,t1):wisch(IMG.abend,IMG.nacht,t2)}
+  // Sonne zieht ueber den Himmel
+  const so=P(f,176,262);if(so>0&&so<1){const a=weich(so),x=mix(-120,1200,a),y=330-Math.sin(a*Math.PI)*250;c.save();c.globalCompositeOperation='screen';const g=c.createRadialGradient(x,y,0,x,y,620);const h=a<.5?'255,244,214':'255,190,140';g.addColorStop(0,`rgba(${h},1)`);g.addColorStop(.09,`rgba(${h},.95)`);g.addColorStop(.16,`rgba(${h},.42)`);g.addColorStop(1,`rgba(${h},0)`);c.fillStyle=g;c.fillRect(-200,-300,1500,1400);c.restore()}
+  leer(f);
+  if(f>=150)rolle([['Steht.',158],['Mittags.',186],['Abends.',224],['Nachts.',260]],f,1570,820,300);
+  // Raum im Fenster
+  if(st>.02){const zz=z;c.save();c.beginPath();c.rect(360,364,272,356);c.clip();c.globalAlpha=P(st,.30,.62);const rz=mix(1.5,1.0,P(st,.3,1));c.translate(FX,FY);c.scale(rz/5.6,rz/5.6);c.drawImage(IMG.w0,-540,-960,W,H);c.restore()}
+  c.restore()}
+ // ---- 2 Raum richtet sich ein
+ if(f>=358&&f<536){const rw=io(P(f,510,534)),im=f>=396?KL[key(clipNr(Math.round(f)))]:null,z=1.0+weich(P(f,356,392))*.16-weich(P(f,396,440))*.13+weich(P(f,440,512))*.24+punch(f,[398,417,434,458,484]);c.save();c.translate(-rw*W*1.0,0);kam(z,540+Math.sin(P(f,380,510)*Math.PI*2)*18,mix(960,1070,weich(P(f,400,510))),Math.sin(P(f,372,512)*Math.PI*2)*.022);if(im&&f>=398)c.drawImage(im,-6,-11,1092,1942);else voll(IMG.w0);c.restore();
+  if(f>=366){c.save();c.translate(-rw*W*1.25,0);rolle([['Leer.',366],['Teppich.',398],['Sofa.',417],['Tisch.',434],['Licht.',458],['Zuhause.',484]],f,440,860,999,{s:250,sch:.55});c.restore()}
+  if(rw>0){c.save();c.translate((1-rw)*W,0);voll(IMG.c0);c.restore()}}
+ // ---- 3 Cafe alt gegen neu
+ if(f>=534&&f<680){const pu=io(P(f,616,668)),li=io(P(f,562,596)),x=mix(1130,-60,li),z=1.16-weich(P(f,528,566))*.14+P(f,566,620)*.08+punch(f,[596]);
+  const SX=452/1536*W,SR=1089/1536*W,SY=713/1536*W,SB=2103/1536*W,mx=(SX+SR)/2,my=(SY+SB)/2,sw=SR-SX,sh=SB-SY,k1=Math.max(W/sw,H/sh)*1.03,k=Math.exp(mix(Math.log(k1),Math.log(1.06),pu));
+  c.save();if(pu>0){kam(k,mix(mx,540,pu),mix(my,950,pu),Math.sin(pu*Math.PI)*.05);c.save();c.beginPath();c.rect(SX-4,SY-4,sw+8,sh+8);c.clip();c.translate(mx,my);c.scale(1/k1,1/k1)}else{c.translate(540,960)}
+  c.save();c.scale(z*mix(1,1.19,pu),z*mix(1,1.19,pu));c.translate(-540,-960);voll(IMG.c0);c.save();c.beginPath();c.rect(x,0,W-x+80,H);c.clip();voll(IMG.c1);c.restore();if(li>0&&li<1){c.shadowColor='#fff';c.shadowBlur=60;c.fillStyle='#fff';c.fillRect(x-7,0,14,H)}c.restore();
+  if(pu>0){c.restore();c.drawImage(IMG.hand,0,-7.5,W,1935)}c.restore();
+  rolle([['Dein Laden.',540],['Dein Laden?',578]],f,440,930,618,{s:230,sch:.55})}
+ // ---- 4 In der Hand: nur Bilder
+ if(f>=668&&f<800){const zu=ein(P(f,762,796))*.5+io(P(f,762,796))*.5,k1=Math.max(W/(637/1536*W),H/(1390/1536*W))*1.03,SX=452/1536*W,SR=1089/1536*W,SY=713/1536*W,SB=2103/1536*W,mx=(SX+SR)/2,my=(SY+SB)/2,sw=SR-SX,sh=SB-SY;
+  const L=['c1','bad','w1','abend'],st=[694,718,742],pos=st.reduce((s,a)=>s+io(P(f,a,a+16)),0),zug=st.reduce((s,a)=>s+Math.sin(P(f,a-4,a+16)*Math.PI),0);const k=Math.exp(mix(Math.log(1.06+P(f,668,762)*.05),Math.log(k1),zu));
+  c.save();kam(k,mix(540,mx,zu)+zug*7,mix(950,my,zu),-zug*.012+Math.sin(zu*Math.PI)*-.05);c.save();c.beginPath();c.rect(SX-4,SY-4,sw+8,sh+8);c.clip();L.forEach((n,i)=>{const d=i-pos;if(Math.abs(d)>=1)return;c.save();const zz=1/k1*mix(1.10*1.19,1.105,zu);c.translate(mx+d*(sw+20),my);if(n=='bad'){deck(IMG.bad,0,0,sw+10,sh+10)}else{c.scale(zz,zz);c.drawImage(IMG[n],-540,-960,W,H)}c.restore()});c.restore();
+  c.drawImage(IMG.hand,0,-7.5,W,1935);
+  // Farbe der Bilder faellt auf Hand und Wand
+  c.save();c.globalCompositeOperation='multiply';c.beginPath();c.rect(-200,-200,1500,2400);c.roundRect(SX,SY,sw,sh,70);c.clip('evenodd');L.forEach((n,i)=>{const a=1-cl(Math.abs(i-pos));if(a<=0)return;c.globalAlpha=a*.42;c.drawImage(IMG['g'+n],-100,-100,1280,2130)});c.restore();c.restore();
+  const o={s:230,col:'#111216',sch:0};rolle([['Nur Bilder.',676]],f,400,900,762,o)}
+ // ---- 5 Bild am Handy wird wieder Wiese
+ if(f>=794){const u=mix(160,48,weich(P(f,806,850))),j=0,e0=weich(P(f-ENDE,-30,150)),z=mix(1.105,1.20,weich(P(f,794,ENDE-30)))-e0*.18;c.save();const w=weich(P(f,800,ENDE-30));kam(z,540,mix(960,1095,w)-e0*135,mix(0,-.022,w)+e0*.022);
+  haus(f<806?160:u,IMG.abend);const ab=P(f,846,900);if(ab<1&&f>=850){}
+  const lp=P(f,856,900),la=(1-P(f,930,948))*(1+.0*f);if(lp>0){c.save();c.fillStyle=`rgba(6,14,30,${.55*P(f,852,872)*la})`;c.fillRect(-300,-300,1700,2600);c.restore();linien(lp,la)}
+  leer(f-ENDE);c.restore();
+  rolle([['Noch nicht.',834],['Erst sehen.',864],['Dann bauen.',898]],f,1560,860,938)}
+ const g=c.createRadialGradient(540,960,760,540,960,1280);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.30)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+const zeit=f=>f<8?f:f+34;
+async function bild(f,n=8,sh=.9){await vor(zeit(f));X.globalAlpha=1;for(let i=0;i<n;i++){c.reset();c.imageSmoothingQuality='high';szene(zeit(f)+(n>1?(i/n-.5)*sh*.98:0));X.globalAlpha=1/(i+1);X.drawImage(off,0,0)}X.globalAlpha=1}
+</script>
