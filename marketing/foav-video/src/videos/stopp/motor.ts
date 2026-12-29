@@ -6,7 +6,7 @@ const lin = (v: number) => Math.pow(v / 255, 2.2);
 export const hex = (h: string): Farbe => [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16))) as Farbe;
 /** Kreis in Bildschirm-Pixeln: innen = nur innerhalb zeichnen, sonst nur außerhalb. */
 export type Kreis = {x: number; y: number; r: number; innen?: boolean; weich?: number};
-type Lage = {x: number; y: number; z?: number; rx?: number; ry?: number; rz?: number; sx?: number; sy?: number; alpha?: number; kreis?: Kreis};
+type Lage = {x: number; y: number; z?: number; scher?: number; rx?: number; ry?: number; rz?: number; sx?: number; sy?: number; alpha?: number; kreis?: Kreis};
 export type Kasten = Lage & {w: number; h: number; r?: number; farbe?: Farbe; seide?: number; kugel?: number; bild?: string; bildMix?: number; fokus?: [number, number]; zoom?: number; weich?: number; zeit?: number; ton?: number; rand?: number; dunkel?: number; uv?: [number, number, number, number]; unscharf?: number; hohl?: number};
 /** Drohne: blickt auf den Punkt x/y/z der Szene, geneigt um rx/ry/rz (Bogenmaß; rx > 0 = flach über die Fläche), nah = Weg nach vorn. */
 export type Flug = {x: number; y: number; z: number; rx: number; ry: number; rz: number; nah: number; linse: number};
@@ -94,6 +94,7 @@ export class Motor {
     const X = (l.sx ?? 1) * k.zoom, Y = (l.sy ?? 1) * k.zoom;
     // Rz·Ry·Rx, spaltenweise, mit Streckung
     let R = [cz * cy * X, sz * cy * X, -sy * X, (cz * sy * sx - sz * cx) * Y, (sz * sy * sx + cz * cx) * Y, cy * sx * Y, 0, 0, 0];
+    if (l.scher) for (let i = 0; i < 3; i++) R[3 + i] += l.scher * R[i] / X * Y;
     const dx = (l.x - k.x) * k.zoom, dy = (l.y - k.y) * k.zoom, c = Math.cos(k.rz), s = Math.sin(k.rz);
     let O = [540 + dx * c - dy * s, 960 + dx * s + dy * c, ((l.z ?? 0) + this.hoch) * k.zoom]; const q3 = this.flug;
     if (q3) { // Szene um den Blickpunkt drehen: erst rz (Schwenk auf der Fläche), dann ry, dann rx (Neigung)
