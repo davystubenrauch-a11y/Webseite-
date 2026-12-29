@@ -477,3 +477,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Echte lachende Gäste aus kostenlosen Coverr-Clips wirken stärker als jede gezeichnete Szene. Markennamen auf Kleidung entfernen. Stockpersonen nie als FOAV-Kunden ausgeben.
 - Gegenstand sauber aus einem Foto nehmen: LaMa (läuft lokal, 10 s). Die Farbe wird grau, deshalb nur die Struktur übernehmen und die Grundfarbe vom echten Rand ziehen.
 - App-Szenen (Tippen, Sterne) wirken schnell still: Kamera fährt dabei langsam heran, jeder Klick gibt einen kleinen Stoß.
+
+## 29.12. abends: Urteil zu NFC, Website, Werbevideo (Kurzfilme)
+- „An sich ganz gut, aber zu einfach“, überzeugen nicht sofort. Weiße Karten auf einem Foto wirken schlicht. Klasse war der Film, in dem jeder Schritt als echte Szene gezeigt wird (3D-Stadt).
+- Vor dem Bauen das Argument als Kette aufschreiben (Behauptung → Problem → Handlung → sichtbare Folge). Jeder Satz braucht ein Bild, das ihn beweist, auch ohne Text.
+- Nicht jede Idee in jedem Film: 3D-Stadt nur, wo sie das Argument ist. Jeder Film bekommt eine eigene Welt.
+- Nachgestellte Apps (Feed) müssen sich echt verhalten: bewegte Clips, Profilzeile, Schwung beim Wischen.
+- Neue Skills: `motion-design` (LottieFiles, MIT), `storytelling-hooks` (yaxeen). Vorher gelesen, Werbeteil für ein fremdes Werkzeug entfernt.
