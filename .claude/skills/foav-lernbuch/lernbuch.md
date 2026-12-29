@@ -473,3 +473,7 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - `wach` (Website) hat denselben Fehler, vor dem Rechnen umbauen. `foto` vorher auf leere Flächen prüfen.
 - Prüfung vor dem Verschicken: Bildunterschied messen (letztes zu erstem Bild muss so klein sein wie zwei Nachbarbilder) und Stellen über 25 Bilder ohne Bewegung suchen. `null` (NFC) fällt damit durch: vier ruhige Stellen, bis 1,4 s.
 - **Urteil zu „Leer.“ Fassung 2: „jetzt anders als das eigentliche Video und 3 verschiedene Dinge“.** Haus, Wohnung und Café in einem Film sind drei Themen. Regel: Ablauf und Übergänge des Vorbilds behalten, EIN Hauptobjekt durch den ganzen Film, Dynamik kommt aus dem, was mit diesem Objekt passiert (rollt, wirft Buchstaben um, wird zum o, zerspringt), nicht aus neuen Motiven. Umgesetzt in `entwuerfe/leer3`.
+- **„Leer.“ Fassung 3 freigegeben („Passt“).** Muster für alle Filme: ein Hauptobjekt, das jedes Ereignis auslöst, bildfüllende echte Szenen, nahtlose Schleife. Danach gebaut: `nfc2`, `wach2`, `foto2` (Urteil steht aus).
+- Echte lachende Gäste aus kostenlosen Coverr-Clips wirken stärker als jede gezeichnete Szene. Markennamen auf Kleidung entfernen. Stockpersonen nie als FOAV-Kunden ausgeben.
+- Gegenstand sauber aus einem Foto nehmen: LaMa (läuft lokal, 10 s). Die Farbe wird grau, deshalb nur die Struktur übernehmen und die Grundfarbe vom echten Rand ziehen.
+- App-Szenen (Tippen, Sterne) wirken schnell still: Kamera fährt dabei langsam heran, jeder Klick gibt einen kleinen Stoß.
