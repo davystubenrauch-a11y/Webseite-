@@ -158,10 +158,71 @@ def bewegdich():  # A-Dur, gerader Puls, hell und warm
     m.griff([45, 57, 61, 64, 69], 600, .46, 3.4, 4); m.ba(45, 600, 110, .4); m.fl(A, 600, 720, .14, 900, .1, 1.); [m.mus(marimba(no, .9, .5), 652 + i * 10, .2, raum=.45) for i, no in enumerate((73, 76, 81, 85))]
     return m, 'A-Dur', [('Rahmen', 60, 'holz', 69), ('Alles', 180, 'dumpf', 45), ('Auslöser', 270, 'holz', 76), ('Drei Bilder', 360, 'plopp', 69)]
 
-FILME = {'Kurz': kurz, 'Naeher': naeher, 'Offen': offen, 'Welche': welche, 'Leise': leise, 'EinTipp': eintipp, 'SchwarzWeiss': schwarzweiss, 'NochNicht': nochnicht, 'Quadrat': quadrat, 'BewegDich': bewegdich}
+# ── 29.12.: Film „Worauf habt ihr Bock?“ mit gezupfter Gitarre und E-Piano (beides berechnet) ──
+def gitarre(no, s=1.6, v=.6, weich=.5):  # BOCK=klavier: dieselben Noten auf dem Klavier. Sonst Saite als Verzögerungsschleife, dazu ein kleiner Holzkörper
+    if os.environ.get('BOCK') == 'klavier': y = piano(no, max(s, .8), v); return (y.mean(1) if y.ndim > 1 else y) * .42
+    from scipy.signal import lfilter, butter
+    f = hz(no); n = int(s * SR); N = SR / f - .5; k = int(N); d = N - k; r = np.random.default_rng(int(no * 7)); a = r.uniform(-1, 1, k)
+    b_, a_ = butter(2, min(.9, (float(os.environ.get('SAITE', 700)) * (1 + 2.3 * v)) / (SR / 2))); a = lfilter(b_, a_, np.tile(a, 3))[-k:]; a -= a.mean(); w = max(1, int(k * .18)); a = a - .7 * np.roll(a, w)  # Zupfstelle
+    x = np.zeros(n); x[:k] = a; g = 10 ** (-3 / (f * (float(os.environ.get('KLANG', 4.5)) - weich) * (110 / f) ** .28)); den = np.zeros(k + 3); den[0] = 1; den[k] -= g * .5 * (1 - d); den[k + 1] -= g * .5 * (1 - d) + g * .5 * d; den[k + 2] -= g * .5 * d
+    y = lfilter([1.], den, x); y /= np.abs(y).max() + 1e-9
+    for m, q, st in ((105, 9, .16), (205, 11, .3), (390, 8, .12)):
+        c = 2 * np.cos(2 * np.pi * m / SR); R = 1 - np.pi * m / q / SR; y = y + st * lfilter([1 - R], [1, -c * R, R * R], y) * 2.2
+    return v * y / (np.abs(y).max() + 1e-9) * huelle(t_(n / SR)[:n], float(os.environ.get('ANSCHLAG', .004))) * np.minimum(1, (n - np.arange(n)) / SR * 12)
+def epiano(no, s=2., v=.5): t = t_(s); f = hz(no); z = 1 + .06 * np.sin(2 * np.pi * 4.6 * t); return v * z * (np.sin(2 * np.pi * f * t + (1.1 * v) * np.exp(-t * 3) * np.sin(2 * np.pi * f * t)) * np.exp(-t * 1.5) + .1 * np.sin(2 * np.pi * f * 7 * t) * np.exp(-t * 16)) * huelle(t, .004) * np.minimum(1, (s - t) * 10)
+
+def bock():  # F-Dur und d-Moll. Erste Hälfte: Schlag 0; ab dem Zurückspulen beginnt der Takt neu bei Bild 990
+    m = Stueck(1630); F, B, G, C, D, A = [53, 60, 65, 69], [58, 62, 65, 70], [55, 58, 62, 67], [55, 60, 64, 70], [50, 57, 62, 65], [57, 60, 65, 69]
+    ba_, tr_ = m.ba, m.tr  # Handy: Bass und Trommel weit zurück, die Saite trägt (gemessen über 250 Hz)
+    m.ba = lambda no, f, l, g=.42: (ba_(no, f, l, g * .26), m.mus(gitarre(no if no >= 40 else no + 12, l / FPS + .15, .55), f, g * .8, raum=.08))
+    m.tr = lambda f, g=.46: tr_(f, g * .42)
+    git = lambda a, f, v=.5, g=.3, roll=1.4, l=2.: [m.mus(gitarre(no, l, v), f + i * roll, g * 1.5, pan=-.22 + .12 * i, raum=.3) for i, no in enumerate(a)]
+    ep = lambda a, f, l=2., g=.14, v=.45: [m.mus(epiano(no, l, v), f + i * .6, g, pan=.18, raum=.4) for i, no in enumerate(a)]
+    mel = lambda noten, f, g=.34, l=1.3: [m.mus(gitarre(no, l, .62), f + o, g * 1.9, pan=.12, raum=.35) for o, no in noten]
+    def zupfen(a, von, bis, g=.17, muster=(0, 2, 1, 3, 2, 1, 3, 2)):  # laufendes Zupfmuster auf Achteln
+        for i, f in enumerate(np.arange(von, bis - 1, 15)): m.mus(gitarre(a[muster[i % 8]] + (12 if i % 8 in (3, 6) else 0), .9, .42 if i % 2 else .52), f, g * 1.7, pan=-.3, raum=.3)
+    def bass(no, von, bis, g=.42):  # Grundton, dann kurzer Auftakt
+        for f in np.arange(von, bis - 1, 60): m.ba(no, f, min(38, bis - f - 2), g); (f + 45 < bis - 2 and m.ba(no + 7 if no < 36 else no - 5, f + 45, 12, g * .7))
+    # Frage
+    mel([(0, 72), (15, 69), (30, 67)], 0, .5); git([53, 60], 0, .45, .3); git([41, 53, 57, 60, 65], 60, .52); m.tr(60, .4); m.ba(41, 60, 50); zupfen(F, 75, 120)
+    git([46, 53, 58, 62, 65], 120, .55); m.ba(34, 120, 52); mel([(0, 74), (30, 72)], 120); zupfen(B, 135, 180); m.takt(120, 240, g=.38, b=.05)
+    git([41, 53, 57, 60, 65, 69], 180, .62, .32); m.ba(41, 180, 40); m.ba(36, 225, 12, .3); mel([(0, 77), (22.5, 76), (30, 72), (45, 69)], 180, .36); ep(F, 180, 1.6); zupfen(F, 195, 240)
+    # Pizza rollt, tippen: es wird leiser und neugierig
+    for i, no in enumerate((81, 77, 74, 72, 69, 65)): m.mus(gitarre(no, .8, .5), 255 + i * 5, .2, pan=.3 - .1 * i, raum=.35)
+    m.ba(43, 240, 50, .36); ep(G, 240, 1.4, .12); m.ba(36, 300, 34, .36); ep(C, 300, 1., .12); zupfen(C, 292, 335, .14, (3, 3, 2, 3)); m.tr(240, .34); m.tr(300, .34)
+    # Nix gefunden: Musik reißt ab
+    ep([50, 53, 57, 60], 360, 1.6, .2, .5); m.mus(gitarre(38, 1.6, .5), 360, .34, raum=.4); m.mus(gitarre(69, 1.2, .4), 375, .2, raum=.5); m.mus(gitarre(68, 1.2, .4), 390, .2, raum=.5)
+    # Kreuzung und Stadt: Puls baut sich auf
+    m.tr(420, .5); m.ba(38, 420, 26, .46)
+    for i, f in enumerate(np.arange(420, 599, 15)): m.mus(gitarre((38, 38, 45, 38, 50, 38, 45, 48)[i % 8], .35, .5), f, .40 + .012 * i, raum=.06)
+    m.fl(D, 420, 480, .09, 500, .4, .4); m.fl([50, 57, 60, 65], 480, 540, .13, 800, .2, .4); m.fl([48, 55, 60, 64], 540, 600, .17, 1200, .2, .3); m.takt(450, 600, g=.42, b=.05)
+    for i, f in enumerate(np.arange(480, 599, 7.5)): m.mus(gitarre((62, 65, 69, 74, 65, 69, 74, 77, 64, 67, 72, 76, 67, 72, 76, 79)[i], .5, .5), f, .20 + .012 * i, pan=.35 * (-1) ** i, raum=.35)
+    # Abend, Pizzeria
+    git([46, 53, 58, 62, 65, 69], 600, .62, .34, 1.8, 2.6); m.ba(34, 600, 70, .5); m.fl(B, 600, 720, .17, 1200, .05, .5); m.tr(600, .54); mel([(15, 77), (30, 74), (52.5, 72)], 600, .3)
+    git([41, 53, 57, 60, 65], 675, .52, .3); m.ba(41, 675, 60, .42); ep(A, 675, 2., .13); m.fl(F, 675, 795, .13, 1000, .1, .4); mel([(0, 72), (15, 74), (30, 77), (60, 76), (75, 72)], 675, .32); zupfen(F, 690, 795, .13); m.takt(660, 780, g=.34, b=.04)
+    # Nur ohne Website: es wird dunkel, dann still
+    git([43, 50, 55, 58, 62], 810, .46, .3, 2.4); m.ba(43, 810, 60, .38); m.fl([55, 58, 62, 65], 810, 890, .13, 700, .1, .4); mel([(0, 74), (22.5, 70), (45, 67)], 810, .26, 1.6)
+    m.mus(gitarre(38, 1.1, .4), 885, .34, raum=.5); m.mus(epiano(57, 1.1, .35), 885, .16, raum=.5)
+    # Zurückspulen: der nächste Akkord rückwärts
+    r = sum(np.pad(gitarre(no, .95, .55), (0, 0)) for no in (53, 60, 65, 69, 72))[::-1] / 5; m.mus(r * np.linspace(0, 1, len(r)) ** .9, 990 - .95 * 60, 2.4, raum=.25)
+    # Nochmal. Mit Website.
+    git([41, 53, 57, 60, 65], 990, .55, .32); m.ba(41, 990, 40); m.tr(990, .46); zupfen(F, 1005, 1050); git([46, 53, 58, 62, 65], 1050, .55, .3); m.ba(34, 1050, 44); m.tr(1050, .46); zupfen(B, 1065, 1110); mel([(0, 72), (30, 74), (60, 74), (75, 76), (90, 77)], 990, .32); m.tr(1080, .4)
+    for i, no in enumerate((65, 69, 72, 77)): m.mus(gitarre(no, .5, .5), 1095 + i * 3.75, .2, raum=.35)
+    # Website: volle Besetzung
+    for f, l, a, b, tief_ in ((1110, 60, F, 41, 41), (1170, 60, A, 45, 45), (1230, 60, B, 34, 46), (1290, 60, G, 43, 43), (1350, 60, D, 38, 38), (1410, 60, C, 36, 48)):
+        git([tief_] + a, f, .6, .27, 1.1, 1.8); bass(b, f, f + l, .46); zupfen(a, f + 15, f + l, .15); m.fl(a, f, f + l, .15, 1300, .05, .3); ep(a, f + 30, 1., .09)
+    m.takt(1110, 1470, g=.5, b=.08)
+    mel([(0, 77), (15, 76), (22.5, 77), (45, 72), (60, 72), (75, 74), (90, 72), (105, 69)], 1110, .32); mel([(0, 74), (15, 77), (30, 81), (52.5, 79), (60, 79), (75, 77), (90, 74)], 1230, .32); mel([(0, 77), (15, 77), (30, 74), (45, 69), (60, 70), (75, 72), (90, 74), (105, 76)], 1350, .32)
+    git([48, 55, 58, 64, 67], 1470, .5, .28); m.ba(36, 1470, 26, .4); m.fl(C, 1470, 1530, .13, 1200, .1, .15)
+    for i, no in enumerate((60, 64, 67, 70, 72, 76)): m.mus(gitarre(no, .6, .5), 1500 + i * 5, .17 + .015 * i, pan=-.3 + .12 * i, raum=.35)
+    # Gefunden.
+    git([41, 53, 57, 60, 65, 69, 72], 1530, .68, .36, 1.6, 3.2); m.ba(29 + 12, 1530, 95, .48); m.tr(1530, .5); m.fl(F, 1530, 1610, .17, 1200, .05, .5); ep([57, 60, 65, 69], 1532, 2., .12); mel([(15, 77), (30, 81), (60, 77)], 1530, .28, 1.6)
+    return m, 'F-Dur / d-Moll', [('Klick Suche', 338, 'holz', 77), ('Licht aus', 885, 'dumpf', 38), ('Klick Website', 1084, 'holz', 77), ('Klick Reservieren', 1478, 'holz', 72)]
+
+FILME = {'Bock': bock, 'Kurz': kurz, 'Naeher': naeher, 'Offen': offen, 'Welche': welche, 'Leise': leise, 'EinTipp': eintipp, 'SchwarzWeiss': schwarzweiss, 'NochNicht': nochnicht, 'Quadrat': quadrat, 'BewegDich': bewegdich}
 def spitze(f): return float(re.search(r'Peak:\s+(-?[\d.]+)', subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('Summary:')[1])[1])
 def baue(name, mux):
-    d = f'out/ton/teile/{name}'; os.makedirs(d, exist_ok=True); m, ton, fx = FILME[name](); n = m.N; k = int(n / FPS * SR)
+    d = f'out/ton/teile/{name}{os.environ.get("BOCK", "")}'; os.makedirs(d, exist_ok=True); m, ton, fx = FILME[name](); n = m.N; k = int(n / FPS * SR)
     def runde(y): y = y.copy(); y[:len(y) - k] += y[k:]; return y[:k]  # Ausklang läuft in den Anfang der Schleife
     mu = runde(m.fertig()); sf.write(f'{d}/musik.wav', mu / max(1, np.abs(mu).max()) * .9, SR); L = []
     for i, (was, f, art, no) in enumerate(fx):

@@ -12,3 +12,7 @@ Stand 29.12. nachmittags: lange Fassung (22 s, 30 fps, ohne Ton) geschickt, Urte
 Kritik Davy: Freunde trinken Kaffee statt Pizza zu essen; Website zu klein und nicht hochwertig. Jetzt: Suchleiste → Website füllt den Bildschirm → Einstieg mit Mehlwolke → Pizza fährt in den Steinofen → Karte → „Tisch für zwei?“ → Paar isst Pizza, „Gefunden.“ (`paar.py`: Wand nach oben verlängert, Tiefenkarte, Kamerafahrt).
 Fotos (Unsplash-Lizenz, kostenlos): Paar 1648003901348 (Pamela Buenrostro), Ofen 1772758631701 (Yasin Onus), Mehl 1609976881703 (Giordano Rossoni; Brot in der Mitte entfernt).
 Fassung 3 geschickt (27 s, 30 fps, ohne Ton), Urteil offen. 60 fps rechnet, danach Ton.
+
+## Ton (29.12., Bild von Davy freigegeben: „ja passt, mach jetzt den ton“)
+Musik `bock()` in `scripts/ton_nacht.py`, 120 BPM, F-Dur/d-Moll, selbst berechnet; ab Bild 990 (nach dem Zurückspulen) beginnt der Takt neu. Vier leise Geräusche: Klick Suche 338, Licht aus 885, Klick Website 1084, Klick Reservieren 1478 (Bilder bei 60 fps).
+Stummen Film als `out/final/M-Bock.mp4` ablegen, dann `python3 scripts/ton_nacht.py Bock --mux` (Gitarre) oder `BOCK=klavier …` (Klavier). Beide Fassungen verschickt, Wahl offen. Danach dieselbe Tonspur unter die 60-fps-Fassung.

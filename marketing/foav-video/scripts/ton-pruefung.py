@@ -71,7 +71,9 @@ def musik(m, sr):
 
 def bewegung(video):
     """Wie stark ändert sich jedes Bild gegenüber dem vorigen (klein gerechnet)?"""
-    roh = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'scale=108:192,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout; b = np.frombuffer(roh, np.uint8).reshape(-1, 192, 108).astype(np.float32); return np.concatenate([[0], np.abs(np.diff(b, axis=0)).mean((1, 2))])
+    roh = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'scale=108:192,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout; b = np.frombuffer(roh, np.uint8).reshape(-1, 192, 108).astype(np.float32); d = np.concatenate([[0], np.abs(np.diff(b, axis=0)).mean((1, 2))])
+    z, n = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip().split('/')  # Film mit 30 Bildern/s auf das 60er-Raster legen
+    return np.repeat(d, max(1, round(FPS * int(n) / int(z))))
 
 def abstand(bew, bild):
     """Bilder zwischen Sound-Beginn und dem nächsten Einsatz einer Bewegung (+ = Ton zu spät). None = keine klare Bewegung in der Nähe."""
