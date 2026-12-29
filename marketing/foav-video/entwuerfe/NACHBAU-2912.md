@@ -1,0 +1,20 @@
+# Vorbilder nachgebaut (29.12.), je Film eine eigene Geschichte, 0 Credits, noch ohne Ton
+
+| Ordner | Angebot | Vorbild (Machart) | Geschichte | Bilder |
+|---|---|---|---|---|
+| `worauf-habt-ihr-bock` | Website | Uber | siehe NOTIZ dort | 1200 |
+| `leer` | Rendering | ElevenLabs × Bézier | Leer. Noch. Schon da. … Erst sehen. Dann bauen. | 1200 |
+| `null` | NFC | Opal | Volles Haus, alle happy, Bewertungen 0; die 0 dreht sich zur Platte, zählt 1 2 3 | 1080 |
+| `foto` | Werbevideo | Holo | Ein Foto steht still. Und weg. Schalter: Lebt. Fahrt, Makro, Zeitlupe | 1020 |
+| `wach` | Website | Apple-Morph | Sonntag 23 Uhr, du schläfst, Gast bucht, Montag: VOLL. | 1096 |
+
+Offen: Suchleiste (3aac8426), marq (48ce6096), HowDo (9adb0e11), NestPay (60828959).
+
+Rechnen: `bash alles.sh <Bilder> 20` (vier Prozesse, rund 1 Bild je Sekunde, nie zwei Filme gleichzeitig). Vorschau: `node r.js <ordner> 1 0:1200:18`, dann `bash bogen.sh`.
+
+Material neben `film.html` legen (nicht im Repo, alles aus `public/`):
+- alle: `geist-bold.ttf` (aus `public/fonts/geist-latin.woff2`)
+- `leer`: `photos/neubau/` als hoch-/quer-{tag,abend,nacht,grund}.jpg, `kursiv.woff2` (Instrument Serif Italic)
+- `null`: `photos/platte-dreh/s00…s30.webp`, `handy-schwarz.webp` als `handy.webp`
+- `foto`: `photos/handyfoto.png` als foto.jpg, `plates/foto-{lebt,fahrt,makro,milch}-60.mp4` mit 30 Bildern je Sekunde nach `k/<name>/%03d.jpg`, f0…f6.jpg = 760×1000-Ausschnitte (cafe-nachher, wohnung-nachher-licht, nfc-1-gross, neubau/hoch-abend, bad-schiefer, neubau/hoch-tag, cafe-vorher)
+- `wach`: `photos/cafe-nachher.png` als cafe.jpg, `handyfoto.png` als foto.jpg

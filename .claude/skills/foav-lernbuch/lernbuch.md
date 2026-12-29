@@ -461,3 +461,11 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - 29.12. Ton zu „Worauf habt ihr Bock?“: Der Gesamtwert −14 LUFS sagt nichts über das Handy. Erste Mischung lag über 250 Hz 15 dB unter dem Gesamtton, am Handy wäre fast nichts zu hören gewesen. Immer je Abschnitt messen (Ziel höchstens rund 5–7 dB). Bass als Saite eine Oktave höher mitspielen, Tiefbass auf ein Viertel. `ton-pruefung.py` las 30-fps-Filme als 60 fps (falscher Versatz), ist behoben. Kleine Klicks erkennt die Bildmessung schlecht: Einzelbilder ansehen.
 - 29.12. Ton-Regel (Davy, ersetzt die vom Mittag): Filme bekommen immer noch eine Stimme, deshalb Musik nur als leises Bett; die Bewegungen klingen. Aber mit höchstens **fünf Tonsorten**, gleiche Aktion = gleicher Ton (Wisch, Landung, Pop, Klick, Tippen), dazu ein Höhepunkt am Schluss. Wisch höchstens 0,3 s, Spitze auf dem schnellsten Bild; das Ankommen bekommt den klaren Ton. Lange Rauschwolken unter 1,5 kHz klingen nach Wind („komische Sounds“). Vorher Vorbild messen: `scripts/vorbild-ton.py`.
 - 29.12. Bildteile auf Buchstaben (i-Punkt) nach gemessener Buchstabenbreite setzen, nie nach Schätzwert, und als Ausschnitt groß ansehen.
+
+## 29.12. abends: vier weitere Vorbilder nachgebaut
+Übersicht und Materialliste: `marketing/foav-video/entwuerfe/NACHBAU-2912.md`. Wartet auf Urteil der Gründer.
+- Jeder Film hat einen Satz als Geschichte, die ohne Ton verständlich ist („Du schläfst, dein Laden ist trotzdem voll“). Erst die Geschichte, dann die Übergänge des Vorbilds.
+- Fotos in Buchstaben: Ausschnitt ohne helle Flächen wählen, sonst sind die Buchstaben auf hellem Grund unlesbar.
+- Farblicht aus Fotos wird schnell orange: Sättigung unter 0,85, leicht zu Braun drehen.
+- Erstes Bild fertig lesbar, aber höchstens 0,7 s ohne Bewegung.
+- Beim Schrumpfen einer Karte zum Punkt immer ein festes Zeichen (Haken) mitwandern lassen, sonst ist das Bild kurz leer.
