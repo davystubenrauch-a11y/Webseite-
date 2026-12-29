@@ -18,14 +18,14 @@ const voll=(im,x=0,y=0)=>c.drawImage(im,x,y,W,H);
 const stk=(im,x,y,w,h)=>{const s=im.width/W;c.drawImage(im,x*s,y*s,w*s,h*s,x,y,w,h)};
 function deck(im,x,y,w,h,z=1,fx=.5,fy=.5){const s=Math.max(w/im.width,h/im.height)*z,iw=w/s,ih=h/s;c.drawImage(im,(im.width-iw)*fx,(im.height-ih)*fy,iw,ih,x-w/2,y-h/2,w,h)}
 // Bloecke des Hauses: x y w h, Start, woher (dx,dy), Groesse beim Anflug
-const BL=[[0,1206,1080,130,54,-1250,0,1,0],[0,822,740,390,62,0,620,1,0],[739,822,341,390,72,900,0,1,.0],[242,172,514,652,82,0,-1300,1.12,-.05],[341,346,313,392,98,0,0,2.3,.10],[0,352,243,472,108,-700,0,1,-.03],[755,331,325,492,116,760,0,1,.03],[755,149,325,184,126,200,-700,1.1,.12]];
+const BL=[[0,1206,1080,130,54,-1250,0,1,0],[0,822,740,390,62,0,620,1,0],[739,822,341,390,72,900,0,1,.0],[242,172,514,652,82,0,-1300,1.12,-.05],[341,346,313,392,96,260,-1250,1.7,.16],[0,352,243,472,108,-700,0,1,-.03],[755,331,325,492,116,760,0,1,.03],[755,149,325,184,126,200,-700,1.1,.12]];
 const D=15,POOL=134;
 function haus(u,im,s=1){// u = Bauzeit; Baeume versinken, Himmel wird frei
  voll(IMG.grund);const be=io(P(u,128,156));if(be>0){c.save();c.beginPath();c.rect(0,0,W,1212);c.clip();c.beginPath();c.rect(0,0,W,1212);stk(im,0,0,W,1212);c.drawImage(IMG.grund,0,0,IMG.grund.width,1206*IMG.grund.width/W,0,be*1230,W,1206);c.restore()}
  // Pool oeffnet sich von hinten nach vorn
  const po=io(P(u,POOL,POOL+24));if(po>0){c.save();c.beginPath();c.rect(0,1334,W,590*po);c.clip();stk(im,0,1334,W,586);c.restore();if(po<1){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(0,1334+586*po-5,W,5)}}
  for(const[x,y,w,h,a,dx,dy,z,r]of BL){const p=P(u,a,a+D);if(p<=0)continue;const q=ein(p)*.55+weich(p)*.45,e=1-q,nach=p>=1?Math.sin((u-a-D)*.62)*Math.exp(-(u-a-D)*.24):0;c.save();if(dy>0&&dx==0){c.beginPath();c.rect(0,0,W,1212);c.clip()}
-  c.translate(x+w/2+dx*e,y+h/2+dy*e+nach*5);c.rotate(r*e);const k=mix(1,z,e)+nach*.012;c.scale(k,k);if(p<1){c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=70*e+12;c.shadowOffsetY=50*e;c.fillStyle='#000';c.fillRect(-w/2,-h/2,w,h);c.restore()}const ss=im.width/W;c.drawImage(im,x*ss,y*ss,w*ss,h*ss,-w/2-.6,-h/2-.6,w+1.2,h+1.2);c.restore()}}
+  c.translate(x+w/2+dx*e,y+h/2+dy*e+nach*5);c.rotate(r*e);const k=mix(1,z,e)+nach*.012;c.scale(k,k);if(p<1){c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=70*e+12;c.shadowOffsetY=50*e;c.fillStyle='#000';c.fillRect(-w/2,-h/2,w,h);c.restore()}const ss=im.width/W;c.drawImage(im,x*ss,y*ss,w*ss,h*ss,-w/2-.6,-h/2-.6,w+1.2,h+1.2);if(w==514&&u<111){const g=(yy,hh)=>c.drawImage(im,668*ss,yy*ss,70*ss,hh*ss,341-10-x-w/2,yy-y-h/2,333,hh);c.save();c.beginPath();c.rect(331-x-w/2,338-y-h/2,333,418);c.clip();c.filter='blur(5px)';g(330,440);c.restore()}c.restore()}}
 const stoss=u=>BL.reduce((s,b)=>{const t=u-b[4]-D;return s+(t>0&&t<22?Math.sin(t*1.1)*Math.exp(-t*.24):0)},0);
 function kam(z,fx,fy,rot=0,ox=540,oy=960){c.translate(ox,oy);c.rotate(rot);c.scale(z,z);c.translate(-fx,-fy)}
 const L0=()=>passt('LEER.',800);
@@ -39,7 +39,7 @@ const FX=497,FY=541;
 function szene(f){c.filter='none';c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,W,H);
  // ---- 1 Bau, Tag bis Nacht
  if(f<372){const u=f,j=stoss(u),t1=io(P(f,214,246)),t2=io(P(f,250,282)),st=ein(P(f,300,358))*.6+weich(P(f,300,358))*.4,za=mix(1.20,1.02,weich(P(f,-30,150)))+P(f,150,300)*.07,z=Math.exp(mix(Math.log(za),Math.log(5.6),st));
-  c.save();const fr=mix(0,1,P(st,0,.75));kam(z+j*.006,mix(mix(540,540+Math.sin(P(f,150,300)*Math.PI)*24,1),FX,weich(fr)),mix(mix(1095,960,weich(P(f,-30,150))),FY,weich(fr))-j*5,mix(mix(-.022,.0,weich(P(f,-30,150)))+j*.0025,0,1)+Math.sin(st*Math.PI)*.05);
+  c.save();const fr=mix(0,1,P(st,0,.75));kam(z+j*.006,mix(mix(540,540+Math.sin(P(f,150,300)*Math.PI)*24,1),FX,weich(fr)),mix(mix(1095,960,weich(P(f,-30,150))),FY,weich(fr))-j*5,mix(-.022,.0,weich(P(f,-30,150)))+j*.0025+Math.sin(st*Math.PI)*.05);
   if(f<214)haus(u,IMG.tag);else{const wisch=(a,b,p)=>{voll(a);if(p>0){const o=wisch.o||(wisch.o=new OffscreenCanvas(W,H)),x=o.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.drawImage(b,0,0,W,H);x.globalCompositeOperation='destination-in';const m=mix(-500,W+H*.35+500,p),g=x.createLinearGradient(m-420,0,m,150);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);c.drawImage(o,0,0)}};f<248?wisch(IMG.tag,IMG.abend,t1):wisch(IMG.abend,IMG.nacht,t2)}
   // Sonne zieht ueber den Himmel
   const so=P(f,176,262);if(so>0&&so<1){const a=weich(so),x=mix(-120,1200,a),y=330-Math.sin(a*Math.PI)*250;c.save();c.globalCompositeOperation='screen';const g=c.createRadialGradient(x,y,0,x,y,620);const h=a<.5?'255,244,214':'255,190,140';g.addColorStop(0,`rgba(${h},1)`);g.addColorStop(.09,`rgba(${h},.95)`);g.addColorStop(.16,`rgba(${h},.42)`);g.addColorStop(1,`rgba(${h},0)`);c.fillStyle=g;c.fillRect(-200,-300,1500,1400);c.restore()}
@@ -74,6 +74,6 @@ function szene(f){c.filter='none';c.globalAlpha=1;c.fillStyle='#000';c.fillRect(
   leer(f-ENDE);c.restore();
   rolle([['Noch nicht.',834],['Erst sehen.',864],['Dann bauen.',898]],f,1560,860,938)}
  const g=c.createRadialGradient(540,960,760,540,960,1280);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.30)');c.fillStyle=g;c.fillRect(0,0,W,H)}
-const zeit=f=>f<8?f:f+34;
+const zeit=f=>f+34;
 async function bild(f,n=8,sh=.9){await vor(zeit(f));X.globalAlpha=1;for(let i=0;i<n;i++){c.reset();c.imageSmoothingQuality='high';szene(zeit(f)+(n>1?(i/n-.5)*sh*.98:0));X.globalAlpha=1/(i+1);X.drawImage(off,0,0)}X.globalAlpha=1}
 </script>
