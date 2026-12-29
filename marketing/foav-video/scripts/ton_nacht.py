@@ -122,7 +122,7 @@ def schwarzweiss():  # c-Moll gegen C-Dur, nur Klavier
     for f, a, b in ((360, A, 44), (420, N, 36), (480, G, 43)): e = min(555, f + 60 if f < 480 else 555); m.griff(a, f, .5, 1.5, .4); m.ba(b, f, 40); m.fl(a, f, e, .16, 1100, .05, .3)
     m.takt(360, 555, g=.48); m.lauf(piano, [80, 84, 87, 84, 79, 84, 87, 84, 79, 83, 86, 83], 360, 555, 15, .17, .9)
     m.griff([48, 60, 64, 67, 72], 555, .5, 3.2, 3); m.ba(36, 555, 110, .44); m.fl(H, 555, 690, .13, 900, .1, 1.); m.lauf(piano, [84, 79, 76, 72], 630, 690, 15, .18, 1.4)
-    return m, 'c-Moll / C-Dur', [('Schwarz', 60, 'dumpf', 36), ('Wurf', 150, 'plopp', 67), ('Kante teilt', 255, 'holz', 72), ('Logo', 390, 'holz', 72), ('Linie schwingt', 603, 'plopp', 67)]
+    return m, 'c-Moll / C-Dur', [('Schwarz', 64, 'dumpf', 36), ('Wurf', 150, 'plopp', 67), ('Kante teilt', 255, 'holz', 72), ('Logo', 390, 'holz', 72), ('Linie schwingt', 603, 'plopp', 67)]
 
 def nochnicht():  # G-Dur, weit und langsam, mit dem Haus wächst der Klang
     m = Stueck(750); G, E, C, D = [55, 59, 62, 67], [52, 59, 64, 67], [48, 55, 60, 64], [50, 57, 62, 66]
