@@ -46,7 +46,7 @@ def kurz():  # a-Moll nach C-Dur, trockenes Zupfen, tippt wie der Text
     m.lauf(zupf, [72, None, 76, 79, None, 76, 72, None], 300, 540, 15, .10); m.takt(300, 540)
     for f, a, b in ((540, F, 41), (600, G, 43)): m.fl(a, f, f + 90 if f > 599 else f + 60, .2, 1300, .05, .4); m.griff(a, f, .52, 1.8, .4); m.ba(b, f, 50); m.takt(f, f + 60, g=.5)
     m.griff(C, 660, .46, 3.4, 4); m.ba(48, 660, 90, .4); m.fl(C, 660, 750, .15, 900, .1, 1.); m.lauf(zupf, [84, 79, 76, 72], 690, 750, 15, .08)
-    return m, 'a-Moll / C-Dur', [('Text gelöscht', 150, 'dumpf', 45), ('Punkt fällt', 325, 'plopp', 72), ('Knopf', 480, 'holz', 76), ('Marke gewählt', 690, 'holz', 79)]
+    return m, 'a-Moll / C-Dur', [('Text gelöscht', 157, 'dumpf', 45), ('Punkt fällt', 339, 'plopp', 72), ('Knopf', 482, 'holz', 76), ('Marke gewählt', 695, 'holz', 79)]
 
 def naeher():  # D-Dur, tief und ruhig, jede Stufe des Zooms ein Ton höher
     m = Stueck(780); D, G, A, H = [50, 57, 62, 66], [55, 59, 62, 66], [57, 61, 64, 69], [47, 54, 59, 62]
@@ -58,7 +58,7 @@ def naeher():  # D-Dur, tief und ruhig, jede Stufe des Zooms ein Ton höher
     m.fl(A, 540, 615, .19, 1200, .06, .3); m.griff(A, 540, .48, 1.7, .5); m.ba(45, 540, 70)
     m.griff([50, 57, 62, 66, 69], 615, .46, 3.4, 4); m.ba(38, 615, 110, .42); m.fl(D, 615, 750, .14, 800, .2, 1.)
     for f, no in ((691, 81), (703, 78), (715, 76), (727, 74)): m.mus(piano(no, 1.4, .4), f, .24, raum=.5)
-    return m, 'D-Dur', [('Finger ziehen', 330, 'plopp', 69), ('Seite baut um', 435, 'dumpf', 50), ('Knopf', 495, 'holz', 78), ('Rahmen schmal', 578, 'plopp', 74)]
+    return m, 'D-Dur', [('Finger ziehen', 330, 'plopp', 69), ('Seite baut um', 435, 'dumpf', 50), ('Knopf', 498, 'holz', 78), ('Rahmen schmal', 578, 'plopp', 74)]
 
 def offen():  # Es-Dur, Spieluhr in der Nacht, Sonnenaufgang öffnet die Fläche
     m = Stueck(780); E, C, A, B = [51, 58, 63, 67], [48, 55, 63, 67], [56, 60, 63, 68], [58, 62, 65, 70]
@@ -72,7 +72,7 @@ def offen():  # Es-Dur, Spieluhr in der Nacht, Sonnenaufgang öffnet die Fläche
     m.fl(B, 510, 570, .22, 1500, .8, .4); m.ba(46, 510, 56); m.lauf(piano, [70, 74, 77, 82], 510, 570, 15, .24, 1.6)
     m.fl(E, 570, 645, .24, 1900, .1, .6); m.ba(39, 570, 70); m.griff(E, 570, .52, 2.2, .6); m.takt(570, 630, g=.44); m.lauf(spieluhr, [87, 91, 94, 91], 570, 630, 15, .11)
     m.griff([51, 58, 63, 67, 70], 630, .46, 3.2, 4); m.ba(39, 630, 100, .4); m.fl(E, 630, 750, .15, 1000, .1, 1.); m.lauf(piano, [82, 79, 75, 70], 690, 750, 15, .18, 1.6)
-    return m, 'Es-Dur', [('Schild', 166, 'holz', 63), ('Licht aus', 187, 'dumpf', 39), ('Schalter', 345, 'holz', 70), ('Meldung', 405, 'hell', 82), ('Meldung 2', 450, 'hell', 87)]
+    return m, 'Es-Dur', [('Schild', 172, 'holz', 63), ('Licht aus', 187, 'dumpf', 39), ('Schalter', 345, 'holz', 70), ('Meldung', 409, 'hell', 82), ('Meldung 2', 450, 'hell', 87)]
 
 def welche():  # g-Moll, treibender Funk, der bei „Stopp“ kurz Luft holt
     m = Stueck(780); G, C, E, D, B = [55, 58, 62, 65], [55, 60, 63, 67], [51, 58, 63, 67], [54, 57, 62, 66], [53, 58, 62, 65]
@@ -109,9 +109,9 @@ def eintipp():  # F-Dur: sechs Schritte steigen, alles kippt, ein Ton genügt
     m.fl(F, 300, 420, .19, 1200, .1, .4); m.ba(41, 300, 56); m.ba(34, 360, 56); m.griff(F, 308, .48, 1.8, .6); m.griff(B, 360, .44, 1.6, .6); m.takt(300, 420, g=.44); m.lauf(zupf, [72, 77, 81, 77, 74, 77, 82, 77], 300, 420, 15, .13, .6)
     for f, a, b in ((420, F, 41), (480, C, 36), (540, B, 34)): m.fl(a, f, f + 60, .22, 1500, .05, .3); m.griff(a, f, .5, 1.6, .4); m.ba(b, f, 28); m.ba(b + 12, f + 37.5, 18, .3)
     m.takt(420, 600, g=.48); m.lauf(marimba, [77, 81, 84, 81], 435, 600, 15, .13)
-    [m.mus(marimba(no, .9, .6), 544 + i * 4, .17, raum=.45) for i, no in enumerate((77, 79, 81, 84, 89))]
+    [m.mus(marimba(no, .9, .6), 552 + i * 4, .17, raum=.45) for i, no in enumerate((77, 79, 81, 84, 89))]
     m.griff([53, 60, 65, 69, 72], 600, .46, 3.4, 4); m.ba(41, 600, 110, .42); m.fl(F, 600, 750, .14, 900, .1, 1.); m.lauf(zupf, [84, 81, 77, 72], 690, 750, 15, .1, .6)
-    return m, 'F-Dur', [('Turm fällt', 192, 'dumpf', 41), ('Tipp', 420, 'holz', 77), ('Sterne angetippt', 525, 'holz', 81), ('Sterne springen', 542, 'plopp', 72)]
+    return m, 'F-Dur', [('Turm fällt', 198, 'dumpf', 41), ('Tipp', 420, 'holz', 77), ('Sterne angetippt', 527, 'holz', 81), ('Sterne springen', 552, 'plopp', 72)]
 
 def schwarzweiss():  # c-Moll gegen C-Dur, nur Klavier
     m = Stueck(720); H, N, A, G = [60, 64, 67, 72], [48, 60, 63, 67], [56, 60, 63, 68], [55, 59, 62, 67]
@@ -134,7 +134,7 @@ def nochnicht():  # G-Dur, weit und langsam, mit dem Haus wächst der Klang
     for f, a, b in ((480, C, 36), (540, D, 38)): m.fl(a, f, f + 60, .2, 1300, .06, .3); m.griff(a, f, .48, 1.8, .6); m.ba(b, f, 54)
     m.takt(480, 600, g=.44); m.lauf(marimba, [76, 79, 83, 79], 480, 600, 15, .12)
     m.griff([43, 55, 59, 62, 67], 600, .46, 3.4, 4); m.ba(43, 600, 110, .4); m.fl(G, 600, 720, .15, 900, .1, 1.); m.lauf(piano, [83, 79, 74, 71], 660, 720, 15, .18, 1.6)
-    return m, 'G-Dur', [('Noch', 90, 'dumpf', 40), ('Haus steht', 240, 'dumpf', 43), ('Karte dreht', 514, 'plopp', 71), ('Strich', 656, 'plopp', 74)]
+    return m, 'G-Dur', [('Noch', 90, 'dumpf', 40), ('Haus steht', 240, 'dumpf', 43), ('Karte dreht', 520, 'plopp', 71), ('Strich', 666, 'plopp', 74)]
 
 def quadrat():  # e-Moll, Marimba, jede Fliese ein Ton
     m = Stueck(750); E, G, C, D = [52, 59, 64, 67], [55, 59, 62, 67], [48, 55, 60, 64], [50, 57, 62, 66]
@@ -145,7 +145,7 @@ def quadrat():  # e-Moll, Marimba, jede Fliese ein Ton
     m.takt(225, 450, g=.46); m.lauf(marimba, [72, 76, 79, 84, 79, 76, 74, 79], 225, 345, 7.5, .12, .5); m.lauf(marimba, [71, 76, 79, 83, 79, 76, 72, 76], 345, 450, 7.5, .12, .5)
     m.fl(D, 450, 540, .16, 1000, .1, .4); m.ba(38, 450, 84); m.fl(G, 540, 600, .19, 1300, .1, .3); m.ba(43, 540, 54); m.griff(D, 480, .44, 1.6); m.griff(G, 540, .46, 1.6); m.takt(480, 600, g=.44); m.lauf(marimba, [74, 78, 81, 78], 480, 540, 15, .16); m.lauf(marimba, [79, 83, 86, 83], 540, 600, 15, .16)
     m.griff([40, 52, 59, 64, 67], 600, .44, 3.4, 4); m.ba(40, 600, 100, .4); m.fl(E, 600, 720, .13, 800, .1, 1.); m.lauf(marimba, [64, 67, 71, 76, 79, 83, 88, 83], 650, 690, 5, .11, .6)
-    return m, 'e-Moll', [('Fliese dreht', 22, 'holz', 71), ('Wand klappt', 120, 'dumpf', 40), ('Tipp', 225, 'holz', 76), ('Tipp dunkel', 345, 'holz', 71), ('Zur Fliese', 450, 'plopp', 74)]
+    return m, 'e-Moll', [('Fliese dreht', 28, 'holz', 71), ('Wand klappt', 128, 'dumpf', 40), ('Tipp', 225, 'holz', 76), ('Tipp dunkel', 345, 'holz', 71), ('Zur Fliese', 458, 'plopp', 74)]
 
 def bewegdich():  # A-Dur, gerader Puls, hell und warm
     m = Stueck(750); A, F, D, E = [57, 61, 64, 69], [54, 57, 61, 66], [50, 57, 62, 66], [52, 56, 59, 64]
