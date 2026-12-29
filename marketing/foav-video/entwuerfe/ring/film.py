@@ -1,0 +1,2 @@
+k=open('kopf.js').read();r=open('regie.js').read();z=r.index('\n')
+open('film.html','w').write("<meta charset=utf-8><style>@font-face{font-family:G;src:url(geist-bold.ttf)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas>\n<script>\n"+r[:z]+"\nconst cv=document.getElementById('c'),X=cv.getContext('2d',{willReadFrequently:true}),off=new OffscreenCanvas(W,H);let c=off.getContext('2d',{willReadFrequently:true});\n"+k+r[z:]+"</script>\n")
