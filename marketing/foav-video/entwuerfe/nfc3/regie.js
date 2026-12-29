@@ -52,7 +52,7 @@ function auftakt(f){// drei Fenster nebeneinander, Kamera reisst weiter
  const w1=io(P(f,20,36)),w2=io(P(f,46,62)),pos=w1+w2,fw=1.035;['c','b','a'].forEach((k,i)=>{const d=i-pos;if(Math.abs(d)>=1.2)return;const im=KL[gn(k,f-V)];if(!im)return;c.save();c.translate(d*W*1.2,0);const z=fw+(i<2?0:0)+Math.sin(cl(Math.abs(pos%1))*Math.PI)*.0;kam(z,540,960);voll(im);c.restore();
   const x=d*W*1.2+W*1.018;c.fillStyle='#120c0a';c.fillRect(x,0,W*.165,H);const g=c.createLinearGradient(x,0,x+W*.165,0);g.addColorStop(0,'rgba(255,190,130,.30)');g.addColorStop(.2,'rgba(60,34,22,.6)');g.addColorStop(1,'rgba(0,0,0,.2)');c.fillStyle=g;c.fillRect(x,0,W*.165,H)});
  const G=c.createLinearGradient(0,1050,0,1920);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=G;c.globalAlpha=1-P(f,70,AN);c.fillRect(0,0,W,H);c.globalAlpha=1;
- FRW.forEach(([t,a],i)=>{const n=i<2?FRW[i+1][1]-12:AN-8,e=f<0?1:i==0?1:fed(f,a+4,20),d=i-pos;if(Math.abs(d)>1)return;wort(t,540+d*W*1.35,1440,Math.min(300,passt(t,900)),{sy:mix(.6,1,cl(e,0,1.1)),dy:(1-e)*120+ein(P(f,AN-10,AN))*500*(i==2),al:i==2?1-P(f,AN-8,AN):1,sch:.5})})}
+ FRW.forEach(([t,a],i)=>{const n=i<2?FRW[i+1][1]-12:AN-8,e=f<0?1:i==0?1:fed(f,a+4,20),d=i-pos;if(Math.abs(d)>1)return;wort(t,540+d*W*1.35,1565,Math.min(300,passt(t,900)),{sy:mix(.6,1,cl(e,0,1.1)),dy:(1-e)*120+ein(P(f,AN-10,AN))*500*(i==2),al:i==2?1-P(f,AN-8,AN):1,sch:.5})})}
 function szene(f){c.filter='none';c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,W,H);FAM='G';
  if(f<AN)auftakt(f);
  else if(f<T.dreh+34){// Stadt, Karte, Sturz auf unseren Pin
@@ -89,7 +89,7 @@ function tisch4(f){const fa=ein(P(f,T.fall,T.land)),l=f-T.land,bb=nachf(l,1.0,.1
  if(bl<1){c.save();c.globalAlpha=1-bl;c.fillStyle='#eef0f3';c.fillRect(0,0,W,H);c.restore()}
  // Pin-Kopf dreht sich zur Platte und faellt
  if(l<0){const p=P(f,T.dreh,T.fall+2),q=1-Math.pow(1-p,2.2),h=1-fa,k=mix(1.38,1,1-Math.pow(1-P(f,T.dreh,T.fall-6),3)),d=PL.d*(1+h*.045)*z*k,yy=mix(900,(PL.y-cy)*z+960,fa)-Math.sin(P(f,T.fall-14,T.fall+8)*Math.PI)*60,ue=P(f,T.fall-3,T.fall+2);
-  if(p<.16){const kx=Math.cos(p/.16*Math.PI/2);c.save();c.translate(540,yy);c.scale(Math.max(.03,kx),1);c.fillStyle='#f3f4f6';kreis(0,0,d/2);c.fill();wort('0',0,d*.21,d*.60,{col:'#8b929d',sch:0});c.restore()}else{const nr=mix(8,15.5,(q-.3)/.7<0?0:cl((q-.3)/.7));if(ue<1){const kx=Math.sin(P(p,.16,.34)*Math.PI/2);c.save();c.translate(540,yy);c.scale(Math.max(.03,kx),1);dreh(15.5,0,0,d);c.restore()}}
+  if(p<.16){const kx=Math.cos(p/.16*Math.PI/2);c.save();c.translate(540,yy);c.scale(Math.max(.03,kx),1);c.fillStyle='#f3f4f6';kreis(0,0,d/2);c.fill();wort('0',0,d*.21,d*.60,{col:'#8b929d',sch:0});c.restore()}else{const nr=mix(8,15.5,(q-.3)/.7<0?0:cl((q-.3)/.7));if(ue<1){const kx=Math.sin(P(p,.16,.34)*Math.PI/2);c.save();c.translate(540,yy);c.scale(Math.max(.03,kx),1);dreh(15.5,0,0,d);c.globalCompositeOperation='multiply';c.globalAlpha=P(p,.2,.9);c.fillStyle='#f0ebe8';kreis(0,0,d/2-2);c.fill();c.restore()}}
   if(ue>0){c.save();c.globalAlpha=ue;c.translate(540,yy);c.rotate((1-fa)*-.05);const dd=d/1340*1400;c.drawImage(IMG.pl,-dd/2,-dd/2,dd,dd);c.restore()}}
  if(f<T.hoch+10)rolle([['Ein Tipp.',T.land+4]],f,1560,900,T.hin+2,{s:270,sch:.5});
  if(nacht>0){const im=KL[sn(720)];c.save();c.globalAlpha=nacht;if(im)voll(im);c.restore()}
