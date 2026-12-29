@@ -441,3 +441,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Klänge** auf das sichtbare Ereignis legen (Knopf wird blau, Seil spannt sich), nicht auf den Start der Bewegung im Code.
 - **Rechnen:** Hintergrundläufe enden nach 2 Stunden. In Teile zerlegen und nur geänderte Teile neu rechnen.
 - **Kreisblenden:** Der Mittelpunkt liegt auf dem Gegenstand, in dem sie verschwinden (in „Offen“ die Sonne), sonst schneiden sie Kanten an. Schrift erst zeigen, wenn der Kreis größer ist als das Wort.
+
+## 29.12. Gründer zu den zehn Motion-Filmen: „viel zu langweilig, viel zu einfach, nicht ansatzweise wie die Referenzen“
+- **Gemessen:** Es liegt nicht an der Menge Bewegung. Unsere Filme stehen in 5–20 % der Bilder still, die Vorbilder in 15–73 %. Mehr Bewegung, mehr Übergänge und mehr Prüfrunden am selben Rezept helfen nicht.
+- **Was fehlt:** eigens gemachte Bildwelten (gezeichnete Figuren, 3D-Figur, spritzender Kaffee, eine ganze Stadt), eine kleine Geschichte mit Menschen und 24–48 s Zeit. Unsere Filme sind großes Wort auf Farbfläche plus kleines Foto, und alle zehn enden mit derselben Wortmarke zwischen Bildkärtchen.
+- **Regel:** Nie wieder zehn auf einmal. Ein Film, zuerst die Schlüsselbilder (Bildwelt) zeigen und freigeben lassen, dann 5 Sekunden, dann der Rest. Reine Schrift-auf-Fläche-Filme gelten als durchgefallen.
