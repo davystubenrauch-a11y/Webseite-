@@ -38,7 +38,7 @@ export class Film {
   protected satz(t: string, gr: number, y: number, o: {mitte?: number; punkt?: number; schrift?: Schrift} = {}): Satz {
     const k = [t, gr, y, o.mitte, o.punkt, o.schrift].join('|'); const da = this.saetze.get(k); if (da) return da;
     const pr = gr * 0.104, luecke = o.punkt ?? gr * 0.045 + pr * 2, br = this.m.breite(t, gr, o.schrift), x0 = (o.mitte ?? 540) - (br + luecke) / 2;
-    const b = [...t].map((ch, i) => { const a = this.m.breite(t.slice(0, i), gr, o.schrift), e = this.m.breite(t.slice(0, i + 1), gr, o.schrift); return {ch, x: x0 + a, w: e - a}; });
+    const b = [...t].map((ch, i) => { const a = this.m.breite(t.slice(0, i), gr, o.schrift) + (/[tf][.,]$/.test(t.slice(0, i + 1)) ? gr * .04 : 0), e = this.m.breite(t.slice(0, i + 1), gr, o.schrift); return {ch, x: x0 + a, w: e - a}; });
     const s = {b, px: x0 + br + luecke - pr, py: y - pr, pr, gr, y, breite: br}; this.saetze.set(k, s); return s;
   }
   protected punkt(d: Dot, z: number, alpha = 1, kreis?: Kreis) { this.m.kasten({x: d.x, y: d.y, w: d.r * 2, h: d.r * 2, r: d.r, sx: d.sx, sy: d.sy, rz: d.rz, seide: 1, kugel: 1, zeit: z, alpha, kreis}); }

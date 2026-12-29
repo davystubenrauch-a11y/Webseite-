@@ -435,3 +435,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Amateurhaft wirkten:** gestauchte, hüpfende und taumelnde Buchstaben, Schlussbild nur mit Wortmarke. Besser: Schärfe-Welle durchs Wort, Verschwimmen, echte Bilder oder Platten, die aus der Tiefe um die Marke schweben.
 - **Fallen:** feine Raster zeigen bei viel Linsen-Unschärfe Doppellinien; Flächen enden in der Schräge sichtbar; beim Wechsel Flug zu frontal springt der Hintergrund, wenn Farbe und Deckkraft nicht gleich sind. Kleine Fotos (700 px) vor bildfüllendem Einsatz durch den Ausschnitt aus dem großen Original ersetzen.
 - **Qualität:** Zwischenbilder verlustfrei (`final.mjs --png`), H.264 CRF 14.
+- **Prüfen in voller Größe:** Der Kontaktbogen (216 px) zeigte keinen dieser Fehler, sechs Bilder nebeneinander mit je 640 px schon: Doppelbilder der drehenden Platte, eckige Schläuche, graues Kästchen um rollende Ziffern, Punkt klebt am t. Vor jeder Abgabe zwölf Bilder je Film so ansehen, auch mitten in schnellen Bewegungen.
+- **Gegenstand aus Einzelbildern drehen** (`platte.ts`): Jede Stellung auf den genauen Umriss des Winkels ziehen, nie zwei Stellungen übereinander mitteln. Auf der Kante senkrecht stellen, sonst springt die Neigung beim Wechsel auf die Rückseite.
+- **Schleife:** Was am Filmende neu erscheint, muss hereinwachsen. Zwei Filme hatten im letzten Zehntel einen Sprung, den nur der Bild-zu-Bild-Vergleich zeigte.
+- **Klänge** auf das sichtbare Ereignis legen (Knopf wird blau, Seil spannt sich), nicht auf den Start der Bewegung im Code.
+- **Rechnen:** Hintergrundläufe enden nach 2 Stunden. In Teile zerlegen und nur geänderte Teile neu rechnen.
