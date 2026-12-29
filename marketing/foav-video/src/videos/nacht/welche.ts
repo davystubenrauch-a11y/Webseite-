@@ -17,7 +17,7 @@ class Welche extends Buehne {
       // Kamera: ganz nah an einer Seite, dann die Wand, später noch einmal in eine andere hinein
       const nah = 1 - rund(f, 4, 60), hin = rund(f, T.zwei, 36), z = mix(mix(.9, 3.6, nah), 3.9 + .1 * lauf(f, T.zwei + 30, T.marke, EASE.drift), hin), kx = mix(540, 540 + LX, hin), ky = mix(960, 960 - LY, hin); const kipp = -.10 * Math.sin(kl((f - T.zurueck) / 110) * PI) * (1 - hin);
       const still = 1 + .03 * lauf(f, T.frage, T.lauf, EASE.drift) * (1 - lauf(f, T.lauf, T.lauf + 20)); this.kam(kx, ky, z * still, kipp); const flieg = this.fliege(f, FLUG);
-      const dunkel = .78 * lauf(f, T.los - 14, T.los) * (1 - lauf(f, T.welle, T.welle + 24)), frage = lauf(f, T.frage - 4, T.frage + 6) * (1 - lauf(f, T.los - 12, T.los));
+      const dunkel = .78 * lauf(f, T.los - 14, T.los) * (1 - lauf(f, T.welle, T.welle + 24)), frage = lauf(f, T.frage - 22, T.frage + 8, EASE.inOut) * (1 - lauf(f, T.los - 12, T.los));
       for (let i = 0; i < N; i++) {
         // Spalten rasen gegeneinander und rasten wieder genau ein
         const s = i - 4, richt = s % 2 ? 1 : -1, ruck = richt * LY * 6 * lauf(f, T.lauf + Math.abs(s) * 3, T.stopp + Math.abs(s) * 2, EASE.inOut) - richt * LY * 3 * lauf(f, T.frage - 6, T.lauf + 4, EASE.inOut);
@@ -35,8 +35,9 @@ class Welche extends Buehne {
     this.schrift(f); if (f >= T.marke) this.foavSchluss(f);
   }
   private kachel(x: number, y: number, d: number, seite: string, dunkel: number, kz = 1, voll = 0, rz = 0, heb = 0, z = 1) {
+    voll = Math.min(1, voll * 1.045); // füllt das Bild früher ganz, sonst blitzt die Wand am Rand durch
     const a = d * PI, vorn = d < .5, w = mix(KW * kz, W / z + 2, voll), h = mix(KH * kz, H / z + 2, voll), r = mix(16, 0, voll); if (heb > 0) this.m.schatten({x, y, w: w * Math.abs(Math.cos(a)), h, r}, .5 * heb, 46, 34);
-    this.m.kasten({x, y, w, h, r, rz, ry: vorn ? a : a - PI, z: Math.sin(a) * 160, bild: vorn ? GLEICH : seite, dunkel, farbe: WEISS, zoom: voll > 0 ? 1 + .08 * voll * lauf(this.jetzt, T.voll, T.zurueck + 20, EASE.drift) : 1});
+    this.m.kasten({x, y, w, h, r, rz, ry: vorn ? a : a - PI, z: Math.sin(a) * 160, bild: vorn ? GLEICH : seite, dunkel, farbe: WEISS, fokus: [.95, .62], zoom: voll > 0 ? 1 + .05 * voll * lauf(this.jetzt, T.voll, T.zurueck + 20, EASE.drift) : 1});
   }
   private schrift(f: number) {
     const zeig = (s: ReturnType<Welche['w']>, a: number, b: number, c: typeof S) => this.scharf(s, f, a, b, c);
