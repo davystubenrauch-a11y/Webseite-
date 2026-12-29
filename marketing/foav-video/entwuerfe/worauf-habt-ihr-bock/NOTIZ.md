@@ -49,3 +49,5 @@ Fassung 2 ist verworfen: 24 verschiedene Töne, 14 davon breite, dumpfe Rauschwo
 
 Quellen: shipdex.io/guides/video-sound-effects, infinitecreation.io/tutorial-sound-design-video, motiontheagency.com (Before/After). Dazu die neun Vorbild-Videos gemessen: `scripts/vorbild-ton.py <video> <name>`.
 Pizza auf dem i: Mitte aus der gemessenen Breite des Buchstabens (vorher 15 px zu weit links, berührte den Strich).
+
+**Offen (Davy, 29.12.):** Bewegungstöne später mit Higgsfield erzeugen statt berechnen. Preis geprüft: `mirelo_text_to_sfx_2`, 0,5 Credits je Sekunde Ton. Die sieben Töne aus der Tabelle in je zwei bis drei Varianten: rund 7 bis 11 Credits. Vorher OK holen. Bis dahin gilt Tonfassung 3 als Platzhalter; Bilder und Zeiten in `bewegungen()` bleiben.
