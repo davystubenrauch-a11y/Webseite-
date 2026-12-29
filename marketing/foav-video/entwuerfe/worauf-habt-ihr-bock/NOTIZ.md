@@ -6,3 +6,4 @@ Ablauf: Frage → Fenster mit Pizza wird das „o“ in „Bock?“ → Tropfen 
 
 ## Lange Fassung (29.12., Wunsch Davy: länger, klarere Aussage, Bezug zur Website, weiter ohne Werbegefühl)
 „Direkt daneben.“ → „Nur ohne Website.“ (Lichter der Pizzeria gehen aus, `stadt_ende.py`) → Film spult zur Suchleiste zurück (`spul.py`) → „Nochmal.“ → „Mit Website.“ → Suchleiste wird zur Website → „Tisch für zwei“ → „Gefunden.“ (`ende.html`, `r2.js`). Zusammensetzen: `fertig.sh`. Zusätzlicher Clip: Coverr „friends-drinking-coffee-and-laughing-1631“.
+Stand 29.12. nachmittags: lange Fassung (22 s, 30 fps, ohne Ton) geschickt, Urteil offen. `laterne.py` entfernt einen Laternenkopf am linken Rand. 60 fps rechnet. Danach Ton mit `ton-pruefung`.

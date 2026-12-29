@@ -456,3 +456,4 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 ### 29.12. – Eine Referenz Schritt für Schritt nachbauen
 - Weg: eine Referenz in Takte zerlegen, Ablauf und Übergänge übernehmen, eigene Geschichte, Bilder und Texte einsetzen. Vorne Canvas-Seite Bild für Bild, hinten Blender-Stadt, Nahtbild pixelgenau angleichen. 0 Credits. Teil 1 gab Davy sofort frei.
 - An jeder Naht zwischen zwei Programmen beide Nachbarbilder vergleichen: Dort tauchten Autos plötzlich auf.
+- Davy zur 13-s-Fassung: „richtig gut“, vor allem „weil es nicht nach Werbung aussieht“, aber zu kurz und der Bezug zur Website nicht erkennbar. Regel: Das Thema muss als Wort im Bild fallen („Nur ohne Website.“), ohne FOAV, Preis oder Aufforderung. Lösung: dieselbe Szene zweimal (ohne / mit), dazwischen zurückspulen.
