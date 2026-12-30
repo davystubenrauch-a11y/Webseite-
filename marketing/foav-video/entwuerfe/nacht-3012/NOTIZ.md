@@ -54,3 +54,12 @@ Café und Croissant gibt es nur noch in `nachts` und im NFC-Film.
 Material: Clips coverr.co in `fassung5/clips.txt` (Kürzel, Name, Ausschnitt, Startsekunde), Zuschnitt `fassung5/k.sh`. Fotos unsplash.com in `fassung5/fotos.txt` (Unsplash-Lizenz). Räume `x-*.jpg` = vorhandene Renderings aus dem Higgsfield-Verlauf (Küche, Bad, Balkon, Zimmer, Büro, je vorher und nachher, 0 Credits). Beispielseiten `fassung5/seiten.html`; Namen erfunden, keine echten Betriebe gemeint.
 Coverr: Kopf-Abfragen (HEAD) leiten um, normales Laden von `…/1080p.mp4` geht; `original.mp4` nicht. `minterpolate` braucht je Clip mehrere Minuten, nur für ruhige Kamerafahrten nehmen.
 Clips mit 25 Bildern je Sekunde ruckeln bei 60, sichtbar bei harten Mustern (Punktekleid). `fassung5/zwischenbilder.sh` rechnet nur den gebrauchten Ausschnitt nach (unter 1 Minute für vier Clips, Ordner `t1i t2i t6i t7i`). Enge Muster verschmieren dabei, glatte Flächen nicht: Ausschnitt danach wählen.
+
+## Fassung 6: jedes Element muss dort hingehören (30.12.)
+Kritik Davy: Zeitzähler im Handy wirkt wie eine aufgelegte Uhr, Hotelbilder sehen nach Handyfoto aus, alle Filme auf Fehler prüfen.
+- `laden2`: kein Zähler mehr. Handy zeigt eine echte Oberfläche (Umschalter „Foto | Film“, danach Reel mit Name, Herz, Balken je Foto). Karten Foto 1–4 = Reihenfolge im Film, aktive Karte blau. Handys stehen vor dem Laptop statt flach in dessen Schirm.
+- `feed2`: neues Hotel aus elf Fotos (`fassung6/fotos.txt`, unsplash.com, kostenlose Lizenz, kein Unsplash+). `fassung6/leben.py` macht aus einem Foto 240 Bilder mit Fahrt und bewegtem Wasser (0 Credits); Leitern und Geländer aus der Wassermaske nehmen, sonst wabern sie. Tag und Nacht sind jetzt auch Film.
+- `regler2`: Sucher mit Raster, Fokus und Blitz statt Sperrbildschirm 9:41; „Vorher/Nachher“ wechselt, sobald Möbel kommen; Abspann lesbar; 35 → 30 s.
+- `such3`: über dem Handy steht das Gesuchte (Sträuße, Torten, Möbel, Keramik) statt eines Ordners; Knopf „Suchen“; Lampe nicht mehr unter der Insel; Mann scharf; Anfang schneller, Websites länger zu sehen.
+- `iphone3.js`: Kante unten links war aufgerissen (doppelter Punkt im Umriss).
+- Tempo nachträglich ändern: `zeit(film, grund, [(von,bis,faktor)…])` in `fassung6/um2.py`, die Szenen bleiben unverändert.

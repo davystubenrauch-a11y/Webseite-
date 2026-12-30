@@ -1,6 +1,6 @@
 import * as T from '/home/user/Webseite-/marketing/foav-video/node_modules/three/build/three.module.js';
 const W=1080,H=1920,PW=1.46,PH=3.01,PT=.168,RA=.042,EC=.24,SB=690,SHO=1434;
-const rund=(w,h,r)=>{const s=new T.Shape(),p=Math.PI;s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.absarc(w/2-r,-h/2+r,r,-p/2,0,false);s.lineTo(w/2,h/2-r);s.absarc(w/2-r,h/2-r,r,0,p/2,false);s.lineTo(-w/2+r,h/2);s.absarc(-w/2+r,h/2-r,r,p/2,p,false);s.lineTo(-w/2,-h/2+r);s.absarc(-w/2+r,-h/2+r,r,p,p*1.5,false);return s};
+const rund=(w,h,r)=>{const s=new T.Shape(),p=Math.PI;s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.absarc(w/2-r,-h/2+r,r,-p/2,0,false);s.lineTo(w/2,h/2-r);s.absarc(w/2-r,h/2-r,r,0,p/2,false);s.lineTo(-w/2+r,h/2);s.absarc(-w/2+r,h/2-r,r,p/2,p,false);s.lineTo(-w/2,-h/2+r);s.absarc(-w/2+r,-h/2+r,r,p,p*1.5,false);const Q=s.getPoints(32),A=Q.filter((v,i)=>{const o=Q[(i+1)%Q.length];return Math.hypot(v.x-o.x,v.y-o.y)>1e-4});return new T.Shape(A)};
 const fl=(w,h,r)=>{const g=new T.ShapeGeometry(rund(w,h,r),32),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g};
 const ko=(w,h,r,t,f)=>{const g=new T.ExtrudeGeometry(rund(w-2*f,h-2*f,r-f),{depth:t-2*f,bevelEnabled:true,bevelSize:f,bevelThickness:f,bevelSegments:5,curveSegments:32});g.translate(0,0,-(t-2*f)/2);return g};
 const cvs=document.createElement('canvas');cvs.width=W;cvs.height=H;

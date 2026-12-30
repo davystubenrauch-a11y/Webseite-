@@ -1,0 +1,82 @@
+def um(n,L,q=None):
+    s=open(f'alt6/{n}').read()
+    for a,b in L:
+        if a not in s: print(n,'FEHLT',a[:80]); continue
+        s=s.replace(a,b)
+    open(q,'w').write(s)
+# 3D-Handy: doppelter Endpunkt im Umriss riss die Kante unten links auf
+um('iphone3.js',[(",p*1.5,false);return s};",",p*1.5,false);const Q=s.getPoints(32),A=Q.filter((v,i)=>{const o=Q[(i+1)%Q.length];return Math.hypot(v.x-o.x,v.y-o.y)>1e-4});return new T.Shape(A)};")],'iphone3.js')
+# ---- Friseur ----
+um('laden2.js',[
+ ('ENDE=1334','ENDE=1364'),('ab:1132,ic2:1150,heim:1270','ab:1162,ic2:1180,heim:1300'),
+ ("['a5','w4/040.jpg']","['a5','salon-s7.jpg']"),("['a9','w7/060.jpg']","['a9','salon-s1.jpg']"),
+ # Handys stehen vor dem Laptop statt flach im Schirm
+ ("const u=P(f,T.kipp,T.streif)*1,frei=f>T.kipp+6;","const frei=1;"),
+ ("  if(f>=T.hy&&f<T.hoch+24){","  }\n else{\n  if(f>=T.hy&&f<T.hoch+24){"),
+ ("y:mix(1960,1200,e)+z*250-r*2300,h:mix(840,1500,z)","y:mix(2300,1050,e)+z*40-r*2300,h:mix(960,1060,z)"),
+ ("galerie(f,w,h)}],.5)}\n","galerie(f,w,h)}],.55)}\n"),
+ ("karten(f);handy([{x:mix(1320,540,e),y:mix(930,960,e)+z*190+r*900,h:mix(600,1010,z)","karten(f);handy([{x:mix(1500,540,e),y:mix(960,1040,e)+z*26+r*1500,h:mix(860,1040,z)"),
+ ("lauf(f,w,h)}],.3)}\n  logo(f,T.ic2,T.heim,0);zusatz('macht aus Fotos Filme.',f,T.ic2+40,T.heim-2,1180,'#0c0d10',84)}\n else{ // das Handy kippt aus dem Laptop heraus\n","lauf(f,w,h)}],.5)}\n  // das Handy kippt nach vorn\n"),
+ ("  logo(f,T.ico,T.weiss-14,1);","  logo(f,T.ico,T.weiss-14,1);logo(f,T.ic2,T.heim,0);zusatz('macht aus Fotos Filme.',f,T.ic2+40,T.heim-2,1180,'#0c0d10',84);"),
+ ("y:mix(1700,962,e)+k*330+r*720,h:mix(640,690,P(f,T.weiss,T.kipp))*(1+k*.62)","y:mix(2300,1040,e)+k*250+r*900,h:mix(940,1000,P(f,T.weiss,T.kipp))*(1+k*.14)"),
+ ("spieler(f,w,h)}],.3)}","spieler(f,w,h)}],.5)}"),
+ ("zeiger(mix(820,548,io(q)),mix(1260,945,io(q)),1.25-.2*d)","zeiger(mix(900,628,io(q)),mix(1640,1412,io(q)),1.25-.2*d)"),
+ # Abspieler: Umschalter Foto | Film
+ ("clip('f2',50+t*.7,240)","clip('f6',30+t*.75,240)"),("clip('f2',50,240)","clip('f6',30,240)"),
+ (" const k=1-ein(P(f,T.tip,T.tip+12)),"," umschalter(w,h,io(P(f,T.tip,T.tip+16)));if(an){const u=cl(t/330);c.fillStyle='rgba(255,255,255,.35)';rr(50,h-64,w-100,10,5);c.fill();c.fillStyle='#fff';rr(50,h-64,Math.max(10,(w-100)*u),10,5);c.fill()}return;const k=1-ein(P(f,T.tip,T.tip+12)),"),
+ ("function spieler(f,w,h){","""function umschalter(w,h,u){const b=520,H_=128,x=w/2-b/2,y=h-262;c.save();c.fillStyle='rgba(14,16,24,.62)';rr(x,y,b,H_,64);c.fill();c.lineWidth=2;c.strokeStyle='rgba(255,255,255,.22)';c.stroke();c.fillStyle='#fff';rr(x+10+u*(b/2-6),y+10,b/2-14,H_-20,54);c.fill();const m=(a,q)=>`rgb(${[0,1,2].map(i=>Math.round(mix(255,[12,13,16][i],a?q:1-q)))})`;wort('Foto',x+b/4+2,y+84,60,{sch:0,col:m(0,u)});wort('Film',x+b*.75-2,y+84,60,{sch:0,col:m(1,u)});c.restore()}
+// Oberflaeche wie in der App: Name, Zeichen rechts, ein Balken je Foto
+function reel(f,w,h,i,u){c.fillStyle='rgba(0,0,0,0)';let g=c.createLinearGradient(0,h*.68,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.72)');c.fillStyle=g;c.fillRect(0,h*.68,w,h*.32);
+ for(let k=0;k<4;k++){const q=(w-100-36)/4,x=50+k*(q+12);c.fillStyle='rgba(255,255,255,.38)';rr(x,h-58,q,9,5);c.fill();const v=k<i?1:k==i?u:0;if(v>0){c.fillStyle='#fff';rr(x,h-58,Math.max(9,q*v),9,5);c.fill()}}
+ c.fillStyle='#fff';kreis(88,h-158,38);c.fill();c.fillStyle='#1650ff';kreis(88,h-158,31);c.fill();wort('S',88,h-144,42,{sch:0});wort('dein.salon',146,h-141,54,{mitte:0,sch:.3});
+ for(let k=0;k<3;k++){c.save();c.translate(w-78,h-470+k*116);c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=22;c.strokeStyle='#fff';c.lineWidth=7;c.lineJoin=c.lineCap='round';c.beginPath();if(k==0){const p=1+.35*(fed(f,T.nah+40,18)-fed(f,T.nah+50,18));c.scale(1.25*p,1.25*p);c.moveTo(0,24);c.bezierCurveTo(-46,-8,-24,-40,0,-14);c.bezierCurveTo(24,-40,46,-8,0,24);if(f>T.nah+42){c.fillStyle=c.strokeStyle='#ff2f55';c.fill()}}else if(k==1){c.scale(1.2,1.2);c.arc(0,-4,24,.8,Math.PI*2.25);c.lineTo(22,24);c.closePath()}else{c.scale(1.2,1.2);c.moveTo(-26,-22);c.lineTo(28,-26);c.lineTo(4,28);c.lineTo(-4,2);c.closePath()}c.stroke();c.restore()}}
+function spieler(f,w,h){"""),
+ ("[['f3',240,1],['f5',240,1],['f6',240,1],['f2',240,1]]","[['f6',240,1],['f3',240,1],['f1',240,1],['f2',240,1]]"),
+ ("let g=c.createLinearGradient(0,0,0,h*.5);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,w,h*.5);leiste(w);wort('Dein Film',w/2,236,72,{sch:.4});wort(dauer(f),w/2,384,158,{sch:.4})}","leiste(w);reel(f,w,h,Math.min(3,i),P(t-i*d,0,d))}"),
+ ("[['w2',240,1,'Foto 1'],['w3',240,1,'Foto 2'],['w5',240,1,'Foto 3'],['w1',240,1,'Foto 4'],['w6',240,1,'Foto 5']]","[['w6',240,1,'Foto 1'],['w3',240,1,'Foto 2'],['w1',240,1,'Foto 3'],['w2',240,1,'Foto 4']]"),
+ ("H_=170+5*(hb+16)+118","H_=170+4*(hb+16)+118"),
+ ("[['Foto 1','w2',240,152,800,1026],['Foto 2','w4',240,930,770,1044],['Foto 3','w1',240,160,1100,1062],['Foto 4','w5',240,922,1080,1080]]","[['Foto 1','w6',240,146,800,946],['Foto 2','w3',240,934,770,984],['Foto 3','w1',240,146,1130,1036],['Foto 4','w2',240,934,1100,1092]]"),
+ ("w:236*cl(e,.1,1.1),h:250*cl(e,.1,1.1)","w:248*cl(e,.1,1.1),h:264*cl(e,.1,1.1)"),
+ ("wort(t,0,v.h/2-22,33,{col:'#0c0d10',sch:0})","wort(t,0,v.h/2-20,42,{col:'#0c0d10',sch:0});const ak=cl(3-Math.abs((f-T.dreh)/58-i-.5)*6)*(i==Math.min(3,Math.floor((f-T.dreh)/58))?1:0);if(ak>0){c.strokeStyle=`rgba(22,80,255,${ak})`;c.lineWidth=10;rr(-v.w/2+5,-v.h/2+5,v.w-10,v.h-10,26);c.stroke()}"),
+ ("i=Math.floor(t/d),z=(j,dx)","i=Math.min(3,Math.floor(t/d)),z=(j,dx)"),
+],'laden2/regie.js')
+# ---- Rendering ----
+um('regler2.js',[
+ ("wort('9:41',a/2,300,190,{sch:.25});wort('Leere Wohnung',a/2,370,46,{sch:.3});c.fillStyle='rgba(255,255,255,.8)';rr(a/2-90,b-26,180,9,5);c.fill()",
+  "c.strokeStyle='rgba(255,255,255,.42)';c.lineWidth=3;c.beginPath();for(const q of[1,2]){c.moveTo(a*q/3,150);c.lineTo(a*q/3,b);c.moveTo(0,150+(b-150)*q/3.4);c.lineTo(a,150+(b-150)*q/3.4)}c.stroke();const S_=mix(1.35,1,fed(o,70,22)),zz=112*S_,fx=a/2,fy=540;c.save();c.globalAlpha=P(o,70,78);c.strokeStyle='#fff';c.lineWidth=7;c.strokeRect(fx-zz,fy-zz,zz*2,zz*2);c.restore();const bl=P(o,104,108)*(1-P(o,110,128));if(bl>0){c.fillStyle=`rgba(255,255,255,${bl*.92})`;c.fillRect(0,0,a,b)}"),
+ ("P(t,95,150)","P(t,14,34)"),("t=Math.max(1,(f-T.quer-22)*3.1)","t=Math.max(1,(f-T.quer-50)*3.7)"),
+ ("c.fillStyle='rgba(0,20,12,.18)';c.fillRect(540-w/2,y-h/2,w,h);","c.fillStyle='rgba(0,20,12,.06)';c.fillRect(540-w/2,y-h/2,w,h);"),
+ ("c.fillStyle='#b9bdbb';rr(540-95,y+h/2-20,190,230,16);c.fill();rr(540-210,y+h/2+180,420,34,17);c.fill();c.fillStyle='#0a0c0b';rr(540-w/2,y-h/2,w,h,44);c.fill();",
+  "{const mg=c.createLinearGradient(445,0,635,0);[[0,'#8e9391'],[.12,'#e9ecea'],[.5,'#c3c8c5'],[.88,'#eef1ef'],[1,'#8a8f8d']].forEach(([a,b])=>mg.addColorStop(a,b));c.fillStyle=mg;rr(445,y+h/2-20,190,214,6);c.fill();const fg=c.createLinearGradient(0,y+h/2+180,0,y+h/2+214);fg.addColorStop(0,'#f1f4f2');fg.addColorStop(.5,'#c9cecb');fg.addColorStop(1,'#7f8582');c.fillStyle=fg;rr(320,y+h/2+184,440,22,8);c.fill();c.fillStyle='#c9cecb';rr(540-w/2-4,y-h/2-4,w+8,h+8,48);c.fill()}c.fillStyle='#0a0c0b';rr(540-w/2,y-h/2,w,h,44);c.fill();"),
+ ("c.fillStyle='rgba(0,16,10,.16)';c.fillRect(PX,PY,PW_,PH_);c.restore();marke","c.fillStyle='rgba(0,16,10,.16)';c.fillRect(PX,PY,PW_,PH_);{const g=c.createLinearGradient(0,CY-420,0,CY+520);g.addColorStop(0,'rgba(0,14,9,0)');g.addColorStop(.35,'rgba(0,14,9,.44)');g.addColorStop(.75,'rgba(0,14,9,.5)');g.addColorStop(1,'rgba(0,14,9,0)');c.globalAlpha=P(f,T.himmel+14,T.himmel+40);c.fillStyle=g;c.fillRect(PX,CY-420,PW_,940);c.globalAlpha=1}c.restore();marke"),
+],'regler2/regie.js')
+# ---- Website ----
+um('such3.js',[
+ ("['Los'].forEach(t=>wort(t,0,28,82,","['Suchen'].forEach(t=>wort(t,0,28,82,"),
+ ("c.filter=`blur(${mix(60,9,v)}px)`;fuell(im,-60,-60","const bw=mix(60,0,v);if(bw>.5)c.filter=`blur(${bw}px)`;fuell(im,-60,-60"),("b=mix(9,70,z)","b=mix(.1,70,z)"),
+ ("[['blume','Wildwuchs'],['torte','Drei Etagen'],['holz','Spanwerk'],['ton','Tonspur'],[null,'Dein Betrieb']]","[['blume','Sträuße'],['torte','Torten','w-torte.jpg',.5,.42,1.15],['holz','Möbel','w-holz.jpg',.5,.7,1.5],['ton','Keramik','w-ton.jpg',.5,.6,1.1],[null,'Dein Betrieb']]"),
+ ("LA.forEach(([t,al])=>{if(al>0){font(50);const b=c.measureText(t).width+75;ordner(540-b/2,352,t,al,1.2)}})","LA.forEach(([t,al])=>{if(al<=0)return;const o=KA.find(k=>k[1]==t),im=o[2]&&B('mat/'+o[2]),s=84;font(s);const b=c.measureText(t).width,ic=im?76:0,g=b+(im?ic+18:0);c.save();c.globalAlpha*=al;if(im)karte(540-g/2,238,ic,ic,20,()=>fuell(im,540-g/2,238,ic,ic,{fx:o[3],fy:o[4],z:o[5]}),{sch:.18,bl:20});wort(t,540-g/2+(im?ic+18:0),305,s,{mitte:0,sch:0,col:TI});c.restore()})"),
+],'such3/regie.js')
+
+# ---- Hotel ----
+um('feed2.js',[
+ ("fuell(IMG.tag,0,0,W,H);","fuell(clip('p1',pendel(20+(f-T.tagn)*.9,238),240),0,0,W,H);"),
+ ("fuell(IMG.nac,0,0,W,H);","fuell(clip('na',pendel(20+(f-T.tagn)*.9,238),240),0,0,W,H);"),
+ ("${.12+n*.12}","${.26-n*.06}"),
+ ("so(P(f,T.tagn-30,T.tagn+72),1);",""),
+],'feed2/regie.js')
+um('zeig2.js',[("clip('t8',","clip('t8h',")],'zeig2/regie.js')
+# ---- Zeit: Haltephasen straffen, Wichtiges laenger ----
+import re,math
+def zeit(n,base,R):
+    p=f'{n}/regie.js';s=open(p).read();E0=int(re.search(r'ENDE=(\d+)',s).group(1))
+    w=lambda x:(lambda t:t*t*(3-2*t))(max(0,min(1,x)))
+    v=lambda f:base*math.prod(1+(k-1)*w((f-a)/14+.5)*(1-w((f-b)/14+.5)) for a,b,k in R)
+    t=[0]
+    for f in range(E0): t.append(t[-1]+1/v(f+.5))
+    N=round(t[-1]);t=[x*N/t[-1] for x in t]
+    s=s.replace(f'ENDE={E0}',f'ENDE={N},E0={E0}',1);a,b=s.split('\n',1);b=b.replace('ENDE','E0').replace('function szene(f){','function szene0(f){')
+    b+='\nconst ZT='+str([round(x,3) for x in t]).replace(' ','')+';\nfunction szene(g){const x=((g%ENDE)+ENDE)%ENDE;let a=0,b=E0;while(b-a>1){const m=a+b>>1;ZT[m]<=x?a=m:b=m}szene0(a+(x-ZT[a])/(ZT[b]-ZT[a]))}\n'
+    open(p,'w').write(a+'\n'+b);print(n,E0,'->',N)
+zeit('regler2',1.08,[(318,418,1.7),(676,752,1.7),(872,944,1.5),(1500,1548,1.3),(1596,1690,1.35),(1752,1800,1.5)])
+zeit('such3',1.0,[(36,112,1.8),(124,160,1.5),(604,640,.75),(656,688,.75),(700,732,.75),(744,782,.75),(800,842,.85)])
