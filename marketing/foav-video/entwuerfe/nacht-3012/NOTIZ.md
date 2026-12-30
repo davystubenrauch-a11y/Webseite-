@@ -33,3 +33,8 @@ Davy: „Die für die Webseiten sind Müll, die Uber-Nachstellung war viel besse
 - `nachts` (1860 Bilder) = Ablauf von a7204ef9: eine Form verwandelt sich durch (Pille, Schlaf-Timer, Notiz, Suchfeld, Sprechblasen, Karte an der Hand, GEBUCHT, Bestellknopf, Tagesplan). Inhalt FOAV: „Kann deine Website nachts arbeiten?“
 Eigene Texte, Bilder und Farben, keine fremden Logos. Morph-Bausteine in `gem.js`: `form`, `malform`, `zeile`.
 Vorgehen: Vorlage mit 10–15 Bildern je Sekunde als Bogen ansehen, Zeiten abschreiben, dann erst bauen.
+
+## Fassung 4: die anderen vier genau nach Vorlage, mit echtem 3D-iPhone (30.12.)
+- `laden2` (60828959) „Was, wenn dein Laden einen Film hätte?“ · `feed2` (28b0b16f) „Alles läuft.“ · `regler2` (9adb0e11) „Dein Raum“, Kapitel Leer/Fragen/Sehen/Bauen · `zeig2` (48ce6096) „wir zeigen dich.“ · `such3` = `such2`, aber die Beispiel-Websites auf 3D-Handys statt flachen Karten.
+- 3D-iPhone im Canvas-Film: `iphone3.js` (three.js), Aufruf `handy([{x,y,h,rx,ry,rz,mal}])` in `gem.js`; Ordner mit `neu3.sh` anlegen. Rund 1,7 Bilder je Sekunde, ein Film also 10 bis 20 Minuten. Nichts nebenher rendern, das bremst.
+- `zeig2`: Text sehr groß zeichnen (Schriftgröße hochsetzen statt Canvas skalieren), sonst pixelig. Beim Flug in einen Buchstaben am Ende einen Kreis öffnen, sonst fliegt man durch die Lücke ins Leere.

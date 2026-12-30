@@ -1,0 +1,1 @@
+bash neu.sh $1; cd $1; mv film.py film0.py; sed 's/film.py/film0.py/' ../film3.py > film.py; sed -i "s/'--allow-file-access-from-files'/'--allow-file-access-from-files','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'/" r.js

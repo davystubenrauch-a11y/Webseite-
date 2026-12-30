@@ -54,3 +54,13 @@ function malform(v,{sch=.16,bl=60,mal}={}){if(v.a<=.004||v.w<2||v.h<2)return;c.s
 function zeile(W_,f,st,x,y,s,{col='#0c0d10',raus=1e9,mitte=1,d=30,hub=.62,sch=0,al=1,rst=2}={}){font(s);const lz=c.measureText(' ').width,B_=W_.map(w=>c.measureText(w).width);const E=W_.map((w,i)=>cl(fed(f,st[i],d),0,1.06));let g=0;W_.forEach((w,i)=>g+=(B_[i]+(i?lz:0))*aus(P(f,st[i]-4,st[i]+16)));let q=mitte==1?x-g/2:mitte==2?x-g:x;W_.forEach((w,i)=>{const r=ein(P(f,raus+i*rst,raus+i*rst+12));if(f>=st[i]&&r<1)wort(w,q,y,s,{mitte:0,col,sch,dy:(1-E[i])*s*hub*(i%2?-1:1)-r*s*.5,al:P(f,st[i],st[i]+7)*(1-r)*al,bl:(1-P(f,st[i],st[i]+9))*s*.06+r*10});q+=B_[i]+lz});return g}
 function haken(x,y,s,col='#fff',u=1){c.save();c.strokeStyle=col;c.lineWidth=s*.2;c.lineCap=c.lineJoin='round';c.setLineDash([s*2.2]);c.lineDashOffset=s*2.2*(1-u);c.beginPath();c.moveTo(x-s*.45,y+s*.02);c.lineTo(x-s*.12,y+s*.36);c.lineTo(x+s*.48,y-s*.34);c.stroke();c.restore()}
 function lupe0(x,y,s,col){c.save();c.strokeStyle=col;c.lineWidth=s*.24;c.lineCap='round';kreis(x-s*.12,y-s*.12,s*.52);c.stroke();c.beginPath();c.moveTo(x+s*.28,y+s*.28);c.lineTo(x+s*.72,y+s*.72);c.stroke();c.restore()}
+// ---- Fassung 4: echte Handys, Hand, Verlaufsschrift ----
+const SB=690,SHO=1434;
+// Zeichnet mit den normalen Bausteinen in eine andere Flaeche
+function auf(q,fn){const alt=c;c=q;try{fn()}finally{c=alt}}
+function handy(L,sch=.3){const e=L.map(o=>({...o,mal:(q,w,h)=>auf(q,()=>{c.fillStyle='#000';c.fillRect(0,0,w,h);o.mal(w,h)})}));const b=DREI(e);c.save();if(sch){c.shadowColor=`rgba(10,14,34,${sch})`;c.shadowBlur=90;c.shadowOffsetY=60}c.drawImage(b,0,0);c.restore()}
+// Hand mit Handy (freigestelltes Foto 1536x2752), s = Massstab, Schirm-Ecken gemessen
+function hand(x,y,s,rot,mal,{al=1}={}){if(al<=0)return;c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate(rot);c.scale(s,s);c.translate(-771,-1408);c.save();c.beginPath();c.roundRect(450,711,642,1396,84);c.clip();c.translate(450,711);c.fillStyle='#000';c.fillRect(0,0,642,1396);mal(642,1396);c.restore();c.drawImage(IMG.hand,0,0,1536,2752);c.restore()}
+// Verlauf aus waagrechtem Lichtband, laeuft durch: farben [[stop,css],...]
+function streif(x0,x1,F,v=0){const g=c.createLinearGradient(x0,0,x1,0);for(const[o,q]of F)g.addColorStop(cl(o+v),q);return g}
+const EB=[];const ebene=i=>{const o=EB[i]||(EB[i]=new OffscreenCanvas(W,H)),q=o.getContext('2d');q.reset();q.imageSmoothingQuality='high';return[o,q]};
