@@ -41,6 +41,15 @@ function spieler(f,w,h){"""),
  ("w:236*cl(e,.1,1.1),h:250*cl(e,.1,1.1)","w:248*cl(e,.1,1.1),h:264*cl(e,.1,1.1)"),
  ("wort(t,0,v.h/2-22,33,{col:'#0c0d10',sch:0})","wort(t,0,v.h/2-20,42,{col:'#0c0d10',sch:0});const ak=cl(3-Math.abs((f-T.dreh)/58-i-.5)*6)*(i==Math.min(3,Math.floor((f-T.dreh)/58))?1:0);if(ak>0){c.strokeStyle=`rgba(22,80,255,${ak})`;c.lineWidth=10;rr(-v.w/2+5,-v.h/2+5,v.w-10,v.h-10,26);c.stroke()}"),
  ("i=Math.floor(t/d),z=(j,dx)","i=Math.min(3,Math.floor(t/d)),z=(j,dx)"),
+ # 30.12. Friseur -> Konditorei
+ ("const vorab=[['lap','laptop18.jpg'],","const vorab=[['lap','laptop18.jpg'],['a1','g1.jpg'],['a3','g2.jpg'],['a2','g3.jpg'],['a5','g4.jpg'],['a6','g5.jpg'],['a4','g6.jpg'],['a7','g7.jpg'],['b1','g8.jpg'],['a8','g9.jpg'],['a9','g10.jpg'],['b2','g11.jpg'],['b3','g12.jpg']];const alt_=["),
+ ("['f6x',240,1],['f3x',240,1],['f4x',240,1],['f2x',240,1]","['k1x',240,1.5],['k2x',240,1.5],['k3x',240,1.5],['k4x',240,1.5]"),
+ ("clip('f6x',30+t*.75,240)","clip('k1x',2+t*1.15,240)"),("clip('f6x',30,240)","clip('k1x',2,240)"),
+ ("clip(o,20+pendel(1+Math.max(0,t-j*d)*v,n-24),n)","clip(o,pendel(2+Math.max(0,t-j*d)*v,n-4),n)"),
+ ("['w6x',240,1,'Foto 1'],['w3x',240,1,'Foto 2'],['w4x',240,1,'Foto 3'],['w2x',240,1,'Foto 4']","['k1wx',240,1,'Foto 1'],['k2wx',240,1,'Foto 2'],['k3wx',240,1,'Foto 3'],['k4wx',240,1,'Foto 4']"),
+ ("['Foto 1','w6x'","['Foto 1','k1x'"),("['Foto 2','w3x'","['Foto 2','k2x'"),("['Foto 3','w4x'","['Foto 3','k3x'"),("['Foto 4','w2x'","['Foto 4','k4x'"),
+ ("clip(o,pendel(1+(f-a)*.9,n-2),n)","clip(o,[150,190,150,200][i],n)"),("clip(o,pendel(1+(f-a)*q+i*9,n-2),n)","clip(o,pendel([4,190,40,60][i]+Math.max(0,f-T.flug+60)*q,n-2),n)"),
+ ("'Dein Salon'","'Deine Konditorei'"),("wort('S',88","wort('K',88"),("'dein.salon'","'deine.torten'"),
 ],'laden2/regie.js')
 # ---- Rendering ----
 um('regler2.js',[
@@ -88,10 +97,17 @@ um('feed2.js',[
  ("fuell(IMG.nac,0,0,W,H);","fuell(clip('na',pendel(20+(f-T.tagn)*.9,238),240),0,0,W,H);"),
  ("${.12+n*.12}","${.26-n*.06}"),
  ("so(P(f,T.tagn-30,T.tagn+72),1);",""),
+ # 30.12. echte Hotel-Website statt Bild mit Leiste
+ ("const vorab=[","const vorab=[['web','hotelweb.png'],"),("const y=mix(2500,1290,e)-","const y=mix(2500,i==2?1335:1290,e)-"),
+ ("w=i==2?860:i==3?900:600,h=i==2?640:i==3?700:860","w=i==2?960:i==3?900:600,h=i==2?880:i==3?700:860"),
+ ("fuell(clip(o,pendel(20+(f-T.liste),n-2),n),540-w/2,y-h/2+kopf,w,h-kopf,{fy:i>1?.74:.5,z:1.04+.05*P(f,a,b)});","if(i==2){const k=w/1200,v=weg(f,[[a+22,0],[a+34,800],[a+38,840],[a+51,1690]],io)*k,Y=y-h/2+kopf-v;c.save();c.beginPath();c.rect(540-w/2,y-h/2+kopf,w,h-kopf);c.clip();fuell(clip(o,pendel(20+(f-T.liste)*3,n-2),n),540-w/2,Y,w,860*k,{fy:.74,z:1.04});c.drawImage(IMG.web,540-w/2,Y,w,IMG.web.height*k);c.restore()}else fuell(clip(o,pendel(20+(f-T.liste),n-2),n),540-w/2,y-h/2+kopf,w,h-kopf,{fy:i>1?.74:.5,z:1.04+.05*P(f,a,b)});"),
+ ("wort('Dein Hotel',540,y+90,140,{sch:.5})}\n   if(i==3)","}\n   if(i==3)"),
 ],'feed2/regie.js')
 um('zeig2.js',[ ("fenster('Tanz'","fenster('Tänzer'"),("fenster('Funken'","fenster('Schweißer'"),("fenster('Wellen'","fenster('Surfer'"),("gw('Musik',f,L.gae+1,1330,330","gw('Musiker',f,L.gae+1,1340,passt('Musiker',940)"),
  ("wort('Tempo',0,120,350","wort('Laute',0,120,390"),("'Ruhe'","'Leise'"),("fenster('Details'","fenster('Goldschmiede'"),("z=>fuell(clip('t5',120+(f-L.det)*1.5,240),0,0,W,H,{z:z*1.1}),1)","z=>{fuell(clip('t5',120+(f-L.det)*1.5,240),0,0,W,H,{z:z*1.1});c.globalCompositeOperation='source-atop';c.globalAlpha=.62*(1-P(f,L.han-30,L.han-14));c.fillStyle='#fff';c.fillRect(0,0,W,H);c.globalAlpha=1},1)"),("'Handwerk'","'Handwerker'"),("gw('Mut',f,L.ofe+1,1330,440","gw('Mutige',f,L.ofe+1,1340,passt('Mutige',930)"),("gw('Können',f,L.kun+1,1360,passt('Können',930)","gw('Maler',f,L.kun+1,1360,330"),
- ("YM+260,INK,70)","YM+260,INK,76)"),("clip('t8',","clip('t8hx',"),("clip('t4',","clip('t4x',"),("clip('t5',","clip('t5x',")],'zeig2/regie.js')
+ ("YM+260,INK,70)","YM+260,INK,76)"),("clip('t8',","clip('t8hx',"),("clip('t4',","clip('t4x',"),("clip('t5',","clip('t5x',"),
+ ("clip('t6i',125+(f-L.han)*1.4,240)","clip('t9x',10+(f-L.han)*2,240)"),("gw('Handwerker',f,L.han+1,1360,passt('Handwerker',960)","gw('Töpfer',f,L.han+1,1360,passt('Töpfer',860)"),
+],'zeig2/regie.js')
 # ---- Zeit: Haltephasen straffen, Wichtiges laenger ----
 import re,math
 def zeit(n,base,R):
@@ -107,5 +123,5 @@ def zeit(n,base,R):
 zeit('regler2',1.08,[(318,418,1.7),(676,752,1.7),(872,944,1.5),(1500,1548,1.3),(1596,1690,1.35),(1752,1800,1.5)])
 zeit('such3',1.0,[(8,112,2.8),(124,160,1.5),(604,640,.75),(656,688,.75),(700,732,.75),(744,782,.75),(800,842,.85)])
 zeit('laden2',1.0,[(4,92,1.7),(118,150,1.4),(420,600,1.2)])
-zeit('feed2',1.0,[(12,48,1.8),(534,588,1.8),(792,820,1.6),(1556,1584,1.6),(1868,1930,1.8)])
+zeit('feed2',1.0,[(12,48,1.8),(534,588,1.8),(792,820,1.6),(1142,1175,.22),(1556,1584,1.6),(1868,1930,1.8)])
 um('nachts.js',[("'Café heute offen'","'Café morgen offen'"),("mix(540,760,u)","mix(540,592,u)"),("'Fr.','19 Uhr'","'Sa.','9 Uhr'"),("'Klar, Fr. 19 Uhr'","'Klar, Sa. 9 Uhr'"),("'Freitag,','19 Uhr'","'Samstag,','9 Uhr'"),("s*.68,{mitte","s*.8,{mitte"),("'🕯️','🍽️','🥂'","'☕','🥐','🍓'"),("v.w/2-60,-v.h/2+590,86,{col:TI,mitte:2,","0,-v.h/2+590,86,{col:TI,")],'nachts/regie.js')

@@ -79,3 +79,9 @@ Davy: „ob sprachlich und inhaltlich das alles Sinn ergibt“. Alle Filme mit 2
 - `laden2`: „Wird geschnitten“ statt „Schneidet“.
 - Nachgemessen (`pruef.py`, Spruenge muss leer sein): `such3` Handy dreht sich aus der Karte, `regler2` drei harte Übergänge geglättet (Text weg, Küche, Bad-Zoom). Nur geänderte Bilder neu gerendert und mit `trim`/`concat` eingesetzt.
 - Verschickt: Friseur v3, FOAV v4, Website v6, Hotel v4, Rendering v4, Café v2. Noch ohne Ton, warten auf OK zu den Bildern.
+
+## Fassung 8: Material (30.12.)
+Davy: Friseur-Clips „evtl. nicht so passend“, Hotel-Website „schaut ja nicht aus wie eine Webseite“.
+- `laden2`: Konditorei statt Friseur. Coverr: putting-frosting-on-cupcakes-7908, decorating-cupcakes-with-sprinkles-6323, decorating-cupcakes-with-frosting-9251, decorating-a-valentine-s-day-cake-2807 (dazu Standbilder aus weiteren Clips derselben Serie). „Foto 1–4“ stehen still, nur der Film bewegt sich.
+- `feed2`: echte Website (`hotelweb/i.html`, durchsichtiger Kopf über dem laufenden Film), Fenster scrollt bis Zimmer und Spa.
+- `zeig2`: „Töpfer“ (woman-making-pottery-3410) statt „Handwerker“ (war ein Autolackierer, nicht erkennbar).
