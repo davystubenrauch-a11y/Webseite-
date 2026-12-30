@@ -44,6 +44,12 @@ function spieler(f,w,h){"""),
 ],'laden2/regie.js')
 # ---- Rendering ----
 um('regler2.js',[
+ ("r=ein(P(f,T.logo-12,T.logo+6)),L=[...'Ein Foto']","r=ein(P(f,T.logo-24,T.logo-7)),L=[...'Ein Foto']"),
+ ("satz(['Egal, was'],f,a,CY+0,168,T.neu-14,","satz(['Egal, was'],f,a,CY+0,168,T.neu-22,"),
+ ("satz(['du planst.'],f,a+38,CY+0,168,T.neu-14,","satz(['du planst.'],f,a+38,CY+0,168,T.neu-22,"),
+ ("const s=mix(.8,1,cl(p,0,1.12));","const s=mix(.8,1,cl(p,0,1.12))*Math.max(.001,fed(f,T.neu-4,26));"),
+ ("c.globalAlpha=P(f,a-4,a+8);bad(PX,PY,PW_,PH_);","c.globalAlpha=P(f,a-4,a+8);{const Z=mix(1,ZO,ein(P(f,T.tel-30,T.tel-4)));c.translate(540,CY);c.scale(Z,Z);c.translate(-540,-CY)}bad(PX,PY,PW_,PH_);"),
+ ("function s8(f){","const ZO=2.24;function s8(f){"),
  ("'Warm, mit viel Holz'","'Hell, Sofa, Teppich'"),("marke(f,T.logo,CY,170,f>T.foto?'#fff':INK,0,{raus:T.mon-2})","marke(f,T.logo,CY,170,INK,0,{raus:T.mon-2});if(f>T.foto-10){c.save();kreis(540,CY,Math.max(1,p*1100));c.clip();marke(f,T.logo,CY,170,'#fff',0,{raus:T.mon-2});c.restore()}"),("h=mix(PH_+90,900,z)","h=mix(PH_+90,660,z)"),
  ("c.save();c.globalAlpha=P(f,T.quer-4,T.quer+12);verlauf(f);c.restore();","{const u=aus(P(f,T.quer-4,T.quer+22));c.save();kreis(570,CY,Math.max(1,u*1250));c.clip();verlauf(f);c.restore();if(u<1){c.save();c.strokeStyle=`rgba(255,255,255,${.9*(1-u)})`;c.lineWidth=26*(1-u);kreis(570,CY,Math.max(1,u*1250));c.stroke();c.restore()}}"),
  ("const t='Bauen',n=Math.floor(cl((f-T.bau)/6,0,5)),s=290","const t='Bauen.',n=Math.floor(cl((f-T.bau)/5.2,0,6)),s=262"),

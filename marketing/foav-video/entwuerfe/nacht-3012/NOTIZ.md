@@ -77,3 +77,5 @@ Davy: „ob sprachlich und inhaltlich das alles Sinn ergibt“. Alle Filme mit 2
 - `such3`: „Und jetzt?“ statt „Und du?“, „Suche…“ statt „Sucht…“, schnellerer Anfang.
 - `nachts`: nachts sucht man „Café morgen offen“, Croissants gibt es Samstag 9 Uhr statt Freitag 19 Uhr, Blase nicht mehr abgeschnitten, Text unter dem Croissant mittig.
 - `laden2`: „Wird geschnitten“ statt „Schneidet“.
+- Nachgemessen (`pruef.py`, Spruenge muss leer sein): `such3` Handy dreht sich aus der Karte, `regler2` drei harte Übergänge geglättet (Text weg, Küche, Bad-Zoom). Nur geänderte Bilder neu gerendert und mit `trim`/`concat` eingesetzt.
+- Verschickt: Friseur v3, FOAV v4, Website v6, Hotel v4, Rendering v4, Café v2. Noch ohne Ton, warten auf OK zu den Bildern.
