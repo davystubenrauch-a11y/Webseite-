@@ -485,3 +485,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Nicht jede Idee in jedem Film: 3D-Stadt nur, wo sie das Argument ist. Jeder Film bekommt eine eigene Welt.
 - Nachgestellte Apps (Feed) müssen sich echt verhalten: bewegte Clips, Profilzeile, Schwung beim Wischen.
 - Neue Skills: `motion-design` (LottieFiles, MIT), `storytelling-hooks` (yaxeen). Vorher gelesen, Werbeteil für ein fremdes Werkzeug entfernt.
+
+## 30.12. (Nacht): sechs Vorlagen nachgebaut
+- Erst die Vorlage mit 5–6 Bildern pro Sekunde ansehen, dann **eine Geschichte** auf ihre Machart setzen (Frage → Beweis → Pointe). Ohne Pointe wirkt der Film wie eine Effektschau.
+- Am stärksten: ein Bild, das aus seinem Rahmen ausbricht (Feed → Wand, Laptop → Vollbild, Blende → Logo-Punkt).
+- Echte Aufnahmen in den Schirm, das Raumlicht wechselt mit: wirkt gefilmt statt gebaut.
+- Beim Tippen fährt die Kamera an die Leiste heran, sonst steht das Bild. Der erste Moment braucht immer Bewegung (langsame Fahrt reicht).
+- Warteschleifen nie mit `pgrep -f` auf den eigenen Befehl bauen (findet sich selbst, wartet ewig). `kill -0 PID` nehmen.
