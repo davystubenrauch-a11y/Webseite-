@@ -31,7 +31,7 @@ const glatt=(t,n)=>{let g=0,q=0;for(let k=-5;k<=5;k++){const m=cl(n+k*.5,0,t.len
 // Kamera der Leiste
 function kamera(f){const z=weg(f,[[0,1.08],[60,1.14],[T.fall-10,1.22],[T.strich+16,2.0],[T.tip+6,2.02],[T.band+4,1.05]],io),x=weg(f,[[0,0],[T.fall-10,0],[T.strich+16,-150],[T.tip+6,-140],[T.band+4,0]],io);return[z,x]}
 function bandbild(f){// Band, dann Vollbild, dann weiche Karte
- if(f<T.band-6||f>=T.knopf+24)return;const e=io(P(f,T.band-6,T.band+12)),n=(f-T.band)*.5+20,im=clip('s1',n,240);if(!im)return;
+ if(f<T.band-6||f>=T.knopf+24)return;const e=io(P(f,T.band-6,T.band+12)),n=(f-T.band)*.5+20,im=clip('s1x',n,240);if(!im)return;
  const v=io(P(f,T.voll-4,T.voll+18)),z=io(P(f,T.zer+4,T.zer+26)),d=weich(P(f,T.zer+18,T.knopf+18));
  if(z<=0){// Band
   const w=mix(1000,1300,e),h=mix(180,300,e);c.save();c.globalAlpha=e;c.filter=`blur(${mix(26,.1,e)}px)`;rr(540-w/2,960-h/2,w,h,mix(90,0,e));c.clip();c.filter='none';const q=(f-T.band)*7;c.fillStyle='#1b4fff';c.fillRect(-100,700,1300,500);c.filter='blur(46px)';[[60,'#7fb2ff',150],[330,'#0a1b6b',90],[560,'#4f8dff',170],[800,'#0b0f2a',70],[960,'#8fd0ff',130],[1240,'#1230b8',140],[1480,'#6aa5ff',150]].forEach(([x,k,b],i)=>{c.fillStyle=k;c.fillRect(x-q-b/2,700+(i%3)*50,b,420)});c.filter='none';c.restore();

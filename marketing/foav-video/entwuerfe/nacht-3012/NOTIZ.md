@@ -63,3 +63,8 @@ Kritik Davy: Zeitzähler im Handy wirkt wie eine aufgelegte Uhr, Hotelbilder seh
 - `such3`: über dem Handy steht das Gesuchte (Sträuße, Torten, Möbel, Keramik) statt eines Ordners; Knopf „Suchen“; Lampe nicht mehr unter der Insel; Mann scharf; Anfang schneller, Websites länger zu sehen.
 - `iphone3.js`: Kante unten links war aufgerissen (doppelter Punkt im Umriss).
 - Tempo nachträglich ändern: `zeit(film, grund, [(von,bis,faktor)…])` in `fassung6/um2.py`, die Szenen bleiben unverändert.
+
+### Ruckeln behoben (30.12., Davy: „warum hängen die Videos“)
+Ursache: Coverr-Clips haben 25 echte Bilder je Sekunde, auf 60 gestreckt sind rund 60 % doppelt. `pruef.py` sieht das nicht, weil sich drumherum alles bewegt.
+Ablauf für jeden fremden Clip: `dopp.py <ordner>` (Anteil Doppelbilder, Ziel 0 %) → `fluss.py <ordner>` (echte Zwischenbilder, Ordner mit `x` am Ende, unter 1 Minute je Clip) → im Film nur die `x`-Ordner nutzen.
+`pack.sh` kürzt Haltephasen und packt abspielfreundlich (Spitze 14 Mbit/s, jede Sekunde ein Vollbild), `still.py` nennt Stellen, an denen das Bild fast steht.

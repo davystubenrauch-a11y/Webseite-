@@ -8,6 +8,7 @@ def um(n,L,q=None):
 um('iphone3.js',[(",p*1.5,false);return s};",",p*1.5,false);const Q=s.getPoints(32),A=Q.filter((v,i)=>{const o=Q[(i+1)%Q.length];return Math.hypot(v.x-o.x,v.y-o.y)>1e-4});return new T.Shape(A)};")],'iphone3.js')
 # ---- Friseur ----
 um('laden2.js',[
+ ("{sch:0})}c.restore();leiste(w)}","{sch:0})}c.restore();{const q=cl(v/420),F=[0,1,2].map(k=>Math.round(mix([42,98,255][k]*(1-v/900),[10,12,18][k],q))).join(),l=c.createLinearGradient(0,0,0,172);l.addColorStop(0,`rgba(${F},1)`);l.addColorStop(.76,`rgba(${F},1)`);l.addColorStop(1,`rgba(${F},0)`);c.fillStyle=l;c.fillRect(0,0,w,172)}leiste(w)}"),
  ('ENDE=1334','ENDE=1364'),('ab:1132,ic2:1150,heim:1270','ab:1162,ic2:1180,heim:1300'),
  ("['a5','w4/040.jpg']","['a5','salon-s7.jpg']"),("['a9','w7/060.jpg']","['a9','salon-s1.jpg']"),
  # Handys stehen vor dem Laptop statt flach im Schirm
@@ -22,7 +23,7 @@ um('laden2.js',[
  ("spieler(f,w,h)}],.3)}","spieler(f,w,h)}],.5)}"),
  ("zeiger(mix(820,548,io(q)),mix(1260,945,io(q)),1.25-.2*d)","zeiger(mix(900,628,io(q)),mix(1640,1412,io(q)),1.25-.2*d)"),
  # Abspieler: Umschalter Foto | Film
- ("clip('f2',50+t*.7,240)","clip('f6',30+t*.75,240)"),("clip('f2',50,240)","clip('f6',30,240)"),
+ ("clip('f2',50+t*.7,240)","clip('f6x',30+t*.75,240)"),("clip('f2',50,240)","clip('f6x',30,240)"),
  (" const k=1-ein(P(f,T.tip,T.tip+12)),"," umschalter(w,h,io(P(f,T.tip,T.tip+16)));if(an){const u=cl(t/330);c.fillStyle='rgba(255,255,255,.35)';rr(50,h-64,w-100,10,5);c.fill();c.fillStyle='#fff';rr(50,h-64,Math.max(10,(w-100)*u),10,5);c.fill()}return;const k=1-ein(P(f,T.tip,T.tip+12)),"),
  ("function spieler(f,w,h){","""function umschalter(w,h,u){const b=520,H_=128,x=w/2-b/2,y=h-262;c.save();c.fillStyle='rgba(14,16,24,.62)';rr(x,y,b,H_,64);c.fill();c.lineWidth=2;c.strokeStyle='rgba(255,255,255,.22)';c.stroke();c.fillStyle='#fff';rr(x+10+u*(b/2-6),y+10,b/2-14,H_-20,54);c.fill();const m=(a,q)=>`rgb(${[0,1,2].map(i=>Math.round(mix(255,[12,13,16][i],a?q:1-q)))})`;wort('Foto',x+b/4+2,y+84,60,{sch:0,col:m(0,u)});wort('Film',x+b*.75-2,y+84,60,{sch:0,col:m(1,u)});c.restore()}
 // Oberflaeche wie in der App: Name, Zeichen rechts, ein Balken je Foto
@@ -31,11 +32,11 @@ function reel(f,w,h,i,u){c.fillStyle='rgba(0,0,0,0)';let g=c.createLinearGradien
  c.fillStyle='#fff';kreis(88,h-158,38);c.fill();c.fillStyle='#1650ff';kreis(88,h-158,31);c.fill();wort('S',88,h-144,42,{sch:0});wort('dein.salon',146,h-141,54,{mitte:0,sch:.3});
  for(let k=0;k<3;k++){c.save();c.translate(w-78,h-470+k*116);c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=22;c.strokeStyle='#fff';c.lineWidth=7;c.lineJoin=c.lineCap='round';c.beginPath();if(k==0){const p=1+.35*(fed(f,T.nah+40,18)-fed(f,T.nah+50,18));c.scale(1.25*p,1.25*p);c.moveTo(0,24);c.bezierCurveTo(-46,-8,-24,-40,0,-14);c.bezierCurveTo(24,-40,46,-8,0,24);if(f>T.nah+42){c.fillStyle=c.strokeStyle='#ff2f55';c.fill()}}else if(k==1){c.scale(1.2,1.2);c.arc(0,-4,24,.8,Math.PI*2.25);c.lineTo(22,24);c.closePath()}else{c.scale(1.2,1.2);c.moveTo(-26,-22);c.lineTo(28,-26);c.lineTo(4,28);c.lineTo(-4,2);c.closePath()}c.stroke();c.restore()}}
 function spieler(f,w,h){"""),
- ("[['f3',240,1],['f5',240,1],['f6',240,1],['f2',240,1]]","[['f6',240,1],['f3',240,1],['f1',240,1],['f2',240,1]]"),
+ ("[['f3',240,1],['f5',240,1],['f6',240,1],['f2',240,1]]","[['f6x',240,1],['f3x',240,1],['f4x',240,1],['f2x',240,1]]"),
  ("let g=c.createLinearGradient(0,0,0,h*.5);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,w,h*.5);leiste(w);wort('Dein Film',w/2,236,72,{sch:.4});wort(dauer(f),w/2,384,158,{sch:.4})}","leiste(w);reel(f,w,h,Math.min(3,i),P(t-i*d,0,d))}"),
- ("[['w2',240,1,'Foto 1'],['w3',240,1,'Foto 2'],['w5',240,1,'Foto 3'],['w1',240,1,'Foto 4'],['w6',240,1,'Foto 5']]","[['w6',240,1,'Foto 1'],['w3',240,1,'Foto 2'],['w1',240,1,'Foto 3'],['w2',240,1,'Foto 4']]"),
+ ("[['w2',240,1,'Foto 1'],['w3',240,1,'Foto 2'],['w5',240,1,'Foto 3'],['w1',240,1,'Foto 4'],['w6',240,1,'Foto 5']]","[['w6x',240,1,'Foto 1'],['w3x',240,1,'Foto 2'],['w4x',240,1,'Foto 3'],['w2x',240,1,'Foto 4']]"),
  ("H_=170+5*(hb+16)+118","H_=170+4*(hb+16)+118"),
- ("[['Foto 1','w2',240,152,800,1026],['Foto 2','w4',240,930,770,1044],['Foto 3','w1',240,160,1100,1062],['Foto 4','w5',240,922,1080,1080]]","[['Foto 1','w6',240,146,800,946],['Foto 2','w3',240,934,770,984],['Foto 3','w1',240,146,1130,1036],['Foto 4','w2',240,934,1100,1092]]"),
+ ("[['Foto 1','w2',240,152,800,1026],['Foto 2','w4',240,930,770,1044],['Foto 3','w1',240,160,1100,1062],['Foto 4','w5',240,922,1080,1080]]","[['Foto 1','w6x',240,146,800,946],['Foto 2','w3x',240,934,770,984],['Foto 3','w4x',240,146,1130,1036],['Foto 4','w2x',240,934,1100,1092]]"),
  ("w:236*cl(e,.1,1.1),h:250*cl(e,.1,1.1)","w:248*cl(e,.1,1.1),h:264*cl(e,.1,1.1)"),
  ("wort(t,0,v.h/2-22,33,{col:'#0c0d10',sch:0})","wort(t,0,v.h/2-20,42,{col:'#0c0d10',sch:0});const ak=cl(3-Math.abs((f-T.dreh)/58-i-.5)*6)*(i==Math.min(3,Math.floor((f-T.dreh)/58))?1:0);if(ak>0){c.strokeStyle=`rgba(22,80,255,${ak})`;c.lineWidth=10;rr(-v.w/2+5,-v.h/2+5,v.w-10,v.h-10,26);c.stroke()}"),
  ("i=Math.floor(t/d),z=(j,dx)","i=Math.min(3,Math.floor(t/d)),z=(j,dx)"),
@@ -52,6 +53,7 @@ um('regler2.js',[
 ],'regler2/regie.js')
 # ---- Website ----
 um('such3.js',[
+ ("clip('s1',","clip('s1x',"),
  ("['Los'].forEach(t=>wort(t,0,28,82,","['Suchen'].forEach(t=>wort(t,0,28,82,"),
  ("c.filter=`blur(${mix(60,9,v)}px)`;fuell(im,-60,-60","const bw=mix(60,0,v);if(bw>.5)c.filter=`blur(${bw}px)`;fuell(im,-60,-60"),("b=mix(9,70,z)","b=mix(.1,70,z)"),
  ("[['blume','Wildwuchs'],['torte','Drei Etagen'],['holz','Spanwerk'],['ton','Tonspur'],[null,'Dein Betrieb']]","[['blume','Sträuße'],['torte','Torten','w-torte.jpg',.5,.42,1.15],['holz','Möbel','w-holz.jpg',.5,.7,1.5],['ton','Keramik','w-ton.jpg',.5,.6,1.1],[null,'Dein Betrieb']]"),
@@ -65,7 +67,7 @@ um('feed2.js',[
  ("${.12+n*.12}","${.26-n*.06}"),
  ("so(P(f,T.tagn-30,T.tagn+72),1);",""),
 ],'feed2/regie.js')
-um('zeig2.js',[("clip('t8',","clip('t8h',")],'zeig2/regie.js')
+um('zeig2.js',[("clip('t8',","clip('t8hx',"),("clip('t4',","clip('t4x',"),("clip('t5',","clip('t5x',")],'zeig2/regie.js')
 # ---- Zeit: Haltephasen straffen, Wichtiges laenger ----
 import re,math
 def zeit(n,base,R):
@@ -80,3 +82,4 @@ def zeit(n,base,R):
     open(p,'w').write(a+'\n'+b);print(n,E0,'->',N)
 zeit('regler2',1.08,[(318,418,1.7),(676,752,1.7),(872,944,1.5),(1500,1548,1.3),(1596,1690,1.35),(1752,1800,1.5)])
 zeit('such3',1.0,[(36,112,1.8),(124,160,1.5),(604,640,.75),(656,688,.75),(700,732,.75),(744,782,.75),(800,842,.85)])
+zeit('laden2',1.0,[(4,92,1.7),(118,150,1.4),(420,600,1.2)])
