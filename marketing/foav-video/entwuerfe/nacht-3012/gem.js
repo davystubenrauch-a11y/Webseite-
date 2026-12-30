@@ -64,3 +64,5 @@ function hand(x,y,s,rot,mal,{al=1}={}){if(al<=0)return;c.save();c.globalAlpha*=a
 // Verlauf aus waagrechtem Lichtband, laeuft durch: farben [[stop,css],...]
 function streif(x0,x1,F,v=0){const g=c.createLinearGradient(x0,0,x1,0);for(const[o,q]of F)g.addColorStop(cl(o+v),q);return g}
 const EB=[];const ebene=i=>{const o=EB[i]||(EB[i]=new OffscreenCanvas(W,H)),q=o.getContext('2d');q.reset();q.imageSmoothingQuality='high';return[o,q]};
+// Klartext-Zeile unter dem foav-Zeichen: sagt in einem Satz, worum es ging
+function zusatz(t,f,a,b,y,col,s=64,sch=0){const e=aus(P(f,a,a+26)),r=ein(P(f,b,b+12));if(f<a||r>=1)return;wort(t,540,y,Math.min(s,passt(t,940)),{col,sch,al:e*(1-r),dy:(1-e)*46,bl:(1-e)*8+r*10})}

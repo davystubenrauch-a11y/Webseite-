@@ -38,3 +38,18 @@ Vorgehen: Vorlage mit 10–15 Bildern je Sekunde als Bogen ansehen, Zeiten absch
 - `laden2` (60828959) „Was, wenn dein Laden einen Film hätte?“ · `feed2` (28b0b16f) „Alles läuft.“ · `regler2` (9adb0e11) „Dein Raum“, Kapitel Leer/Fragen/Sehen/Bauen · `zeig2` (48ce6096) „wir zeigen dich.“ · `such3` = `such2`, aber die Beispiel-Websites auf 3D-Handys statt flachen Karten.
 - 3D-iPhone im Canvas-Film: `iphone3.js` (three.js), Aufruf `handy([{x,y,h,rx,ry,rz,mal}])` in `gem.js`; Ordner mit `neu3.sh` anlegen. Rund 1,7 Bilder je Sekunde, ein Film also 10 bis 20 Minuten. Nichts nebenher rendern, das bremst.
 - `zeig2`: Text sehr groß zeichnen (Schriftgröße hochsetzen statt Canvas skalieren), sonst pixelig. Beim Flug in einen Buchstaben am Ende einen Kreis öffnen, sonst fliegt man durch die Lücke ins Leere.
+
+## Fassung 5: jeder Film eigene Welt und eine klare Aussage (30.12.)
+Kritik Davy: Motion „sehr gut“, aber überall gleiche Fotos und Argumente, und man versteht nicht, was gemeint ist. Bewegung bleibt, Inhalt neu. Unter dem foav-Zeichen steht jetzt ein Klartext-Satz (`zusatz` in `gem.js`).
+
+| Ordner | Welt | Aussage |
+|---|---|---|
+| `laden2` | Friseursalon | „Aus deinen Fotos wird ein Film.“ Player wechselt von „Dein Foto“ zu „Dein Film“, Streifen Foto 1–5 |
+| `feed2` | Hotel | „Ein Film. Läuft überall.“ WO? → Orte, „Und du machst …“ (Tagesarbeit) |
+| `regler2` | nur Wohnung, Bad, Küche, Balkon, Büro, Haus | „Ein Foto genügt.“ → „Sehen, bevor du baust.“ |
+| `zeig2` | Tanz, Funken, Wellen, Musik, Handwerk | „wir machen sichtbar … dich.“ |
+| `such3` | Sträuße, Torten, Möbel, Keramik | vier gute Websites, „Dein Betrieb: Noch keine Website.“ |
+
+Café und Croissant gibt es nur noch in `nachts` und im NFC-Film.
+Material: Clips coverr.co in `fassung5/clips.txt` (Kürzel, Name, Ausschnitt, Startsekunde), Zuschnitt `fassung5/k.sh`. Fotos unsplash.com in `fassung5/fotos.txt` (Unsplash-Lizenz). Räume `x-*.jpg` = vorhandene Renderings aus dem Higgsfield-Verlauf (Küche, Bad, Balkon, Zimmer, Büro, je vorher und nachher, 0 Credits). Beispielseiten `fassung5/seiten.html`; Namen erfunden, keine echten Betriebe gemeint.
+Coverr: Kopf-Abfragen (HEAD) leiten um, normales Laden von `…/1080p.mp4` geht; `original.mp4` nicht. `minterpolate` braucht je Clip mehrere Minuten, nur für ruhige Kamerafahrten nehmen.

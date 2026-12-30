@@ -1,8 +1,8 @@
-const W=1080,H=1920,ENDE=1000;
+const W=1080,H=1920,ENDE=1040;
 const vorab=[['logo','logo.svg']];
 const TI='#0b0c10',BL=[27,79,255];
 // Zeiten nach der Vorlage (16,5 s), Bildzahl bei 60 Bildern
-const T={lauf:18,dick:98,ball:120,fall:166,strich:178,tip:204,band:222,voll:240,zer:264,knopf:288,klein:308,wer:330,nah:362,weit:424,r1:458,r2:490,weg:520,such:532,k:[596,648,692,736],leer:786,dunkel:846,logo:892,iris:976};
+const T={lauf:18,dick:98,ball:120,fall:166,strich:178,tip:204,band:222,voll:240,zer:264,knopf:288,klein:308,wer:330,nah:362,weit:424,r1:458,r2:490,weg:520,such:532,k:[596,648,692,736],leer:786,dunkel:846,logo:892,iris:1016};
 const HG='#e8e7ec';
 function pfeil(x,y,s){c.beginPath();c.moveTo(x+s*.3,y-s*.6);c.lineTo(x-s*.3,y);c.lineTo(x+s*.3,y+s*.6);c.stroke()}
 function geraet(x,y,s){c.beginPath();c.roundRect(x-s*.7,y-s*.6,s*1.4,s*.86,s*.16);c.moveTo(x-s*.9,y+s*.6);c.lineTo(x+s*.9,y+s*.6);c.stroke()}
@@ -31,7 +31,7 @@ const glatt=(t,n)=>{let g=0,q=0;for(let k=-5;k<=5;k++){const m=cl(n+k*.5,0,t.len
 // Kamera der Leiste
 function kamera(f){const z=weg(f,[[0,1.08],[60,1.14],[T.fall-10,1.22],[T.strich+16,2.0],[T.tip+6,2.02],[T.band+4,1.05]],io),x=weg(f,[[0,0],[T.fall-10,0],[T.strich+16,-150],[T.tip+6,-140],[T.band+4,0]],io);return[z,x]}
 function bandbild(f){// Band, dann Vollbild, dann weiche Karte
- if(f<T.band-6||f>=T.knopf+24)return;const e=io(P(f,T.band-6,T.band+12)),n=(f-T.band)*.5+20,im=clip('ga',n,128);if(!im)return;
+ if(f<T.band-6||f>=T.knopf+24)return;const e=io(P(f,T.band-6,T.band+12)),n=(f-T.band)*.5+20,im=clip('s1',n,240);if(!im)return;
  const v=io(P(f,T.voll-4,T.voll+18)),z=io(P(f,T.zer+4,T.zer+26)),d=weich(P(f,T.zer+18,T.knopf+18));
  if(z<=0){// Band
   const w=mix(1000,1300,e),h=mix(180,300,e);c.save();c.globalAlpha=e;c.filter=`blur(${mix(26,.1,e)}px)`;rr(540-w/2,960-h/2,w,h,mix(90,0,e));c.clip();c.filter='none';const q=(f-T.band)*7;c.fillStyle='#1b4fff';c.fillRect(-100,700,1300,500);c.filter='blur(46px)';[[60,'#7fb2ff',150],[330,'#0a1b6b',90],[560,'#4f8dff',170],[800,'#0b0f2a',70],[960,'#8fd0ff',130],[1240,'#1230b8',140],[1480,'#6aa5ff',150]].forEach(([x,k,b],i)=>{c.fillStyle=k;c.fillRect(x-q-b/2,700+(i%3)*50,b,420)});c.filter='none';c.restore();
@@ -45,7 +45,7 @@ function satz(f){if(f<T.band-4||f>=T.zer+34)return;const s=114,t=getippt(f);font
 function knopf(f){if(f<T.knopf-6||f>=T.wer+8)return;const k=io(P(f,T.klein,T.klein+14)),v=form(f,[[0,{x:540,y:960,w:520,h:300,r:40,c:BL,a:0}],[T.knopf-6,{w:430,h:170,r:30,a:1},{d:26}],[T.klein,{w:260,h:92,r:20},{d:24}]]);v.a=P(f,T.knopf-6,T.knopf+6)*(1-P(f,T.wer-4,T.wer+8));
  malform(v,{sch:.22,mal:()=>{const s=((f-T.knopf)*17)%900-450,g=c.createLinearGradient(s-200,0,s+200,60);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(200,220,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(-300,-200,600,400);['Los'].forEach(t=>wort(t,0,28,82,{al:P(f,T.knopf+2,T.knopf+10)*(1-P(f,T.klein-2,T.klein+8)),sch:0}))}})}
 // Frage: eine lange Zeile, Kamera folgt, dann dreizeilig mit Wechselwort
-const FR=['Wer','macht','hier','gute','Croissants','?'],WW=[['Croissants','satz-hero.jpg',.22,.42,1.7],['Bäder','bad-nachher.jpg',.5,.62,1.5],['Häuser','h-tag.jpg',.5,.4,1.1]];
+const FR=['Wer','macht','hier','gute','Torten','?'],WW=[['Torten','w-torte.jpg',.5,.42,1.15],['Möbel','w-holz.jpg',.5,.7,1.5],['Sträuße','w-blume.jpg',.5,.5,1.1]];
 function frage(f){if(f<T.wer-4||f>=T.such+30)return;const voll=FR.slice(0,5).join(' ')+'?',n=f<T.wer+18?3:3+Math.floor((f-T.wer-18)/2.1),t=voll.slice(0,Math.min(n,voll.length)),m=io(P(f,T.weit,T.weit+26)),s=150,zz=weg(f,[[T.nah,.9],[T.nah+12,1.75],[T.weit,1.75],[T.weit+26,1]],io);
  font(s);const wb=f<T.wer+18?c.measureText('Wer').width:glatt(voll,3+(f-T.wer-18)/2.1),ganz=c.measureText(voll).width,kx=mix(wb/2,Math.max(wb-300,wb/2),io(P(f,T.nah,T.nah+14)));
  const Z={Wer:[0,0],macht:[1,0],hier:[0,1],gute:[1,1]},wo=w=>c.measureText(w).width,lz=wo(' ');
@@ -53,7 +53,7 @@ function frage(f){if(f<T.wer-4||f>=T.such+30)return;const voll=FR.slice(0,5).joi
  let q=0;FR.slice(0,4).forEach((w,i)=>{const a=q;q+=w.length+1;const zg=t.slice(a,a+w.length);if(!zg)return;font(s);const x0=c.measureText(voll.slice(0,a)).width-kx,[zx,zy]=ziel[w],r=ein(P(f,T.weg+i*4,T.weg+14+i*4));const x=mix(x0*zz,zx,m),y=mix(0,zy,m),g=s*mix(zz,1,m),bf=P(f,T.wer-4,T.wer+18);
   wort(zg,540+x,960+y+g*.35-r*60,g,{mitte:0,sch:0,col:`rgb(${[mix(BL[0],11,bf),mix(BL[1],12,bf),mix(BL[2],16,bf)]})`,al:P(f,T.wer-4,T.wer+6)*(1-r),bl:r*14})});
  // Wechselwort
- font(s);const a=voll.indexOf('Croissants'),zg=t.slice(a);if(zg&&m<.5){const g=s*zz;wort(zg,540+(c.measureText(voll.slice(0,a)).width-kx)*zz*(1-m),960+m*130+g*.35,g,{mitte:0,sch:0,col:TI,al:1-P(f,T.weit+6,T.weit+13)})}
+ font(s);const a=voll.indexOf('Torten'),zg=t.slice(a);if(zg&&m<.5){const g=s*zz;wort(zg,540+(c.measureText(voll.slice(0,a)).width-kx)*zz*(1-m),960+m*130+g*.35,g,{mitte:0,sch:0,col:TI,al:1-P(f,T.weit+6,T.weit+13)})}
  if(m>.3)wahl(f,540,960+130,1)}
 function wahl(f,x,y,al){const p=io(P(f,T.r1,T.r1+16))+io(P(f,T.r2,T.r2+16)),s=136,hoch=io(P(f,T.such,T.such+24)),ab=P(f,T.k[1]-6,T.k[1]+6);if(ab>=1)return;const z=mix(1,.62,io(P(f,T.k[0]-4,T.k[0]+22)));
  c.save();c.globalAlpha*=al*P(f,T.weit+8,T.weit+18)*(1-ab);c.translate(x-ab*300,y-hoch*290-io(P(f,T.k[0]-4,T.k[0]+22))*530);c.scale(z,z);
@@ -61,7 +61,7 @@ function wahl(f,x,y,al){const p=io(P(f,T.r1,T.r1+16))+io(P(f,T.r2,T.r2+16)),s=13
  const u=io(P(f,T.weg-14,T.weg+4))*(1-P(f,T.such,T.such+8));if(u>0){c.fillStyle=`rgb(${BL})`;rr(300,-5,mix(0,130,u),10,5);c.fill()}
  c.restore()}
 // Sucht-Feld wird zur ersten Karte, Karten schieben sich vor
-const KA=[['haus','Haus am Hang'],['bad','Steinwerk'],['back','Kruste'],['cafe','Morgenduft'],[null,'Dein Betrieb']];
+const KA=[['blume','Wildwuchs'],['torte','Drei Etagen'],['holz','Spanwerk'],['ton','Tonspur'],[null,'Dein Betrieb']];
 function ordner(x,y,t,al,s=1){if(al<=0)return;c.save();c.globalAlpha*=al;c.fillStyle='#6b6d7a';c.beginPath();c.roundRect(x,y-34*s,46*s,34*s,7*s);c.roundRect(x,y-40*s,22*s,14*s,5*s);c.fill();wort(t,x+62*s,y-2*s,42*s,{mitte:0,sch:0,col:'#33353f'});c.restore()}
 function karten(f){if(f<T.such)return;const zeit=[...T.k,T.leer],L=[],LA=[];
  // Suchfeld (bis das erste Handy daraus wird)
@@ -69,14 +69,14 @@ function karten(f){if(f<T.such)return;const zeit=[...T.k,T.leer],L=[],LA=[];
   const v=q;if(f<T.k[0]+4){const al=P(f,T.such+6,T.such+14)*(1-P(f,T.k[0]-6,T.k[0]+4)),um=2*(v.w+v.h)-60;c.save();c.globalAlpha=al;c.strokeStyle=`rgb(${BL})`;c.lineWidth=6;c.setLineDash([um*.42,um*.58]);c.lineDashOffset=-(f-T.such)*30;rr(v.x-v.w/2,v.y-v.h/2,v.w,v.h,v.r);c.stroke();c.restore()}}
  KA.forEach(([n,t],i)=>{const a=zeit[i]+(i?0:6);if(f<a)return;const nx=i<4?zeit[i+1]:1e9,nn=i<3?zeit[i+2]:i==3?T.leer+34:1e9,e=fed(f,a,i?40:44),h=i<4?fed(f,nx,36):0,r=i<4?ein(P(f,nn-2,nn+16)):0;if(r>=1)return;const s=i==4?1-.05*io(P(f,T.dunkel-26,T.dunkel)):1;
   L.push({x:mix(i?mix(1500,540,e):540,215,h)-r*620,y:1015+Math.sin((f-a)*.05+i)*8,z:-h*420-i*2,h:1270*s*(i?1:mix(.62,1,e)),ry:(i?mix(-2.5,0,e):mix(Math.PI*2,0,e))+h*.62+Math.sin((f-a)*.045)*.09*(1-h),rx:-.04,rz:(1-cl(e))*(i?.16:-.1),
-   mal:(w,H_)=>{if(n){const im=B('mat/'+n+'.jpg');if(!im)return;const hh=w*im.height/im.width,y=H_-hh,z=1+.05*P(f,a,a+110);c.drawImage(im,0,0,im.width,6,0,0,w,y+4);c.save();c.beginPath();c.rect(0,y,w,hh);c.clip();c.translate(w/2,H_);c.scale(z,z);c.drawImage(im,-w/2,-hh,w,hh);c.restore()}else{c.save();c.fillStyle='#f4f4f8';c.fillRect(0,0,w,H_);c.translate(w/2,H_/2+60);c.scale(w/660,w/660);leerkarte(f,{w:660,h:1173},a);c.restore()}wort('9:41',74,68,38,{mitte:0,sch:0,col:n&&n!='x'?'#fff':'#23252e'})}});
+   mal:(w,H_)=>{if(n){const im=B('mat/site-'+n+'.jpg');if(!im)return;const hh=w*im.height/im.width,y=H_-hh,z=1+.05*P(f,a,a+110);c.drawImage(im,0,0,im.width,6,0,0,w,y+4);c.save();c.beginPath();c.rect(0,y,w,hh);c.clip();c.translate(w/2,H_);c.scale(z,z);c.drawImage(im,-w/2,-hh,w,hh);c.restore()}else{c.save();c.fillStyle='#f4f4f8';c.fillRect(0,0,w,H_);c.translate(w/2,H_/2+60);c.scale(w/660,w/660);leerkarte(f,{w:660,h:1173},a);c.restore()}wort('9:41',74,68,38,{mitte:0,sch:0,col:n=='blume'?'#fff':'#23252e'})}});
   LA.push([t,(i?1:0)*P(f,a+12,a+24)*(1-r)*(1-(i<4?P(f,nx-4,nx+6):0))])});
  if(L.length)handy(L,.26);LA.forEach(([t,al])=>{if(al>0){font(50);const b=c.measureText(t).width+75;ordner(540-b/2,352,t,al,1.2)}})}
 function leerkarte(f,q,a){const w=q.w,h=q.h;c.fillStyle='#f4f4f8';c.fillRect(-w/2,-h/2,w,h);const s=((f-a)*15)%1500-600,g=c.createLinearGradient(s-240,0,s+240,140);g.addColorStop(0,'#e2e3ea');g.addColorStop(.5,'#f8f8fc');g.addColorStop(1,'#e2e3ea');c.fillStyle=g;for(const[x,y,b,k,r]of[[50,60,300,70,18],[50,170,w-100,470,30],[50,690,w-100,44,14],[50,756,w-180,44,14],[50,822,w-260,44,14],[50,1000,280,110,55]]){rr(-w/2+x,-h/2+y,b,k,r);c.fill()}
- const e=fed(f,a+22,28);wort('Noch leer.',0,-h/2+440+(1-e)*70,96,{sch:0,col:'#9698a6',al:P(f,a+22,a+30),bl:(1-P(f,a+22,a+34))*12})}
+ const e=fed(f,a+22,28);['Noch keine','Website.'].forEach((t,i)=>wort(t,0,-h/2+390+i*112+(1-e)*70,104,{sch:0,col:'#6d7080',al:P(f,a+22+i*5,a+30+i*5),bl:(1-P(f,a+22+i*5,a+34+i*5))*12}))}
 function schluss(f){if(f<T.dunkel)return;const d=io(P(f,T.dunkel,T.dunkel+18));const g=c.createLinearGradient(0,-700+d*2700,0,d*2700);g.addColorStop(0,'#08090c');g.addColorStop(1,'rgba(8,9,12,0)');c.fillStyle=g;c.fillRect(0,0,W,H);if(f<T.dunkel+18)return;c.fillStyle='#08090c';c.fillRect(0,0,W,H);
  const m=io(P(f,T.logo-4,T.logo+22)),e=fed(f,T.dunkel+16,30);wort('Und du?',540-m*430,1020,250,{sch:0,al:P(f,T.dunkel+16,T.dunkel+22)*(1-P(f,T.logo-2,T.logo+12)),dy:(1-e)*70+nachf(f-T.dunkel-26,.3,.09)*-16,bl:(1-P(f,T.dunkel+16,T.dunkel+26))*14+m*14});
- if(f>=T.logo+4){const q=fed(f,T.logo+4,34),im=IMG.logo,lw=700,h=lw*im.height/im.width,k=mix(.55,1,q),r=io(P(f,T.iris,ENDE));c.save();c.translate(540,960);c.scale(k*(1+r*.2),k*(1+r*.2));c.globalAlpha=P(f,T.logo+4,T.logo+12)*(1-P(f,T.iris,T.iris+10));c.filter='invert(1)';c.drawImage(im,-lw/2,-h/2,lw,h);c.restore()}
+ if(f>=T.logo+4){const q=fed(f,T.logo+4,34),im=IMG.logo,lw=700,h=lw*im.height/im.width,k=mix(.55,1,q),r=io(P(f,T.iris,ENDE));c.save();c.translate(540,960);c.scale(k*(1+r*.2),k*(1+r*.2));c.globalAlpha=P(f,T.logo+4,T.logo+12)*(1-P(f,T.iris,T.iris+10));c.filter='invert(1)';c.drawImage(im,-lw/2,-h/2,lw,h);c.restore();zusatz('baut deine Website.',f,T.logo+34,T.iris-2,1190,'#fff',96)}
  const i=io(P(f,T.iris,ENDE-2));if(i>0){c.fillStyle=HG;kreis(540,960,i*1160);c.fill();const a=P(f,ENDE-12,ENDE);if(a>0){c.save();c.translate(540,960);c.scale(1.08,1.08);c.shadowColor='rgba(30,30,60,.13)';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle='#f6f5f9';kreis(0,0,62*a);c.fill();c.restore()}}}
 function szene(f){c.fillStyle=HG;c.fillRect(0,0,W,H);
  if(f<T.band+12){const[z,x]=kamera(f);c.save();c.translate(540,960);c.scale(z,z);c.translate(-x,0);leiste(f);c.restore()}
