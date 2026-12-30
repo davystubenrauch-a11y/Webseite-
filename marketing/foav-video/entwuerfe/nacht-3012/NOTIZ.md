@@ -26,3 +26,10 @@ Kritik Davy: „die Motion fehlt, weil der Hintergrund immer gleich ist oder ste
 minute = Kameraflug Straße im Regen, durchs Fenster, Raum, Tisch (`mat/md` = `public/screens/morgenduft`, je Reihe ab 001 nummeriert) · suche = Trefferwand, Kacheln kippen beim Tippen um, bei „Dein Name“ leer · regler = Wand aus Räumen, Lauf und Umkippen hängen am Regler · nacht = Film leuchtet groß und weich hinter dem Laptop, Kamera schwenkt je Kapitel · feed = Wand läuft wieder an, sobald aus dem Foto ein Film wird · blick = helle Welt strömt Text, dunkle Welt strömt Bilder.
 Bausteine in `gem.js`: `kwand`, `daum`, `dreh2`, `fahrt`, `pendel`. `hg.py` misst Bewegung am Bildrand.
 Gemessen: Auch bei Such- und Wort-Vorlage steht der Hintergrund meist. Mitreißend wirken die Vorlagen, deren Welt mitfährt (Stadt, Bilderwand).
+
+## Fassung 3: Vorlage Einstellung für Einstellung (30.12.)
+Davy: „Die für die Webseiten sind Müll, die Uber-Nachstellung war viel besser. Wirklich genau nachstellen.“ Deshalb neu, nicht Fassung 2 weiterflicken:
+- `such2` (1000 Bilder) = Ablauf von 3aac8426: Browserleiste, Ladelinie wird Ball, Ball wird Schreibstrich, Band, Vollbild, Knopf, lange Zeile mit Kamerafahrt, Wechselwort, „Sucht…“, Karten, Schwarz, Logo. Inhalt FOAV: „Jemand sucht dich“, vier Beispiel-Websites, „Dein Betrieb: Noch leer.“, „Und du?“
+- `nachts` (1860 Bilder) = Ablauf von a7204ef9: eine Form verwandelt sich durch (Pille, Schlaf-Timer, Notiz, Suchfeld, Sprechblasen, Karte an der Hand, GEBUCHT, Bestellknopf, Tagesplan). Inhalt FOAV: „Kann deine Website nachts arbeiten?“
+Eigene Texte, Bilder und Farben, keine fremden Logos. Morph-Bausteine in `gem.js`: `form`, `malform`, `zeile`.
+Vorgehen: Vorlage mit 10–15 Bildern je Sekunde als Bogen ansehen, Zeiten abschreiben, dann erst bauen.

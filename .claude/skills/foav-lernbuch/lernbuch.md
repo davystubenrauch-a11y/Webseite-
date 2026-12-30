@@ -495,3 +495,4 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 
 - **30.12., Filmlänge:** 12 bis 14 s sind Davy zu kurz. Motion-Filme auf 17 bis 20 s planen. Länger heißt neue Szene mit eigenem Argument, nicht langsamer.
 - **30.12., Hintergrund:** Ein stehender Hintergrund wirkt auf Davy wie „keine Motion“, auch wenn vorne viel passiert. Jeder Film braucht eine Welt, die mitfährt und auf die Handlung reagiert (kippt um, läuft an, leert sich), nicht nur einen Farbverlauf.
+- **30.12., Nachstellen heißt genau nachstellen:** Nur die Idee einer Vorlage zu übernehmen, fand Davy „Müll“; gut war der Uber-Film, weil jede Einstellung der Vorlage folgt. Erst Bild für Bild zerlegen (Bogen mit 10–15 Bildern je Sekunde, Zeiten notieren), dann Einstellung für Einstellung mit eigenem Inhalt bauen.
