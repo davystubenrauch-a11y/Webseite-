@@ -45,7 +45,7 @@ function zeichen(n,x,y,s){c.save();c.translate(x,y);c.scale(s/50,s/50);c.strokeS
  c.stroke();c.restore()}
 // ==== 3 Bilder tauchen auf, werden zum Ring ====
 const RI=['caf','tag','woh','bn','cf2','abe','hn','rba','vil','nac','caf','woh'];
-const ST=[[190,360,250,190],[560,330,230,170],[900,390,240,300],[160,700,190,260],[930,800,190,190],[170,1090,260,210],[560,1370,280,180],[910,1160,270,330],[330,1330,150,190],[760,560,120,110],[330,560,130,110],[700,1210,140,120]];
+const ST=[[190,360,250,190],[560,330,230,170],[900,390,240,300],[160,700,190,260],[950,790,170,180],[150,1200,220,190],[560,1370,280,180],[920,1180,250,310],[330,1330,150,190],[760,560,120,110],[330,560,130,110],[700,1210,140,120]];
 function s3(f){if(f<T.will-8||f>T.ein+20)return;c.save();c.beginPath();c.roundRect(PX,PY,PW_,PH_,56);c.clip();wolken(f,P(f,T.will-8,T.will+14),1);c.restore();const q=io(P(f,T.ring-14,T.ring+30)),zu=ein(P(f,T.ein-16,T.ein+10));
  RI.forEach((k,i)=>{const a=T.will+6+(i*7%12)*4,e=P(f,a,a+34),w=i/12*Math.PI*2+(f-T.ring)*.018-Math.PI/2,s=ST[i],x=mix(s[0]+Math.sin(f*.02+i)*8,540+Math.cos(w)*mix(396,150,zu),q),y=mix(s[1]-(f-T.will)*.35,CY+Math.sin(w)*mix(500,120,zu),q),b=mix(s[2],184,q),h=mix(s[3],i%3?190:236,q),g=mix(.94,1,aus(e))*(1-zu*.8);c.save();c.globalAlpha=weich(e)*(1-zu);const bl=(1-weich(e))*22;if(bl>.6)c.filter=`blur(${bl}px)`;c.translate(x,y);c.rotate(q*Math.sin(i*2.3)*.12);c.scale(g,g);karte(-b/2,-h/2,b,h,30,()=>fuell(IMG[k],-b/2,-h/2,b,h),{sch:.2,bl:40});c.restore()});
  satz(['Willst du','es sehen?'],f,T.will+4,CY,138,T.ring-10,{st:9});satz(['Dann','schau.'],f,T.ring+10,CY,164,T.ein-14,{st:9})}
