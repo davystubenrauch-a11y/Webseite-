@@ -2,14 +2,14 @@ const W=1080,H=1920,ENDE=1120;
 const vorab=[['lap','laptop18.jpg']];
 const T={ein:84,hoer:214,schm:336,da:462,raus:546,b:636,c_:700,d:772,e:850,heim:978,nah:1050};
 // Film auf dem Schirm: [ab, Ordner, Bilder, Tempo, Zoom]
-const FI=[[-60,'l126',192,1],[T.ein,'l33',98,1],[148,'l27',98,1],[T.hoer,'l122',73,1],[274,'l125',73,1],[T.schm,'l202',72,1],[398,'fa',303,1],[T.da,'l60',80,1],[504,'l5',80,.8],[T.raus-10,'ga',128,1],[T.b,'gb',81,1],[T.c_,'gc',85,1],[T.d,'mi',370,1],[T.e,'mz',312,1.4],[914,'fa',303,1.2],[T.heim+14,'l126',192,1]];
+const FI=[[-128,'l126',192,.8],[T.ein,'l33',98,1],[148,'l27',98,1],[T.hoer,'l122',73,1],[274,'l125',73,1],[T.schm,'l202',72,1],[398,'fa',303,1],[T.da,'l60',80,1],[504,'l5',80,.8],[T.raus-10,'ga',128,1],[T.b,'gb',81,1],[T.c_,'gc',85,1],[T.d,'mi',370,1],[T.e,'mz',312,1.4],[914,'fa',303,1.2],[T.heim+14,'l126',192,.8]];
 const LICHT=[[0,[18,44,255]],[T.hoer-4,[18,44,255]],[T.hoer+8,[255,22,48]],[T.schm-4,[255,22,48]],[T.schm+8,[205,208,222]],[T.da-4,[205,208,222]],[T.da+8,[10,176,120]],[T.heim,[10,176,120]],[T.heim+20,[18,44,255]]];
 const SX=532,SY=2040,SW=2002,SH_=1328;
 const lf=f=>{let i=0;while(i<LICHT.length-1&&f>=LICHT[i+1][0])i++;if(i==LICHT.length-1)return LICHT[i][1];const u=weich(P(f,LICHT[i][0],LICHT[i+1][0]));return LICHT[i][1].map((v,k)=>Math.round(mix(v,LICHT[i+1][1][k],u)))};
 // Handkamera: mehrere langsame Schwingungen, laeuft im Kreis
 const hand=(f,k)=>{const w=f/ENDE*Math.PI*2;return Math.sin(w*5+k*1.7)*.5+Math.sin(w*11+k*3.1)*.3+Math.sin(w*23+k*5.3)*.14+Math.sin(w*41+k)*.06};
 const MAKRO=[1180,3560,1.02],WEIT=[1530,2700,.445];
-function kam(f){const a=f<600?io(P(f,-20,70)):1-io(P(f,T.nah-14,ENDE+20)),b=io(P(f,T.raus-16,T.raus+26))*(1-io(P(f,T.heim-8,T.heim+34))),puls=P(f,T.ein,T.raus)*.03;
+function kam(f){const a=f<600?io(P(f,-20,70)):1-io(P(f,T.nah-14,ENDE+24)),b=io(P(f,T.raus-16,T.raus+26))*(1-io(P(f,T.heim-8,T.heim+34))),puls=P(f,T.ein,T.raus)*.03;
  const s=Math.exp(mix(Math.log(MAKRO[2]),Math.log(WEIT[2]),a))*(1+puls+b*.35);return{x:mix(MAKRO[0],WEIT[0],a)+hand(f,1)*mix(20,34,a),y:mix(MAKRO[1],WEIT[1],a)+hand(f,2)*mix(20,34,a),s,r:hand(f,3)*.012+(1-a)*-.07}}
 function filmbild(f,x,y,w,h){let i=0;while(i<FI.length-1&&f>=FI[i+1][0])i++;const z=j=>{const[a,o,n,v]=FI[j],k=Math.max(0,f-a)*v,m=2*(n-1),q=k%m;return[o,1+(q<n?q:m-q),n]};
  const dr=j=>{const[o,n,m]=z(j);const st=1.10-.08*aus(P(f,FI[j][0],FI[j][0]+60));fuell(clip(o,n,m),x,y,w,h,{z:st,fy:o=='ga'?.3:.45})};

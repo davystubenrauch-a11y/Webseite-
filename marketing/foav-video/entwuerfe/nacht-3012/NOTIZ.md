@@ -18,3 +18,5 @@
 ## Lange Fassungen (30.12.)
 Kritik Davy: „die sind alle etwas kurz“ (12 bis 14 s). Jetzt 17 bis 19 s, mit neuen Szenen statt langsamerem Tempo:
 regler + altes Haus wird neu, Bei Tag/Am Abend/Bei Nacht, „Erst sehen. Dann bauen.“ · suche + „jemand anders“ → „Und weg.“ · feed + vier Fotos werden Film (Kaffee, Haus, Zimmer, Gäste) · minute + Nacht mit eingehenden Reservierungen, „Guten Morgen.“ · nacht + „Du schmeckst es.“, „Und warst nie hier.“ · blick + Probe am Zuschauer: Bild kurz zeigen, „Was war das?“, „Nicht gelesen. Gesehen.“
+- Beim Packen weggelassen: minute = zwischen 2–50 jedes 2., zwischen 68–166 und 746–786 jedes 3. Bild (schnellerer Einstieg); regler = Bilder 188–213. suche: Auslassen gilt nur für die kurze Fassung.
+- Platte: ein Film braucht rund 3 GB Einzelbilder. Nach dem Prüfen `voll/` löschen, sonst bricht der nächste ab.
