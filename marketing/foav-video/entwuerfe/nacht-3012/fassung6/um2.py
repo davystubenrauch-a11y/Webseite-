@@ -57,6 +57,7 @@ um('regler2.js',[
 ],'regler2/regie.js')
 # ---- Website ----
 um('such3.js',[
+ ("mix(Math.PI*2,0,e)","mix(Math.PI*1.5,0,e)"),
  ("wort('Und du?',540-m*430,1020,250","wort('Und jetzt?',540-m*430,1010,205"),("'Sucht…'","'Suche…'"),
  ("clip('s1',","clip('s1x',"),
  ("['Los'].forEach(t=>wort(t,0,28,82,","['Suchen'].forEach(t=>wort(t,0,28,82,"),
