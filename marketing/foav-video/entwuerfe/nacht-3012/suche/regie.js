@@ -1,24 +1,24 @@
-const W=1080,H=1920,ENDE=792;
+const W=1080,H=1920,ENDE=1040;
 const BLAU='#1b4fff',TIEF='#0b0d11';
 // Suchen: [Wort, tippen ab, oeffnen, schliessen, Seite]
-const S_=[['Café',74,104,176,'cafe'],['Bäckerei',190,216,268,'back'],['Badplaner',280,302,346,'bad'],['Architekt',356,374,412,'haus'],['Wohnung',420,436,470,'altbau']];
-const K0=462,K1=566,DU=560,TY=596,LA=628,NO=656,ZU=732;
+const S_=[['Café',74,104,200,'cafe'],['Bäckerei',214,240,312,'back'],['Badplaner',324,346,404,'bad'],['Architekt',414,434,484,'haus'],['Wohnung',492,510,546,'altbau'],['jemand anders',850,888,966,'back']];
+const K0=538,K1=650,DU=644,TY=680,LA=712,NO=740,Z1=836,ZU=980,WEG=912;
 const LX=60,LY=870,LW=960,LH=180;
 function grund(f){const g=c.createRadialGradient(540,760,80,540,960,1300);g.addColorStop(0,'#fbfbfd');g.addColorStop(1,'#dddfe7');c.fillStyle=g;c.fillRect(0,0,W,H)}
 function lupe(x,y,s,al=1){c.save();c.globalAlpha*=al;c.strokeStyle='#8a90a0';c.lineWidth=11*s;c.lineCap='round';kreis(x,y-4*s,25*s);c.stroke();c.beginPath();c.moveTo(x+19*s,y+15*s);c.lineTo(x+40*s,y+36*s);c.stroke();c.restore()}
 // Schlitz: erst Breite, dann Hoehe
 function schlitz(q){const a=weich(cl(q/.45)),b=io(cl((q-.18)/.82));return{x:mix(LX,0,a),y:mix(LY,0,b),w:mix(LW,W,a),h:mix(LH,H,b),r:mix(90,0,cl(b*1.3)),b}}
 function schrift(f){// was steht gerade in der Leiste
- for(const[w,a,o,z]of[...S_,['Dein Name',TY,NO,ZU]]){const st=w=='Dein Name'?3:Math.max(1.6,(o-a-8)/w.length);if(f>=a-6&&f<z+8)return[w.slice(0,Math.max(0,Math.floor((f-a)/st)+1)).slice(0,f<a?0:99),f-a]}return['',f]}
+ for(const[w,a,o,z]of[...S_,['Dein Name',TY,NO,Z1]]){const st=w=='Dein Name'?3:Math.max(1.6,(o-a-8)/w.length);if(f>=a-6&&f<z+8)return[w.slice(0,Math.max(0,Math.floor((f-a)/st)+1)).slice(0,f<a?0:99),f-a]}return['',f]}
 function leiste(f,dy=0,al=1){c.save();c.globalAlpha=al;c.translate(0,dy);
  c.save();c.shadowColor='rgba(30,38,70,.26)';c.shadowBlur=80;c.shadowOffsetY=34;c.fillStyle='#fff';rr(LX,LY,LW,LH,90);c.fill();c.restore();
  const lad=P(f,LA,LA+4)*(1-P(f,NO-2,NO+4));if(lad<1)lupe(LX+96,LY+LH/2,1.1,1-lad);if(lad>0){c.save();c.globalAlpha*=lad;c.strokeStyle=BLAU;c.lineWidth=12;c.lineCap='round';c.beginPath();const w=f*.32;c.arc(LX+98,LY+LH/2,29,w,w+4.2-1.6*Math.sin(f*.12));c.stroke();c.restore()}
- const[t]=schrift(f);const g=122;font(g);const br=c.measureText(t).width;if(t)wort(t,LX+178,LY+LH/2+g*.35,g,{mitte:0,col:TIEF,sch:0});
+ const[t]=schrift(f);const g=Math.min(122,passt(t||'a',700));font(g);const br=c.measureText(t).width;if(t)wort(t,LX+178,LY+LH/2+g*.35,g,{mitte:0,col:TIEF,sch:0});
  const an=f>58&&(t||Math.floor(f/16)%2==0);if(an&&f<ZU+6){c.fillStyle=BLAU;rr(LX+178+br+(t?10:0),LY+36,11,LH-72,6);c.fill()}
  c.restore()}
 function seite(n,x,y,w,h,z=1,fy=.5){fuell(B('mat/'+n+'.jpg'),x,y,w,h,{z,fy})}
-const nah=f=>f<150?weg(f,[[56,1],[86,1.42],[106,1.42],[116,1]],weich):f<240?weg(f,[[178,1],[204,1.2],[218,1.2],[226,1]],weich):weg(f,[[592,1],[626,1.24],[650,1.24],[662,1]],weich);
-function szene(f){grund(f);const n_=nah(f);c.save();if(n_>1){const fx=f<150?300:f<240?420:500;c.translate(540,960);c.scale(n_,n_);c.translate(-mix(540,fx,cl((n_-1)*4)),-960)}szene2(f);c.restore()}
+const nah=f=>f<150?weg(f,[[56,1],[86,1.42],[106,1.42],[116,1]],weich):f<300?weg(f,[[202,1],[228,1.2],[242,1.2],[250,1]],weich):f<800?weg(f,[[676,1],[710,1.24],[734,1.24],[746,1]],weich):weg(f,[[838,1],[866,1.2],[890,1.2],[900,1]],weich);
+function szene(f){grund(f);const n_=nah(f);c.save();if(n_>1){const fx=f<150?300:f<300?420:500;c.translate(540,960);c.scale(n_,n_);c.translate(-mix(540,fx,cl((n_-1)*4)),-960)}szene2(f);c.restore()}
 function szene2(f){
  // Anfang: Such dich.
  const vA=f<ZU?0:1,wegA=ein(P(f,30,48));
@@ -36,17 +36,18 @@ function szene2(f){
   c.save();c.translate(x,y);c.scale(sx,sy);c.fillStyle=BLAU;kreis(0,0,R);c.fill();c.restore()}
  if(f<50)woerter(1,1,wegA);if(f>ZU+14)woerter(fed(f,ZU+16,28),fed(f,ZU+24,28),0);
  // Treffer: Leiste reisst auf, die Seite steht da
- S_.forEach(([w,a,o,z,n],i)=>{const letzte=i==4,auf=P(f,o,o+22),zu=letzte?0:P(f,z-16,z+2);if(auf<=0||zu>=1||letzte&&f>=K0)return;const s=schlitz(zu>0?1-zu:auf),un=(1-weich(P(f,o+4,o+24)))*34+weich(P(f,z-16,z-2))*(letzte?0:26);
+ S_.forEach(([w,a,o,z,n],i)=>{const letzte=i==4,auf=P(f,o,o+22),zu=letzte?0:P(f,z-16,z+2);if(auf<=0||zu>=1||letzte&&f>=K0)return;const s=schlitz(zu>0?1-zu:auf),un=(1-weich(P(f,o+4,o+24)))*34+weich(P(f,z-16,z-2))*(letzte?0:26)+(i==5?weich(P(f,WEG-8,WEG+8))*14:0);
   c.save();rr(s.x,s.y,s.w,s.h,s.r);c.clip();if(un>.6)c.filter=`blur(${un}px)`;const zo=mix(1.30,1.0,aus(P(f,o,o+46)))+P(f,o,z)*.03;c.save();c.translate(540,960);c.scale(zo,zo);seite(n,-540,-960,W,H);c.restore();c.filter='none';c.restore();
   if(auf>.4&&!zu){const e=fed(f,o+14,24),r=0;zeigerSpiel(f,n,o)}});
  if(f>=K0&&f<K1+16)rad(f);
+ if(f>=WEG&&f<966){const r=ein(P(f,946,960));[['Und',WEG,870],['weg.',WEG+9,1180]].forEach(([t,a,y])=>{const e=fed(f,a,24);wort(t,540,y+(1-e)*320-r*300,Math.min(420,passt(t,900)),{al:P(f,a,a+5)*(1-r),bl:(1-P(f,a,a+8))*18+r*18,sch:.55})})}
  // Und du?
  if(f>=K1-6&&f<LA+4)huepf('Und du?',f,DU+8,540,640,270,{col:TIEF,sch:0,st:8,raus:TY+2});
  // Nichts gefunden: leere Seite
- if(f>=NO&&f<ZU+6){const auf=P(f,NO,NO+22),zu=P(f,ZU-14,ZU+4),s=schlitz(zu>0?1-zu:auf);c.save();rr(s.x,s.y,s.w,s.h,s.r);c.clip();const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14161c');g.addColorStop(1,'#07080b');c.fillStyle=g;c.fillRect(0,0,W,H);
+ if(f>=NO&&f<Z1+6){const auf=P(f,NO,NO+22),zu=P(f,Z1-14,Z1+4),s=schlitz(zu>0?1-zu:auf);c.save();rr(s.x,s.y,s.w,s.h,s.r);c.clip();const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14161c');g.addColorStop(1,'#07080b');c.fillStyle=g;c.fillRect(0,0,W,H);
   // leere Trefferliste, Platzhalter laufen ins Dunkle
   for(let i=0;i<7;i++){const y=250+i*230,al=.12*(1-i/7)*P(f,NO+10+i*3,NO+24+i*3),lx=((f-NO)*16-i*60)%1500-200;c.save();c.globalAlpha=al*5*.2+al;for(const[bw,dy,h]of[[620-(i%3)*90,0,46],[840,74,26],[700+(i%2)*90,118,26]]){const q=c.createLinearGradient(lx-240,0,lx+240,0);q.addColorStop(0,'#7e879b');q.addColorStop(.5,'#dfe5f2');q.addColorStop(1,'#7e879b');c.fillStyle=q;rr(110,y+dy,bw,h,13);c.fill()}c.restore()}
-  c.restore();const r=ein(P(f,ZU-16,ZU-2));if(r<1){const e1=fed(f,NO+12,26),e2=fed(f,NO+20,26);wort('Nichts',540,900,300,{dy:(1-e1)*200-r*300,al:P(f,NO+12,NO+18)*(1-r),bl:(1-P(f,NO+12,NO+22))*18+r*16,sch:.6});wort('gefunden.',540,1110,Math.min(300,passt('gefunden.',940)),{dy:(1-e2)*200-r*300,al:P(f,NO+20,NO+26)*(1-r),bl:(1-P(f,NO+20,NO+30))*18+r*16,sch:.6})}}
+  c.restore();const r=ein(P(f,Z1-16,Z1-2));if(r<1){const e1=fed(f,NO+12,26),e2=fed(f,NO+20,26);wort('Nichts',540,900,300,{dy:(1-e1)*200-r*300,al:P(f,NO+12,NO+18)*(1-r),bl:(1-P(f,NO+12,NO+22))*18+r*16,sch:.6});wort('gefunden.',540,1110,Math.min(300,passt('gefunden.',940)),{dy:(1-e2)*200-r*300,al:P(f,NO+20,NO+26)*(1-r),bl:(1-P(f,NO+20,NO+30))*18+r*16,sch:.6})}}
 }
 function zeigerSpiel(){}
 // Karussell aus fuenf Seiten, echte Tiefe

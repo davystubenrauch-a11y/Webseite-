@@ -1,7 +1,7 @@
-const W=1080,H=1920,ENDE=720;
+const W=1080,H=1920,ENDE=1060;
 const vorab=[['logo','logo.svg']];
 const HE='#f6f5f2',DU='#0b0c0f',BL='#1d4bff';
-const T={liest:34,alle:84,schau:112,tauch:150,wl:182,flack:334,also:372,zeig:402,was:446,iris:478,zu:590,ende:640};
+const T={liest:34,alle:84,schau:112,tauch:150,wl:182,flack:334,pass:398,blitz:442,frage:458,antw:522,nicht:596,ges:650,also:712,zeig:742,was:786,iris:818,zu:930,ende:980};
 // Woerter mit Aufnahmen: [Wort, ab, Clip, Bilder, Tempo, Start, Art]
 const WL=[['Räume.',182,'wo',363,3.0,190,0],['Häuser.',214,'haus',0,1,0,1],['Kaffee.',246,'mi',370,1.5,20,0],['Gäste.',276,'ga',128,1.3,10,1],['Details.',306,'mz',312,1.6,40,0]];
 const TEXT=('Herzlich willkommen auf unserer Internetseite. Wir freuen uns sehr, dass Sie zu uns gefunden haben. Auf den folgenden Seiten möchten wir Ihnen gerne unser Unternehmen, unsere Leistungen und unsere Philosophie näher vorstellen. Seit vielen Jahren stehen wir für Qualität und Zuverlässigkeit. Sollten Sie Fragen haben, zögern Sie bitte nicht, uns zu kontaktieren. Unser freundliches Team steht Ihnen jederzeit gerne zur Verfügung. Bitte beachten Sie auch unsere weiteren Hinweise auf den Unterseiten. ').repeat(9);
@@ -32,11 +32,21 @@ let szene=function(f){
    if(i==0){const d=1-aus(P(f,a,a+12));if(d>0){c.globalAlpha=d;c.filter='brightness(1.45)';aufnahme(o,num,0,0,W,H,1.1);c.filter='none';c.globalAlpha=1}}}
   c.restore()});
  // Schnelle Blicke
- if(f>=T.flack&&f<T.also+13){const L=[['ca',290],['l33',30],['bad'],['l202',30],['haus',26],['gb',30],['fa',200],['cafeneu']],i=Math.min(7,Math.floor((f-T.flack)/5)),[o,n]=L[i],z=1.22-.15*((f-T.flack)%5)/5,g=1-ein(P(f,T.also-4,T.also+12))*.0;c.save();c.translate(540,960);c.scale(g,g);c.translate(-540,-960);if(n)aufnahme(o,n+(f-T.flack)%5,0,0,W,H,z);else fuell(B('mat/'+(o=='bad'?'bad-nachher':o)+'.jpg'),0,0,W,H,{z});c.restore()}
+ if(f>=T.flack&&f<T.pass+16){const L=[['ca',290],['l33',30],['bad'],['l202',30],['haus',26],['gb',30],['mi',200],['cafeneu']],i=Math.min(7,Math.floor((f-T.flack)/8)),[o,n]=L[i],z=1.22-.15*((f-T.flack)%8)/8,g=1-ein(P(f,T.also-4,T.also+12))*.0;c.save();c.translate(540,960);c.scale(g,g);c.translate(-540,-960);if(n)aufnahme(o,n+(f-T.flack)%8,0,0,W,H,z);else fuell(B('mat/'+(o=='bad'?'bad-nachher':o)+'.jpg'),0,0,W,H,{z});c.restore()}
+ if(f>=T.pass-3&&f<T.also+16)probe(f);
  if(f>=T.also-3&&f<T.iris+50){klapp(f,T.also,HE,0);gr('Also',f,T.also+2,T.zeig-6,1090,430,DU);if(f>=T.zeig-3)klapp(f,T.zeig,DU,3);
   if(f>=T.zeig+2)zeigwas(f)}
  if(f>=T.iris)iris(f);
 }
+// Probe am Zuschauer: kurz zeigen, fragen, aufloesen
+function probe(f){klapp(f,T.pass,HE,0);gr('Pass',f,T.pass+2,T.blitz-10,900,420,DU);gr('auf.',f,T.pass+10,T.blitz-8,1290,420,DU);
+ if(f>=T.blitz&&f<T.frage+16)aufnahme('fa',210+f-T.blitz,0,0,W,H,1.10-.05*P(f,T.blitz,T.frage));
+ if(f>=T.frage-3)klapp(f,T.frage,DU,1);
+ gr('Was',f,T.frage+4,T.antw-4,900,430,HE);gr('war das?',f,T.frage+13,T.antw-2,1250,330,HE);
+ if(f>=T.antw){const u=io(P(f,T.antw,T.antw+24));c.save();kreis(540,1080,1260*u);c.clip();aufnahme('fa',cl(212+(f-T.antw)*.9,1,300),0,0,W,H,1.16-.10*P(f,T.antw,T.nicht));c.restore();gr('Croissant.',f,T.antw+12,T.nicht-6,1500,300,'#fff',{sch:.6})}
+ if(f>=T.nicht-3)klapp(f,T.nicht,HE,3);
+ gr('Nicht',f,T.nicht+3,T.ges-6,900,400,DU);gr('gelesen.',f,T.nicht+11,T.ges-4,1230,340,DU);
+ if(f>=T.ges-3){const k=f-T.ges,u=aus(P(f,T.ges-3,T.ges+12));c.save();c.beginPath();c.rect(0,H*(1-u),W,H*u);c.clip();flaeche(DU);const s=passt('Gesehen.',1180),rz=s*1.02,e=aus(P(f,T.ges,T.ges+18));ebene(()=>{c.filter='brightness(1.2)';aufnahme('fa',cl(230+k*.6,1,300),0,0,W,H,1.06);c.filter='none'},()=>{for(let r=-1;r<8;r++){const off=(r%2?1:-1)*(260*(1-e)+k*3.4);for(let q=-1;q<=1;q++)wort('Gesehen.',540+off+q*1240,1010+(r-3)*rz,s,{col:'#fff',sch:0})}});c.restore()}}
 // zeig was. : der i-Punkt springt ab und wird zur Blende
 function punktI(s,y){font(s);const w=c.measureText('zeig').width,v=c.measureText('ze').width,i=c.measureText('i').width;return[540-w/2+v+i/2,y-s*.665,s*.082]}
 const YZ=900,SZ=()=>passt('zeig',900);

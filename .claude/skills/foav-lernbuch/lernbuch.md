@@ -492,3 +492,5 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Echte Aufnahmen in den Schirm, das Raumlicht wechselt mit: wirkt gefilmt statt gebaut.
 - Beim Tippen fährt die Kamera an die Leiste heran, sonst steht das Bild. Der erste Moment braucht immer Bewegung (langsame Fahrt reicht).
 - Warteschleifen nie mit `pgrep -f` auf den eigenen Befehl bauen (findet sich selbst, wartet ewig). `kill -0 PID` nehmen.
+
+- **30.12., Filmlänge:** 12 bis 14 s sind Davy zu kurz. Motion-Filme auf 17 bis 20 s planen. Länger heißt neue Szene mit eigenem Argument, nicht langsamer.

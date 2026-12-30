@@ -14,3 +14,7 @@
 - Such-Film: beim Packen Bilder 2–13 auslassen (kürzerer Anfang).
 - Material (Ordner `mat`): `wo`/`ca`/`mi`/`mz`/`fa` = `public/plates/*-60.mp4`, Häuser und Bad = `public/photos/haus`, Websites = `public/screens/nacht`. Gäste, Küche, Espresso, Straße (`ga gb gc l*`) = lizenzfreie Clips von coverr.co, liegen nicht im Repo.
 - Die gezeigten Menschen sind Stock-Darsteller: nie als FOAV-Kunden ausgeben.
+
+## Lange Fassungen (30.12.)
+Kritik Davy: „die sind alle etwas kurz“ (12 bis 14 s). Jetzt 17 bis 19 s, mit neuen Szenen statt langsamerem Tempo:
+regler + altes Haus wird neu, Bei Tag/Am Abend/Bei Nacht, „Erst sehen. Dann bauen.“ · suche + „jemand anders“ → „Und weg.“ · feed + vier Fotos werden Film (Kaffee, Haus, Zimmer, Gäste) · minute + Nacht mit eingehenden Reservierungen, „Guten Morgen.“ · nacht + „Du schmeckst es.“, „Und warst nie hier.“ · blick + Probe am Zuschauer: Bild kurz zeigen, „Was war das?“, „Nicht gelesen. Gesehen.“

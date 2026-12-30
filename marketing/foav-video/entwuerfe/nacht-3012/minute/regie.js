@@ -1,9 +1,9 @@
-const W=1080,H=1920,ENDE=760;
+const W=1080,H=1920,ENDE=1130;
 const GR='#12b85a',TX='#0c0d10',GRAU='#aeb3bd';
 const vorab=[['c','cafeneu.jpg'],['w','cafe.jpg']];
-const T={blase:62,punkte:152,schalter:214,an:246,seite:300,tippA:352,kal:364,tag:400,zeit:426,knopf:494,druck:522,haken:530,uhr:608,um:640,aus:716,zur:736};
+const T={blase:62,punkte:166,schalter:236,an:270,seite:330,tippA:404,kal:418,tag:458,zeit:488,knopf:560,druck:592,haken:600,uhr:682,um:712,schlaf:796,k2:846,k3:890,k4:934,frueh:972,uhr2:1066,aus:1074,zur:1090};
 // Objekt: [ab, x, y, w, h, r, Farbe]
-const Z=[[-99,540,1010,930,400,120,'#ffffff'],[T.blase,540,1010,900,380,100,'#ffffff'],[T.punkte,540,1010,430,230,115,'#ffffff'],[T.schalter,540,1030,660,350,175,'#c3c8d1'],[T.seite,540,960,900,1600,104,'#ffffff'],[T.kal,540,1050,940,980,96,'#ffffff'],[T.zeit,540,1050,940,640,96,'#ffffff'],[T.knopf,540,1050,900,240,120,GR],[T.haken,540,1050,380,380,190,GR],[T.uhr,540,1010,930,400,120,'#ffffff']];
+const Z=[[-99,540,1010,930,400,120,'#ffffff'],[T.blase,540,1010,900,380,100,'#ffffff'],[T.punkte,540,1010,430,230,115,'#ffffff'],[T.schalter,540,1030,660,350,175,'#c3c8d1'],[T.seite,540,960,900,1600,104,'#ffffff'],[T.kal,540,1050,940,980,96,'#ffffff'],[T.zeit,540,1050,940,640,96,'#ffffff'],[T.knopf,540,1050,900,240,120,GR],[T.haken,540,1050,380,380,190,GR],[T.uhr,540,1010,930,400,120,'#ffffff'],[T.schlaf,540,830,960,250,70,'#ffffff'],[T.uhr2,540,1010,930,400,120,'#ffffff']];
 const rgbv=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function objekt(f){let i=0;while(i<Z.length-1&&f>=Z[i+1][0])i++;const a=Z[i],b=Z[Math.max(0,i-1)],t=f-a[0];
  // Breite und Hoehe federn versetzt: das Objekt fliesst
@@ -12,12 +12,12 @@ function objekt(f){let i=0;while(i<Z.length-1&&f>=Z[i+1][0])i++;const a=Z[i],b=Z
  return{i,t,x:v(1,e1),y:v(2,e1),w:Math.max(60,v(3,e1)),h:Math.max(60,v(4,e2)),r:Math.max(20,v(5,cl(e2))),col:`rgb(${col})`}}
 // Laden: dunkel, dann geht das Licht an
 let NACHT=null;function nacht(){if(NACHT)return NACHT;NACHT=new OffscreenCanvas(W,H);const q=NACHT.getContext('2d');q.filter='blur(3px) saturate(.7)';q.drawImage(IMG.c,-10,-10,W+20,H+20);q.filter='none';q.globalCompositeOperation='multiply';q.fillStyle='rgb(74,98,168)';q.fillRect(0,0,W,H);q.fillStyle='rgb(150,165,215)';q.fillRect(0,0,W,H);q.globalCompositeOperation='source-over';return NACHT}
-const licht=f=>{if(f<T.an)return 0;const u=f-T.an;if(f<T.aus)return u<4?.55:u<8?.12:u<11?.75:u<14?.4:mix(.4,1,P(u,14,24));const d=f-T.aus;return d<3?.4:d<6?.8:d<9?.2:mix(.2,0,P(d,9,18))};
+const licht=f=>{if(f<T.an)return 0;const u=f-T.an;if(f>=T.schlaf&&f<T.frueh){const d=f-T.schlaf;return d<3?.4:d<6?.8:d<9?.2:mix(.2,0,P(d,9,18))}if(f>=T.frueh&&f<T.aus)return weich(P(f,T.frueh,T.frueh+34))*1.0;if(f<T.schlaf)return u<4?.55:u<8?.12:u<11?.75:u<14?.4:mix(.4,1,P(u,14,24));const d=f-T.aus;return d<3?.4:d<6?.8:d<9?.2:mix(.2,0,P(d,9,18))};
 function laden(f){const l=licht(f),z=1.05+.05*Math.sin(f/ENDE*Math.PI*2-Math.PI/2)+.05;c.save();c.translate(540,960);c.scale(z,z);c.translate(-540,-960);c.drawImage(nacht(),0,0);
  if(l>0){c.globalAlpha=l;c.drawImage(IMG.c,0,0,W,H);c.globalAlpha=1;c.globalCompositeOperation='screen';for(const[x,y,r]of[[326,697,170],[783,710,180],[907,622,170]]){const g=c.createRadialGradient(x,y,4,x,y,r*1.5);g.addColorStop(0,`rgba(255,214,150,${.75*l})`);g.addColorStop(1,'rgba(255,190,110,0)');c.fillStyle=g;c.fillRect(x-r*2,y-r*2,r*4,r*4)}c.globalCompositeOperation='source-over'}
  c.restore();const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(6,8,16,${mix(.35,.5,l)})`);g.addColorStop(.4,'rgba(6,8,16,.08)');g.addColorStop(1,'rgba(6,8,16,.42)');c.fillStyle=g;c.fillRect(0,0,W,H)}
 // Ziffern rollen
-function uhr(f,x,y,s){const z=f<T.uhr?0:f<T.zur?ro(P(f,T.um,T.um+20)):1-ro(P(f,T.zur,T.zur+16));font(s);const t='22:4',b=c.measureText(t).width,b7=c.measureText('8').width,x0=x-(b+b7)/2;c.fillStyle=TX;c.globalAlpha*=1;
+function uhr(f,x,y,s){const z=f<T.uhr||f>=T.uhr2?0:ro(P(f,T.um,T.um+20));font(s);const t='22:4',b=c.measureText(t).width,b7=c.measureText('8').width,x0=x-(b+b7)/2;c.fillStyle=TX;c.globalAlpha*=1;
  const dp=Math.floor(f/30)%2;wort('22',x0,y,s,{mitte:0,col:TX,sch:0});font(s);const b22=c.measureText('22').width,bd=c.measureText(':').width;wort(':',x0+b22,y-s*.06,s,{mitte:0,col:TX,sch:0});wort('4',x0+b22+bd,y,s,{mitte:0,col:TX,sch:0});
  c.save();c.beginPath();c.rect(x0+b-10,y-s*.86,b7+40,s*1.02);c.clip();wort('7',x0+b,y-z*s*1.1,s,{mitte:0,col:z>0.02&&z<1?TX:TX,sch:0});wort('8',x0+b,y+(1-z)*s*1.1,s,{mitte:0,col:GR,sch:0});c.restore()}
 const ro=t=>t<=0?0:t>=1?1:io(t);
@@ -25,7 +25,8 @@ function tipp(x,y,f,b){const a=P(f,b-20,b-6)*(1-P(f,b+8,b+18)),d=P(f,b-4,b)*(1-P
  const w=P(f,b,b+22);if(w>0&&w<1){c.save();c.globalAlpha=1-w;c.strokeStyle='#fff';c.lineWidth=10*(1-w);kreis(x,y,40+aus(w)*150);c.stroke();c.restore()}}
 function inhalt(i,f,o){const a0=Z[i][0],n=i<Z.length-1?Z[i+1][0]:1e9,al=P(f,a0+(i?5:-9),a0+(i?14:-8))*(1-P(f,n-3,n+5));if(al<=0)return;const bl=(1-P(f,a0+5,a0+16))*(i?14:0)+P(f,n-3,n+5)*12;
  c.save();c.globalAlpha=al;if(bl>.5)c.filter=`blur(${bl}px)`;const{x,y}=o;
- if(i==0||i==9)uhr(f,x,y+112,310);
+ if(i==0||i==9||i==11)uhr(f,x,y+112,310);
+ else if(i==10)meld(x,y,0);
  else if(i==1){const Q=['Hast du morgen','noch Platz?'];let k=Math.floor((f-T.blase-12)/1.9);Q.forEach((t,j)=>{const g=cl(k,0,t.length);k-=t.length;if(g>0)wort(t.slice(0,g),x-385,y-22+j*122,108,{mitte:0,col:TX,sch:0})})}
  else if(i==2){const tod=weich(P(f,T.punkte+34,T.punkte+50));for(let j=0;j<3;j++){const w=Math.max(0,Math.sin((f-T.punkte)*.3-j*.8))*(1-tod);c.fillStyle=`rgba(12,13,16,${mix(.35+w*.65,.18,tod)})`;kreis(x-105+j*105,y-w*30+tod*0,30);c.fill()}}
  else if(i==3){const k=fed(f,T.an-2,26),m=175-20,kx=x-o.w/2+175+(o.w-350)*k,q=1+Math.sin(P(f,T.an-4,T.an+10)*Math.PI)*.18;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=36;c.shadowOffsetY=12;c.fillStyle='#fff';rr(kx-m*q,y-m,m*2*q,m*2,m);c.fill();c.restore()}
@@ -38,14 +39,19 @@ function inhalt(i,f,o){const a0=Z[i][0],n=i<Z.length-1?Z[i+1][0]:1e9,al=P(f,a0+(
  else if(i==7){const d=P(f,T.druck-3,T.druck+1)*(1-P(f,T.druck+2,T.druck+8));wort('Reservieren',x,y+44,128,{col:'#fff',sch:0,sx:1-d*.05,sy:1-d*.05})}
  else if(i==8){const p=weich(P(f,T.haken+8,T.haken+26)),L=[[-82,4],[-24,64],[88,-58]],l1=83,l2=166,g=(l1+l2)*p;c.strokeStyle='#fff';c.lineWidth=36;c.lineCap=c.lineJoin='round';if(p>0){c.beginPath();c.moveTo(x+L[0][0],y+L[0][1]);const a=cl(g/l1);c.lineTo(mix(x+L[0][0],x+L[1][0],a),mix(y+L[0][1],y+L[1][1],a));if(g>l1){const b=cl((g-l1)/l2);c.lineTo(mix(x+L[1][0],x+L[2][0],b),mix(y+L[1][1],y+L[2][1],b))}c.stroke()}}
  c.filter='none';c.restore()}
+// Nachrichten, die nachts eingehen
+const ME=[['23:20','Tisch für 2'],['01:05','Tisch für 4'],['03:40','Geburtstag, 8 Leute'],['05:55','Tisch für 3']];
+function meld(x,y,j){const[z,t]=ME[j];c.fillStyle=GR;rr(x-440,y-80,160,160,44);c.fill();c.strokeStyle='#fff';c.lineWidth=17;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(x-396,y+4);c.lineTo(x-370,y+30);c.lineTo(x-322,y-28);c.stroke();wort(z,x-240,y-22,60,{mitte:0,col:'#7c828e',sch:0});wort(t,x-240,y+64,Math.min(88,passt(t,650)),{mitte:0,col:TX,sch:0})}
+function stapel(f){[[T.k2,1,1110],[T.k3,2,1390],[T.k4,3,1670]].forEach(([a,j,y])=>{if(f<a||f>T.uhr2+22)return;const e=fed(f,a,26),r=io(P(f,T.uhr2-10+j*-3,T.uhr2+14)),w=960,h=250,yy=mix(y+(1-e)*900,1010,r);c.save();c.globalAlpha=1-P(r,.75,1);c.translate(540,yy);c.scale(mix(.86,1,cl(e,0,1.05)),mix(.86,1,cl(e,0,1.05)));c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=90;c.shadowOffsetY=36;c.fillStyle='#fff';rr(-w/2,-h/2,w,h,70);c.fill();c.restore();meld(0,0,j);c.restore()})}
 function kopf_(t,f,a,b,s=330,y=560){if(f<a||f>b+14)return;const e=fed(f,a,24),r=ein(P(f,b,b+13));wort(t,540,y+(1-e)*230-r*200,Math.min(s,passt(t,960)),{al:P(f,a,a+5)*(1-r),bl:(1-P(f,a,a+9))*16+r*16,sch:.6})}
 function szene(f){
- const zoom=weg(f,[[0,1.06],[T.blase,1],[T.punkte,1.05],[T.schalter,1],[T.an+4,1.10],[T.seite,1],[T.kal,1.04],[T.zeit,.98],[T.knopf,1.06],[T.haken,1],[T.uhr,1.05],[T.um,1],[ENDE,1.06]],weich),dr=licht(f)*0;
+ const zoom=weg(f,[[0,1.06],[T.blase,1],[T.punkte,1.05],[T.schalter,1],[T.an+4,1.10],[T.seite,1],[T.kal,1.04],[T.zeit,.98],[T.knopf,1.06],[T.haken,1],[T.uhr,1.05],[T.um,1],[T.schlaf,1.03],[T.schlaf+30,.94],[T.uhr2-6,.97],[ENDE,1.06]],weich),dr=licht(f)*0;
  const ru=nachf(f-T.an,1.1,.18)*14+nachf(f-T.druck-6,1.1,.2)*12;c.save();c.translate(0,ru);laden(f);c.restore();
  const o=objekt(f);
  c.save();c.translate(540,1000+ru);c.scale(zoom,zoom);c.translate(-540,-1000);
  // Ringe beim Haken
- if(f>=T.haken){for(let k=0;k<3;k++){const w=P(f,T.haken+4+k*7,T.haken+44+k*7);if(w>0&&w<1){c.save();c.globalAlpha=(1-w)*.8;c.strokeStyle=GR;c.lineWidth=26*(1-w)+2;kreis(540,1050,190+aus(w)*620);c.stroke();c.restore()}}}
+ if(f>=T.haken&&f<T.schlaf){for(let k=0;k<3;k++){const w=P(f,T.haken+4+k*7,T.haken+44+k*7);if(w>0&&w<1){c.save();c.globalAlpha=(1-w)*.8;c.strokeStyle=GR;c.lineWidth=26*(1-w)+2;kreis(540,1050,190+aus(w)*620);c.stroke();c.restore()}}}
+ stapel(f);
  const d=o.i==7?P(f,T.druck-3,T.druck+1)*.05:0,w=o.w*(1-d),h=o.h*(1-d);
  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=110;c.shadowOffsetY=48;c.fillStyle=o.col;rr(o.x-w/2,o.y-h/2,w,h,o.r);c.fill();c.restore();
  // Sprechblasen-Zipfel
@@ -60,5 +66,7 @@ function szene(f){
  kopf_('Keiner da.',f,T.punkte+30,T.schalter-6);
  kopf_('Website an.',f,T.an+6,T.seite-10);
  kopf_('Fertig.',f,T.haken+12,T.uhr-8);
- kopf_('Eine Minute.',f,T.um+8,T.aus-4);
- kopf_('Laden zu.',f,T.zur-4,ENDE+90)}
+ kopf_('Eine Minute.',f,T.um+8,T.schlaf-8);
+ kopf_('Du schläfst.',f,T.schlaf+8,T.frueh-4,330,470);
+ kopf_('Guten Morgen.',f,T.frueh+10,T.uhr2-8,330,470);
+ kopf_('Laden zu.',f,T.zur-6,ENDE+90)}
