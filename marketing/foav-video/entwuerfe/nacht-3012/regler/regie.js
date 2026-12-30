@@ -1,11 +1,11 @@
 const W=1080,H=1920,ENDE=836;
-const T={klein:44,z1:104,w1:216,z2:246,w2:338,z3:366,w3:458,son:516,ring:628,zu:762};
+const T={klein:28,z1:104,w1:216,z2:246,w2:338,z3:366,w3:458,son:516,ring:628,zu:762};
 const RX=60,RY=190,RW=960,RH=1330,BY=1690,BL=150,BR=930; // Buehne, Leiste
 // Regler 0..1
 const knopf=f=>f<T.w1?weg(f,[[T.z1,0],[T.z1+16,.17],[T.z1+28,.10],[T.z1+88,1]]):f<T.w2?weg(f,[[T.w1,1],[T.w1+26,0],[T.z2,0],[T.z2+34,.72],[T.z2+48,.42],[T.z2+78,1]]):f<T.w3?weg(f,[[T.w2,1],[T.w2+26,0],[T.z3,0],[T.z3+30,.78],[T.z3+46,.34],[T.z3+76,1]]):weg(f,[[T.w3,1],[T.w3+26,0]]);
 const wahl=f=>weich(P(f,T.w1,T.w1+26))+weich(P(f,T.w2,T.w2+26))+weich(P(f,T.w3,T.w3+26)); // Karte 0..3
 const tagZ=f=>weg(f,[[T.son,0],[T.son+44,1],[T.son+54,1],[T.son+96,2]],weich);
-const naeher=f=>1+.16*(1-aus(P(f<400?f:f-ENDE,-44,84)));
+const naeher=f=>1+.16*(1-aus(P(f<400?f:f-ENDE,-44,70)));
 function inhalt(i,f,x,y,w,h){const k=knopf(f);const o={z:1};
  if(i==0){const q=f>=T.w1?1:k;fuell(clip('wo',1+q*350,363),x,y,w,h,{z:naeher(f),fy:.55})}
  else if(i==1){const q=f<T.w1+26?0:f>=T.w2?1:k;fuell(clip('ca',1+q*290,303),x,y,w,h,o)}
