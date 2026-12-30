@@ -26,6 +26,8 @@ function leiste(f){
  if(f>=T.tip&&f<T.band+2){wort(getippt(f),-222,24,70,{mitte:0,col:TI,sch:0,al:1-P(f,T.band-4,T.band+2)})}
 }
 const SATZ='Jemand sucht dich',getippt=f=>SATZ.slice(0,Math.floor((f-T.tip)/2.4)+1),breite=f=>{font(70);return c.measureText(getippt(f)).width};
+// Breite waechst stufenlos, damit die Kamera beim Tippen nicht ruckt
+const glatt=(t,n)=>{let g=0,q=0;for(let k=-5;k<=5;k++){const m=cl(n+k*.5,0,t.length),a=Math.floor(m),w=1-Math.abs(k)/6;g+=w*mix(c.measureText(t.slice(0,a)).width,c.measureText(t.slice(0,a+1)).width,m-a);q+=w}return g/q};
 // Kamera der Leiste
 function kamera(f){const z=weg(f,[[0,1.08],[60,1.14],[T.fall-10,1.22],[T.strich+16,2.0],[T.tip+6,2.02],[T.band+4,1.05]],io),x=weg(f,[[0,0],[T.fall-10,0],[T.strich+16,-150],[T.tip+6,-140],[T.band+4,0]],io);return[z,x]}
 function bandbild(f){// Band, dann Vollbild, dann weiche Karte
@@ -36,7 +38,7 @@ function bandbild(f){// Band, dann Vollbild, dann weiche Karte
   if(v>0){c.save();c.globalAlpha=v;c.filter=`blur(${mix(60,9,v)}px)`;fuell(im,-60,-60,W+120,H+120,{z:mix(1.35,1.12,v)});c.filter='none';c.fillStyle=`rgba(8,10,22,${.34*v})`;c.fillRect(0,0,W,H);c.restore()}}
  else{const w=mix(W+120,620,z),h=mix(H+120,560,z),b=mix(9,70,z);c.save();c.globalAlpha=1-d;c.filter=`blur(${b}px)`;c.save();rr(540-w/2,960-h/2,w,h,40);c.clip();fuell(im,540-w/2,960-h/2,w,h,{z:1.12});c.fillStyle='rgba(8,10,22,.34)';c.fillRect(0,0,W,H);c.restore();c.restore()}
 }
-function satz(f){if(f<T.band-4||f>=T.zer+34)return;const s=114,t=getippt(f);font(s);const ganz=c.measureText(SATZ).width,x0=540-mix(c.measureText(t).width,ganz,P(f,T.voll-6,T.voll+8))/2;
+function satz(f){if(f<T.band-4||f>=T.zer+34)return;const s=114,t=getippt(f);font(s);const ganz=c.measureText(SATZ).width,x0=540-mix(glatt(SATZ,(f-T.tip)/2.4+.5),ganz,P(f,T.voll-6,T.voll+8))/2;
  // Buchstaben ziehen auseinander und gehen von hinten nach vorn
  let i=0;const wz=SATZ.split(' ');let q=0;wz.forEach((w,k)=>{const a=q;q+=w.length+1;const zeig=t.slice(a,a+w.length);if(!zeig)return;const r=weich(P(f,T.zer+4+(2-k)*6,T.zer+18+(2-k)*6));font(s);wort(zeig,x0+c.measureText(SATZ.slice(0,a)).width+k*io(P(f,T.zer-8,T.zer+20))*56,1000,s,{mitte:0,sch:.25,al:(1-r)*P(f,T.band-4,T.band+4),bl:r*16})});
  if(f<T.zer-6&&f>=T.band-2){const w=c.measureText(t).width;font(s);c.fillStyle='#fff';if(t.length<SATZ.length||Math.floor(f/9)%2==0){rr(x0+c.measureText(t).width+12,906,9,120,4);c.fill()}}}
@@ -45,7 +47,7 @@ function knopf(f){if(f<T.knopf-6||f>=T.wer+8)return;const k=io(P(f,T.klein,T.kle
 // Frage: eine lange Zeile, Kamera folgt, dann dreizeilig mit Wechselwort
 const FR=['Wer','macht','hier','gute','Croissants','?'],WW=[['Croissants','satz-hero.jpg',.22,.42,1.7],['Bäder','bad-nachher.jpg',.5,.62,1.5],['Häuser','h-tag.jpg',.5,.4,1.1]];
 function frage(f){if(f<T.wer-4||f>=T.such+30)return;const voll=FR.slice(0,5).join(' ')+'?',n=f<T.wer+18?3:3+Math.floor((f-T.wer-18)/2.1),t=voll.slice(0,Math.min(n,voll.length)),m=io(P(f,T.weit,T.weit+26)),s=150,zz=weg(f,[[T.nah,.9],[T.nah+12,1.75],[T.weit,1.75],[T.weit+26,1]],io);
- font(s);const wb=c.measureText(t).width,ganz=c.measureText(voll).width,kx=mix(wb/2,Math.max(wb-300,wb/2),io(P(f,T.nah,T.nah+14)));
+ font(s);const wb=f<T.wer+18?c.measureText('Wer').width:glatt(voll,3+(f-T.wer-18)/2.1),ganz=c.measureText(voll).width,kx=mix(wb/2,Math.max(wb-300,wb/2),io(P(f,T.nah,T.nah+14)));
  const Z={Wer:[0,0],macht:[1,0],hier:[0,1],gute:[1,1]},wo=w=>c.measureText(w).width,lz=wo(' ');
  const L1=wo('Wer macht'),L2=wo('hier gute');const ziel={Wer:[-L1/2,-230],macht:[-L1/2+wo('Wer '),-230],hier:[-L2/2,-60],gute:[-L2/2+wo('hier '),-60]};
  let q=0;FR.slice(0,4).forEach((w,i)=>{const a=q;q+=w.length+1;const zg=t.slice(a,a+w.length);if(!zg)return;font(s);const x0=c.measureText(voll.slice(0,a)).width-kx,[zx,zy]=ziel[w],r=ein(P(f,T.weg+i*4,T.weg+14+i*4));const x=mix(x0*zz,zx,m),y=mix(0,zy,m),g=s*mix(zz,1,m),bf=P(f,T.wer-4,T.wer+18);
