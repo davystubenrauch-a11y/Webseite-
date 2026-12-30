@@ -4,7 +4,15 @@ const BLAU='#1b4fff',TIEF='#0b0d11';
 const S_=[['Café',74,104,200,'cafe'],['Bäckerei',214,240,312,'back'],['Badplaner',324,346,404,'bad'],['Architekt',414,434,484,'haus'],['Wohnung',492,510,546,'altbau'],['jemand anders',850,888,966,'back']];
 const K0=538,K1=650,DU=644,TY=680,LA=712,NO=740,Z1=836,ZU=980,WEG=912;
 const LX=60,LY=870,LW=960,LH=180;
-function grund(f){const g=c.createRadialGradient(540,760,80,540,960,1300);g.addColorStop(0,'#fbfbfd');g.addColorStop(1,'#dddfe7');c.fillStyle=g;c.fillRect(0,0,W,H)}
+const BI={mix:['cafeneu.jpg','satz-hero.jpg','bad-nachher.jpg','h-tag.jpg','wohn.jpg','satz-cappuccino.jpg','h-nacht.jpg','satz-kuchen.jpg'],cafe:['cafeneu.jpg','satz-cappuccino.jpg','r-cafe.jpg','milch.jpg','fa/001.jpg','mi/200.jpg','ca/290.jpg'],back:['satz-hero.jpg','satz-kuchen.jpg','mz/120.jpg','fa/200.jpg','mz/250.jpg'],bad:['bad-nachher.jpg','r-bad.jpg','bad-vorher.jpg'],haus:['h-tag.jpg','h-abend.jpg','h-nacht.jpg','haus-nachher.jpg','villa.jpg'],woh:['wohn.jpg','wo/363.jpg','r-wohnung.jpg','wo/200.jpg']};
+const CAT=[[-99,'mix'],[66,'cafe'],[206,'back'],[314,'bad'],[404,'haus'],[484,'woh'],[540,'mix'],[676,'leer'],[846,'back'],[972,'mix']];
+let LEER=null;function leer(){if(LEER)return LEER;const o=new OffscreenCanvas(330,440),q=o.getContext('2d');q.fillStyle='#fff';q.beginPath();q.roundRect(0,0,330,440,30);q.fill();q.fillStyle='#e3e5ec';q.beginPath();q.roundRect(26,26,278,250,16);q.roundRect(26,306,220,26,13);q.roundRect(26,350,270,18,9);q.roundRect(26,382,180,18,9);q.fill();return LEER=o}
+const RAW=f=>f*1.5+[60,200,308,398,478].reduce((s,a)=>s+260*io(P(f,a,a+34)),0)+420*io(P(f,K0-6,K0+50))+420*io(P(f,TY-10,TY+50))+320*io(P(f,840,884))+420*io(P(f,ZU-14,ZU+40));
+function weltw(f){let i=0;while(i<CAT.length-1&&f>=CAT[i+1][0]+0)i++;const v=RAW(f)/RAW(ENDE)*474*12,kach=(n,q,j)=>n=='leer'?leer():daum('mat/'+BI[n][((q+9)*7+j*5)%BI[n].length]);
+ kwand({v,rot:-.2+.05*Math.sin(f/ENDE*Math.PI*4),z:1.12+(nah(f)-1)*.9,tile:(q,j)=>{const d=Math.abs(q)*3+rnd(q*9+j+40)*9,u=i?cl((f-CAT[i][0]-d)/16):1;dreh2(kach(CAT[Math.max(0,i-1)][1],q,j),kach(CAT[i][1],q,j),u)}});
+ const d=weg(f,[[0,.80],[50,.80],[74,.14],[K0-4,.14],[K0+24,.52],[DU,.66],[DU+16,.72],[TY,.62],[TY+20,.42],[Z1,.3],[Z1+30,.14],[ZU,.14],[ZU+34,.80],[ENDE,.80]],weich);c.fillStyle=`rgba(240,241,246,${d})`;c.fillRect(0,0,W,H)}
+function grund(f){grund0(f);weltw(f)}
+function grund0(f){const g=c.createRadialGradient(540,760,80,540,960,1300);g.addColorStop(0,'#fbfbfd');g.addColorStop(1,'#dddfe7');c.fillStyle=g;c.fillRect(0,0,W,H)}
 function lupe(x,y,s,al=1){c.save();c.globalAlpha*=al;c.strokeStyle='#8a90a0';c.lineWidth=11*s;c.lineCap='round';kreis(x,y-4*s,25*s);c.stroke();c.beginPath();c.moveTo(x+19*s,y+15*s);c.lineTo(x+40*s,y+36*s);c.stroke();c.restore()}
 // Schlitz: erst Breite, dann Hoehe
 function schlitz(q){const a=weich(cl(q/.45)),b=io(cl((q-.18)/.82));return{x:mix(LX,0,a),y:mix(LY,0,b),w:mix(LW,W,a),h:mix(LH,H,b),r:mix(90,0,cl(b*1.3)),b}}

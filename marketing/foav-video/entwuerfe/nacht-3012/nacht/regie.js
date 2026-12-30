@@ -10,7 +10,8 @@ const lf=f=>{let i=0;while(i<LICHT.length-1&&f>=LICHT[i+1][0])i++;if(i==LICHT.le
 const hand=(f,k)=>{const w=f/ENDE*Math.PI*2;return Math.sin(w*5+k*1.7)*.5+Math.sin(w*11+k*3.1)*.3+Math.sin(w*23+k*5.3)*.14+Math.sin(w*41+k)*.06};
 const MAKRO=[1180,3560,1.02],WEIT=[1530,2700,.445];
 function kam(f){const a=f<600?io(P(f,-20,70)):1-io(P(f,T.nah-14,ENDE+24)),b=io(P(f,T.raus-16,T.raus+26))*(1-io(P(f,T.heim-8,T.heim+34))),puls=P(f,T.ein,T.raus)*.03;
- const s=Math.exp(mix(Math.log(MAKRO[2]),Math.log(WEIT[2]),a))*(1+puls+b*.35);return{x:mix(MAKRO[0],WEIT[0],a)+hand(f,1)*mix(20,34,a),y:mix(MAKRO[1],WEIT[1],a)+hand(f,2)*mix(20,34,a),s,r:hand(f,3)*.012+(1-a)*-.07}}
+ const s=Math.exp(mix(Math.log(MAKRO[2]),Math.log(WEIT[2]),a))*(1+puls+b*.35+[T.ein,T.hoer,T.schm,T.da].reduce((z,q)=>z+.13*io(P(f,q-8,q+10))*(1-weich(P(f,q+10,q+84))),0));return{x:mix(MAKRO[0],WEIT[0],a)+hand(f,1)*mix(20,105,a),y:mix(MAKRO[1],WEIT[1],a)+hand(f,2)*mix(20,80,a),s,r:hand(f,3)*.012+(1-b)*weg(f,[[0,0],[T.ein,0],[T.hoer-10,-.045],[T.schm-10,.045],[T.da-10,-.04],[T.raus,.03],[T.heim,.03],[T.heim+50,-.02],[ENDE,0]],weich)+(1-a)*-.07}}
+let PRJ=null;function projektion(f){const o=PRJ||(PRJ=new OffscreenCanvas(96,64)),q=o.getContext('2d'),alt=c;q.reset();c=q;filmbild(f,0,0,96,64);c=alt;return o}
 function filmbild(f,x,y,w,h){let i=0;while(i<FI.length-1&&f>=FI[i+1][0])i++;const z=j=>{const[a,o,n,v]=FI[j],k=Math.max(0,f-a)*v,m=2*(n-1),q=k%m;return[o,1+(q<n?q:m-q),n]};
  const dr=j=>{const[o,n,m]=z(j);const st=1.10-.08*aus(P(f,FI[j][0],FI[j][0]+60));fuell(clip(o,n,m),x,y,w,h,{z:st,fy:o=='ga'?.3:.45})};
  const u=P(f,FI[i][0],FI[i][0]+12);if(i&&u<1){const e=aus(u),r=i%4,dx=[w,0,-w,0][r],dy=[0,h,0,-h][r];c.save();c.translate(-dx*e,-dy*e);dr(i-1);c.restore();c.save();c.translate(dx*(1-e),dy*(1-e));dr(i);c.restore()}else dr(i)}
@@ -24,6 +25,7 @@ function szene(f){
   c.globalCompositeOperation='multiply';c.fillStyle=`rgb(${L.map(v=>Math.round(v*.72+22))})`;c.fillRect(-900,-900,4900,7300);c.globalCompositeOperation='screen';
   const wand=(a,b,g)=>{c.save();c.beginPath();c.rect(-900,-900,4900,3440+900);c.roundRect(506,2004,2050,1500,64);c.clip('evenodd');c.fillStyle=g;c.fillRect(-900,-900,4900,4300);c.restore()};
   let g=c.createRadialGradient(1530,1950,60,1530,1950,1750);const h=L.map(v=>Math.min(255,Math.round(v*.55+120)));g.addColorStop(0,`rgba(${h},.95)`);g.addColorStop(.32,`rgba(${L},.85)`);g.addColorStop(1,`rgba(${L},.10)`);wand(0,0,g);
+  {const pr=projektion(f),sx=Math.sin(f*.017)*260,sy=Math.cos(f*.013)*140;c.save();c.beginPath();c.rect(-900,-900,4900,4340);c.roundRect(506,2004,2050,1500,64);c.clip('evenodd');c.globalCompositeOperation='overlay';c.globalAlpha=.95;c.translate(1530+sx,1300+sy);c.rotate(-.05+.05*Math.sin(f*.011));c.drawImage(pr,-2900,-1950,5800,3900);c.globalCompositeOperation='screen';c.globalAlpha=.30;c.drawImage(pr,-2900,-1950,5800,3900);c.restore();c.globalCompositeOperation='screen'}
   // Schirmlicht auf Tastatur und Tisch
   g=c.createLinearGradient(0,3430,0,4200);g.addColorStop(0,'rgba(190,200,220,.34)');g.addColorStop(.35,'rgba(150,165,200,.14)');g.addColorStop(1,'rgba(120,140,190,0)');c.fillStyle=g;c.beginPath();c.moveTo(506,3430);c.lineTo(2556,3430);c.lineTo(3100,4200);c.lineTo(-40,4200);c.closePath();c.fill();
   c.globalCompositeOperation='source-over';

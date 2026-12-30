@@ -1,6 +1,6 @@
 const W=1080,H=1920,ENDE=1150;
 const T={klein:28,z1:84,w1:226,z2:256,w2:372,z3:400,w3:512,z4:540,w4:654,son:706,ring:838,zu:1040};
-const RX=60,RY=190,RW=960,RH=1330,BY=1690,BL=150,BR=930; // Buehne, Leiste
+const RX=120,RY=280,RW=840,RH=1164,BY=1600,BL=190,BR=890; // Buehne, Leiste
 // Regler 0..1
 const knopf=f=>f<T.w1?weg(f,[[T.z1,0],[T.z1+16,.17],[T.z1+28,.10],[T.z1+88,1]]):f<T.w2?weg(f,[[T.w1,1],[T.w1+26,0],[T.z2,0],[T.z2+34,.72],[T.z2+48,.42],[T.z2+78,1]]):f<T.w3?weg(f,[[T.w2,1],[T.w2+26,0],[T.z3,0],[T.z3+30,.78],[T.z3+46,.34],[T.z3+76,1]]):f<T.w4?weg(f,[[T.w3,1],[T.w3+26,0],[T.z4,0],[T.z4+28,.62],[T.z4+42,.30],[T.z4+78,1]]):weg(f,[[T.w4,1],[T.w4+26,0]]);
 const wahl=f=>weich(P(f,T.w1,T.w1+26))+weich(P(f,T.w2,T.w2+26))+weich(P(f,T.w3,T.w3+26))+weich(P(f,T.w4,T.w4+26));
@@ -17,7 +17,9 @@ const LICHT=['mat/wo/330.jpg','mat/ca/290.jpg','mat/bad-nachher.jpg',[70,120,96]
 const flach=(a,al,b)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${a})`);g.addColorStop(1,`rgb(${b})`);c.save();c.globalAlpha=al;c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()};
 function umgebung(f){const p=wahl(f),i=Math.floor(p),r=p-i,mal=(pf,a)=>{if(Array.isArray(pf)){if(a>0)flach(pf,a,[30,70,96]);return}const w=weichbild(pf);if(w&&a>0){c.save();c.globalAlpha=a;c.drawImage(w,-60,-100,1200,2120);c.restore()}};
  mal(LICHT[Math.min(i,4)],1);if(r>0)mal(LICHT[i+1],r);const t=tagZ(f);if(t>0)flach([206,96,92],cl(t),[70,34,58]);if(t>1)flach([26,48,112],t-1,[8,16,44]);
- const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(6,7,10,.46)');g.addColorStop(.5,'rgba(6,7,10,.22)');g.addColorStop(1,'rgba(6,7,10,.62)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+ const PA=[['wo/001.jpg','wo/350.jpg'],['ca/001.jpg','ca/290.jpg'],['bad-vorher.jpg','bad-nachher.jpg'],['haus-vorher.jpg','haus-nachher.jpg'],['h-tag.jpg','h-nacht.jpg']],kn=f<T.w4+26?knopf(f):1;
+ kwand({v:f*1.7+kn*430+p*900+(f>T.w4?ein(P(f,T.son,T.ring))*0+io(P(f,T.son,T.son+96))*700:0),rot:.16+.05*Math.sin(f*.008),z:1.1,al:mix(.92,.55,cl(t))*(1-.72*P(f,T.ring-10,T.ring+30)),tile:(q,j,cx)=>{const[a,b]=PA[((q+9)*3+j*2)%5];dreh2(daum('mat/'+a,330,440,2),daum('mat/'+b,330,440,2),cl((kn*1.6-.3-(cx/1500+.5))*5+.5))}});
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(6,7,10,.26)');g.addColorStop(.5,'rgba(6,7,10,.14)');g.addColorStop(1,'rgba(6,7,10,.40)');c.fillStyle=g;c.fillRect(0,0,W,H)}
 function leiste(f,teil){const e=fed(f,T.klein+14,34),r=ein(P(f,T.ring-6,T.ring+14)),dy=(1-e)*420+r*420;if(f<T.klein+12||r>=1)return;const k=knopf(f),t=tagZ(f),frei=weich(P(f,T.son-10,T.son+12));
  if(teil==0){c.save();c.translate(0,dy);
  c.fillStyle='rgba(255,255,255,.13)';rr(BL-70,BY-70,BR-BL+140,140,70);c.fill();c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=2;c.stroke();
@@ -37,11 +39,12 @@ function szene(f){
  const s=io(P(f,T.klein,T.klein+34)),rg=P(f,T.ring,T.ring+40),zu=P(f,T.zu,T.zu+50);
  c.fillStyle='#08090c';c.fillRect(0,0,W,H);if(s>0)umgebung(f);
  const x=mix(0,RX,s),y=mix(0,RY,s),w=mix(W,RW,s),h=mix(H,RH,s),r=72*s,p=wahl(f);
+ {const m=s*(1-P(f,T.ring-30,T.ring-4)),kn=f<T.w4+26?knopf(f):1;c.translate(540,960);c.rotate(m*((kn-.5)*.045+.012*Math.sin(f*.03)));c.scale(1+m*.03*Math.sin(f*.021),1+m*.03*Math.sin(f*.021));c.translate(-540,-960+m*14*Math.sin(f*.037))}
  if(f<T.ring+14)leiste(f,0);
  if(f<T.ring){// Band aus vier Karten, haengt am Regler
   for(let i=0;i<5;i++){const d=i-p;if(Math.abs(d)>=1.15)continue;const X_=x+d*1120,k=1-Math.min(1,Math.abs(d))*.12;c.save();c.translate(X_+w/2,y+h/2);c.scale(k,k);c.rotate(d*.045);karte(-w/2,-h/2,w,h,r,()=>{inhalt(i,f,-w/2,-h/2,w,h);const g=c.createLinearGradient(0,-h/2,0,-h/2+640);g.addColorStop(0,`rgba(5,6,9,${.72*s*(1-P(f,T.son+2,T.son+24)*(i==4))})`);g.addColorStop(1,'rgba(5,6,9,0)');c.fillStyle=g;c.fillRect(-w/2,-h/2,w,640)},{sch:.5*s,bl:90});c.restore()}
   leiste(f,1);const l=ein(P(f,T.klein-4,T.klein+16));if(l<1)wort('Leer.',540,1090+l*260,400,{al:1-l,bl:l*18,sch:.55});
-  if(f>T.z1){const raus=ein(P(f,T.ring-16,T.ring-2));huepf('Dasselbe',f,T.z1+8,540,430,205,{raus:T.w4-4,sch:.5});rollwort(NOM,f,540,640,250,T.w4,{sch:.5,w:860});rollwort([['Bei Tag.',T.w4+20],['Am Abend.',T.son+16],['Bei Nacht.',T.son+74]],f,540,620,250,T.ring-14,{sch:.6,w:880})}
+  if(f>T.z1){const raus=ein(P(f,T.ring-16,T.ring-2));huepf('Dasselbe',f,T.z1+8,540,480,180,{raus:T.w4-4,sch:.5});rollwort(NOM,f,540,670,220,T.w4,{sch:.5,w:770});rollwort([['Bei Tag.',T.w4+20],['Am Abend.',T.son+16],['Bei Nacht.',T.son+74]],f,540,660,220,T.ring-14,{sch:.6,w:770})}
  }else{// Ring aus Vorher und Nachher
   const B8=[[0,1],[1,0],[2,1],[4,1],[1,1],[3,0],[3,1],[0,0]],dreh=(f-T.ring)*.0062+.9*(1-aus(P(f,T.ring,T.ring+70))),o=[];
   for(let i=0;i<8;i++){const a=i/8*6.283-1.57+dreh,q=fed(f,T.ring+(i==3?0:2+i*2),40),R=ein(zu)*900;o.push([Math.sin(a),i,a,q,R])}o.sort((a,b)=>a[0]-b[0]);

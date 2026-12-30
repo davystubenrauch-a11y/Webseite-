@@ -494,3 +494,4 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Warteschleifen nie mit `pgrep -f` auf den eigenen Befehl bauen (findet sich selbst, wartet ewig). `kill -0 PID` nehmen.
 
 - **30.12., Filmlänge:** 12 bis 14 s sind Davy zu kurz. Motion-Filme auf 17 bis 20 s planen. Länger heißt neue Szene mit eigenem Argument, nicht langsamer.
+- **30.12., Hintergrund:** Ein stehender Hintergrund wirkt auf Davy wie „keine Motion“, auch wenn vorne viel passiert. Jeder Film braucht eine Welt, die mitfährt und auf die Handlung reagiert (kippt um, läuft an, leert sich), nicht nur einen Farbverlauf.

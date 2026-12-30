@@ -10,7 +10,11 @@ function aufnahme(o,n,x,y,w,h,z=1){if(o=='haus'){const t=weich(cl(n/26))*2;fuell
 const LAY=new OffscreenCanvas(W,H);function ebene(mal,maske){const alt=c,q=LAY.getContext('2d');q.reset();q.imageSmoothingQuality='high';c=q;FAM='G';mal();q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';const M_=ebene.m||(ebene.m=new OffscreenCanvas(W,H)),p=M_.getContext('2d');p.reset();c=p;maske();q.drawImage(M_,0,0);c=alt;c.drawImage(LAY,0,0)}
 function flaeche(col){c.fillStyle=col;c.fillRect(0,0,W,H)}
 // Hintergrund klappt um: neue Farbe schiebt sich mit runder Kante herein
-function klapp(f,a,neu,seite){const u=aus(P(f,a-3,a+13));if(u<=0)return;c.save();c.fillStyle=neu;if(seite==0){c.beginPath();c.ellipse(540,H+300,1500*u+1,2500*u+1,0,0,7);c.fill()}else if(seite==1)c.fillRect(0,0,W*u,H);else if(seite==2){c.beginPath();c.ellipse(540,-300,1500*u+1,2500*u+1,0,0,7);c.fill()}else c.fillRect(W*(1-u),0,W*u,H);c.restore()}
+// helle Welt: Text stroemt. Dunkle Welt: Bilder stroemen.
+const BW=['cafeneu.jpg','h-tag.jpg','bad-nachher.jpg','wohn.jpg','ga/030.jpg','h-nacht.jpg','mi/200.jpg','gb/020.jpg','l33/030.jpg','r-wohnung.jpg'];
+function strom(f,neu){if(neu==HE){const zs=zeilen();c.save();c.translate(540,960);c.rotate(-.09+.03*Math.sin(f*.01));c.scale(1.25,1.25);for(let i=-16;i<17;i++){const x=(i%2?1:-1)*(f*4.2)%600;wort(zs[(i+20)%30]+' '+zs[(i+9+20)%30],x-1000,i*74,56,{mitte:0,col:'rgba(12,13,16,.13)',sch:0})}c.restore()}
+ else kwand({v:f*5.2,rot:-.2+.04*Math.sin(f*.012),z:1.1,al:f<T.wl+4?.17:.38,tile:(q,j)=>dreh2(daum('mat/'+BW[((q+9)*7+j*3)%10]),null,0)})}
+function klapp(f,a,neu,seite){const u=aus(P(f,a-3,a+13));if(u<=0)return;c.save();c.fillStyle=neu;if(seite==0){c.beginPath();c.ellipse(540,H+300,1500*u+1,2500*u+1,0,0,7);c.fill()}else if(seite==1)c.fillRect(0,0,W*u,H);else if(seite==2){c.beginPath();c.ellipse(540,-300,1500*u+1,2500*u+1,0,0,7);c.fill()}else c.fillRect(W*(1-u),0,W*u,H);if(a!=T.liest){c.beginPath();if(seite==0)c.ellipse(540,H+300,1500*u+1,2500*u+1,0,0,7);else if(seite==1)c.rect(0,0,W*u,H);else if(seite==2)c.ellipse(540,-300,1500*u+1,2500*u+1,0,0,7);else c.rect(W*(1-u),0,W*u,H);c.clip();strom(f,neu)}c.restore()}
 function gr(t,f,a,b,y,s,col,o={}){if(f<a||f>b+12)return;const e=fed(f,a,22),r=ein(P(f,b,b+11));wort(t,540,y+(1-e)*(o.dy||300)-r*300,Math.min(s,passt(t,o.w||990)),{col,sch:0,al:P(f,a,a+4)*(1-r),bl:(1-P(f,a,a+8))*18+r*18,sx:mix(o.sx||1,1,cl(e,0,1.1)),...o})}
 let szene=function(f){
  flaeche(HE);

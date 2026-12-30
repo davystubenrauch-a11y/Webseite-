@@ -20,3 +20,9 @@ Kritik Davy: „die sind alle etwas kurz“ (12 bis 14 s). Jetzt 17 bis 19 s, mi
 regler + altes Haus wird neu, Bei Tag/Am Abend/Bei Nacht, „Erst sehen. Dann bauen.“ · suche + „jemand anders“ → „Und weg.“ · feed + vier Fotos werden Film (Kaffee, Haus, Zimmer, Gäste) · minute + Nacht mit eingehenden Reservierungen, „Guten Morgen.“ · nacht + „Du schmeckst es.“, „Und warst nie hier.“ · blick + Probe am Zuschauer: Bild kurz zeigen, „Was war das?“, „Nicht gelesen. Gesehen.“
 - Beim Packen weggelassen: minute = zwischen 2–50 jedes 2., zwischen 68–166 und 746–786 jedes 3. Bild (schnellerer Einstieg); regler = Bilder 188–213. suche: Auslassen gilt nur für die kurze Fassung.
 - Platte: ein Film braucht rund 3 GB Einzelbilder. Nach dem Prüfen `voll/` löschen, sonst bricht der nächste ab.
+
+## Fassung 2: die Welt fährt mit (30.12.)
+Kritik Davy: „die Motion fehlt, weil der Hintergrund immer gleich ist oder steht.“ Jeder Film hat jetzt eine eigene Welt hinter dem Hauptobjekt, die auf die Handlung reagiert:
+minute = Kameraflug Straße im Regen, durchs Fenster, Raum, Tisch (`mat/md` = `public/screens/morgenduft`, je Reihe ab 001 nummeriert) · suche = Trefferwand, Kacheln kippen beim Tippen um, bei „Dein Name“ leer · regler = Wand aus Räumen, Lauf und Umkippen hängen am Regler · nacht = Film leuchtet groß und weich hinter dem Laptop, Kamera schwenkt je Kapitel · feed = Wand läuft wieder an, sobald aus dem Foto ein Film wird · blick = helle Welt strömt Text, dunkle Welt strömt Bilder.
+Bausteine in `gem.js`: `kwand`, `daum`, `dreh2`, `fahrt`, `pendel`. `hg.py` misst Bewegung am Bildrand.
+Gemessen: Auch bei Such- und Wort-Vorlage steht der Hintergrund meist. Mitreißend wirken die Vorlagen, deren Welt mitfährt (Stadt, Bilderwand).

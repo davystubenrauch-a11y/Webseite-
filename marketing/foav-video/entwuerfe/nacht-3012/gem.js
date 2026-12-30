@@ -37,3 +37,12 @@ const WEI=new Map;function weichbild(pf){if(WEI.has(pf))return WEI.get(pf);const
 async function start(){await lade("mat/fa/001.jpg","mat/fa/001.jpg",KL);await document.fonts.load('100px G');await document.fonts.load('100px K').catch(()=>{});if(typeof vorab!='undefined')for(const[k,s]of vorab)await lade(k,'mat/'+s)}
 async function bild(f,n=8,sh=.9){for(let i=0;i<n;i++){const t=cl(f+(n>1?(i/n-.5)*sh:0),0,ENDE-.001);for(let v=0;v<4;v++){MISS.clear();c.reset();c.imageSmoothingQuality='high';FAM='G';szene(t);if(!MISS.size)break;await Promise.all([...MISS].map(p=>lade(p,p,KL)))}X.globalAlpha=1/(i+1);X.drawImage(off,0,0)}X.globalAlpha=1;korn(f);
  const K=Object.keys(KL);if(K.length>70)K.sort((a,b)=>SPUR.get(a)-SPUR.get(b)).slice(0,K.length-50).forEach(k=>delete KL[k])}
+
+// ---- Welt im Hintergrund: Wand aus Kacheln, Spalten laufen gegeneinander ----
+const DAU=new Map;function daum(pf,w=330,h=440,bl=0,r=30){const k=pf+w+bl;if(DAU.has(k))return DAU.get(k);const im=B(pf);if(!im)return null;const o=new OffscreenCanvas(w,h),q=o.getContext('2d');q.imageSmoothingQuality='high';q.beginPath();q.roundRect(0,0,w,h,r);q.clip();if(bl)q.filter=`blur(${bl}px)`;const s=Math.max((w+bl*4)/im.width,(h+bl*4)/im.height),a=im.width*s,b=im.height*s;q.drawImage(im,(w-a)/2,(h-b)/2,a,b);DAU.set(k,o);return o}
+function kwand({v,tile,cw=330,ch=440,gap=34,rot=-.2,z=1,sp=3,re=4,al=1,x=540,y=960,n=6}){c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate(rot);c.scale(z,z);const px=cw+gap,py=ch+gap;for(let q=-sp;q<=sp;q++){const off=(q%2?-v:v)+(q%2?py/2:0),j0=Math.round(-off/py);for(let j=j0-re;j<=j0+re;j++){const cx=q*px,cy=j*py+off;c.save();c.translate(cx,cy);tile(q,((j%n)+n)%n,cx,cy);c.restore()}}c.restore()}
+// Kachel dreht sich um: vorher -> nachher, u 0..1
+function dreh2(a,b,u,w=330,h=440){const im=u<.5?a:b;if(!im)return;const s=Math.abs(Math.cos(u*Math.PI));c.scale(Math.max(.02,s),1);c.drawImage(im,-w/2,-h/2);if(u>0&&u<1){c.fillStyle=`rgba(255,255,255,${.5*(1-s)})`;rr(-w/2,-h/2,w,h,30);c.fill()}}
+// Einzelbild-Fahrt mit weichem Zwischenbild
+function fahrt(o,n,max,x,y,w,h,p={}){n=cl(n,1,max);const a=Math.floor(n),r=n-a,g=c.globalAlpha,q=i=>B('mat/md/'+o+z3(Math.min(max,i))+'.jpg');fuell(q(a),x,y,w,h,p);if(r>.02&&a<max){c.globalAlpha=g*r;fuell(q(a+1),x,y,w,h,p);c.globalAlpha=g}}
+const pendel=(n,m)=>{const l=2*(m-1);n=((n%l)+l)%l;return 1+(n<m?n:l-n)};
