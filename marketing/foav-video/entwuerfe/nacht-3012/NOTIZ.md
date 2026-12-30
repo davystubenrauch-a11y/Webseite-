@@ -68,3 +68,12 @@ Kritik Davy: Zeitzähler im Handy wirkt wie eine aufgelegte Uhr, Hotelbilder seh
 Ursache: Coverr-Clips haben 25 echte Bilder je Sekunde, auf 60 gestreckt sind rund 60 % doppelt. `pruef.py` sieht das nicht, weil sich drumherum alles bewegt.
 Ablauf für jeden fremden Clip: `dopp.py <ordner>` (Anteil Doppelbilder, Ziel 0 %) → `fluss.py <ordner>` (echte Zwischenbilder, Ordner mit `x` am Ende, unter 1 Minute je Clip) → im Film nur die `x`-Ordner nutzen.
 `pack.sh` kürzt Haltephasen und packt abspielfreundlich (Spitze 14 Mbit/s, jede Sekunde ein Vollbild), `still.py` nennt Stellen, an denen das Bild fast steht.
+
+## Fassung 7: Sprache und Sinn (30.12.)
+Davy: „ob sprachlich und inhaltlich das alles Sinn ergibt“. Alle Filme mit 2,5 Bildern je Sekunde durchgelesen, als kenne man FOAV nicht.
+- `feed2`: „Und du machst Betten machen“ (falsch) → „Und du kannst Betten machen“. „Du hast was Schönes: Dein Hotel.“, „Ein Film für alles.“, Reel/Story/Website/Lobby zeigen jetzt wirklich denselben Film. Kein zweiter Mond, kein Durchscheinen beim Szenenwechsel.
+- `zeig2`: aus losen Wörtern (Tanz, Funken, Tempo …) werden Menschen: Tänzer, Schweißer, Surfer, Musiker, Laute, Leise, Goldschmiede, Handwerker, Mutige, Maler, dich.
+- `regler2`: Eingabe „Hell, Sofa, Teppich“ passt zum Ergebnis (vorher „viel Holz“). Bildschirm im echten Format, Logo wechselt die Farbe genau an der Kreiskante, „Bauen.“ mit Punkt.
+- `such3`: „Und jetzt?“ statt „Und du?“, „Suche…“ statt „Sucht…“, schnellerer Anfang.
+- `nachts`: nachts sucht man „Café morgen offen“, Croissants gibt es Samstag 9 Uhr statt Freitag 19 Uhr, Blase nicht mehr abgeschnitten, Text unter dem Croissant mittig.
+- `laden2`: „Wird geschnitten“ statt „Schneidet“.

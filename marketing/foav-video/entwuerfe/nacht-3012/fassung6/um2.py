@@ -8,6 +8,7 @@ def um(n,L,q=None):
 um('iphone3.js',[(",p*1.5,false);return s};",",p*1.5,false);const Q=s.getPoints(32),A=Q.filter((v,i)=>{const o=Q[(i+1)%Q.length];return Math.hypot(v.x-o.x,v.y-o.y)>1e-4});return new T.Shape(A)};")],'iphone3.js')
 # ---- Friseur ----
 um('laden2.js',[
+ ("'Fertig':'Schneidet'","'Fertig':'Wird geschnitten'"),
  ("{sch:0})}c.restore();leiste(w)}","{sch:0})}c.restore();{const q=cl(v/420),F=[0,1,2].map(k=>Math.round(mix([42,98,255][k]*(1-v/900),[10,12,18][k],q))).join(),l=c.createLinearGradient(0,0,0,172);l.addColorStop(0,`rgba(${F},1)`);l.addColorStop(.76,`rgba(${F},1)`);l.addColorStop(1,`rgba(${F},0)`);c.fillStyle=l;c.fillRect(0,0,w,172)}leiste(w)}"),
  ('ENDE=1334','ENDE=1364'),('ab:1132,ic2:1150,heim:1270','ab:1162,ic2:1180,heim:1300'),
  ("['a5','w4/040.jpg']","['a5','salon-s7.jpg']"),("['a9','w7/060.jpg']","['a9','salon-s1.jpg']"),
@@ -43,6 +44,9 @@ function spieler(f,w,h){"""),
 ],'laden2/regie.js')
 # ---- Rendering ----
 um('regler2.js',[
+ ("'Warm, mit viel Holz'","'Hell, Sofa, Teppich'"),("marke(f,T.logo,CY,170,f>T.foto?'#fff':INK,0,{raus:T.mon-2})","marke(f,T.logo,CY,170,INK,0,{raus:T.mon-2});if(f>T.foto-10){c.save();kreis(540,CY,Math.max(1,p*1100));c.clip();marke(f,T.logo,CY,170,'#fff',0,{raus:T.mon-2});c.restore()}"),("h=mix(PH_+90,900,z)","h=mix(PH_+90,660,z)"),
+ ("c.save();c.globalAlpha=P(f,T.quer-4,T.quer+12);verlauf(f);c.restore();","{const u=aus(P(f,T.quer-4,T.quer+22));c.save();kreis(570,CY,Math.max(1,u*1250));c.clip();verlauf(f);c.restore();if(u<1){c.save();c.strokeStyle=`rgba(255,255,255,${.9*(1-u)})`;c.lineWidth=26*(1-u);kreis(570,CY,Math.max(1,u*1250));c.stroke();c.restore()}}"),
+ ("const t='Bauen',n=Math.floor(cl((f-T.bau)/6,0,5)),s=290","const t='Bauen.',n=Math.floor(cl((f-T.bau)/5.2,0,6)),s=262"),
  ("wort('9:41',a/2,300,190,{sch:.25});wort('Leere Wohnung',a/2,370,46,{sch:.3});c.fillStyle='rgba(255,255,255,.8)';rr(a/2-90,b-26,180,9,5);c.fill()",
   "c.strokeStyle='rgba(255,255,255,.42)';c.lineWidth=3;c.beginPath();for(const q of[1,2]){c.moveTo(a*q/3,150);c.lineTo(a*q/3,b);c.moveTo(0,150+(b-150)*q/3.4);c.lineTo(a,150+(b-150)*q/3.4)}c.stroke();const S_=mix(1.35,1,fed(o,70,22)),zz=112*S_,fx=a/2,fy=540;c.save();c.globalAlpha=P(o,70,78);c.strokeStyle='#fff';c.lineWidth=7;c.strokeRect(fx-zz,fy-zz,zz*2,zz*2);c.restore();const bl=P(o,104,108)*(1-P(o,110,128));if(bl>0){c.fillStyle=`rgba(255,255,255,${bl*.92})`;c.fillRect(0,0,a,b)}"),
  ("P(t,95,150)","P(t,14,34)"),("t=Math.max(1,(f-T.quer-22)*3.1)","t=Math.max(1,(f-T.quer-50)*3.7)"),
@@ -53,6 +57,7 @@ um('regler2.js',[
 ],'regler2/regie.js')
 # ---- Website ----
 um('such3.js',[
+ ("wort('Und du?',540-m*430,1020,250","wort('Und jetzt?',540-m*430,1010,205"),("'Sucht…'","'Suche…'"),
  ("clip('s1',","clip('s1x',"),
  ("['Los'].forEach(t=>wort(t,0,28,82,","['Suchen'].forEach(t=>wort(t,0,28,82,"),
  ("c.filter=`blur(${mix(60,9,v)}px)`;fuell(im,-60,-60","const bw=mix(60,0,v);if(bw>.5)c.filter=`blur(${bw}px)`;fuell(im,-60,-60"),("b=mix(9,70,z)","b=mix(.1,70,z)"),
@@ -62,12 +67,24 @@ um('such3.js',[
 
 # ---- Hotel ----
 um('feed2.js',[
+ ("zeile(['Du','machst'],f,[T.blob","zeile(['Du','hast'],f,[T.blob"),("zeile(['es','schön.'],f,[T.was+2,T.was+11],540,1006,160","zeile(['was','Schönes:'],f,[T.was+2,T.was+11],540,1000,126"),
+ ("zeile(['reicht.'],f,[T.film+4],540,1020,230","zeile(['für','alles.'],f,[T.film+4,T.film+11],540,1020,205"),
+ ("'Startseite','Newsletter','Buchung','Fernseher','Beitrag','Einladung'","'Schaufenster','Newsletter','Messe','Fernseher','Anzeige','Rezeption'"),
+ ("['Story',T.l2,'p4',240],['Website',T.l3,'p3',240],['Lobby',T.l4,'p7',240]","['Story',T.l2,'p5',240],['Website',T.l3,'p5',240],['Lobby',T.l4,'p5',240]"),
+ ("clip(o,pendel(20+(f-a)*1.4,n-2),n)","clip(o,pendel(20+(f-T.liste),n-2),n)"),("fy:i==3?.82:.5","fy:i>1?.74:.5"),("'Guten Morgen'","'Guten Abend'"),
+ ("w=mix(1080,360,k),h=mix(1920,220,k);c.save();c.globalAlpha=P(f,T.tagn-10,T.tagn+2)","gr=io(P(f,T.tagn-10,T.tagn+16)),w=mix(mix(240,1080,gr),360,k),h=mix(mix(120,1920,gr),220,k);c.save();c.globalAlpha=P(f,T.tagn-10,T.tagn-6)"),
+ ("so(P(f,T.tagn+50,T.rolle+44),0)",""),
+ ("zeile(['Und','du','machst']","zeile(['Und','du','kannst']"),("'Licht an','Lachen'","'Licht machen','Pause machen'"),("e=P(f,T.rolle+4,T.rolle+16)","e=P(f,T.rolle+13,T.rolle+22)"),
+ ("mix(p[0],800,r)","mix(p[0],540,r)"),("mix(p[1],945,r)","mix(p[1],690,r)"),
+ ("zeile(['Dein'],f,[T.aus-2],330,1010,210","zeile(['Dein','Film'],f,[T.aus+10,T.aus+17],540,1080,205"),("c.translate(712,935)","c.translate(540,690)"),("karte(-120*s,-120*s,240*s,240*s,46,()=>fuell(IMG[k],-120*s,-120*s,240*s,240*s)","karte(-190*s,-190*s,380*s,380*s,64,()=>fuell(IMG[k],-190*s,-190*s,380*s,380*s)"),("540,1250,170,{col:INK});c.restore()","540,1275,170,{col:INK});c.restore()"),
  ("fuell(IMG.tag,0,0,W,H);","fuell(clip('p1',pendel(20+(f-T.tagn)*.9,238),240),0,0,W,H);"),
  ("fuell(IMG.nac,0,0,W,H);","fuell(clip('na',pendel(20+(f-T.tagn)*.9,238),240),0,0,W,H);"),
  ("${.12+n*.12}","${.26-n*.06}"),
  ("so(P(f,T.tagn-30,T.tagn+72),1);",""),
 ],'feed2/regie.js')
-um('zeig2.js',[("clip('t8',","clip('t8hx',"),("clip('t4',","clip('t4x',"),("clip('t5',","clip('t5x',")],'zeig2/regie.js')
+um('zeig2.js',[ ("fenster('Tanz'","fenster('Tänzer'"),("fenster('Funken'","fenster('Schweißer'"),("fenster('Wellen'","fenster('Surfer'"),("gw('Musik',f,L.gae+1,1330,330","gw('Musiker',f,L.gae+1,1340,passt('Musiker',940)"),
+ ("wort('Tempo',0,120,350","wort('Laute',0,120,390"),("'Ruhe'","'Leise'"),("fenster('Details'","fenster('Goldschmiede'"),("z=>fuell(clip('t5',120+(f-L.det)*1.5,240),0,0,W,H,{z:z*1.1}),1)","z=>{fuell(clip('t5',120+(f-L.det)*1.5,240),0,0,W,H,{z:z*1.1});c.globalCompositeOperation='source-atop';c.globalAlpha=.62*(1-P(f,L.han-30,L.han-14));c.fillStyle='#fff';c.fillRect(0,0,W,H);c.globalAlpha=1},1)"),("'Handwerk'","'Handwerker'"),("gw('Mut',f,L.ofe+1,1330,440","gw('Mutige',f,L.ofe+1,1340,passt('Mutige',930)"),("gw('Können',f,L.kun+1,1360,passt('Können',930)","gw('Maler',f,L.kun+1,1360,330"),
+ ("YM+260,INK,70)","YM+260,INK,76)"),("clip('t8',","clip('t8hx',"),("clip('t4',","clip('t4x',"),("clip('t5',","clip('t5x',")],'zeig2/regie.js')
 # ---- Zeit: Haltephasen straffen, Wichtiges laenger ----
 import re,math
 def zeit(n,base,R):
@@ -81,5 +98,7 @@ def zeit(n,base,R):
     b+='\nconst ZT='+str([round(x,3) for x in t]).replace(' ','')+';\nfunction szene(g){const x=((g%ENDE)+ENDE)%ENDE;let a=0,b=E0;while(b-a>1){const m=a+b>>1;ZT[m]<=x?a=m:b=m}szene0(a+(x-ZT[a])/(ZT[b]-ZT[a]))}\n'
     open(p,'w').write(a+'\n'+b);print(n,E0,'->',N)
 zeit('regler2',1.08,[(318,418,1.7),(676,752,1.7),(872,944,1.5),(1500,1548,1.3),(1596,1690,1.35),(1752,1800,1.5)])
-zeit('such3',1.0,[(36,112,1.8),(124,160,1.5),(604,640,.75),(656,688,.75),(700,732,.75),(744,782,.75),(800,842,.85)])
+zeit('such3',1.0,[(8,112,2.8),(124,160,1.5),(604,640,.75),(656,688,.75),(700,732,.75),(744,782,.75),(800,842,.85)])
 zeit('laden2',1.0,[(4,92,1.7),(118,150,1.4),(420,600,1.2)])
+zeit('feed2',1.0,[(12,48,1.8),(534,588,1.8),(792,820,1.6),(1556,1584,1.6),(1868,1930,1.8)])
+um('nachts.js',[("'Café heute offen'","'Café morgen offen'"),("mix(540,760,u)","mix(540,592,u)"),("'Fr.','19 Uhr'","'Sa.','9 Uhr'"),("'Klar, Fr. 19 Uhr'","'Klar, Sa. 9 Uhr'"),("'Freitag,','19 Uhr'","'Samstag,','9 Uhr'"),("s*.68,{mitte","s*.8,{mitte"),("'🕯️','🍽️','🥂'","'☕','🥐','🍓'"),("v.w/2-60,-v.h/2+590,86,{col:TI,mitte:2,","0,-v.h/2+590,86,{col:TI,")],'nachts/regie.js')
