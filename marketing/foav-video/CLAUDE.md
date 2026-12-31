@@ -4,6 +4,9 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
+## Neuester Stand: Film „Leer.“ (31.12., Rendering, wartet auf Urteil der Gründer)
+Maßstab der Gründer: der Uber-Nachbau „Bock“. Flache Grafik wird ohne Schnitt zur echten 3D-Welt, die Kamera taucht hinein; je Film eine andere Welt. Dateien in `entwuerfe/fassung11/` (`leer.js`, `haus.py`), Ton `ton_motion.py v-haus`, Machart im Lernbuch unter 31.12.
+
 ## Zuerst lesen: `MOTION-REGELN.md` (Gründer, 28.12., gilt für jedes neue Motion-Video)
 Ablauf mit STOPP nach jedem Schritt: 3 Ideen → Storyboard → 8 bis 10 Standbilder → erste 5 bis 6 s → Rest und Ton. Nichts überspringen.
 - **Ton:** Gründer am selben Tag zu über 90 Geräuschen in `Stopp`: „katastrophal, die stören“. Also höchstens eine Handvoll, weich und ohne Rauschen; `stopp()` ist jetzt reine Musik.

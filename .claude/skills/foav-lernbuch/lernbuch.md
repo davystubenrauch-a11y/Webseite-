@@ -532,3 +532,11 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Kugel als Shader (`KG`/`kugel()` in `punkt.js`): Seide oder Mond, in jeder Größe scharf, auch bildfüllend.
 - **Technik:** Wird in Stücken gerechnet, muss jedes Stück für sich stimmen. `DREIP` braucht einmal `DREI([])`, sonst steht die 3D-Kamera falsch und das Bild springt genau an der Stückgrenze. Meldet `pruef.py` einen Sprung bei einem Vielfachen von 60, zuerst daran denken.
 
+
+## 31.12. Gründer: „Videos müssen einen umhauen wie die Referenzen“ → Film „Leer.“ (Rendering, 3D-Haus)
+- **Was am Uber-Nachbau („Bock“) wirkte:** Aus flacher Grafik wird ohne Schnitt eine echte 3D-Welt, und die Kamera taucht hinein. Dieser Moment gehört in jeden Film, aber jedes Mal mit einer eigenen Welt (nicht wieder eine Stadt).
+- **Aufbau „Leer.“** (21 s, 0 Credits): Haus am Abend, „Wie verkauft man ein Haus, das es nicht gibt?“ → Bild wird zum Satzpunkt von „Leer.“ → das L wird Grundriss → Wände und Möbel wachsen, Farbe fließt ein → Flug ins Wohnzimmer, „Gibt es noch nicht.“ → Chat „Ist das noch zu haben?“ → foav. Urteil der Gründer steht aus.
+- **Technik** (`entwuerfe/fassung11/`): Blender als Python-Paket `bpy`; Möbel, Stoffe, Himmel von Poly Haven (CC0). `haus.py` Szene, `fuell.py` Zwischenbilder, `leer.js` Schrift und 2D-Teil. Rund 50 s je Bild, höchstens zwei Blender gleichzeitig (Speicher).
+- **Zwischenbilder nur bei ruhiger Kamera:** An schnellen Stellen und bei dünnen Kabeln entstehen Schlieren, dort echte Halbbilder rechnen (`halb=1`). Einzelbilder an jeder schnellen Stelle ansehen, `pruef.py` meldet das nicht.
+- Nichts darf aufploppen: Die Zimmerdecke wird hereingeschoben statt eingeschaltet.
+- Text über Lampen war unlesbar. Besser: dunkle Schrift, die hinter den Lampen hängt (Kugeln per `kugeln.py` verfolgt). Das gibt zugleich Tiefe.
