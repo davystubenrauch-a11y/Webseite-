@@ -349,6 +349,7 @@ def setze(f):
     if q.dot(setze.s)<0: q.negate()
     setze.s=q; so.rotation_quaternion=q; K(so,'rotation_quaternion')
     b1.inputs[1].default_value=.8;  wx.inputs[0].default_value=n; K(wx.inputs[0],'default_value')
+    if 'aussen' not in A: zd.location.y=-(YF+1.5)*(1-st(t,134/30,148/30)); K(zd,'location'); zd.hide_render=t<134/30; K(zd,'hide_render')
     for l,e in LAMPEN: l.energy=e*st(t,2.6,3.9); K(l,'energy')
     for o in WACHS:
         d=math.hypot(o.location.x-8.3,o.location.y-3.4); a_=.3+d*.055+.22*o['spaet']; o.scale=(1,1,max(.001,feder((t-a_)/.8))); K(o,'scale'); o.hide_render=o['spaet']==1 and t<a_; K(o,'hide_render')
@@ -366,8 +367,8 @@ c=S.cycles; S.render.engine='CYCLES'; c.device='CPU'; c.samples=int(A.get('spp',
 r=S.render; r.use_persistent_data=True; r.resolution_x=1080; r.resolution_y=1920; r.resolution_percentage=int(A.get('proz',100)); r.use_motion_blur=A.get('mb','1')=='1'; r.motion_blur_shutter=.5; r.fps=FPS
 S.view_settings.view_transform='Raw'; r.image_settings.file_format='OPEN_EXR'; r.image_settings.color_mode='RGB'; r.image_settings.color_depth='16'; r.image_settings.exr_codec='DWAA'; r.threads_mode='FIXED'; r.threads=int(A.get('thr',4))
 F=list(eval(A['f'])); os.makedirs(A['out'],exist_ok=True)
-for f in sorted({g for x in F for g in(x-1,x,x+1)}): setze(f)
+for f in sorted({g for x in F for g in((x-1,x-.5,x,x+.5,x+1) if 'halb' in A else (x-1,x,x+1))}): setze(f)
 for f in F:
-    p=f"{A['out']}/{f:04d}.exr"
+    p=f"{A['out']}/{(round(f*2) if 'halb' in A else f):04d}.exr"
     if os.path.exists(p): continue
-    t=time.time(); S.frame_set(f); r.filepath=os.path.abspath(p); bpy.ops.render.render(write_still=True); print('BILD',f,round(time.time()-t,1),flush=True)
+    t=time.time(); S.frame_set(int(f),subframe=f-int(f)); r.filepath=os.path.abspath(p); bpy.ops.render.render(write_still=True); print('BILD',f,round(time.time()-t,1),flush=True)
