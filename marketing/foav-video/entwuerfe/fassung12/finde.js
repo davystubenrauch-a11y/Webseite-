@@ -63,9 +63,9 @@ function szene(f){c.fillStyle='#fff';c.fillRect(0,0,W,H);const T=f*.035;
  if(f>=274&&f<404){const e=fed(f,276,40),r=ein(P(f,380,402));ring(f,(140+400*e)*(1-r)+10*r,(.35+.65*cl(e,0,1.1))*(1-r*.9));farbwort('Nur findet',f,292,540,930,190,{col:'#0a0b0d',raus:374});farbwort('es keiner.',f,302,540,1110,190,{col:'#0a0b0d',raus:377});if(r>.5)LI(1,{t:T,s:216,k:0,b:[540,960,60,60],q:1,u:mix(0,60,r),v:mix(0,60,r)})}
  // 5 Suchfeld riesig, tippt, faehrt zurueck
  if(f>=398){const e=io(P(f,398,424)),z=mix(2.25,1,io(P(f,486,522))),x=mix(1010,540,io(P(f,486,522)));LI(1,{t:T,s:216,k:mix(.15,1,P(f,486,522)),b:[540,960,mix(40,mix(1250,900,io(P(f,486,522))),e),mix(40,mix(1700,1330,io(P(f,486,522))),e)]});
-  const tx='Café in der Nähe',n=Math.floor(P(f,426,486)*tx.length+.001);const vorn=f>=FL+112;
+  const tx='Café in der Nähe',n=Math.floor(P(f,426,486)*tx.length+.001);const vorn=f>=FL+61;
   if(f>=FL)rauch(f,FL);
   const F=f>=FL?FIG(f-FL):null;if(f>=FL&&!vorn){flamme(f,FL);if(F)c.drawImage(F,0,0,W,H)}
   if(f>=412){c.save();c.globalAlpha=P(f,412,420);const hb=io(P(f,FL+96,FL+130));feld(z,x,mix(960,420,hb),tx.slice(0,n),f<500&&(f<486||f%30<15),fed(f,505,26));c.restore()}
-  farbwort('Jetzt schon.',f,FL+118,540,705,178);
+  farbwort('Jetzt schon.',f,FL+118,540,700,166);
   if(vorn){flamme(f,FL);if(F)c.drawImage(F,0,0,W,H)}}}
