@@ -71,21 +71,31 @@ def kur(t):
     return r
 def st(t,a,b): t=max(0,min(1,(t-a)/(b-a))); return t*t*(3-2*t)
 def ort(x,y): return Vector(((x-540)/1920*VH,0,(960-y)/1920*VH))
+def fed(t,d):
+    t=t/d
+    return 0 if t<=0 else 1-math.exp(-5*t)*math.cos(7*t)
+def lage(f):
+    if f<290: return kur(f)
+    t=f-300; e=fed(t,34); h=max(0,t)
+    return [540,960-250*max(0,min(1.15,fed(t-2,30))),max(.02,1.5*e),(1-min(1,h/30))**2*-400+12*math.sin(h*.03),-4*math.sin(h*.045),5*math.sin(h*.04)+(1-min(1,h/34))*20]
+def linse(f):
+    u=max(0,min(1,(f-190)/36)); return u*u*(3-2*u)*.35+u*u*.65
 def setze(f):
-    x,y,s,rz,rx,ry=kur(f); an=st(f,118,132); y+=an*math.sin((f-120)*.075)*16
+    x,y,s,rz,rx,ry=lage(f); an=st(f,118,132) if f<290 else 0; y+=an*math.sin((f-120)*.075)*16
     K.location=ort(x,y); g=s*.95; K.scale=(g,g,g); r=math.radians
     K.rotation_euler=(Euler((0,r(ry+an*math.sin(f*.06)*3),0)).to_matrix()@Euler((r(rx),0,r(rz))).to_matrix()).to_euler(); 
     for p in('location','scale','rotation_euler'): K.keyframe_insert(p,frame=f)
     w=math.sin(f*.33)*(1-an*.6)
     # rechter Arm (Bildrechts = +X) nach oben gestreckt = Superheld, winkt spaeter
-    wi=st(f,146,152)*math.sin((f-146)*.42)*.32*(1-st(f,184,189)*.0)
+    wi=st(f,146,152)*math.sin((f-146)*.42)*.32 if f<290 else st(f,336,344)*(1-st(f,392,402))*math.sin((f-336)*.36)*.38
     a=(-.98,-.05,.1); b=(-1.52,-.45+.1*w,-.42+.08*w); glied(ARM[0],a,b,(-.16,0,-.16),f); HAN[0].location=b; HAN[0].rotation_euler=(0,.5,0)
     a=(.98,-.05,.25); b=(1.62+wi,-.35,1.12); glied(ARM[1],a,b,(.20,0,-.20),f); HAN[1].location=b; HAN[1].rotation_euler=(0,.35+wi,0)
     for i,sx in enumerate((-1,1)):
         a=(sx*.42,0,-.98); b=(sx*.5,.22+.10*math.sin(f*.3+i*2.4),-1.62+.05*w); glied(BEI[i],a,b,(0,.10,0),f); FUS[i].location=b; FUS[i].rotation_euler=(.55+.2*math.sin(f*.3+i*2.4),0,0)
     for h in HAN+FUS: h.keyframe_insert('location',frame=f); h.keyframe_insert('rotation_euler',frame=f)
-    bl=max(st(f,136,139)*(1-st(f,140,144)),st(f,166,169)*(1-st(f,170,174))); lid.location=(0,-.56+.0,.06+.0); lid.scale=(.67,.335*(.55+.45*bl) if bl>.02 else .001,.67*max(.001,bl)); lid.location.z=.06+.64*(1-bl); lid.keyframe_insert('scale',frame=f); lid.keyframe_insert('location',frame=f); lid.hide_render=bl<.02; lid.keyframe_insert('hide_render',frame=f)
-    bx=.16*math.sin(f*.05)*(1-an)+an*(.12*st(f,150,156)-.12*st(f,160,166)); blick.location=(bx,-.56+abs(bx)*.12,.06+.10*an*st(f,150,156)*(1-st(f,160,166))); blick.keyframe_insert('location',frame=f)
+    bl=max(st(f,352,355)*(1-st(f,356,360)),st(f,424,427)*(1-st(f,428,432)),st(f,136,139)*(1-st(f,140,144)),st(f,166,169)*(1-st(f,170,174))); lid.location=(0,-.56+.0,.06+.0); lid.scale=(.67,.335*(.55+.45*bl) if bl>.02 else .001,.67*max(.001,bl)); lid.location.z=.06+.64*(1-bl); lid.keyframe_insert('scale',frame=f); lid.keyframe_insert('location',frame=f); lid.hide_render=bl<.02; lid.keyframe_insert('hide_render',frame=f)
+    bx=.12*math.sin((f-300)*.05) if f>290 else .16*math.sin(f*.05)*(1-an)+an*(.12*st(f,150,156)-.12*st(f,160,166)); blick.location=(bx,-.56+abs(bx)*.12,.06+.10*an*st(f,150,156)*(1-st(f,160,166))); blick.keyframe_insert('location',frame=f)
+    l=linse(f) if f<290 else 0; cam.lens=50*30**l; cam.keyframe_insert('lens',frame=f); bpy.context.view_layer.update(); z=blick.matrix_world@Vector((-.13,-.345,-.10)); q=1-(1-min(1,l*1.9))**3; k=Vector((0,-20,0)); d=(Vector((0,0,0))-k).normalized().lerp((z-k).normalized(),q); co.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); co.keyframe_insert('rotation_euler',frame=f)
 from bpy_extras.object_utils import world_to_camera_view as wv
 r=S.render; r.resolution_x=1080; r.resolution_y=1920
 if 'spur' in A:
@@ -102,5 +112,5 @@ F=list(eval(A['f'])); os.makedirs(A['out'],exist_ok=True)
 for f in sorted({g for x in F for g in(x-1,x,x+1)}): setze(f)
 for f in F:
     p=f"{A['out']}/{f:04d}.png"
-    if os.path.exists(p): continue
-    t=time.time(); S.frame_set(f); x,y,g=kur(f)[:3]; h=2.75*g/VH*1920; r.use_border=True; r.use_crop_to_border=False; r.border_min_x=max(0,(x-h)/1080); r.border_max_x=min(1,(x+h)/1080); r.border_min_y=max(0,1-(y+h)/1920); r.border_max_y=min(1,1-(y-h)/1920); r.filepath=os.path.abspath(p); bpy.ops.render.render(write_still=True); print('BILD',f,round(time.time()-t,1),flush=True)
+    if os.path.exists(p) and os.path.getsize(p): continue
+    t=time.time(); S.frame_set(f); x,y,g=lage(f)[:3]; h=2.75*g/VH*1920+30 if not 189<f<290 else 9999; r.use_border=True; r.use_crop_to_border=False; r.border_min_x=max(0,(x-h)/1080); r.border_max_x=min(1,(x+h)/1080); r.border_min_y=max(0,1-(y+h)/1920); r.border_max_y=min(1,1-(y-h)/1920); r.filepath=os.path.abspath(p); bpy.ops.render.render(write_still=True); print('BILD',f,round(time.time()-t,1),flush=True)

@@ -1,4 +1,4 @@
-const W=1080,H=1920,ENDE=690;
+const W=1080,H=1920,ENDE=1452;
 const vorab=[['hand','hand.png']];
 // ---- Farblicht: ein Feld 0..1 laeuft durch eine Farbtreppe (eigener Shader) ----
 const LI=(()=>{const o=new OffscreenCanvas(W,H),g=o.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
@@ -27,7 +27,7 @@ g.linkProgram(p);g.useProgram(p);const bf=g.createBuffer();g.bindBuffer(g.ARRAY_
 const tx=g.createTexture();g.bindTexture(g.TEXTURE_2D,tx);for(const[a,b]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
 const L=x=>g.getUniformLocation(p,x);const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
 const TR={blau:['#ffffff','#d3e9ff','#7cbcff','#2b74ff','#0f3dff','#0a22b8','#060a45'],rot:['#ffffff','#ffe1e6','#ff9db0','#ff3d5e','#f0122f','#a30028','#2a0014'],
- mix:['#ffffff','#cfe4ff','#6ea6ff','#2450ff','#2a1fd0','#f0205c','#ff2f5b']};
+ nacht:['#04050b','#070f38','#0e2a9c','#2450ff','#2a1fd0','#f0205c','#ff2f5b'],mix:['#ffffff','#cfe4ff','#6ea6ff','#2450ff','#2a1fd0','#f0205c','#ff2f5b']};
 return(M,q)=>{const R=q.R||(M==1||M==2?1.5:1);if(o.width!=W/R){o.width=W/R;o.height=H/R}g.viewport(0,0,W/R,H/R);g.uniform1f(L('R'),R);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);if(q.im)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,q.im);g.uniform3fv(L('F[0]'),(TR[q.tr||FARBE]).flatMap(hx));g.uniform1i(L('M'),M);for(const x of['t','u','v','s','k','q'])g.uniform1f(L(x),q[x]||0);g.uniform4f(L('b'),...(q.b||[0,0,1,1]));g.drawArrays(g.TRIANGLES,0,3);c.drawImage(o,0,0,W,H)}})();
 let FARBE=(new URLSearchParams(location.search)).get('f')||'mix';
 // Riesenbuchstaben aus Licht: wi(q) malt die Freigabe (Weiss = sichtbar)
@@ -62,10 +62,44 @@ function szene(f){c.fillStyle='#fff';c.fillRect(0,0,W,H);const T=f*.035;
  // 4 Fotos kreisen: Nur findet es keiner.
  if(f>=274&&f<404){const e=fed(f,276,40),r=ein(P(f,380,402));ring(f,(140+400*e)*(1-r)+10*r,(.35+.65*cl(e,0,1.1))*(1-r*.9));farbwort('Nur findet',f,292,540,930,190,{col:'#0a0b0d',raus:374});farbwort('es keiner.',f,302,540,1110,190,{col:'#0a0b0d',raus:377});if(r>.5)LI(1,{t:T,s:216,k:0,b:[540,960,60,60],q:1,u:mix(0,60,r),v:mix(0,60,r)})}
  // 5 Suchfeld riesig, tippt, faehrt zurueck
- if(f>=398){const e=io(P(f,398,424)),z=mix(2.25,1,io(P(f,486,522))),x=mix(1010,540,io(P(f,486,522)));LI(1,{t:T,s:216,k:mix(.15,1,P(f,486,522)),b:[540,960,mix(40,mix(1250,900,io(P(f,486,522))),e),mix(40,mix(1700,1330,io(P(f,486,522))),e)]});
+ if(f>=398&&f<730){const LZ=(u=>u*u*(3-2*u)*.35+u*u*.65)(P(f,690,726)),kz=30**LZ,qz=1-(1-Math.min(1,LZ*1.9))**3;c.save();c.translate(540,960);c.scale(kz,kz);c.translate(-540-20*qz,-960-340*qz);const e=io(P(f,398,424)),z=mix(2.25,1,io(P(f,486,522))),x=mix(1010,540,io(P(f,486,522)));LI(1,{t:T,s:216,k:mix(.15,1,P(f,486,522)),b:[540,960,mix(40,mix(1250,900,io(P(f,486,522))),e),mix(40,mix(1700,1330,io(P(f,486,522))),e)]});
   const tx='Café in der Nähe',n=Math.floor(P(f,426,486)*tx.length+.001);const vorn=f>=FL+61;
   if(f>=FL)rauch(f,FL);
   const F=f>=FL?FIG(f-FL):null;if(f>=FL&&!vorn){flamme(f,FL);if(F)c.drawImage(F,0,0,W,H)}
   if(f>=412){c.save();c.globalAlpha=P(f,412,420);const hb=io(P(f,FL+96,FL+130));feld(z,x,mix(960,420,hb),tx.slice(0,n),f<500&&(f<486||f%30<15),fed(f,505,26));c.restore()}
   farbwort('Jetzt schon.',f,FL+118,540,700,166);
-  if(vorn){flamme(f,FL);if(F)c.drawImage(F,0,0,W,H)}}}
+  if(vorn){flamme(f,FL);c.restore();if(F)c.drawImage(F,0,0,W,H)}else c.restore();
+  c.fillStyle=`rgba(4,5,11,${P(f,714,727)})`;c.fillRect(0,0,W,H)}
+ if(f>=727)teil2(f,T)}
+const SCH=1.0;
+const seite=(w,h,y)=>{const im=B('mat/seite.jpg');if(im)c.drawImage(im,0,cl(y,0,8984-2246),1080,1080*h/w,0,0,w,h)};
+// Karte, die aus dem Handy nach vorn springt
+function raus(im,f,a,b,x0,y0,x,y,w,h,rot,i){const e=fed(f,a,34),r=ein(P(f,b,b+14));if(e<=0||r>=1)return;c.save();c.translate(mix(x0,x,e)+Math.sin(f*.04+i*2)*8+r*(x<540?-500:500),mix(y0,y,e)+Math.sin(f*.05+i)*12);c.rotate(rot*e+Math.sin(f*.03+i)*.02);const z=mix(.25,1,e);c.scale(z,z);c.globalAlpha*=P(f,a,a+5);karte(-w/2,-h/2,w,h,46,()=>fuell(B('mat/'+im),-w/2,-h/2,w,h,{z:1.04}),{sch:.55,bl:80});c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2.5;rr(-w/2,-h/2,w,h,46);c.stroke();c.restore()}
+function schalter(f,a,b,x,y){const e=fed(f,a,34),r=ein(P(f,b,b+14));if(e<=0||r>=1)return;const an=io(P(f,a+16,a+31));c.save();c.translate(x+r*700,mix(y+160,y,e));const z=mix(.4,1,e)*(1+.05*Math.sin(Math.PI*P(f,a+25,a+40)));c.scale(z,z);c.rotate(-.05);c.globalAlpha*=P(f,a,a+5);const w=560,h=250;c.save();c.shadowColor=an>.5?`rgba(36,110,255,${.9*an})`:'rgba(0,0,0,.5)';c.shadowBlur=110;c.fillStyle='#2b2f3b';rr(-w/2,-h/2,w,h,h/2);c.fill();c.restore();c.save();rr(-w/2,-h/2,w,h,h/2);c.clip();c.globalAlpha*=an;const g=c.createLinearGradient(-w/2,0,w/2,0);g.addColorStop(0,'#ff2f5b');g.addColorStop(.45,'#2a30e0');g.addColorStop(1,'#6ea6ff');c.fillStyle=g;c.fillRect(-w/2,-h/2,w,h);c.restore();c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=3;rr(-w/2+2,-h/2+2,w-4,h-4,h/2);c.stroke();
+ c.save();c.globalAlpha*=an;wort('offen',-112,29,90,{sch:0});c.restore();c.save();c.globalAlpha*=1-an;wort('zu',112,32,104,{sch:0,col:'#9aa0b0'});c.restore();c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=30;c.shadowOffsetY=10;const kg=c.createLinearGradient(0,-100,0,100);kg.addColorStop(0,'#fff');kg.addColorStop(1,'#d9deea');c.fillStyle=kg;kreis(mix(-w/2+h/2,w/2-h/2,an),0,h/2-18);c.fill();c.restore();c.restore()}
+function meldung(f,a,b,y,t1,t2,i){const e=fed(f,a,30),r=ein(P(f,b,b+16));if(e<=0||r>=1)return;c.save();c.translate(540+r*(i%2?900:-900),mix(y+260,y,e)+Math.sin(f*.05+i)*6);const z=mix(.55,1,e);c.scale(z,z);c.rotate((i%2?1:-1)*.018);c.globalAlpha*=P(f,a,a+5);const w=860,h=186;c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=70;c.shadowOffsetY=26;c.fillStyle='rgba(250,251,255,.97)';rr(-w/2,-h/2,w,h,54);c.fill();c.restore();const im=B('mat/satz-cappuccino.jpg');c.save();rr(-w/2+30,-63,126,126,34);c.clip();fuell(im,-w/2+30,-63,126,126);c.restore();wort(t1,-w/2+190,-10,54,{mitte:0,sch:0,col:'#0a0b0d'});wort(t2,-w/2+190,48,40,{mitte:0,sch:0,col:'#6a7080'});c.restore()}
+const SI=['site-blume.jpg','site-torte.jpg','site-holz.jpg','seite','site-ton.jpg','site-blume.jpg','site-torte.jpg','site-holz.jpg'];
+function teil2(f,T){const hell=aus(P(f,1150,1184));c.fillStyle='#04050b';c.fillRect(0,0,W,H);
+ if(hell<1){const a=aus(P(f,727,775)),sz=1+.12*Math.sin(f*.03);LI(1,{tr:'nacht',t:T,s:216,k:1,b:[540+Math.sin(f*.02)*160,mix(960,1180,P(f,790,840)),900*a*sz+1,1050*a*sz+1]});c.fillStyle='rgba(4,5,11,.30)';c.fillRect(0,0,W,H)}
+ // Schrift aus Licht: Deine Website
+ if(f<822){const r=ein(P(f,800,822)),z=mix(1.12,1,aus(P(f,732,800)))*(1+r*.5);c.save();c.globalAlpha=1-r;c.translate(540,960);c.scale(z,z);c.translate(-540,-960);farbwort('Deine',f,734,540,900,230,{});farbwort('Website',f,744,540,1120,245,{});c.restore()}
+ // Handy mit der Seite
+ if(f>=796&&f<1190){const e=fed(f,798,50),kk=io(P(f,868,896)),oo=io(P(f,966,992)),rr_=io(P(f,1050,1076)),y=2250*kk+2262*oo+2226*rr_+Math.min(70,Math.max(0,f-880))*.4*(1-oo);
+  const w1=mix(-.55,.20,e)+(-.44)*oo+.34*rr_+Math.sin(f*.025)*.03,raus_=io(P(f,1146,1190));const tip=P(f,1088,1094)*(1-P(f,1096,1104));
+  const o={x:540,y:mix(2700,1300,e)-raus_*340,h:mix(1500,1440,e)*(1+.14*Math.sin(Math.PI*P(f,800,900))*0)*(1-raus_*.68),ry:w1*(1-raus_),rx:mix(.7,.03,e)*(1-raus_),rz:.02*Math.sin(f*.02),mal:(w,h)=>{seite(w,h,y);if(f>1086){const bx=w/2,by=(1740+85+0)*w/1080;const u=P(f,1092,1102);if(u>0){c.fillStyle='#1f3329';rr(80*w/1080,1740*w/1080,920*w/1080,170*w/1080,99);c.globalAlpha=u;c.fill();wort('Reserviert',bx,by+14,38,{sch:0});c.globalAlpha=1}const q=P(f,1090,1120);if(q>0&&q<1){c.strokeStyle=`rgba(255,255,255,${1-q})`;c.lineWidth=8;kreis(bx,by,30+q*330);c.stroke()}}status(w,h,(f<882||(f>=980&&f<1064))?'#fff':(f>=1064?'#fff':'#231a12'),'9:41')}};
+  if(hell<1||1){c.save();if(raus_>0)c.globalAlpha=1;handy([o],.5);c.restore()}
+  // Zeigt / Sagt / Nimmt
+  const S=[[812,874,'Schöner'  ,'Auftritt.'],[880,972,'Zeigt','deine Karte.'],[978,1056,'Sagt, wann','offen ist.'],[1062,1148,'Nimmt','Tische an.']];for(const[a,b,x,z]of S){const q=Math.min(190,passt(z,960));farbwort(x,f,a,540,330,Math.min(q,passt(x,960)),{raus:b-10});farbwort(z,f,a+8,540,330+q*.98,q,{raus:b-8})}
+  raus('satz-cappuccino.jpg',f,896,962,440,1100,285,1060,420,540,-.10,0);raus('satz-hero.jpg',f,902,962,640,1100,850,960,340,360,.09,1);raus('satz-kuchen.jpg',f,908,962,640,1300,800,1420,430,380,.05,2);
+  schalter(f,984,1052,540,1330);
+  if(f>=1070&&f<1112){const u=aus(P(f,1070,1088)),d=P(f,1088,1093)*(1-P(f,1096,1102));const zx=mix(980,540,u),zy=mix(2050,1748,u),zr=58*(1-d*.25);c.save();c.globalAlpha=P(f,1070,1076)*(1-P(f,1104,1112));c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle='rgba(255,255,255,.55)';kreis(zx,zy,zr);c.fill();c.strokeStyle='#fff';c.lineWidth=5;c.stroke();c.restore()}
+  meldung(f,1102,1146,900,'Tisch für 2','Samstag, 10:30 Uhr',0);meldung(f,1112,1146,1110,'Tisch für 4','Sonntag, 11 Uhr',1);meldung(f,1122,1146,1320,'Geburtstag, 8 Gäste','Freitag, 15 Uhr',2)}
+ // Hell: Seiten kreisen
+ if(f>=1150){if(hell<1){c.save();c.beginPath();c.arc(540,960,hell*1300,0,7);c.clip();c.fillStyle='#fff';c.fillRect(0,0,W,H);c.restore();
+   if(f<1190){const L=1-P(f,1150,1184);c.save();c.globalAlpha=1;c.strokeStyle='#2450ff';c.lineWidth=70*L;kreis(540,960,hell*1300);c.stroke();c.strokeStyle='#ff2f5b';c.lineWidth=26*L;c.stroke();c.restore()}}else{c.fillStyle='#fff';c.fillRect(0,0,W,H)}
+  if(f<1290){const e=fed(f,1158,44),r=ein(P(f,1262,1286)),g=f*.0105;for(let i=0;i<8;i++){const a=i/8*Math.PI*2+g,x=Math.cos(a),y=Math.sin(a),R=(120+430*e)*(1-r),z=(.3+.7*cl(e,0,1.1))*(1-r*.92),w=250,h=430;c.save();c.translate(540+x*R*1.12,960+y*R*1.42);c.rotate(Math.sin(a*2+f*.02)*.09);c.scale(z,z);karte(-w/2,-h/2,w,h,38,()=>{c.fillStyle='#000';c.fillRect(-w/2,-h/2,w,h);const im=SI[i]=='seite'?B('mat/seite.jpg'):B('mat/'+SI[i]);if(im)c.drawImage(im,0,0,1080,1080*h/w,-w/2,-h/2,w,h)},{sch:.25,bl:44});c.restore()}
+   farbwort('Und wie sieht',f,1178,540,930,150,{col:'#0a0b0d',raus:1254});farbwort('deine aus?',f,1188,540,1090,178,{col:'#0a0b0d',raus:1257})}
+  // Schluss
+  if(f>=1262){const r=ein(P(f,1262,1286)),s2=1-P(f,1286,1296);if(r>.4&&s2>0)LI(1,{t:T,s:216,k:0,b:[540,960,60,60],q:1,u:Math.max(2,64*r*s2),v:Math.max(2,64*r*s2)});
+   const n=f-1284;if(n>=0){const e=P(n,4,30),sy=1190+0;const g=c.createRadialGradient(540,0,0,540,0,230);g.addColorStop(0,`rgba(20,30,90,${.26*e})`);g.addColorStop(1,'rgba(20,30,90,0)');c.save();c.translate(0,1100);c.scale(1,.16);c.fillStyle=g;c.fillRect(200,-300,680,600);c.restore();const F=FIG(300+n);if(F)c.drawImage(F,0,0,W,H);
+    farbwort('foav',f,1312,540,1390,270,{col:'#0a0b0d'});farbwort('Wir bauen deine Website.',f,1334,540,1520,74,{col:'#0a0b0d'})}}}}
