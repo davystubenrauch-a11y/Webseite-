@@ -37,7 +37,7 @@ function licht(t,x,y,s,f,wi){const[o,q]=ebene(0),[o2,q2]=ebene(1),[o3,q3]=ebene(
 function farbwort(t,f,a,x,y,s,{col='#fff',raus=1e9,d=26,dy=0}={}){const u=P(f,a,a+d),r=ein(P(f,raus,raus+10));if(u<=0||r>=1)return;font(s);const w=c.measureText(t).width,x0=x-w/2,g=c.createLinearGradient(x0-w*.1,0,x0+w*1.1,0),e=mix(-.45,1.05,weich(u)),st=(p,co)=>g.addColorStop(cl(p),co);
  st(0,col);st(e,col);st(e+.10,'#7db0ff');st(e+.2,'#ff5d86');st(e+.34,'rgba(255,80,120,0)');wort(t,x,y+(1-aus(u))*s*.35+dy-r*s*.5,s,{col:g,sch:0,al:1-r,bl:(1-P(f,a,a+12))*10+r*12})}
 const KA=['satz-cappuccino.jpg','satz-hero.jpg','r-cafe.jpg','satz-kuchen.jpg','milch.jpg','g1.jpg','cafe-2.jpg','w-torte.jpg'];
-const FIG=n=>B('mat/fig/'+String(cl(Math.round(n),0,189)).padStart(4,'0')+'.png');
+const FIG=n=>B('mat/fig/'+String(cl(Math.round(n),0,n<299?227:471)).padStart(4,'0')+'.png');
 function kachel(i,x,y,w,h,rot,al=1){const im=B('mat/'+KA[i%8]);c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate(rot);karte(-w/2,-h/2,w,h,w*.13,()=>fuell(im,-w/2,-h/2,w,h),{sch:.16,bl:36});c.restore()}
 // Ring aus Fotos um die Mitte, raeumlich geneigt
 function ring(f,r,z,vorn){for(let i=0;i<8;i++){const a=i/8*Math.PI*2+f*.0105,x=Math.cos(a),y=Math.sin(a),t=1+.10*Math.sin(a*2+f*.03),[w,h]=[[250,250],[300,220],[230,320],[280,200],[210,300],[220,330],[320,210],[230,300]][i];kachel(i,540+x*r*1.16*t,960+y*r*1.42*t,w*z,h*z,Math.sin(a*3+f*.02)*.09)}}
