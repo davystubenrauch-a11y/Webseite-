@@ -146,3 +146,4 @@ nach('laden2/regie.js',[("function frage(f){c.save();c.translate(540,372);const 
  ("c.beginPath();c.rect(-b[1]/2+4,-30,b[1]-8,40)","const bm=Math.min(b[0],b[1]);c.beginPath();c.rect(-bm/2+4,-30,bm-8,40)")])
 zeit('nachts',1.0,[(62,104,1.6),(262,316,1.3),(370,446,1.25),(1160,1214,1.3)])
 zeit('zeig2',1.0,[(140,156,.45)])
+nach('nachts/regie.js',[("[T.wenn-.01,[11,12,14]],[T.wenn,[248,248,248]]","[T.wenn-9,[11,12,14]],[T.wenn+3,[248,248,248]]")])

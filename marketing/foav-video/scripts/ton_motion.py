@@ -21,6 +21,7 @@ TONIKA = {'zeig2': 5, 'feed2': 2, 'such3': 7, 'laden2': 9, 'regler2': 3, 'nachts
 def setzen(tk):  # Ankommen: tiefer Grundton in der Tonart, dazu Oktaven als Holz, damit es am Handy hörbar bleibt
     f0 = 65.41 * 2 ** (tk / 12) / (2 if tk > 6 else 1); t = np.arange(int(.45 * SR)) / SR; tief = np.sin(2 * np.pi * np.cumsum(f0 * (1 + .9 * np.exp(-t * 40))) / SR) * np.exp(-t * 10) * (1 - np.exp(-t / .002)) * np.minimum(1, (.45 - t) * 20)
     k = 4 if tk > 6 else 2; return _plus((0, tief, .8), (0, _moden([(f0 * k * 2, .55, 30), (f0 * k * 3, .35, 42), (f0 * k * 4, .22, 60)], .22), .5))
+def marimba_(no, s=1., v=.4): return marimba(no, s) * v
 def puls(): return _plus((0, _moden([(196, .6, 16), (293.7, .3, 22), (98, .5, 12)], .5), 1.))  # weicher, dunkler Punkt für Stille
 
 # w Wisch, W langer Wisch, l Landung, p Pop (Halbtöne), k Klick, t Tippen (Anzahl, Schritt), a Anlauf, g Gefunden, s dunkler Punkt
@@ -31,15 +32,15 @@ FILM = {
  'feed2': dict(ton='D-Dur / h-Moll', inst=epiano, oct=0,
   mus=[(0, 'H', 0), (62, 'H', 1), (112, 'G', 1), (172, 'D', 2), (252, 'A', 2), (330, 'G', 2), (412, 'A', 2), (496, 'H', 0), (592, 'G', 1), (660, 'A', 1), (722, 'D', 2), (772, 'G', 2), (826, 'H', 2), (884, 'A', 2), (950, 'G', 1), (1016, 'D', 2), (1070, 'A', 2), (1124, 'H', 2), (1178, 'G', 2), (1236, 'A', 0), (1266, 'D', 3), (1366, 'G', 2), (1424, 'H', 1), (1476, 'G', 2), (1530, 'A', 2), (1590, 'D', 3), (1668, 'G', 2), (1740, 'A', 2), (1814, 'D', 1)],
   fx=[('w', 62, 'Farbe geht auf'), ('p', 170, 'Pille', 0), ('W', 182, 'Farbe füllt das Bild'), ('l', 200, 'Handy'), ('w', 336, 'Kacheln fliegen'), ('w', 500, 'Ring schließt sich'), ('l', 526, 'Wo?'), ('p', 594, 'Kugel', 4), ('W', 726, 'Zoom in die Kugel'), ('l', 776, 'für alles'), ('t', 828, 'Dateiname', 13, 3.4), ('k', 886, 'Hochladen'), ('w', 892, 'Bilder fliegen'), ('w', 1016, 'Reel'), ('w', 1072, 'Story'), ('w', 1126, 'Website'), ('w', 1180, 'Lobby'), ('k', 1264, 'Schalter an'), ('W', 1274, 'Läuft überall'), ('w', 1366, 'Am Tag'), ('w', 1426, 'Nacht'), ('w', 1592, 'Gitter'), ('w', 1670, 'Dein Film'), ('w', 1742, 'Handy'), ('g', 1826, 'Marke')]),
- 'such3': dict(ton='G-Dur / e-Moll', inst=marimba, oct=12,
+ 'such3': dict(ton='G-Dur / e-Moll', inst=marimba_, oct=12,
   mus=[(100, 'e', 0), (178, 'e', 1), (240, 'C', 1), (288, 'D', 1), (330, 'e', 1), (424, 'C', 2), (458, 'D', 2), (490, 'G', 2), (532, 'C', 1), (596, 'G', 3), (648, 'D', 3), (692, 'e', 3), (736, 'C', 3), (786, 'e', 0), (846, 'C', 0), (892, 'G', 2), (950, 'D', 1), (1016, 'G', 0)],
-  fx=[('p', 121, 'Ball', 4), ('l', 178, 'Schreibstrich'), ('t', 204, 'Jemand sucht dich', 17, 2.4), ('w', 244, 'Bild geht auf'), ('p', 296, 'Knopf', 0), ('k', 326, 'Suchen'), ('w', 366, 'nah'), ('w', 426, 'zurück'), ('p', 460, 'Möbel', 2), ('p', 492, 'Sträuße', 4), ('t', 540, 'Suche', 8, 3), ('w', 600, 'Website 1'), ('w', 652, 'Website 2'), ('w', 696, 'Website 3'), ('w', 740, 'Website 4'), ('w', 786, 'Dein Betrieb'), ('s', 812, 'Noch keine Website'), ('s', 850, 'Und jetzt?'), ('g', 904, 'Marke')]),
+  fx=[('p', 121, 'Ball', 4), ('l', 178, 'Schreibstrich'), ('t', 204, 'Jemand sucht dich', 17, 2.4), ('w', 244, 'Bild geht auf'), ('p', 296, 'Knopf', 0), ('k', 310, 'Suchen'), ('w', 366, 'nah'), ('w', 426, 'zurück'), ('p', 460, 'Möbel', 2), ('p', 492, 'Sträuße', 4), ('t', 540, 'Suche', 8, 3), ('w', 600, 'Website 1'), ('w', 652, 'Website 2'), ('w', 696, 'Website 3'), ('w', 740, 'Website 4'), ('w', 786, 'Dein Betrieb'), ('s', 812, 'Noch keine Website'), ('s', 850, 'Und jetzt?'), ('g', 896, 'Marke')]),
  'laden2': dict(ton='A-Dur / fis-Moll', inst=gitarre, oct=0,
   mus=[(0, 'f', 0), (84, 'f', 1), (140, 'Dd', 2), (204, 'Aa', 2), (312, 'f', 1), (384, 'Dd', 1), (456, 'E', 1), (556, 'Aa', 2), (640, 'Dd', 3), (690, 'Aa', 2), (742, 'f', 2), (820, 'E', 2), (896, 'Dd', 2), (930, 'Aa', 3), (972, 'E', 3), (1030, 'f', 3), (1088, 'Dd', 3), (1180, 'Aa', 2), (1240, 'E', 1), (1300, 'f', 0)],
   fx=[('W', 30, 'Computer klappt auf'), ('w', 146, 'Handy kommt'), ('w', 214, 'Galerie'), ('w', 300, 'Handy geht'), ('p', 460, 'Marke', 0), ('w', 562, 'Handy kommt'), ('k', 640, 'Film an'), ('g', 646, 'Creme wächst'), ('w', 706, 'Handy kippt'), ('w', 776, 'Fotos steigen auf'), ('p', 858, 'Fertig', 4), ('w', 900, 'Streifen fliegt weg'), ('W', 926, 'Handy dreht sich ein'), ('p', 976, 'Foto 2', 0), ('p', 1034, 'Foto 3', 2), ('p', 1092, 'Foto 4', 4), ('w', 1166, 'Handy geht'), ('g', 1192, 'Marke'), ('s', 1330, 'Licht aus')]),
  'regler2': dict(ton='Es-Dur / c-Moll', inst=piano, oct=12,
   mus=[(0, 'c', 1), (80, 'As', 1), (164, 'c', 0), (232, 'As', 0), (288, 'f_', 1), (356, 'c', 1), (424, 'As', 1), (510, 'B', 1), (570, 'c', 2), (634, 'As', 2), (700, 'B', 2), (766, 'Es', 2), (856, 'As', 1), (940, 'c', 2), (984, 'As', 2), (1036, 'B', 1), (1130, 'Es', 3), (1172, 'Es', 3), (1250, 'B', 3), (1330, 'As', 2), (1384, 'B', 2), (1440, 'c', 3), (1500, 'As', 3), (1556, 'f_', 2), (1650, 'Es', 2), (1720, 'B', 2), (1806, 'c', 1), (1846, 'As', 1), (1890, 'B', 2), (1960, 'Es', 3), (2030, 'As', 1)],
-  fx=[('p', 28, 'Möbel', 0), ('p', 52, 'Möbel', 4), ('k', 118, 'Foto'), ('w', 152, 'Seite weiter'), ('w', 304, 'Würfeln 1'), ('w', 352, 'Würfeln 2'), ('w', 400, 'Würfeln 3'), ('w', 518, 'Räume kommen'), ('W', 640, 'Ring'), ('l', 776, 'Ein Foto genügt'), ('p', 860, 'Marke', 0), ('w', 944, 'Raum'), ('w', 1000, 'Bildschirm'), ('t', 1036, 'Hell, Sofa, Teppich', 19, 3.6), ('k', 1130, 'Los'), ('W', 1174, 'Verwandlung'), ('g', 1236, 'Nachher'), ('w', 1334, 'Egal'), ('p', 1450, 'Küche', 0), ('p', 1472, 'Balkon', 2), ('p', 1494, 'Zimmer', 4), ('p', 1516, 'Büro', 5), ('p', 1538, 'Haus', 7), ('W', 1610, 'Abtasten'), ('w', 1662, 'Handy'), ('p', 1736, 'Schilder', 2), ('p', 1752, 'Schilder', 5), ('l', 1812, 'Sehen'), ('l', 1850, 'Entscheiden'), ('t', 1896, 'Bauen', 6, 5), ('w', 1962, 'Haus'), ('g', 1982, 'Marke')]),
+  fx=[('p', 28, 'Möbel', 0), ('p', 52, 'Möbel', 4), ('k', 112, 'Foto'), ('w', 152, 'Seite weiter'), ('w', 304, 'Würfeln 1'), ('w', 352, 'Würfeln 2'), ('w', 400, 'Würfeln 3'), ('w', 518, 'Räume kommen'), ('W', 640, 'Ring'), ('l', 776, 'Ein Foto genügt'), ('p', 860, 'Marke', 0), ('w', 944, 'Raum'), ('w', 1000, 'Bildschirm'), ('t', 1036, 'Hell, Sofa, Teppich', 19, 3.6), ('k', 1130, 'Los'), ('W', 1174, 'Verwandlung'), ('g', 1236, 'Nachher'), ('w', 1334, 'Egal'), ('p', 1450, 'Küche', 0), ('p', 1472, 'Balkon', 2), ('p', 1494, 'Zimmer', 4), ('p', 1516, 'Büro', 5), ('p', 1538, 'Haus', 7), ('W', 1610, 'Abtasten'), ('w', 1662, 'Handy'), ('p', 1736, 'Schilder', 2), ('p', 1752, 'Schilder', 5), ('l', 1812, 'Sehen'), ('l', 1850, 'Entscheiden'), ('t', 1896, 'Bauen', 6, 5), ('w', 1962, 'Haus'), ('g', 1982, 'Marke')]),
  'nachts': dict(ton='F-Dur, Nacht', inst=spieluhr, oct=0,
   mus=[(0, 'F', 1), (62, 'C', 1), (104, 'b', 1), (156, 'd', 0), (214, 'F', 0), (262, 'b', 0), (318, 'd', 0), (356, 'b', 1), (410, 'C', 0), (474, 'd', 1), (546, 'F', 1), (592, 'C', 1), (640, 'b', 1), (684, 'F', 3), (758, 'C', 2), (806, 'd', 2), (858, 'b', 2), (938, 'F', 2), (1006, 'C', 2), (1070, 'd', 2), (1146, 'F', 3), (1222, 'b', 2), (1290, 'C', 2), (1350, 'd', 2), (1410, 'b', 2), (1480, 'C', 1), (1546, 'F', 2), (1612, 'd', 2), (1662, 'b', 3), (1706, 'C', 2), (1750, 'F', 0), (1800, 'F', 0)],
   fx=[('w', 14, 'Website'), ('p', 64, 'Marke', 0), ('w', 108, 'nachts arbeiten'), ('w', 160, 'Wecker'), ('k', 212, 'Start'), ('k', 262, '7:59'), ('w', 322, 'Notiz'), ('t', 368, 'Deine Gäste suchen', 9, 4), ('w', 462, 'zurück'), ('t', 486, 'Café morgen offen', 13, 3.4), ('w', 552, 'Speisekarte'), ('w', 600, 'Tisch buchen'), ('l', 686, 'dich finden'), ('p', 760, 'Nachricht', 0), ('p', 862, 'Antwort', 5), ('w', 944, 'Karte'), ('w', 1008, 'Karte geht auf'), ('p', 1052, 'Tisch', 2), ('w', 1132, 'Karte fällt'), ('l', 1150, 'Gebucht'), ('p', 1224, 'Punkt', 0), ('k', 1336, 'Bestellen'), ('p', 1412, 'Punkt', 0), ('k', 1494, 'Bestellen'), ('w', 1550, 'und morgens'), ('p', 1622, 'Croissant', 0), ('p', 1630, 'Croissant', 4), ('w', 1666, 'Plan'), ('s', 1758, 'Licht aus'), ('g', 1806, 'Marke')]),
@@ -49,6 +50,11 @@ FILM = {
 AK = {'d': [50, 57, 62, 65], 'F': [53, 57, 60, 65], 'C': [48, 55, 60, 64], 'b': [46, 53, 58, 62], 'g': [43, 50, 58, 62], 'Eb': [51, 55, 58, 63], 'D': [50, 57, 62, 66], 'A': [45, 52, 57, 61], 'G': [43, 50, 59, 62], 'H': [47, 54, 59, 62], 'e': [52, 55, 59, 64],
  'f': [42, 49, 57, 61], 'Dd': [50, 54, 57, 62], 'Aa': [45, 52, 57, 61], 'E': [40, 52, 56, 59], 'c': [48, 55, 60, 63], 'As': [44, 51, 60, 63], 'B': [46, 53, 58, 62], 'Es': [51, 55, 58, 63], 'f_': [41, 53, 56, 60]}
 LAUT = {'w': .23, 'W': .22, 'l': .26, 'p': .22, 'k': .32, 't': .25, 'a': .18, 'g': .32, 's': .26}
+
+def ausgleich(m, y, a, g):  # jeder Ton liegt 6 bis 11 dB über der Musik an dieser Stelle (250 Hz bis 8 kHz)
+    f = np.fft.rfftfreq(2048, 1 / SR); b = (f > 250) & (f < 8000); w = np.hanning(2048)
+    en = lambda x: (lambda x: 10 * np.log10((np.abs(np.fft.rfft(np.lib.stride_tricks.sliding_window_view(x, 2048)[::512] * w, axis=1)) ** 2)[:, b].sum(1) + 1e-9))(np.pad(x, (0, max(0, 2048 - len(x)))))
+    i = int(a / FPS * SR); mu = m.musik.mean(1); d = en(y * g).max() - np.median(en(mu[max(0, i - SR // 2):i + SR // 2])); return 10 ** ((np.clip(d, 6, 11) - d) / 20)
 
 def bau(name, js, bild, ziel):
     F = FILM[name]; E, nt = regie(js); d = bewegung(bild); E = len(d); m = Stueck(E); I = F['inst']
@@ -71,16 +77,16 @@ def bau(name, js, bild, ziel):
             q = int(np.argmax(d[j] * (1 - np.abs(np.arange(27) - 11) / 40))); b = int(b) - 10 + q
             if art == 'l':
                 sp = d[b % E]
-                for z in range(1, 15):
+                for z in range(1, 5):
                     if d[(b + z) % E] < sp * (.75 if art == 'l' else .9): b += z - 1; break
         if art in 'wW': s = .32 if art == 'w' else .7; y = wisch(s, *((500, 1700, 620) if art == 'w' else (260, 1250, 380)), pan=(-.45, .45) if i % 2 else (.45, -.45), samen=i + 1); a = b - .62 * s * FPS
         elif art == 'l': y = setzen(TONIKA[name]); a = b
-        elif art == 'p': y = hoch(pop(), (TONIKA[name] - 6) + r[0]); a = b + (0 if name == 'nfc' else 3)
+        elif art == 'p': y = hoch(pop(), (TONIKA[name] - 6) + r[0]); a = b
         elif art == 'k': y = klick(); a = b
         elif art == 't': y = tippen_([(nt(t + q * r[1]) - nt(t)) for q in range(r[0])]); a = b
         elif art == 'g': y = hoch(gefunden(), {'zeig2': 0, 'feed2': -3, 'such3': 2, 'laden2': -8, 'regler2': -2, 'nachts': 0, 'nfc': -7}[name]); a = b
-        elif art == 's': y = puls(); a = b
-        a = max(0, a); mono = y if y.ndim == 1 else y.mean(1); sf.write(f'{o}/{i}.wav', mono / np.abs(mono).max() * .5, SR); m.fx(y, a, g, raum=.12); L.append({'name': f'{art}: {was}', 'bild': int(round(a)), 'datei': f'{o}/{i}.wav'})
+        elif art == 's': y = hoch(puls(), (TONIKA[name] - 7 + 6) % 12 - 6); a = b
+        a = max(0, a); mono = y if y.ndim == 1 else y.mean(1); sf.write(f'{o}/{i}.wav', mono / np.abs(mono).max() * .5, SR); g *= ausgleich(m, mono, a, g); m.fx(y, a, g, raum=.12); L.append({'name': f'{art}: {was}', 'bild': int(round(a)), 'datei': f'{o}/{i}.wav'})
     n = os.path.splitext(os.path.basename(ziel))[0]; json.dump({'musik': f'{o}/musik.wav', 'bpm': 120, 'tonart': F['ton'], 'effekte': L}, open(f'out/ton/{n}.json', 'w'), ensure_ascii=False, indent=1)
     y = runde(m.fertig()); wav = f'out/ton/{n}.wav'
     for grenze in (-1.5, -2.2, -2.9, -3.6):

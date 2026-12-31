@@ -504,3 +504,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **30.12., „Die Videos hängen“:** Fremde Clips im Handy ruckelten, weil 60 % der Bilder doppelt waren. Material immer einzeln messen (`fassung6/dopp.py`), nicht nur den fertigen Film, und fehlende Bilder rechnen (`fassung6/fluss.py`). Zum Zeigen mit begrenzter Datenrate packen, sonst stockt die Datei auch beim Abspielen.
 - **30.12., Texte im Film am Stück lesen:** Vor dem Rendern alle Wörter eines Films hintereinander aufschreiben, auch über Szenen hinweg, und laut lesen („Und du machst … Betten machen“ fiel sonst nicht auf). Dazu je Szene fragen: Passt das Bild zum Wort (Eingabe „viel Holz“, Ergebnis weißes Sofa)? Passt die Uhrzeit? Zeigt „ein Film“ wirklich denselben Film?
 - **30.12., Material im Film:** Branche aus der Zielgruppe nehmen (Café, Restaurant, Laden, Hotel) und Clips aus **einer** Serie (gleicher Ort, gleiches Licht), in denen sichtbar etwas entsteht. Eine gezeigte Website immer als echte HTML-Seite bauen und scrollen, nie Bild plus Adressleiste. Erkennt man einen Beruf nicht in einer halben Sekunde, anderen Clip nehmen. Vorschaubilder reichen zum Aussuchen: `cdn.coverr.co/videos/coverr-<name>/thumbnail`.
+
+## 31.12. Motion-Filme Fassung 9 (Profi-Runde: Einstieg, Tempo, Ton)
+- **Einstieg spricht über den Zuschauer, nicht über FOAV** („du bist gut. aber noch unsichtbar.“ statt „wir bauen nicht nur Websites“). Titel im Bild darf die Auflösung nicht vorwegnehmen: „Achte auf den Cupcake.“ zuerst, „Aus deinen Fotos wird ein Film.“ erst beim Klick.
+- Alle Einstiege **nebeneinander** ansehen (erste 3 s, 5 Bilder je Sekunde): nur so fallen leere Sekunden und doppelte Aussagen zwischen den Filmen auf.
+- Harte Wechsel Schwarz auf Weiß über rund 12 Bilder ziehen, sonst blendet es.
+- Ton: `scripts/ton_motion.py` (Zeiten in alter Zählung, rastet auf gemessene Bewegung ein, jeder Ton 6 bis 11 dB über der Musik an dieser Stelle). Dicht folgende Töne (Sterne) nicht einrasten lassen, sonst fallen sie zusammen.
+- Nur geänderte Bereiche rendern und einsetzen: `entwuerfe/nacht-3012/fassung9/neun.py`.
