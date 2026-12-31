@@ -85,7 +85,12 @@ FILM['v-punkt'] = dict(ton='F-Dur, Nacht', inst=spieluhr, oct=0,
 _pk = lambda t: t if t < 20 else t - 20 if t < 132 else max(112, t - 34)  # wie MAP in punkt.js
 FILM['v-punkt'].update(mus=[(_pk(t), a, k) for t, a, k in FILM['v-punkt']['mus']], fx=[(x[0], _pk(x[1]), *x[2:]) for x in FILM['v-punkt']['fx']])
 TONIKA['v-punkt'] = TONIKA['v-nachts']
-GEF = {'zeig2': 0, 'feed2': -3, 'such3': 2, 'laden2': -8, 'regler2': -2, 'nachts': 0, 'nfc': -7, 'v-foav': 0, 'v-hotel': -3, 'v-suche': 2, 'v-cup': -8, 'v-rend': -2, 'v-nachts': 0, 'v-punkt': 0, 'v-nfc': -7}
+# „Leer.“: L wird Grundriss, Grundriss wird Haus (Bild: entwuerfe/fassung11/leer.js + haus.py)
+FILM['v-haus'] = dict(ton='F-Dur, weit', inst=spieluhr, oct=0,
+  mus=[(0, 'F', 1), (52, 'd', 1), (92, 'b', 0), (122, 'F', -1), (178, 'd', 0), (232, 'b', 1), (278, 'C', 1), (330, 'F', 2), (390, 'd', 2), (435, 'b', 3), (500, 'C', 3), (560, 'F', 3), (650, 'd', 1), (740, 'b', 1), (828, 'C', 1), (932, 'F', 1), (1006, 'b', 1), (1096, 'C', 1), (1130, 'F', 1), (1200, 'C', 1)],
+  fx=[('a', 119, 'Haus wird eingesogen'), ('l', 121, 'Punkt sitzt'), ('w', 168, 'Buchstaben gehen'), ('W', 200, 'L wird gross'), ('p', 232, 'Raum 1', 0), ('p', 239, 'Raum 2', 4), ('p', 245, 'Raum 3', 7), ('t', 258, 'Stift zeichnet', 14, 3), ('W', 352, 'Waende wachsen'), ('l', 376, 'Waende stehen'), ('p', 396, 'Sofa', 0), ('p', 408, 'Tisch', 2), ('p', 420, 'Stuehle', 4), ('p', 432, 'Kueche', 7), ('s', 470, 'Farbe fliesst'), ('W', 556, 'Kamera taucht ein'), ('l', 626, 'angekommen'), ('w', 832, 'Bild wird Karte'), ('w', 892, 'Karte rueckt'), ('p', 932, 'Nachricht', 0), ('p', 990, 'Antwort', 4), ('p', 1006, 'Antwort 2', 7), ('w', 1080, 'Chat geht'), ('g', 1110, 'foav'), ('W', 1226, 'zurueck ins Haus')])
+TONIKA['v-haus'] = TONIKA['v-nachts']
+GEF = {'zeig2': 0, 'feed2': -3, 'such3': 2, 'laden2': -8, 'regler2': -2, 'nachts': 0, 'nfc': -7, 'v-foav': 0, 'v-hotel': -3, 'v-suche': 2, 'v-cup': -8, 'v-rend': -2, 'v-nachts': 0, 'v-punkt': 0, 'v-haus': 0, 'v-nfc': -7}
 AK = {'d': [50, 57, 62, 65], 'F': [53, 57, 60, 65], 'C': [48, 55, 60, 64], 'b': [46, 53, 58, 62], 'g': [43, 50, 58, 62], 'Eb': [51, 55, 58, 63], 'D': [50, 57, 62, 66], 'A': [45, 52, 57, 61], 'G': [43, 50, 59, 62], 'H': [47, 54, 59, 62], 'e': [52, 55, 59, 64],
  'f': [42, 49, 57, 61], 'Dd': [50, 54, 57, 62], 'Aa': [45, 52, 57, 61], 'E': [40, 52, 56, 59], 'c': [48, 55, 60, 63], 'As': [44, 51, 60, 63], 'B': [46, 53, 58, 62], 'Es': [51, 55, 58, 63], 'f_': [41, 53, 56, 60]}
 LAUT = {'w': .23, 'W': .22, 'l': .26, 'p': .22, 'k': .32, 't': .25, 'a': .18, 'g': .32, 's': .26, 'i': .42}
