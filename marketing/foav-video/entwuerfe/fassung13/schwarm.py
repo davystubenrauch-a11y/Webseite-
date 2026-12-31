@@ -58,11 +58,11 @@ if A.get('welt','nacht')=='nacht':
     rm=D.materials.new('ring'); rm.use_nodes=True; n=rm.node_tree.nodes; n.clear(); a_=n.new('ShaderNodeOutputMaterial'); RE=n.new('ShaderNodeEmission'); rm.node_tree.links.new(RE.outputs[0],a_.inputs[0]); RE.inputs[0].default_value=(.35,.5,1,1)
     ri=D.objects.new('ring',torus(1,.012)); ri.data.materials.append(rm); C.objects.link(ri); ri.rotation_euler=(math.pi/2,0,0)
     # ---- Figuren
-    HELD=neu(steh[1]); NF=int(A.get('n',320)); FI=[]
+    HELD=neu(steh[1]); NF=int(A.get('n',260)); FI=[]
     for i in range(NF):
-        o=neu(flug[i%6]); g=random.random(); FI.append(dict(o=o,s=random.uniform(.8,1.25),t0=128+150*(i/NF)**.62+random.uniform(-6,6),a=random.uniform(0,6.283),r=random.uniform(17,40),h=random.uniform(5,48),w=random.choice((1,1,1,1))*random.uniform(.024,.034),x=random.uniform(-34,34),z=random.uniform(2,40),d=random.uniform(110,170),ph=i,wz=random.uniform(-3,3),zi=random.uniform(6,36),xi=random.uniform(-7,7)))
+        o=neu(flug[i%6]); g=random.random(); FI.append(dict(o=o,s=random.uniform(.8,1.25),t0=108+158*(i/NF)**.62+random.uniform(-6,6),a=random.uniform(0,6.283),r=random.uniform(17,40),h=random.uniform(5,48),w=random.choice((1,1,1,1))*random.uniform(.024,.034),x=random.uniform(-34,34),z=random.uniform(2,40),d=random.uniform(110,170),ph=i,wz=random.uniform(-3,3),zi=random.uniform(6,36),xi=random.uniform(-7,7)))
     # drei fliegen dicht an der Linse vorbei
-    for i,(x,z,t0) in enumerate(((5.2,5.5,122),(-6,8.5,130),(3,14,141),(-4.5,4.5,150),(7.5,10,158))): FI[i].update(x=x,z=z,t0=t0,d=118,s=1.15,a=-1.57+(.5 if x>0 else -.5),r=24,h=10+i*6)
+    for i,(x,z,t0) in enumerate(((5.2,6.5,100),(-6,9.5,109),(3,14,121),(-4.5,5.5,131),(7.5,10,140))): FI[i].update(x=x,z=z,t0=t0,d=118,s=1.15,a=-1.57+(.5 if x>0 else -.5),r=24,h=10+i*6)
     TR=D.objects.new('spur',D.meshes.new('spur')); C.objects.link(TR); tm=D.materials.new('spur'); tm.use_nodes=True; n=tm.node_tree.nodes; n.clear(); L=tm.node_tree.links.new; o_=n.new('ShaderNodeOutputMaterial'); e_=n.new('ShaderNodeEmission'); at=n.new('ShaderNodeAttribute'); at.attribute_name='hell'; cr=n.new('ShaderNodeValToRGB'); E_=cr.color_ramp.elements; E_[0].color=(.03,.07,.9,1); E_[1].color=(1,1,1,1); x=E_.new(.35); x.color=(.10,.22,1,1); x=E_.new(.62); x.color=(1,.05,.16,1); x=E_.new(.86); x.color=(1,.30,.42,1); mu=n.new('ShaderNodeMath'); mu.operation='MULTIPLY_ADD'; mu.inputs[1].default_value=2.6; mu.inputs[2].default_value=.5; L(at.outputs['Fac'],cr.inputs[0]);L(cr.outputs[0],e_.inputs[0]);L(at.outputs['Fac'],mu.inputs[0]);L(mu.outputs[0],e_.inputs[1]); tr=n.new('ShaderNodeBsdfTransparent'); mx=n.new('ShaderNodeMixShader'); L(at.outputs['Fac'],mx.inputs[0]);L(tr.outputs[0],mx.inputs[1]);L(e_.outputs[0],mx.inputs[2]);L(mx.outputs[0],o_.inputs[0])
 if A.get('welt')=='weiss': NF=0
 DAU=62; REIN=118  # Bilder Anflug, Kreisen bis Eintritt
@@ -78,6 +78,7 @@ def pos(p,f):
 def spuren(f):
     V=[];Fc=[];H=[]; n=11; m=6
     for p in FI:
+        if p['ph']>4 and p['ph']%5>1: continue
         L=[]
         for k in range(n):
             q=pos(p,f-1.2-k*1.35)
@@ -97,7 +98,7 @@ def spuren(f):
 AUF=64
 def kam(f):
     # Punkte: Bild, Ort, Ziel, Brennweite
-    P=[(0,(3.5,-84,5.2),(0,-40,7.5),40),(56,(2.6,-76,4.2),(0,-40,7.2),40),(74,(1.5,-61,2.6),(0,-20,8.5),34),(122,(3,-66,2.6),(0,-6,17.5),27),(170,(-9,-74,7),(0,0,20),27),(235,(-56,-70,17),(0,0,27),27),(300,(-30,-100,38),(0,0,27),31),(338,(0,-74,26),(0,0,22),34),(372,(0,-24,22.4),(0,0,22.2),36)]
+    P=[(0,(3.5,-84,5.2),(0,-40,7.5),40),(56,(2.6,-76,4.2),(0,-40,7.2),40),(74,(2.2,-64,3.0),(0,-20,7.5),33),(116,(4,-72,3.4),(0,-6,15.5),26.5),(170,(-9,-74,7),(0,0,20),27),(235,(-56,-70,17),(0,0,27),27),(300,(-30,-100,38),(0,0,27),31),(338,(0,-74,26),(0,0,22),34),(372,(0,-24,22.4),(0,0,22.2),36)]
     i=max(0,min(len(P)-2,sum(p[0]<=f for p in P)-1)); a,b=P[i],P[i+1]; p0,p3=P[max(0,i-1)],P[min(len(P)-1,i+2)]; h=b[0]-a[0]; u=max(0,min(1,(f-a[0])/h))
     def H(x0,x1,x2,x3):
         m1=(x2-x0)/(b[0]-p0[0]) if i>0 else 0; m2=(x3-x1)/(p3[0]-a[0]) if i<len(P)-2 else (x2-x1)/h*1.6
@@ -149,10 +150,10 @@ if A.get('welt')=='weiss':
     print('PLAETZE',len(PL)); random.shuffle(PL); letz=max(range(len(PL)),key=lambda i:PL[i][0]+PL[i][1]*.8); PL.append(PL.pop(letz)); FI=[]
     for i,(x,y) in enumerate(PL):
         o=neu(steh[1]); d=math.hypot(x,y); a_=random.uniform(0,6.283); FI.append(dict(o=o,x=x,y=y,t0=2+d*.55+random.uniform(0,10),a=a_,ph=i,s=1.1))
-    FI[-1]['t0']=78; HZ=Vector((0,3,0)); OY=6
+    FI[-1]['t0']=58; HZ=Vector((0,3,0)); OY=6
     def wo(p,f):
-        t=f-p['t0']; u=max(0,min(1,t/(46 if p is not FI[-1] else 50))); e=1-(1-u)**3; q=Vector((p['x'],p['y']+OY,2.6))
-        if p is FI[-1]: a0=Vector((-9,-34,96)); mi=Vector((-10,-14,60)); g=a0.lerp(mi,min(1,e*1.5)).lerp(q,st(e,.45,1))
+        t=f-p['t0']; u=max(0,min(1,t/(46 if p is not FI[-1] else 82))); e=1-(1-u)**3; q=Vector((p['x'],p['y']+OY,2.6))
+        if p is FI[-1]: uu=u; g=Vector((-9,-34,74)).lerp(Vector((1.5,-7,80)),1-(1-min(1,uu/.42))**3).lerp(q,st(uu,.50,1)); e=st(uu,0,1)
         else: g=Vector((math.cos(p['a'])*9,math.sin(p['a'])*14+OY,118)).lerp(q,e)
         ue=1.6*math.exp(-max(0,t-46)/7)*math.sin(max(0,t-46)*.33) if t>46 else 0
         return g+Vector((0,0,ue)),u
@@ -160,13 +161,13 @@ if A.get('welt')=='weiss':
     def setze(f):
         zf=mix(92,104,1-(1-min(1,f/70))**3)+f*.045; co.rotation_mode='XYZ'; co.location=(0,0,zf); co.rotation_euler=(0,0,-.10*math.exp(-f/22)); cam.lens=27
         for p in FI:
-            q,u=wo(p,f); o=p['o']; t=f-p['t0']; o.hide_render=t<0; ro=(1-u)**2*3.2*(1 if p['ph']%2 else -1)
+            q,u=wo(p,f); o=p['o']; t=f-p['t0']; o.hide_render=t<0; ro=(1-u)**2*3.2*(1 if p['ph']%2 else -1) if p is not FI[-1] else -.5*(1-min(1,u/.4))
             # Welle laeuft von links nach rechts
             wv=f-104-(p['x']+34)*.42; h=max(0,math.sin(max(0,min(1,wv/20))*math.pi)); q=q+Vector((0,h*.5,h*4.5)); o.matrix_world=Matrix.Translation(q)@(Euler((0,0,ro+math.sin(f*.05+p['ph'])*.05)).to_matrix()@Euler((-math.pi/2+math.radians(8),0,0)).to_matrix()).to_4x4()@Matrix.Scale(p['s'],4)
-            o.data=flug[(p['ph']+int(f//4))%6] if u<.85 else hoch[int(f//4)%4] if h>.15 else zu if (150<=f<172 or 196<=f<201) else steh[1 if f<60 else 1+int(round(math.sin(f*.03)))]
+            o.data=flug[(p['ph']+int(f//4))%6] if u<.85 and p is not FI[-1] else wink[int(f/2.2)%12] if u<.95 and p is FI[-1] else hoch[int(f//4)%4] if h>.15 else zu if (150<=f<172 or 196<=f<201) else steh[1 if f<60 else 1+int(round(math.sin(f*.03)))]
 r=S.render; r.resolution_x=1080; r.resolution_y=1920; c=S.cycles; r.engine='CYCLES'; c.device='CPU'; c.samples=int(A.get('spp',16)); c.use_denoising=True; c.max_bounces=4; c.transparent_max_bounces=24; c.diffuse_bounces=2; c.glossy_bounces=3; c.use_adaptive_sampling=True; c.adaptive_threshold=.05; c.sample_clamp_indirect=4
 r.resolution_percentage=int(A.get('proz',100)); r.fps=60; r.use_persistent_data=True; r.threads_mode='FIXED'; r.threads=int(A.get('thr',4)); S.view_settings.view_transform='Standard'; S.view_settings.look='None'; r.image_settings.file_format='JPEG'; r.image_settings.quality=95
-os.makedirs(A['out'],exist_ok=True); r.use_motion_blur=A.get('mb','1')=='1'; r.motion_blur_shutter=.36
+os.makedirs(A['out'],exist_ok=True); r.use_motion_blur=A.get('mb','1')=='1'; r.motion_blur_shutter=.2
 BEW=[p['o'] for p in FI]+[co]+([ph,HELD] if A.get('welt')!='weiss' else [])
 def lage2(f):
     if not r.use_motion_blur: return setze(f)
