@@ -78,7 +78,12 @@ FILM.update({
 def _nfc(t): return t if t < 164 else 164 + (t - 164) / 2 if t < 232 else t - 34  # Fassung 10: Stadtbild gekürzt, Schlussbild ab 942
 FILM['v-nfc'] = dict(FILM['nfc'], mus=[(_nfc(t), a, k) for t, a, k in FILM['nfc']['mus'] if t < 960] + [(930, 'F', 2), (950, 'b', 1)], fx=[(x[0], _nfc(x[1]), *x[2:]) for x in FILM['nfc']['fx'] if x[1] < 960] + [('w', 950, 'Schluss')])
 for a_, b_ in dict(nachts='nachts', hotel='feed2', cup='laden2', suche='such3', rend='regler2', foav='zeig2', nfc='nfc').items(): TONIKA['v-' + a_] = TONIKA[b_]
-GEF = {'zeig2': 0, 'feed2': -3, 'such3': 2, 'laden2': -8, 'regler2': -2, 'nachts': 0, 'nfc': -7, 'v-foav': 0, 'v-hotel': -3, 'v-suche': 2, 'v-cup': -8, 'v-rend': -2, 'v-nachts': 0, 'v-nfc': -7}
+# „Punkt“: ein Gegenstand trägt den Film (Sonne, Mond, Knopf, Uhr, letzter Platz, Zeichen)
+FILM['v-punkt'] = dict(ton='F-Dur, Nacht', inst=spieluhr, oct=0,
+  mus=[(0, 'F', 1), (76, 'd', 0), (146, 'd', -1), (168, 'b', 0), (252, 'C', 0), (322, 'F', 2), (374, 'b', 2), (448, 'F', 2), (528, 'd', 2), (596, 'b', 3), (656, 'C', 3), (720, 'F', 3), (776, 'C', -1), (812, 'F', 3), (902, 'b', 1), (944, 'F', 1), (1024, 'C', 1), (1060, 'F', 1), (1140, 'C', 1)],
+  fx=[('w', 90, 'Punkt fällt'), ('s', 118, 'Nacht'), ('w', 210, 'Fragezeichen'), ('l', 252, 'Punkt sitzt'), ('W', 330, 'Handy dreht sich ein'), ('p', 374, 'wird Knopf', 0), ('k', 447, 'Tisch buchen'), ('g', 454, 'gebucht'), ('w', 484, 'wird Mond'), ('p', 562, 'Anfrage 1', 0), ('p', 580, 'Anfrage 2', 2), ('p', 598, 'Anfrage 3', 4), ('p', 614, 'Anfrage 4', 5), ('p', 630, 'Anfrage 5', 7), ('p', 646, 'Anfrage 6', 9), ('W', 708, 'zum Kalender'), ('p', 756, 'Platz', 0), ('p', 777, 'Platz', 4), ('a', 811, 'Anlauf'), ('i', 812, 'Voll'), ('w', 918, 'geht auf'), ('l', 940, 'Guten Morgen'), ('w', 1006, 'zum Zeichen'), ('g', 1050, 'foav'), ('w', 1148, 'zurück')])
+TONIKA['v-punkt'] = TONIKA['v-nachts']
+GEF = {'zeig2': 0, 'feed2': -3, 'such3': 2, 'laden2': -8, 'regler2': -2, 'nachts': 0, 'nfc': -7, 'v-foav': 0, 'v-hotel': -3, 'v-suche': 2, 'v-cup': -8, 'v-rend': -2, 'v-nachts': 0, 'v-punkt': 0, 'v-nfc': -7}
 AK = {'d': [50, 57, 62, 65], 'F': [53, 57, 60, 65], 'C': [48, 55, 60, 64], 'b': [46, 53, 58, 62], 'g': [43, 50, 58, 62], 'Eb': [51, 55, 58, 63], 'D': [50, 57, 62, 66], 'A': [45, 52, 57, 61], 'G': [43, 50, 59, 62], 'H': [47, 54, 59, 62], 'e': [52, 55, 59, 64],
  'f': [42, 49, 57, 61], 'Dd': [50, 54, 57, 62], 'Aa': [45, 52, 57, 61], 'E': [40, 52, 56, 59], 'c': [48, 55, 60, 63], 'As': [44, 51, 60, 63], 'B': [46, 53, 58, 62], 'Es': [51, 55, 58, 63], 'f_': [41, 53, 56, 60]}
 LAUT = {'w': .23, 'W': .22, 'l': .26, 'p': .22, 'k': .32, 't': .25, 'a': .18, 'g': .32, 's': .26, 'i': .42}

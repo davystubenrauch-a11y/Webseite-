@@ -1,0 +1,1 @@
+f=$1;l=$2;shift 2;python3 film.py $f;mkdir -p t/$f$l; timeout 170 node r.js $f t/$f$l 2 $@; montage $(for i in $@;do printf "t/$f$l/%04d.jpg " $i;done) -resize 300x -tile 7x -geometry +3+3 -background '#666' t/$f$l.jpg
