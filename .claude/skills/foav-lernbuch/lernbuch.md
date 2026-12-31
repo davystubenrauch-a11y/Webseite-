@@ -525,3 +525,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Metricool liefert Reels ohne Namen, neueste zuerst. Über die alten Werte zuordnen.
 - Karussell „Nur online weiß es keiner.“ aus Filmbildern gebaut (`exports/2026-12-31_karussell-nfc/`), 0 Credits. Text nie über Text im Handy legen, sondern das Handy so schieben, dass die leere Schirmfläche den Satz trägt.
 - Google-Beitrag nicht neu angelegt (Karte offen), 01.01. ist Feiertag, neuer Vorschlag Mo 04.01.
+
+## 31.12. Gründer zu Fassung 10: „hat nichts mit den Motion-Videos der Referenzen zu tun“
+- **Ursache:** Fotos und Handy mit Satz darüber sind eine Diashow, auch mit Einschlägen und Stille. In den Vorbildern verwandelt sich EIN Ding ohne Schnitt immer weiter, die Schrift ist riesig, der Grund ruhig.
+- **Neuer Weg, ein Film statt sieben:** `entwuerfe/fassung11/punkt.js`. Ein Punkt ist Satzpunkt, Sonne, Mond, Fragezeichen, Knopf, Uhr, letzter Platz, Zeichen. Geschichte in drei Sätzen: „Du machst zu. Und deine Website? Hat offen.“ Urteil steht aus.
+- Kugel als Shader (`KG`/`kugel()` in `punkt.js`): Seide oder Mond, in jeder Größe scharf, auch bildfüllend.
+- **Technik:** Wird in Stücken gerechnet, muss jedes Stück für sich stimmen. `DREIP` braucht einmal `DREI([])`, sonst steht die 3D-Kamera falsch und das Bild springt genau an der Stückgrenze. Meldet `pruef.py` einen Sprung bei einem Vielfachen von 60, zuerst daran denken.
+

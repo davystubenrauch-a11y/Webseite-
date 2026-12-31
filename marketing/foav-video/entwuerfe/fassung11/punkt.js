@@ -1,4 +1,4 @@
-const W=1080,H=1920,ENDE=1200;
+const W=1080,H=1920,ENDE=1166;
 const vorab=[];
 // ---- Kugel als Material: Seide (rot) oder Mond (hell), in jeder Groesse scharf ----
 const KG=(()=>{const o=new OffscreenCanvas(W,H),g=o.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});const sh=(t,s)=>{const q=g.createShader(t);g.shaderSource(q,s);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(q));return q};const p=g.createProgram();
@@ -54,7 +54,7 @@ function kalender(f){const e=aus(P(f,716,752));const w=P(f,716,730);sz_('Samstag
 // ---- Kugel-Bahn ----
 const bo=(a,b,u,h)=>[mix(a[0],b[0],u),mix(a[1],b[1],u)-Math.sin(u*Math.PI)*h];
 function bahn(f){const p=[S1.px,S1.py];
- if(f<56)return{x:p[0],y:p[1],r:S1.r*(1+.05*Math.sin(f/9)),k:0};
+ if(f<56)return{x:p[0],y:p[1],r:S1.r,k:0};
  if(f<150){const h=weich(P(f,56,74)),t=Math.max(0,f-74),g=P(f,74,112);return{x:mix(p[0],600,weich(g)),y:p[1]-h*330+(t<=38?.0:0)+Math.pow(g,2)*(1500-p[1]+330)+Math.max(0,f-112)*4,r:mix(S1.r,170,weich(P(f,60,112))),k:0}}
  if(f<186)return{x:mix(-120,FZ[0][0],aus(P(f,150,186))),y:mix(1500,FZ[0][1],aus(P(f,150,186))),r:62,k:1};
  if(f<236){const[x,y]=fzp(io(P(f,186,236)));return{x,y,r:62,k:1,zug:1}}
@@ -70,7 +70,9 @@ function bahn(f){const p=[S1.px,S1.py];
 const GM=()=>{const s=passt('Morgen',800);font(s);const w=c.measureText('Morgen').width;return{s,px:540-(w+150)/2+w+72,py:1090-58,r:62,x0:540-(w+150)/2}};
 const LO=()=>{const s=176;font(250);const tw=c.measureText('foav').width,g=s+40+tw;return{s,tw,x0:540-g/2,px:540-g/2+s/2}};
 const HITS=[252,448,812,836];
-function szene(f){maße();const k=bahn(f),dreh=f*.022+(f>520&&f<700?ein(P(f,528,676))*1.4:0);
+// Schnittzeit: stehender Anfang und dunkle Pause gekuerzt
+const MAP=f=>f<20?f:f<112?f+20:f+34;let KOK=0;
+function szene(roh){if(!KOK){DREI([]);KOK=1}const f=MAP(roh);maße();const k=bahn(f),dreh=roh*.03+(f>520&&f<700?ein(P(f,528,676))*1.4:0);
  // Grund
  const nacht=f<118?weich(P(f,84,124)):f<902?1:1-1;c.fillStyle=f<150?lerpf([244,242,238],[7,8,13],nacht):f<902?NA:HE;c.fillRect(0,0,W,H);
  if(f<150){const g=P(f,80,104)*(1-P(f,112,140));if(g>0){const q=c.createRadialGradient(600,1450,60,600,1450,1300);q.addColorStop(0,`rgba(200,10,40,${.75*g})`);q.addColorStop(1,'rgba(90,0,40,0)');c.fillStyle=q;c.fillRect(0,0,W,H)}}
