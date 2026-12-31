@@ -540,3 +540,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Zwischenbilder nur bei ruhiger Kamera:** An schnellen Stellen und bei dünnen Kabeln entstehen Schlieren, dort echte Halbbilder rechnen (`halb=1`). Einzelbilder an jeder schnellen Stelle ansehen, `pruef.py` meldet das nicht.
 - Nichts darf aufploppen: Die Zimmerdecke wird hereingeschoben statt eingeschaltet.
 - Text über Lampen war unlesbar. Besser: dunkle Schrift, die hinter den Lampen hängt (Kugeln per `kugeln.py` verfolgt). Das gibt zugleich Tiefe.
+
+## 31.12. Gründer zu „Leer.“: „Warum schaffst du es nicht wie in den Referenzen … versuche sie nachzustellen“ → Film „Du hast was aufgebaut“ (Website)
+- **Eigene Abläufe überzeugen nicht, Nachbau Einstellung für Einstellung schon** (Uber-Film „Bock“). Ab jetzt: eine Referenz wählen, mit 15 Bildern pro Sekunde zerlegen, Takt für Takt nachstellen, mit eigener Geschichte, eigenen Farben, eigener Figur.
+- **Was die Referenz „Holo“ stark macht:** Riesenbuchstaben aus Farblicht; eine Farbwelt fließt durch alles (Fläche, Pille, Punkte, Kacheln, Hintergrund); jede Szene entsteht aus der vorigen; Bilder kreisen im Raum; eine 3D-Figur fliegt durchs Bild und kommt nach vorn.
+- **Aus der Netz-Recherche:** Das erfolgreichste Beispiel (Replit) hatte in den ersten 4 s drei Bilder mit je einem Wort, danach ruhiger. Pro Takt eine Bewegung.
+- **Aufbau:** „Du“ → „Du hast was aufgebaut“ → „Ein Café“ (Handy aus Punkten) → „Nur findet es keiner.“ → Suchfeld „Café in der Nähe“ → FOAV-Figur fliegt eine Runde → „Jetzt schon.“ Rest erst nach OK.
+- **Technik** (`marketing/foav-video/entwuerfe/fassung12/`): Farblicht als ein Shader (Feld 0 bis 1 durch eine Farbtreppe, Orange und Violett bewusst klein). Figur in Blender, transparent, nur der Bildausschnitt gerechnet (6 statt 22 s je Bild), Rauchspur im 2D-Teil aus der Flugbahn (`spur=`).

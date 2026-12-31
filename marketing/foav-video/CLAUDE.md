@@ -4,7 +4,10 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Film „Leer.“ (31.12., Rendering, wartet auf Urteil der Gründer)
+## Neuester Stand: Film „Du hast was aufgebaut“ (31.12., Website, Probe 11,5 s, wartet auf Urteil)
+Nachbau der Referenz „Holo“ Takt für Takt mit eigener FOAV-Figur. Quellen `entwuerfe/fassung12/` (`finde.js`, `fig.py`), Ton `v-finde`. Nach OK den Rest bauen (Website groß zeigen, Schluss mit Logo).
+
+## Davor: Film „Leer.“ (31.12., Rendering, wartet auf Urteil der Gründer)
 Maßstab der Gründer: der Uber-Nachbau „Bock“. Flache Grafik wird ohne Schnitt zur echten 3D-Welt, die Kamera taucht hinein; je Film eine andere Welt. Dateien in `entwuerfe/fassung11/` (`leer.js`, `haus.py`), Ton `ton_motion.py v-haus`, Machart im Lernbuch unter 31.12.
 
 ## Zuerst lesen: `MOTION-REGELN.md` (Gründer, 28.12., gilt für jedes neue Motion-Video)
