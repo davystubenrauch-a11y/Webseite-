@@ -34,3 +34,16 @@ Hinweis 21.12.: Metricool hatte am Montagmorgen nur das Reel vom 19.12. Die zwei
 | 23.12. | „Passt doch“, 3 Fehler | 275 | 9 | 0 | 3 |
 
 Stand 28.12.: Die Instagram-Reels wachsen seit dem 24.12. nicht mehr (erreicht: 150 / 98 / 105 / 218 / 107 / 58). Das Renderings-Reel vom 27.12. ist veröffentlicht, hat aber noch keine Zahlen. TikTok bringt je Beitrag mehr Aufrufe als Instagram.
+
+## Stand 31.12. 07:15 (Metricool, Zuordnung der Zeilen über die alten Werte)
+| Datum | Reel | IG Aufrufe | erreicht | gespeichert | geteilt | Ø-Zeit | wischen in 3 s weg | TikTok Aufrufe |
+|---|---|---|---|---|---|---|---|---|
+| 27.12. | Renderings „Du entscheidest blind.“ | **295** | **267** | **2** | **2** | 5,8 s | 60,8 % | 112 |
+| 23.12. | „Passt doch“, 3 Fehler | 74 | 59 | 0 | 0 | 4,0 s | 74,1 % | 295 |
+| 22.12. | Neubau | 153 | 108 | 0 | 1 | 5,3 s | 74,3 % | 275 |
+| 21.12. | Öffnungszeiten checken | 267 | 220 | 0 | 0 | 6,3 s | 59,6 % | 336 |
+| 20.12. | Lena | 152 | 106 | 0 | 1 | 4,3 s | 82,6 % | fehlt |
+| 20.12. | Launch-Reel | 138 | 99 | 0 | 0 | 3,9 s | 84,3 % | fehlt |
+| 19.12. | Wohnung | 193 | 152 | 0 | 0 | 4,9 s | 70,6 % | 1.036 |
+
+TikTok-Karussell 23.12.: 240 Aufrufe.

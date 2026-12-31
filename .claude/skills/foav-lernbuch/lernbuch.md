@@ -519,3 +519,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Bild und Satz müssen dasselbe zeigen:** „Dein Haus als Film.“ mit einer Website im Handy ist ein Widerspruch. Konkurrenten im Film brauchen eigene Bilder und Sätze.
 - **Ton in stillen Stellen:** Der Ausgleich darf Klicks weder auf null drehen (Hotel-Anfang war stumm) noch auf die Lautstärke des Höhepunkts. Richtwert: rund 12 dB unter dem Einschlag. Nach jeder Änderung die Spitzen je 0,25 s ansehen, die Gesamtlautheit zeigt das nicht.
 - Prüfer nur Bilder **eines** Standes geben, sonst meldet er alte Fehler. Bausteine: `entwuerfe/nacht-3012/fassung10/kino.js`.
+
+## 31.12. Marketing-Runde „Content“ (KW 53)
+- **Bestes Instagram-Reel bisher:** Renderings „Du entscheidest blind.“ (27.12.), 295 Aufrufe und die ersten zwei Speicherungen. Die beiden Reels mit der niedrigsten Wegwisch-Quote (rund 60 %) sprechen den Zuschauer in seiner Lage an, statt unser Angebot zu nennen. Wenige Aufrufe, also nur ein Hinweis. Auf TikTok lief dasselbe Reel schwach (112).
+- Metricool liefert Reels ohne Namen, neueste zuerst. Über die alten Werte zuordnen.
+- Karussell „Nur online weiß es keiner.“ aus Filmbildern gebaut (`exports/2026-12-31_karussell-nfc/`), 0 Credits. Text nie über Text im Handy legen, sondern das Handy so schieben, dass die leere Schirmfläche den Satz trägt.
+- Google-Beitrag nicht neu angelegt (Karte offen), 01.01. ist Feiertag, neuer Vorschlag Mo 04.01.
