@@ -549,3 +549,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Technik** (`marketing/foav-video/entwuerfe/fassung12/`): Farblicht als ein Shader (Feld 0 bis 1 durch eine Farbtreppe, Orange und Violett bewusst klein). Figur in Blender, transparent, nur der Bildausschnitt gerechnet (6 statt 22 s je Bild), Rauchspur im 2D-Teil aus der Flugbahn (`spur=`).
 - **Teil 2 (Gründer: „Ja“ zur Probe):** Kamera fliegt ins Auge der Figur, dahinter Dunkel → „Deine Website“ → Handy mit langer Café-Seite (eigene HTML-Seite, `m.html`), jede Aussage springt als Ding aus dem Handy: Fotos, Schalter „offen“, Reservierungen → fünf andere Seiten kreisen, „Und wie sieht deine aus?“ → Figur landet über foav. Rund 24 s, 0 Credits.
 - Beim Zusammenbau gefunden: Eine Grenze in der Bildnummer (`cl(n,0,189)`) zeigte still das letzte alte Figurenbild statt der neuen. Fertige Datei immer als Bogen ansehen, die Sprungprüfung findet eingefrorene Bilder nicht.
+
+### 31.12. abends: „besser, aber nicht mitreißend und umhauend“ (Film „Du hast was aufgebaut“)
+- Gegen die Vorbilder gemessen: Unser Film stand nur 12 % der Zeit still (Vorbilder meist 30–70 %), Unterschied leise zu laut 9 dB (dort meist 12–27). Dauerbewegung ohne Pause wirkt flach. Vor jeden Höhepunkt rund 1 s Stille, dann Einschlag.
+- Viermal „Text oben, Handy unten“ ist eine Diaschau, auch mit Effekten. Eigenschaften der Website lieber auf einem riesigen Handy zeigen, während etwas passiert.
+- Hunderte Kopien einer gebackenen Figur kosten in Cycles kaum Zeit. Verschluss bei Schwärmen höchstens 0,2, sonst erkennt man keine Augen; nur jede dritte Figur mit Lichtspur.
