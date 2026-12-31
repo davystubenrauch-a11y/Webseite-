@@ -517,4 +517,5 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - **Bild vor Grafik:** echte Aufnahmen bildfüllend, Schrift kurz darüber. Wortlisten und Kacheln auf Verlauf wirkten wie eine Werbung ohne Sinn.
 - **Handy echt:** Uhr, Empfang, WLAN, Akku, Balken unten, Spiegelung, Fingertipp statt Mauszeiger; Schirm-Leinwand 1,5-fach zeichnen (2-fach sah gleich aus und dauerte doppelt so lang). Freigestellte Hände auf kräftiger Farbe prüfen: weiße Säume sieht man nur dort.
 - **Bild und Satz müssen dasselbe zeigen:** „Dein Haus als Film.“ mit einer Website im Handy ist ein Widerspruch. Konkurrenten im Film brauchen eigene Bilder und Sätze.
+- **Ton in stillen Stellen:** Der Ausgleich darf Klicks weder auf null drehen (Hotel-Anfang war stumm) noch auf die Lautstärke des Höhepunkts. Richtwert: rund 12 dB unter dem Einschlag. Nach jeder Änderung die Spitzen je 0,25 s ansehen, die Gesamtlautheit zeigt das nicht.
 - Prüfer nur Bilder **eines** Standes geben, sonst meldet er alte Fehler. Bausteine: `entwuerfe/nacht-3012/fassung10/kino.js`.

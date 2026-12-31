@@ -58,7 +58,7 @@ FILM = {
 FILM.update({
  'v-nachts': dict(ton='F-Dur, Nacht', inst=spieluhr, oct=0, regen=(0, 640),
   mus=[(0, 'F', 0), (96, 'd', -1), (200, 'd', 0), (262, 'b', 0), (352, 'F', 1), (412, 'C', 1), (458, 'd', 2), (522, 'b', 2), (580, 'C', 2), (640, 'b', 3), (720, 'C', 3), (774, 'd', 0), (852, 'F', 2), (930, 'b', 2), (1014, 'F', 1)],
-  fx=[('k', 48, '22:59'), ('k', 97, 'Licht aus'), ('s', 104, 'dunkel'), ('w', 232, 'Handy kommt'), ('g', 262, 'erste Nachricht'), ('p', 352, 'Nachricht 2', 0), ('p', 412, 'Nachricht 3', 2), ('p', 458, 'Nachricht 4', 4), ('p', 494, 'Nachricht 5', 5), ('p', 522, 'Nachricht 6', 7), ('p', 546, 'Nachricht 7', 9), ('a', 636, 'Kamera taucht ein'), ('l', 676, 'Tisch 1'), ('l', 700, 'Tisch 2'), ('l', 722, 'Tisch 3'), ('l', 742, 'Tisch 4'), ('i', 776, 'Voll.'), ('k', 852, 'Licht an'), ('g', 930, 'Über Nacht'), ('w', 1022, 'Schluss')]),
+  fx=[('k', 48, '22:59'), ('k', 97, 'Licht aus'), ('s', 104, 'dunkel'), ('w', 232, 'Handy kommt'), ('g', 262, 'erste Nachricht'), ('p', 352, 'Nachricht 2', 0), ('p', 412, 'Nachricht 3', 2), ('p', 458, 'Nachricht 4', 4), ('p', 494, 'Nachricht 5', 5), ('p', 522, 'Nachricht 6', 7), ('p', 546, 'Nachricht 7', 9), ('a', 636, 'Kamera taucht ein'), ('l', 676, 'Tisch 1'), ('l', 700, 'Tisch 2'), ('l', 722, 'Tisch 3'), ('l', 742, 'Tisch 4'), ('i', 773, 'Voll.'), ('k', 852, 'Licht an'), ('g', 930, 'Über Nacht'), ('w', 1022, 'Schluss')]),
  'v-hotel': dict(ton='D-Dur / h-Moll', inst=epiano, oct=0,
   mus=[(0, 'H', -1), (150, 'H', 0), (218, 'H', -1), (236, 'D', 3), (330, 'A', 3), (412, 'G', 3), (484, 'A', 3), (556, 'H', 2), (664, 'G', 2), (730, 'D', 2), (800, 'A', 2), (880, 'G', 2), (978, 'D', 1)],
   fx=[('k', 14, 'Zimmer'), ('k', 34, 'Pool'), ('k', 54, 'Spa'), ('k', 74, 'Bar'), ('a', 234, 'Anlauf'), ('i', 236, 'So fühlt es sich an'), ('w', 334, 'Pool'), ('w', 416, 'Spa'), ('w', 488, 'Bar'), ('i', 556, 'Nacht'), ('w', 676, 'Handy kommt'), ('w', 845, 'Seite rollt'), ('w', 986, 'Schluss')]),
@@ -83,10 +83,10 @@ AK = {'d': [50, 57, 62, 65], 'F': [53, 57, 60, 65], 'C': [48, 55, 60, 64], 'b': 
  'f': [42, 49, 57, 61], 'Dd': [50, 54, 57, 62], 'Aa': [45, 52, 57, 61], 'E': [40, 52, 56, 59], 'c': [48, 55, 60, 63], 'As': [44, 51, 60, 63], 'B': [46, 53, 58, 62], 'Es': [51, 55, 58, 63], 'f_': [41, 53, 56, 60]}
 LAUT = {'w': .23, 'W': .22, 'l': .26, 'p': .22, 'k': .32, 't': .25, 'a': .18, 'g': .32, 's': .26, 'i': .42}
 
-def ausgleich(m, y, a, g):  # jeder Ton liegt 6 bis 11 dB über der Musik an dieser Stelle (250 Hz bis 8 kHz)
+def ausgleich(m, y, a, g):  # jeder Ton liegt 6 bis 11 dB über der Musik an dieser Stelle (250 Hz bis 8 kHz); in der Stille zählt der Durchschnitt des Films, sonst verschwinden dort die Klicks
     f = np.fft.rfftfreq(2048, 1 / SR); b = (f > 250) & (f < 8000); w = np.hanning(2048)
     en = lambda x: (lambda x: 10 * np.log10((np.abs(np.fft.rfft(np.lib.stride_tricks.sliding_window_view(x, 2048)[::512] * w, axis=1)) ** 2)[:, b].sum(1) + 1e-9))(np.pad(x, (0, max(0, 2048 - len(x)))))
-    i = int(a / FPS * SR); mu = m.musik.mean(1); d = en(y * g).max() - np.median(en(mu[max(0, i - SR // 2):i + SR // 2])); return 10 ** ((np.clip(d, 6, 11) - d) / 20)
+    i = int(a / FPS * SR); mu = m.musik.mean(1); d = en(y * g).max() - max(np.median(en(mu[max(0, i - SR // 2):i + SR // 2])), np.median(en(mu)) - 20); return 10 ** ((np.clip(d, 6, 11) - d) / 20)
 
 def bau(name, js, bild, ziel):
     F = FILM[name]; E, nt = regie(js); d = bewegung(bild); E = len(d); m = Stueck(E); I = F['inst']
