@@ -511,3 +511,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Harte Wechsel Schwarz auf Weiß über rund 12 Bilder ziehen, sonst blendet es.
 - Ton: `scripts/ton_motion.py` (Zeiten in alter Zählung, rastet auf gemessene Bewegung ein, jeder Ton 6 bis 11 dB über der Musik an dieser Stelle). Dicht folgende Töne (Sterne) nicht einrasten lassen, sonst fallen sie zusammen.
 - Nur geänderte Bereiche rendern und einsetzen: `entwuerfe/nacht-3012/fassung9/neun.py`.
+
+## 31.12. Motion-Filme Fassung 10 (Dramaturgie statt Politur)
+- **Aufbau je Film:** leiser Anfang im echten Bild → Problem → 0,5–1 s Schwarz und Stille → bildfüllender Einschlag → klarer Schluss (Zeichen, foav, eine Zeile). Gleichmäßiges Tempo wirkte auf Davy langweilig, auch mit vielen Effekten.
+- **Bild vor Grafik:** echte Aufnahmen bildfüllend, Schrift kurz darüber. Wortlisten und Kacheln auf Verlauf wirkten wie eine Werbung ohne Sinn.
+- **Handy echt:** Uhr, Empfang, WLAN, Akku, Balken unten, Spiegelung, Fingertipp statt Mauszeiger; Schirm-Leinwand 1,5-fach zeichnen (2-fach sah gleich aus und dauerte doppelt so lang). Freigestellte Hände auf kräftiger Farbe prüfen: weiße Säume sieht man nur dort.
+- **Bild und Satz müssen dasselbe zeigen:** „Dein Haus als Film.“ mit einer Website im Handy ist ein Widerspruch. Konkurrenten im Film brauchen eigene Bilder und Sätze.
+- Prüfer nur Bilder **eines** Standes geben, sonst meldet er alte Fehler. Bausteine: `entwuerfe/nacht-3012/fassung10/kino.js`.

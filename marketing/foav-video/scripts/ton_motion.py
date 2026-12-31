@@ -21,6 +21,13 @@ TONIKA = {'zeig2': 5, 'feed2': 2, 'such3': 7, 'laden2': 9, 'regler2': 3, 'nachts
 def setzen(tk):  # Ankommen: tiefer Grundton in der Tonart, dazu Oktaven als Holz, damit es am Handy hörbar bleibt
     f0 = 65.41 * 2 ** (tk / 12) / (2 if tk > 6 else 1); t = np.arange(int(.45 * SR)) / SR; tief = np.sin(2 * np.pi * np.cumsum(f0 * (1 + .9 * np.exp(-t * 40))) / SR) * np.exp(-t * 10) * (1 - np.exp(-t / .002)) * np.minimum(1, (.45 - t) * 20)
     k = 4 if tk > 6 else 2; return _plus((0, tief, .8), (0, _moden([(f0 * k * 2, .55, 30), (f0 * k * 3, .35, 42), (f0 * k * 4, .22, 60)], .22), .5))
+def einschlag(tk):  # Höhepunkt: tiefer Schlag in der Tonart, kurzer Luftstoß, langer weicher Ausklang
+    f0 = 65.41 * 2 ** (tk / 12) / (2 if tk > 6 else 1); n = int(1.6 * SR); t = np.arange(n) / SR; tief = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 1.4 * np.exp(-t * 28))) / SR) * np.exp(-t * 3.6) * (1 - np.exp(-t / .003))
+    r = np.random.default_rng(tk).standard_normal(n); F_ = np.fft.rfft(r); f = np.fft.rfftfreq(n, 1 / SR); luft = np.fft.irfft(F_ * np.exp(-((np.log2(np.maximum(f, 1) / 700)) / 1.3) ** 2), n); luft /= np.abs(luft).max(); luft *= np.exp(-t * 7) * (1 - np.exp(-t / .004))
+    k = 4 if tk > 6 else 2; holz = _moden([(f0 * k * 2, .5, 9), (f0 * k * 3, .35, 12), (f0 * k * 4, .25, 16)], 1.2)
+    return _plus((0, tief * np.minimum(1, (1.6 - t) * 6), .85), (0, luft, .38), (0, holz, .42))
+def regen(L):  # leiser Regen für die Nacht, nahtlos
+    n = int(L / FPS * SR); r = np.random.default_rng(3).standard_normal(n); F_ = np.fft.rfft(r); f = np.fft.rfftfreq(n, 1 / SR); y = np.fft.irfft(F_ * np.exp(-((np.log2(np.maximum(f, 1) / 1500)) / 1.6) ** 2), n); return y / np.abs(y).max()
 def marimba_(no, s=1., v=.4): return marimba(no, s) * v
 def puls(): return _plus((0, _moden([(196, .6, 16), (293.7, .3, 22), (98, .5, 12)], .5), 1.))  # weicher, dunkler Punkt für Stille
 
@@ -47,9 +54,34 @@ FILM = {
  'nfc': dict(ton='B-Dur / g-Moll', inst=gitarre, oct=0,
   mus=[(0, 'b', 2), (56, 'Eb', 2), (102, 'g', 1), (176, 'b', 1), (234, 'F', 1), (280, 'g', 1), (332, 'Eb', 1), (402, 'g', 0), (466, 'b', 1), (544, 'Eb', 2), (600, 'F', 2), (658, 'g', 1), (716, 'b', 3), (776, 'F', 3), (852, 'Eb', 2), (900, 'b', 3), (960, 'F', 2), (1032, 'b', 1)],
   fx=[('w', 28, 'So schön'), ('w', 56, 'Nochmal'), ('W', 102, 'durchs Fenster'), ('W', 234, 'Flug zur Karte'), ('t', 270, 'Café in der Nähe', 8, 4), ('p', 302, 'Stecknadel', 0), ('l', 330, 'Nur weiß es keiner'), ('w', 402, 'in die Null'), ('l', 426, 'Platte'), ('l', 466, 'Ein Tipp'), ('w', 530, 'Handy kommt'), ('g', 538, 'Tipp erkannt'), ('p', 566, 'Stern 1', 0), ('p', 570, 'Stern 2', 2), ('p', 574, 'Stern 3', 4), ('p', 578, 'Stern 4', 5), ('p', 582, 'Stern 5', 7), ('t', 606, 'Lecker!', 7, 5), ('w', 658, 'Sterne fliegen'), ('p', 716, 'Stern sitzt 1', 0), ('p', 726, 'Stern sitzt 2', 2), ('p', 738, 'Stern sitzt 3', 4), ('p', 752, 'Stern sitzt 4', 5), ('p', 764, 'Stern sitzt 5', 7), ('W', 852, 'Flug zur Karte'), ('l', 902, 'Jetzt sieht es jeder'), ('p', 948, 'Bewertung 2', 0), ('p', 966, 'Bewertung 3', 2), ('W', 994, 'zurück'), ('w', 1032, 'durchs Fenster')])}
+# Fassung 10: Zeiten = Bilder (60 fps). k -1 = Stille. Neu: i Einschlag, a Anlauf (endet auf dem Bild)
+FILM.update({
+ 'v-nachts': dict(ton='F-Dur, Nacht', inst=spieluhr, oct=0, regen=(0, 640),
+  mus=[(0, 'F', 0), (96, 'd', -1), (200, 'd', 0), (262, 'b', 0), (352, 'F', 1), (412, 'C', 1), (458, 'd', 2), (522, 'b', 2), (580, 'C', 2), (640, 'b', 3), (720, 'C', 3), (774, 'd', 0), (852, 'F', 2), (930, 'b', 2), (1014, 'F', 1)],
+  fx=[('k', 48, '22:59'), ('k', 97, 'Licht aus'), ('s', 104, 'dunkel'), ('w', 232, 'Handy kommt'), ('g', 262, 'erste Nachricht'), ('p', 352, 'Nachricht 2', 0), ('p', 412, 'Nachricht 3', 2), ('p', 458, 'Nachricht 4', 4), ('p', 494, 'Nachricht 5', 5), ('p', 522, 'Nachricht 6', 7), ('p', 546, 'Nachricht 7', 9), ('a', 636, 'Kamera taucht ein'), ('l', 676, 'Tisch 1'), ('l', 700, 'Tisch 2'), ('l', 722, 'Tisch 3'), ('l', 742, 'Tisch 4'), ('i', 776, 'Voll.'), ('k', 852, 'Licht an'), ('g', 930, 'Über Nacht'), ('w', 1022, 'Schluss')]),
+ 'v-hotel': dict(ton='D-Dur / h-Moll', inst=epiano, oct=0,
+  mus=[(0, 'H', -1), (150, 'H', 0), (218, 'H', -1), (236, 'D', 3), (330, 'A', 3), (412, 'G', 3), (484, 'A', 3), (556, 'H', 2), (664, 'G', 2), (730, 'D', 2), (800, 'A', 2), (880, 'G', 2), (978, 'D', 1)],
+  fx=[('k', 14, 'Zimmer'), ('k', 34, 'Pool'), ('k', 54, 'Spa'), ('k', 74, 'Bar'), ('a', 234, 'Anlauf'), ('i', 236, 'So fühlt es sich an'), ('w', 334, 'Pool'), ('w', 416, 'Spa'), ('w', 488, 'Bar'), ('i', 556, 'Nacht'), ('w', 676, 'Handy kommt'), ('w', 845, 'Seite rollt'), ('w', 986, 'Schluss')]),
+ 'v-cup': dict(ton='A-Dur / fis-Moll', inst=gitarre, oct=0,
+  mus=[(0, 'f', 1), (78, 'Dd', 1), (144, 'f', 0), (176, 'f', -1), (246, 'Aa', 3), (338, 'Dd', 3), (430, 'E', 3), (506, 'f', 3), (580, 'Dd', 3), (652, 'Aa', 2), (736, 'E', 2), (800, 'Dd', 3), (870, 'Aa', 2), (934, 'Aa', 1)],
+  fx=[('w', 82, 'Wisch 1'), ('w', 108, 'Wisch 2'), ('w', 130, 'Wisch 3'), ('w', 148, 'Wisch 4'), ('s', 178, 'Schwarz'), ('a', 244, 'Anlauf'), ('i', 246, 'Creme'), ('l', 340, 'Da bleibt'), ('w', 434, 'Hand'), ('w', 510, 'Spritzbeutel'), ('w', 584, 'Torte'), ('p', 696, 'Foto lebt 1', 0), ('p', 716, 'Foto lebt 2', 4), ('p', 736, 'Foto lebt 3', 7), ('w', 814, 'Handy kommt'), ('p', 872, 'Herz', 9), ('w', 942, 'Schluss')]),
+ 'v-suche': dict(ton='G-Dur / e-Moll', inst=marimba_, oct=12,
+  mus=[(0, 'e', 0), (150, 'C', 1), (216, 'e', 0), (284, 'e', -1), (404, 'C', 2), (478, 'D', 2), (560, 'e', 2), (626, 'G', 3), (690, 'D', 3), (772, 'C', 3), (860, 'D', 0), (876, 'G', 2), (958, 'G', 1)],
+  fx=[('t', 16, 'Frage tippen', 24, 4.1), ('k', 142, 'Suchen'), ('w', 206, 'rollt'), ('s', 246, 'Keine Website'), ('w', 276, 'weggewischt'), ('i', 414, 'Foto'), ('p', 446, 'Name', 0), ('p', 478, 'Zeile', 2), ('p', 506, 'Knopf', 4), ('p', 534, 'Öffnungszeiten', 7), ('a', 624, 'Kamera taucht ein'), ('i', 626, 'bildfüllend'), ('w', 730, 'rollt'), ('w', 822, 'zurück'), ('k', 872, 'Bestellen'), ('g', 890, 'Bestellt'), ('w', 966, 'Schluss')]),
+ 'v-rend': dict(ton='Es-Dur / c-Moll', inst=piano, oct=12,
+  mus=[(0, 'c', 0), (164, 'c', -1), (226, 'Es', 2), (300, 'As', 2), (356, 'Es', 3), (430, 'c', 2), (500, 'As', 3), (560, 'B', 3), (612, 'c', 3), (668, 'c', 0), (764, 'As', 1), (820, 'B', 2), (866, 'Es', 3), (920, 'As', 2), (974, 'Es', 1)],
+  fx=[('k', 61, 'Licht flackert'), ('k', 119, 'flackert'), ('k', 165, 'Licht aus'), ('a', 224, 'Anlauf'), ('i', 226, 'Dann zeig es'), ('g', 356, 'fertig'), ('l', 452, 'Küche'), ('l', 518, 'Balkon'), ('l', 575, 'Bad'), ('i', 625, 'Haus'), ('w', 690, 'Handy kommt'), ('k', 764, 'Auslöser'), ('g', 770, 'Fertig'), ('W', 850, 'in das Handy'), ('i', 868, 'Raum'), ('w', 982, 'Schluss')]),
+ 'v-foav': dict(ton='d-Moll / F-Dur', inst=piano, oct=12,
+  mus=[(0, 'd', 1), (58, 'b', 1), (104, 'g', 1), (150, 'd', 0), (254, 'd', -1), (300, 'F', 3), (418, 'C', 3), (520, 'd', 3), (624, 'b', 3), (700, 'C', 3), (746, 'b', 2), (832, 'F', 3), (900, 'C', 2), (974, 'F', 1)],
+  fx=[('l', 58, 'Konditorin'), ('l', 104, 'Schmied'), ('k', 150, 'Straße'), ('s', 166, 'Und wer sieht es'), ('a', 298, 'Anlauf'), ('i', 300, 'Licht'), ('w', 418, 'Film'), ('p', 488, 'Herz', 9), ('w', 520, 'Rendering'), ('g', 568, 'neu'), ('w', 624, 'Bewertungen'), ('p', 654, 'Stern 1', 0), ('p', 662, 'Stern 2', 2), ('p', 670, 'Stern 3', 4), ('p', 678, 'Stern 4', 5), ('p', 686, 'Stern 5', 7), ('W', 762, 'alle Handys'), ('i', 834, 'Jetzt sieht man dich'), ('w', 982, 'Schluss')]),
+})
+def _nfc(t): return t if t < 164 else 164 + (t - 164) / 2 if t < 232 else t - 34  # Fassung 10: Stadtbild gekürzt, Schlussbild ab 942
+FILM['v-nfc'] = dict(FILM['nfc'], mus=[(_nfc(t), a, k) for t, a, k in FILM['nfc']['mus'] if t < 960] + [(930, 'F', 2), (950, 'b', 1)], fx=[(x[0], _nfc(x[1]), *x[2:]) for x in FILM['nfc']['fx'] if x[1] < 960] + [('w', 950, 'Schluss')])
+for a_, b_ in dict(nachts='nachts', hotel='feed2', cup='laden2', suche='such3', rend='regler2', foav='zeig2', nfc='nfc').items(): TONIKA['v-' + a_] = TONIKA[b_]
+GEF = {'zeig2': 0, 'feed2': -3, 'such3': 2, 'laden2': -8, 'regler2': -2, 'nachts': 0, 'nfc': -7, 'v-foav': 0, 'v-hotel': -3, 'v-suche': 2, 'v-cup': -8, 'v-rend': -2, 'v-nachts': 0, 'v-nfc': -7}
 AK = {'d': [50, 57, 62, 65], 'F': [53, 57, 60, 65], 'C': [48, 55, 60, 64], 'b': [46, 53, 58, 62], 'g': [43, 50, 58, 62], 'Eb': [51, 55, 58, 63], 'D': [50, 57, 62, 66], 'A': [45, 52, 57, 61], 'G': [43, 50, 59, 62], 'H': [47, 54, 59, 62], 'e': [52, 55, 59, 64],
  'f': [42, 49, 57, 61], 'Dd': [50, 54, 57, 62], 'Aa': [45, 52, 57, 61], 'E': [40, 52, 56, 59], 'c': [48, 55, 60, 63], 'As': [44, 51, 60, 63], 'B': [46, 53, 58, 62], 'Es': [51, 55, 58, 63], 'f_': [41, 53, 56, 60]}
-LAUT = {'w': .23, 'W': .22, 'l': .26, 'p': .22, 'k': .32, 't': .25, 'a': .18, 'g': .32, 's': .26}
+LAUT = {'w': .23, 'W': .22, 'l': .26, 'p': .22, 'k': .32, 't': .25, 'a': .18, 'g': .32, 's': .26, 'i': .42}
 
 def ausgleich(m, y, a, g):  # jeder Ton liegt 6 bis 11 dB über der Musik an dieser Stelle (250 Hz bis 8 kHz)
     f = np.fft.rfftfreq(2048, 1 / SR); b = (f > 250) & (f < 8000); w = np.hanning(2048)
@@ -60,6 +92,7 @@ def bau(name, js, bild, ziel):
     F = FILM[name]; E, nt = regie(js); d = bewegung(bild); E = len(d); m = Stueck(E); I = F['inst']
     M = sorted((nt(t), a, k) for t, a, k in F['mus']); M[0] = (0, *M[0][1:]); M.append((E, M[-1][1], 0))
     for (x, a, k), (y, _, _) in zip(M, M[1:]):  # Bett: Akkord sitzt auf dem Szenenwechsel, Achtel teilen die Szene glatt
+        if k < 0: continue
         A = AK[a]; L = y - x; n = max(2, round(L / 15)); s = L / n; m.fl(A, x, y, .10 + .025 * k, 500 + 230 * k, .12 if k else .5, .5)
         for i, no in enumerate(A): m.mus(piano(no, 2.2, .36 + .05 * k), x + i * .9, .2 + .02 * k, pan=-.2 + .13 * i, raum=.4)
         m.mus(gitarre(A[0] if A[0] >= 40 else A[0] + 12, min(1.6, L / FPS), .5), x, .26, raum=.08); m.ba(A[0] - 12 if A[0] > 45 else A[0], x, max(10, L - 6), .11)
@@ -84,9 +117,12 @@ def bau(name, js, bild, ziel):
         elif art == 'p': y = hoch(pop(), (TONIKA[name] - 6) + r[0]); a = b
         elif art == 'k': y = klick(); a = b
         elif art == 't': y = tippen_([(nt(t + q * r[1]) - nt(t)) for q in range(r[0])]); a = b
-        elif art == 'g': y = hoch(gefunden(), {'zeig2': 0, 'feed2': -3, 'such3': 2, 'laden2': -8, 'regler2': -2, 'nachts': 0, 'nfc': -7}[name]); a = b
+        elif art == 'g': y = hoch(gefunden(), GEF[name]); a = b
         elif art == 's': y = hoch(puls(), (TONIKA[name] - 7 + 6) % 12 - 6); a = b
+        elif art == 'i': y = einschlag(TONIKA[name]); a = b
+        elif art == 'a': y = anlauf(.9); a = b - len(y) / SR * FPS
         a = max(0, a); mono = y if y.ndim == 1 else y.mean(1); sf.write(f'{o}/{i}.wav', mono / np.abs(mono).max() * .5, SR); g *= ausgleich(m, mono, a, g); m.fx(y, a, g, raum=.12); L.append({'name': f'{art}: {was}', 'bild': int(round(a)), 'datei': f'{o}/{i}.wav'})
+    if 'regen' in F: r0, r1 = F['regen']; y = regen(r1 - r0); q = len(y); h = np.minimum(1, np.minimum(np.arange(q) / SR * 2, np.arange(q)[::-1] / SR)); m.fx(y * h, r0, .045, raum=0)
     n = os.path.splitext(os.path.basename(ziel))[0]; json.dump({'musik': f'{o}/musik.wav', 'bpm': 120, 'tonart': F['ton'], 'effekte': L}, open(f'out/ton/{n}.json', 'w'), ensure_ascii=False, indent=1)
     y = runde(m.fertig()); wav = f'out/ton/{n}.wav'
     for grenze in (-1.5, -2.2, -2.9, -3.6):
