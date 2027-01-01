@@ -564,3 +564,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Eine Behauptung („Nur findet es keiner“) trifft niemanden. Ein Vergleich tut weh und ist ohne Erklärung klar: gleicher Laden, drüben voll, hier leer. Der Konflikt muss ab Bild 0 zu sehen sein, nicht erst nach acht Sekunden.
 - Schönere Technik ersetzt keine Aussage. Vor dem Bauen den Film in einem Satz sagen, der den Inhaber ärgert oder neugierig macht.
 - Übergänge nie nach Standbildern abnehmen: Der Schwarm war von einem Bild zum nächsten weg (Ausblenden nach Abstand mit hartem Schwellwert). Bogen mit jedem 4. Bild ansehen und Figuren weich kleiner werden lassen. Hintergrundläufe über 30 min mit `timeout` 7200000 starten.
+
+### 01.01. zu „Drüben“: „was sollen diese Menschen sein“ → Film „Wir bauen Websites.“
+- Figuren, die man erklären muss, sind verloren. Bei einem Website-Film ist die Website selbst der Star: groß, echt gestaltet, in Bewegung. Jede Beispielseite braucht ein einziges starkes Foto, eine riesige eigene Schrift und eine eigene Farbe.
+- Machart der Referenz: ab Bild 0 Fenster und wachsende Riesenschrift mit Kamerafahrt, in 2 s viele Seiten, dann ruhiger fester Aufbau (Überschrift, Fenster, eine Zeile je Branche, rund 1,5 s je Seite), am Ende „und deine?“.
+- Eigener Wow-Zusatz: Motiv freistellen und größer als das Fenster zeigen. Übergang zwischen kräftigen Farben immer über Dunkel, sonst läuft er durch Lila.
+- Seiten als HTML mit `at(t)` bauen und Bild für Bild aufnehmen: 8 Seiten mit je 112 Bildern in 37 s.

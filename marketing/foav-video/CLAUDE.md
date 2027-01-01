@@ -4,7 +4,10 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Film „Drüben“ (01.01., Website, 16,7 s, Vorschau verschickt, wartet auf Urteil)
+## Neuester Stand: Film „Wir bauen Websites.“ (01.01., Website, 19 s, verschickt, wartet auf Urteil)
+Nach der neuen Referenz der Gründer (Website-Reel: Seide hinten, großes Browserfenster, eine Zeile je Branche). Acht erfundene, bewegte Seiten; Blüte, Stuhl und Karamell ragen aus dem Fenster; Hintergrund wechselt je Seite die Farbe (Übergang über Dunkel, sonst entsteht Lila); Wand aus Fenstern, leeres Fenster „Dein Name.“, Logo. Quellen `entwuerfe/fassung16/web/` (`seiten.html` = Seiten, `fang.js` = Aufnahme, `frei.py` = Freisteller, `web.js` = Film), Ton `v-web`. Fotos frei von Unsplash, liegen nicht im Repo (IDs unten in `fassung16/web/FOTOS.md`). Die Betriebe sind erfunden: nie als Kunden ausgeben.
+
+## Davor: Film „Drüben“ (01.01., Website, 16,7 s; Gründer: „was sollen diese Menschen sein“, „es sollen professionelle, richtig gute Videos werden“)
 Zwei gleiche Cafés, alle stürmen zum Nachbarn: „Warum ist es drüben voll?“ → „Er hat eine Website.“ → „Du nicht.“ → Handy schlägt ein, der Schwarm friert ein, starrt den Zuschauer an und kommt herüber. Quellen `entwuerfe/fassung15/` (`schwarm3.py` lädt `fassung14/cafe.py`, `neben.js`), Ton `v-neben`.
 
 ## Davor: Film „Ein Laden“ (01.01., Website, 17 s; Gründer: „immer noch zu langweilig und nicht aussagekräftig genug“)
