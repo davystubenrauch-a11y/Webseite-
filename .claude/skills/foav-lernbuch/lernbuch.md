@@ -554,3 +554,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Gegen die Vorbilder gemessen: Unser Film stand nur 12 % der Zeit still (Vorbilder meist 30–70 %), Unterschied leise zu laut 9 dB (dort meist 12–27). Dauerbewegung ohne Pause wirkt flach. Vor jeden Höhepunkt rund 1 s Stille, dann Einschlag.
 - Viermal „Text oben, Handy unten“ ist eine Diaschau, auch mit Effekten. Eigenschaften der Website lieber auf einem riesigen Handy zeigen, während etwas passiert.
 - Hunderte Kopien einer gebackenen Figur kosten in Cycles kaum Zeit. Verschluss bei Schwärmen höchstens 0,2, sonst erkennt man keine Augen; nur jede dritte Figur mit Lichtspur.
+
+### 01.01.: „schon besser, noch beeindruckender und mitreißender“ → Film „Ein Laden“
+- Erst der Betrieb, dann die Website: Der Zuschauer sieht seinen eigenen Laden entstehen, allein bleiben und voll werden. Eine Welt ohne Schnitt statt flacher Grafik mit 3D-Ende.
+- Ein Einschlag wirkt erst, wenn etwas darauf reagiert. Ein Lichtring sah aus wie ein Bildfehler (weißer Balken); alles Lose im Café hochhüpfen zu lassen kostet nichts und ist viel stärker.
+- Nach dem Kontaktbogen immer Schlüsselbilder groß ansehen: Den Balken zeigte nur die Großansicht.

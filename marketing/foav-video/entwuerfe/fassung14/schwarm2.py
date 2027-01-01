@@ -119,13 +119,27 @@ def kam(f):
     return Vector(o),Vector(z),l
 if A.get('welt')!='weiss': cam=D.cameras.new('c'); cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.clip_end=2000; co=D.objects.new('c',cam); C.objects.link(co); S.camera=co
 def Z(g): return g if g<330 else 330+(g-330)*.3 if g<430 else g-70
+
+def sprung(f):
+    """Einschlag: alles Lose im Cafe springt hoch und faellt zurueck"""
+    for n,q in enumerate(TEILE):
+        o,t0,a,p,r_=q[:5]; h=math.sin(n*12.9898)*43758.5453; h-=math.floor(h)
+        if a in('roll','klapp') or t0<16: continue
+        fest=a=='hoch'; A=.35 if fest else 1.1+1.9*h; L=12 if fest else 17+9*h; u=f-AUF-1
+        if u<0 or u>L*1.6+2: dz=w=0
+        elif u<L: k=u/L; dz=A*4*k*(1-k); w=math.sin(k*math.pi)
+        else: k=min(1,(u-L)/(L*.6)); dz=A*.16*4*k*(1-k); w=0
+        if f>=AUF-4 and f<AUF+60:
+            o.location.z=p.z+dz
+            if not fest: o.rotation_euler=(r_.x+w*(h-.5)*.5,r_.y+w*(((h*7)%1)-.5)*.5,r_.z)
 def setze(g):
     f=Z(g); o,z,l=kam(f); co.rotation_mode='XYZ'; co.location=o; co.rotation_euler=(z-o).to_track_quat('-Z','Y').to_euler(); cam.lens=l*1.9
     hz=0 if f>=AUF else 150*(1-((f-AUF+20)/20)**2) if f>AUF-20 else 200; ph.scale=(PS if f>AUF-21 else .0001,)*3; lo=f-376
     if f>=AUF: hz=1.6*abs(math.sin((f-AUF)*.21))*math.exp(-(f-AUF)/8)
     ph.rotation_mode='XYZ'; ph.location=(0,0,PZ+hz); ph.rotation_euler=(0,0,0)
     pa=st(f,AUF+1,AUF+4)*(.35 if 6<=f-AUF<9 else .8 if 11<=f-AUF<13 else 1); an=max(pa,(1.55-.85*st(f,70,104))*(1-st(f,238,318))); tor=st(f,706,744); BS.inputs['Emission Strength'].default_value=1.02*pa; scroll(.33*st(f,516,562)+.33*st(f,590,634)+.34*st(f,652,694)); li=(.45+.55*st(f,98,101)*(.3 if 104<=f<107 else 1))*(1-.62*st(f,300,380))*(1+.35*st(f,560,690)); cafe(f,li+tor*5); TASSE.location.z=HH_+1.35+(1.3*abs(math.sin(f*.16))*st(f,590,620))if f>195 else TASSE.location.z; vo.data.energy=26000*(.10+.90*an); HOR.inputs[1].default_value=.10+.85*an
-    BL.data.energy=90000*(.22+.78*an); RL.data.energy=70000*(.12+.88*an); t=f-AUF; R=4+t*3.4; ri.scale=(R,1+max(0,t)*.05,R) if t>0 else (.01,)*3; ri.location=(0,0,.05); RE.inputs[1].default_value=max(0,14*math.exp(-t/11)) if t>0 else 0; ri.hide_render=not 0<t<50
+    BL.data.energy=90000*(.22+.78*an); RL.data.energy=70000*(.12+.88*an); t=f-AUF; R=4+t*3.4; ri.scale=(R,1+max(0,t)*.05,R) if t>0 else (.01,)*3; ri.location=(0,0,.05); RE.inputs[1].default_value=max(0,14*math.exp(-t/11)) if t>0 else 0; ri.hide_render=True
+    sprung(f)
     # Heldin: steht, huepft beim Einschlag, winkt, fliegt dann mit
     hu=max(0,2.6*math.sin(min(1,(f-AUF)/28)*math.pi)) if f>=AUF else 0
     if f>520: hu=1.4*abs(math.sin(f*.13))

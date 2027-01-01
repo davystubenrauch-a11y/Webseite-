@@ -4,7 +4,10 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Film „Und nicht nur einer“ (31.12., Website, 22 s, Vorschau wartet auf Urteil)
+## Neuester Stand: Film „Ein Laden“ (01.01., Website, 17 s, Vorschau wartet auf Urteil)
+Ganze Geschichte ohne Schnitt in einer Blender-Welt: Café baut sich aus schwebenden Teilen, Wirt winkt, Kamera wird hinausgesogen, Stille, haushohes Handy schlägt ein (alles Lose hüpft hoch), Schwarm stürmt den Laden, „foav“. Quellen `entwuerfe/fassung14/` (`schwarm2.py`, `cafe.py`, `laden.js`), Ton `v-laden`. Das Logo-Ende kommt aus `fassung13/schwarm.py`. Vorschau: halbe Größe, jedes zweite Bild. Volle Qualität: `proz=100`, jedes Bild, `SCHW=1` in `laden.js`.
+
+## Davor: Film „Und nicht nur einer“ (31.12., Website, 22 s, Vorschau wartet auf Urteil)
 Erste 11 s wie „Du hast was aufgebaut“, danach neu in Blender: Stille, haushohes Handy schlägt ein, Schwarm aus Figuren, alle bilden „foav“. Quellen `entwuerfe/fassung13/` (`einer.js`, `schwarm.py`), Ton `v-einer`. Volle Qualität: `schwarm.py proz=100`, jedes Bild, `SCHRITT=1` in `einer.js`.
 
 ## Davor: Film „Du hast was aufgebaut“ (31.12., Website, ganzer Film 24 s, wartet auf Urteil)

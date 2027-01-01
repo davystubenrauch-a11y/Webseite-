@@ -54,7 +54,7 @@ function dunkel(y0,y1,a){const g=c.createLinearGradient(0,y0,0,y1);g.addColorSto
 function szene(f){const w=f-812;
  if(w<0){const b=BN('s2',f,812);if(b)c.drawImage(b,0,0,W,H);
   const k0=P(f,0,8)*(1-P(f,112,124));if(k0)dunkel(1920,1080,.7*k0);
-  farbwort('Du hast',f,-14,540,1330,200,{raus:108});farbwort('was aufgebaut.',f,20,540,1510,144,{raus:111});
+  farbwort('Du hast',f,-14,540,1452,184,{raus:108});farbwort('was aufgebaut.',f,20,540,1584,132,{raus:111});
   const sa=P(f,284,292)*(1-ein(P(f,432,442)));if(sa>0){c.save();c.globalAlpha=sa;const tx='Café in der Nähe',n=Math.floor(P(f,302,352)*tx.length+.001);feld(1.02,540,mix(700,560,io(P(f,286,312))),tx.slice(0,n),f<356&&(f<352||f%30<15),fed(f,354,26));c.restore()}
   farbwort('Nur findet',f,360,540,810,186,{raus:430});farbwort('es keiner.',f,370,540,1000,186,{raus:432});
   farbwort('Bis jetzt.',f,450,540,700,220,{raus:500});
