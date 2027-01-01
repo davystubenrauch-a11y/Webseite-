@@ -111,7 +111,7 @@ function W_essen(f){const u=1-(1-P(f,812,912))**2.6;kam({z:mix(760,0,u)+P(f,900,
  q('dess',eb(x,y-h/2+h*(sch+1)/2,0),w,h*(1-sch),{uv:[0,sch,1,1]});
  {const l=sch*h;q('dess',eb(x,y-h/2+l/2,0),w,l+1,{uv:[0,0,1,sch]});for(let i=0;i<5;i++){const p=((f*.022+i*.2)%1);q(0,eb(499+(i%2?4:-3),y-h/2+l*p,4),9,150,{col:[1,.86,.55],sch:4.4,r:2,a:.55*Math.sin(p*Math.PI)})}}
  for(let i=0;i<12;i++){const p=(f*.0032*(1+hz(i)*.8)+hz(i+30))%1,X=90+hz(i+7)*900+Math.sin(f*.03+i)*26;q(0,eb(X,1600-p*1150,120+hz(i+3)*300),7+hz(i)*6,7+hz(i)*6,{r:6,col:[1,.5,.16],a:.75*Math.sin(p*Math.PI)})}
- q(0,eb(540,1800,80),1900,1000,{col:[0,0,0],sch:330,r:10,a:.97*P(f,866,900)})}
+ q(0,eb(540,1715,80),1900,1000,{col:[0,0,0],sch:280,r:10,a:.97*P(f,866,900)})}
 const WR=540*S0;
 const wuerfel=(f,seite)=>{const k=io(P(f,946,978)),th=(seite?90:0)-90*k,ry0=seite?wieg(f,978,1084,-8)*P(f,978,990):wieg(f,836,946,8)*(1-P(k,0,.3));return m(540,CY,-WR-Math.sin(k*Math.PI)*620,{rx:mix(4,0,P(f,836,900))*(1-k)}).multiply(m(0,0,0,{ry:th})).multiply(m(0,0,WR,{ry:ry0,s:S0}))};
 function essen(f){if(f<836||f>=978)return;welt('a',()=>W_essen(f));const o=io(P(f,868,902)),M=o<1?lage(f,o,{ry:wieg(f,836,946,8),rx:mix(4,0,P(f,836,900))}):wuerfel(f,0),k=io(P(f,946,978));if(k<.97){fenster(M,'a',o,{gl:mix(-1.5,1.6,P(f,886,940)),hell:1-.55*k});
@@ -121,7 +121,7 @@ function W_haus(f){const e=TG(f),hr=1-(1-P(f,956,1030))**3;kam({ry:Math.sin((f-9
  const mi=(a,b,c)=>{const A=hx(a),B=hx(b),C=hx(c);return A.map((v,i)=>e<.5?mix(v,B[i],e*2):mix(B[i],C[i],e*2-1))};
  q(0,eb(540,800,-900),2200,2600,{col:mi('#7fb4e6','#8a7fc0','#12245c')});q(0,eb(540,980,-880),2200,1300,{col:mi('#e4f1fb','#ffb48c','#2f5aa6'),sch:600,r:10,a:.9});
  for(let i=0;i<34;i++)q(0,eb(hz(i)*1080,150+hz(i+60)*560,-860),3+hz(i+9)*4,3+hz(i+9)*4,{r:4,a:P(e,.6,1)*(.4+.6*Math.abs(Math.sin(f*.05+i*2)))});
- wort('haus','San',-340,i=>{const u=gr(f,972+i*3,.10,.09);return{y:(1-u)*420,a:P(f,972+i*3,975+i*3),bl:cl((1-u)*2,0,2)}},{glow:.75*P(e,.45,1),gcol:[.75,.86,1]});
+ wort('haus','San',-340,i=>{const u=gr(f,956+i*3,.10,.09);return{y:(1-u)*420,a:P(f,956+i*3,959+i*3),bl:cl((1-u)*2,0,2)}},{glow:.75*P(e,.45,1),gcol:[.75,.86,1]});
  const a=[1,P(e,.15,.5),P(e,.58,.95)];['tag','abend','nacht'].forEach((n,i)=>q('h.'+n,eb(540,wy(215)+990,0),1150,2044,{a:a[i]}));
  q(0,eb(540,1700,40),1900,1000,{col:[.02,.06,.11],sch:330,r:10,a:.9})}
 function hausUI(f,M,ring=0){kopf('haus',f,M,976,131);teil('haus.h',M,plus(flug(f,984,135,{x:-1200,y:200}),{z:60}));teil('haus.tage',M,plus(flug(f,990,136,{x:0,y:400}),{z:20}));const e=TG(f),en=P(f,986,998);
