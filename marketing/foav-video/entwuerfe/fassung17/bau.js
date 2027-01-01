@@ -105,7 +105,7 @@ function essen(f){if(f<654||f>786)return;const auf=io(P(f,716,748)),ein_=aus(P(f
  const F=(i,t,O)=>flug(f,t,i,O);teil('essen.logo',M,plus(F(51,658),{z:20}));teil('essen.nav',M,plus(F(52,660),{z:20}));teil('essen.res',M,plus(F(53,662),{z:40}));teil('essen.h1',M,plus(F(54,660,{x:0,y:300,z:900}),{z:110}));teil('essen.sub',M,plus(F(55,664),{z:60}));
  teil('essen.d1',M,{z:mix(150,60,auf)+(1-aus(P(f,716,742)))*700,a:P(f,716,726)});teil('essen.d2',M,{z:mix(190,70,auf)+(1-aus(P(f,722,746)))*900,a:P(f,722,732),sd:30})}
 function hausfoto(M,f,uvx=[0,1],o={}){const e=weich(P(f,796,862)),n=['hT','hA','hN'],a=[1,P(e,.15,.5),P(e,.58,.92)];const c=cover('hT',1200,900,.5,mix(.40,.50,io(P(f,776,866))),1.02),uv=[mix(c[0],c[2],uvx[0]),c[1],mix(c[0],c[2],uvx[1]),c[3]];n.forEach((t,i)=>q(t,M,1200*(uvx[1]-uvx[0])+.6,900,{uv,a:a[i],...o}))}
-function haus(f){if(f<752||f>926)return;const e=weich(P(f,796,862)),yw=mix(-12,12,weich(P(f,776,872))),zu=io(P(f,878,926));
+function haus(f){if(f<752||f>=920)return;const e=weich(P(f,796,862)),yw=mix(-12,12,weich(P(f,776,872))),zu=io(P(f,878,926));
  const M=KW(f).multiply(m(540,CY,0,{ry:f<886?yw*(1-zu):0,rx:3*(1-zu),s:FS*1.03}));const gl=mix(-1.5,1.5,P(f,784,840));
  const nacht=P(e,.45,1);if(nacht&&f<900)q(0,M.translate(0,0,-30),1900,1700,{col:[1,.62,.26],a:.34*nacht*(1-zu),sch:420,r:20});
  const rh=P(f,776,784);if(rh>0)rahmen(M,'Studio Nordlicht',{gl,a:rh});
@@ -120,7 +120,7 @@ function haus(f){if(f<752||f>926)return;const e=weich(P(f,796,862)),yw=mix(-12,1
 // Kamera der Wand: zieht zurueck, kippt, fliegt ins leere Fenster
 const DX=1130,DY=930;function KW(f){if(f<878)return new DOMMatrix();const w=io(P(f,878,932)),t=io(P(f,994,1040));const z=mix(mix(0,-3900,w),0,t)+Math.max(0,f-926)*13*(1-t),x=mix(mix(0,-420,w),-DX,t),y=mix(mix(0,-250,w),-DY,t);return m(540,960,z,{ry:mix(-24*w,0,t)+ (1-t)*w*6*Math.sin((f-920)*.02),rx:mix(14*w,0,t),rz:mix(-7*w,0,t)}).translate(-540+x,-960+y,0)}
 const WN=['haus','blume','hotel','barber','torte','stuhl','ton','essen'],NA={blume:'Wildwuchs',hotel:'Gipfelruh',stuhl:'Sitzwerk',barber:'Kante',torte:'Zuckerstück',essen:'Glut',haus:'Studio Nordlicht',ton:'Tonspur'};
-function wand(f,nur){if(f<878||f>1060)return;const V=KW(f);for(let r=-3;r<=4;r++)for(let k=-3;k<=4;k++){if(!k&&!r)continue;const leer=k==1&&r==1;if(leer)continue;const d=Math.hypot(k,r),n=WN[((k+r*3)%8+8)%8],an=f-884-d*3.2,u=an<=0?0:1-Math.exp(-an*.12)*Math.cos(an*.12),ex=ein(P(f,996+hz(k*7+r)*10,1034+hz(k*7+r)*6));if(an<=0||ex>=1)continue;
+function wand(f,nur){if(f<878||f>1060)return;const V=KW(f);for(let r=-3;r<=4;r++)for(let k=-3;k<=4;k++){if(!k&&!r&&f<920)continue;const leer=k==1&&r==1;if(leer)continue;const d=Math.hypot(k,r),n=WN[((k+r*3)%8+8)%8],an=f-884-d*3.2,u=an<=0?0:1-Math.exp(-an*.12)*Math.cos(an*.12),ex=ein(P(f,996+hz(k*7+r)*10,1034+hz(k*7+r)*6));if(an<=0||ex>=1)continue;
   const M=V.multiply(m(540+k*DX,CY+r*DY,(1-u)*1900+ex*2600,{ry:(1-u)*(k%2?90:-90)+ex*50,rx:(1-u)*40+ex*-60,s:FS}));q('s.'+n,M.translate(0,-31,0),1200,962,{r:28,a:P(u,0,.2)*(1-P(ex,.6,1)),hell:mix(1,.34,P(f,922,944))})}}
 const TY='Dein Name.';
 function leer(f){if(f<890||f>1122)return;const V=KW(f),M=V.multiply(m(540+DX,CY+DY,0,{s:FS})),e=feder(f,900,.12,.12);const A=P(f,900,906);if(!A)return;rahmen(M,f>1070?'Dein Name':'Neue Seite',{a:A,sd:.4});q(0,M,1200,900,{col:hx('#f3f3f1'),r:26,a:A,hell:mix(mix(1,.55,P(f,922,944)),1,P(f,994,1020))});
