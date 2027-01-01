@@ -563,3 +563,4 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 ### 01.01. zu „Ein Laden“: „immer noch zu langweilig und nicht aussagekräftig genug“ → Film „Drüben“
 - Eine Behauptung („Nur findet es keiner“) trifft niemanden. Ein Vergleich tut weh und ist ohne Erklärung klar: gleicher Laden, drüben voll, hier leer. Der Konflikt muss ab Bild 0 zu sehen sein, nicht erst nach acht Sekunden.
 - Schönere Technik ersetzt keine Aussage. Vor dem Bauen den Film in einem Satz sagen, der den Inhaber ärgert oder neugierig macht.
+- Übergänge nie nach Standbildern abnehmen: Der Schwarm war von einem Bild zum nächsten weg (Ausblenden nach Abstand mit hartem Schwellwert). Bogen mit jedem 4. Bild ansehen und Figuren weich kleiner werden lassen. Hintergrundläufe über 30 min mit `timeout` 7200000 starten.
