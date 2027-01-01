@@ -588,3 +588,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Ursache: „schönes Foto mit Text darauf“ ist ordentlich, aber nie beeindruckend. Regel: **Eine Beispielseite ist eine Welt.** Ein Wort in Riesengröße gehört räumlich zum Motiv (dahinter, davor, als Körper im Raum), ein Gegenstand beherrscht die Seite, eine Farbe füllt alles.
 - Echte 3D-Modelle mit freier Lizenz (Poly Haven) plus 3D-Schrift in Blender geben sofort Studio-Wirkung: 35 s je Vorschaubild.
 - Im Hochformat-Film Fenster 1200 × 1560 statt 1200 × 900, sonst ist die Seite nur ein Streifen.
+
+## 01.01. Film Fassung 4 „Das ist eine Website.“
+- Auftrag: „ja, aber mach den Film besser“. Idee: erst die Welt im Vollbild zeigen, dann erst verraten, dass es eine Website ist. Wechsel Vollbild ↔ Fenster gibt Höhen und Tiefen.
+- Bildfolgen aus Blender nur im bewegten Ausschnitt rechnen (Rest = ein scharfes Standbild) und in ruhigen Phasen nur jedes zweite Bild: spart über die Hälfte der Zeit.
+- Hintergrundläufe enden hier nach 2 Stunden: fertige Bilder überspringen lassen, dann geht nichts verloren.
+- Textzeilen erst einsetzen, wenn die vorige ganz weg ist (mindestens 20 Bilder Abstand), sonst überlappen sie.

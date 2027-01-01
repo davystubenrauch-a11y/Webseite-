@@ -4,7 +4,10 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Beispiel-Websites neu entworfen (01.01., wartet auf OK, danach Film Fassung 4)
+## Neuester Stand: Film „Das ist eine Website.“ Fassung 4 (01.01., Website, 22,3 s, verschickt, wartet auf Urteil)
+Gründer: „ja, aber mach den Film besser“. Hook: „Das ist kein Film.“ über einer 3D-Fahrt am Barberstuhl, dann weicht die Kamera zurück: „Das ist eine Website.“ Danach ohne Schnitt von Welt zu Welt (Stuhl wirbelt und wird Sessel, Kamera steigt zum Berg, Karte dreht sich zur Blüte, Blüte wird Macaron, Schokolade läuft herunter, Würfel zum Haus, Ring aller Seiten, „Und deine?“, Logo). Quellen `entwuerfe/fassung18/`: `film3d.py` + `alles3d.sh` (Blender-Bildfolgen, rund 2,5 Std.), `teile4.js`, `motor.js`, `film.js`, `f.js` (Standbilder), `dreh.py` (Film in Stücken), `rest.sh`, `sprung.py` (sucht Bildsprünge). Ton `ton_motion.py v-welt`.
+
+## Die Websites darin (01.01., freigegeben)
 Gründer zu Fassung 3: „ja, aber die Webseiten schauen nicht gut genug aus, die müssen beeindrucken“. Sieben neue Entwürfe, 1200 × 1560 (fast doppelt so viel Fläche im Hochformat), jede Seite ist **eine Welt**: ein riesiges Wort steckt im Bild, das Motiv steht davor (KANTE mit Barberstuhl, sitz mit Sessel, Oben. hinter Bergspitzen, Wild mit Blüten, süß mit schwebenden Macarons, Glut mit Karamellfaden, Nordlicht hinter dem Hausdach). Stuhl und Sessel sind echte 3D-Modelle (Poly Haven, CC0) in Blender: `entwuerfe/fassung18/` (`holen.py` lädt Modelle, `welt.py was=barber|stuhl p=100 n=72` rechnet, `seiten3.html` = Seiten, `knips.js`, `blatt.js`). Erst nach OK animieren.
 
 ## Davor: Film „Wir bauen Websites.“ Fassung 3 (01.01., Website, 20 s, verschickt, wartet auf Urteil)
