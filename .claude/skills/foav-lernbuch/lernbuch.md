@@ -599,3 +599,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Hochkante Website-Fenster (1200 × 1560) nutzen zwar die Fläche im Reel, aber niemand erkennt darin eine Website. **Immer echtes Querformat mit Browserleiste auf einem realistischen MacBook.** Größe kommt aus der Kamera (hineinfahren), nicht aus dem Seitenformat.
 - Woran man eine Website erkennt: Adressfeld, Logo links, Menü, Knopf rechts oben, große Überschrift, ein Hauptknopf.
 - Hintergrund im Studio in der Farbe der Seite wirkt teurer als Schwarz; Frontlicht schwach halten, sonst wird der Boden grau.
+
+### 01.01. Film „Das ist eine Website.“ Fassung 5 (echtes MacBook)
+- Nur rund 130 Studio-Bilder in Blender rechnen (Gerät ohne Bildschirmlicht, Bildschirmlicht, Tiefe) und im Browser zu 60 Bildern je Sekunde zusammensetzen. So bleiben Websites scharf und änderbar, ohne neu zu rendern.
+- Gerät und Hintergrund immer als zwei Ebenen mit glatter Kante, sonst fransen die Ränder aus. Kanten in 2-facher Vergrößerung prüfen, am Kontaktbogen sieht man das nicht.
+- Hintergrundfarben nie überblenden (Rot zu Grün wird oliv), sondern als Lichtwelle vom Bildschirm nach außen laufen lassen.
+- Text erst einsetzen, wenn die Kamera das Gerät darunter freigegeben hat (Weiß auf weißer Browserleiste).
