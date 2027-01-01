@@ -576,3 +576,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Rezept: Querformat, ein stimmungsvolles Foto in voller Breite, Farben aus dem Foto, Überschrift 90 bis 150 px bei 1200 px Breite, Logo, 3 bis 4 Menüpunkte, ein Knopf, dazu eine Handlung mit Mauszeiger (buchen, antippen, blättern, Regler ziehen). Das macht sie sofort als Website erkennbar.
 - Zuerst die Fotos suchen (Bogen mit 30 Kandidaten ansehen), dann gestalten. Immer 1:1 neben die Referenz legen, bevor der Film gerechnet wird.
 - Objekt ragt aus dem Fenster: dieselbe Formel in Seite und Film, im Film nur außerhalb des Fensters malen (4 px Überlappung, sonst läuft die Fensterkante durchs Bild).
+
+### 01.01. zu Fassung 2: „etwas lustlos“ → Fassung 3, neu gebaut
+- Ursache: siebenmal derselbe Aufbau (gleiches Fenster, gleiche Stelle, gleiche Zeit). Feinschliff hilft da nicht. Regel: **Jede Szene braucht einen eigenen Auftritt und einen eigenen Übergang**, sonst wirkt auch schönes Material müde.
+- Website nicht als Aufnahme zeigen, sondern in Teile zerlegen (PNG mit Transparenz, doppelte Auflösung) und in 3D zusammenfliegen lassen. Teile bleiben scharf, ragen aus dem Fenster und lassen sich einzeln bewegen.
+- Rohbilder prüfen, bevor alles fertig rechnet: 5er-Schritte zeigen harte Sprünge (Hotelbild war plötzlich da) und Stillstand (Titel, Blumenladen).
+- Ausschnitte von Schrift mit 36 px Rand aufnehmen, sonst fehlen die Unterlängen (g).
+- Bei sehr schnellen Bewegungen 26 statt 12 Teilbilder, sonst sieht man Streifen.

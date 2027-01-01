@@ -4,7 +4,10 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Film „Wir bauen Websites.“ Fassung 2 (01.01., Website, 21,6 s, verschickt, wartet auf Urteil)
+## Neuester Stand: Film „Wir bauen Websites.“ Fassung 3 (01.01., Website, 20 s, verschickt, wartet auf Urteil)
+Gründer zu Fassung 2: „mach die Webseiten noch bisschen besser“, „Video etwas interessanter, es ist etwas lustlos“. Neu: keine Seiten-Aufnahmen mehr, jede Website besteht aus **einzelnen scharfen Teilen** (Überschrift, Knopf, Karte), die der Film in echtem 3D zusammenfliegen lässt (WebGL, Bewegungsunschärfe aus 12 bis 26 Teilbildern). Jede Branche hat einen anderen Auftritt: Blüte fliegt durchs Bild, Hotelbild schrumpft zur Website und Karten springen heraus, Fenster dreht sich um, Licht geht an (Barber im Hochformat), Karussell, Flug über die Speisekarte, Lamellen zum Haus, Wand, „Und für dich?“, Name tippt sich. Quellen `entwuerfe/fassung17/` (`teile.html` + `teile-fangen.js` = Teile als PNG, `bau.js` = Film, `dreh.py` = Rendern), Fotos wie `fassung16/web/FOTOS.md`, Ton `ton_motion.py v-web`.
+
+## Davor: Fassung 2 (01.01., 21,6 s)
 Gründer zu Fassung 1: „ja, aber da schauen die Webseiten nicht so gut aus“. Alle Beispielseiten neu: echtes Querformat (1200 × 900), Kinofoto in voller Breite, Logo, Menü, Knöpfe, zweiter Abschnitt, **Mauszeiger bedient die Seite** (Zimmer finden, Möbel antippen, Termin um 15:30 buchen, Törtchen blättern, Haus vom Tag zur Nacht). Blüte und Macarons ragen aus dem Fenster. Reihenfolge: Blumenladen, Hotel, Möbelladen, Barber, Patisserie, Restaurant, Architekt, dann Wand aus Fenstern, „Und deine?“, leeres Fenster, Logo. Quellen `entwuerfe/fassung16/web/` (`seiten2.html` = Seiten, `fang2.js` = Aufnahme mit `node fang2.js <ziel> 1.4 132`, `frei.py` = Freisteller, `web.js` = Film), Ton `v-web`. Fotos frei von Unsplash, nicht im Repo (IDs in `FOTOS.md`). Die Betriebe sind erfunden: nie als Kunden ausgeben.
 
 ## Davor: Film „Drüben“ (01.01., Website, 16,7 s; Gründer: „was sollen diese Menschen sein“, „es sollen professionelle, richtig gute Videos werden“)
