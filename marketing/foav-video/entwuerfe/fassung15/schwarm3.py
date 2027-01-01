@@ -126,13 +126,13 @@ def pos(p,f):
     t=f-p['t3']; tu=eins(p,f)[1]; tief=1-st(tu,.72,.95) if t<0 else 1-st(t,48,76)
     q=frei(q,f,o,NX,29,12.5,19,st(f,262,296)*(1-st(f,372,392))*tief,p['ph'])
     return frei(q,f,o,0,27,12.5,20,st(f,AUF,AUF+15)*(1-st(f,716,742))*(tief if t>0 else 1),p['ph'])
-def NAH(p,f): return 0 if 'ziel' in p else 30 if 140<f<262 else 20 if 600<f<735 else 9
+def NAH(p,f): return 0 if 'ziel' in p else 9+21*st(f,102,150)*(1-st(f,252,290))+11*st(f,588,620)*(1-st(f,722,748))
 def spuren(f):
     V=[];Fc=[];H=[]; n=11; m=6
     for p in FI:
         if p['ph']%4>0 or AUF+6<f<p['t3']+5 or ('ziel' in p and not 5<f-p['t3']<60): continue
         L=[]; k0=pos(p,f); o_=kam(f)[0]
-        if k0 is None or (k0-o_).length<NAH(p,f): continue
+        if k0 is None or (k0-o_).length<NAH(p,f)*1.3+2: continue
         vs=k0-pos0(p,f)
         for k in range(n):
             q=pos0(p,f-1.2-k*1.35)
@@ -185,7 +185,7 @@ def setze(f):
     pa=st(f,AUF+1,AUF+4)*(.35 if 6<=f-AUF<9 else .8 if 11<=f-AUF<13 else 1); ein=1-st(f,352,388); tor=st(f,732,770); an=max(pa,.10+1.15*ein)
     BS.inputs['Emission Strength'].default_value=1.02*pa; scroll(.33*st(f,560,604)+.33*st(f,626,668)+.34*st(f,690,726))
     BS2.inputs['Emission Strength'].default_value=1.0*st(f,268,282)*(.35+.65*ein)*(1-.75*pa); MP2.inputs['Location'].default_value=(0,1-FEN-(.27+.20*st(f,296,350))*(1-FEN),0)
-    sprung(f); li=.62*(1-.55*st(f,352,390)*(1-pa))*(1+.9*st(f,560,700))
+    sprung(f); li=.62*(1-.45*st(f,352,390)*(1-pa))*(1 if f<424 or f>AUF+2 or 427<=f<430 else .05)*(1+.9*st(f,560,700))
     LB.inputs['Emission Strength'].default_value=.05+9*li; LB2.inputs['Emission Strength'].default_value=.05+9*(1-.35*pa)
     for L_,v in((IL,li+tor*5),(IL2,1.15*(1-.45*pa))):
         for l in L_: l.energy=(1500 if l.name.startswith('in') else 1250)*v
@@ -207,7 +207,7 @@ def setze(f):
         v.normalize(); hin=(o-q).normalized(); y=-(hin-hin.dot(v)*v); y=y.normalized() if y.length>.05 else v.orthogonal().normalized(); x=y.cross(v).normalized()
         R_=(Matrix((x,y,v)).transposed()@Euler((0,0,math.sin(uhr(f)*.09+p['ph'])*.5)).to_matrix()).to_quaternion(); G_=Matrix.Rotation(math.atan2(o.x-q.x,-(o.y-q.y)),3,'Z').to_quaternion()
         k=1. if steht else st(f,AUF+12+p['t4'],AUF+22+p['t4'])*(1-st(t,0,12)); R_=R_.slerp(G_,k)
-        gr=p['s']*(1-.5*st(u,.86,1)*(1-st(t,0,20)))*(1 if 'ziel' in p else 1-.5*st(t,62,86))
+        gr=p['s']*(1-.5*st(u,.86,1)*(1-st(t,0,20)))*(1 if 'ziel' in p else (1-.5*st(t,62,86))*max(.02,st((q-o).length,NAH(p,f),NAH(p,f)*1.35+2)))
         ob.matrix_world=Matrix.Translation(q)@R_.to_matrix().to_4x4()@Matrix.Scale(gr,4)
         ob.data=(hoch[(p['ph']+int(f//5))%4] if not AUF+4<f<p['t3'] else steh[1]) if steht else steh[1] if k>.5 else flug[(p['ph']+int(f//4))%6]
     spuren(f)

@@ -1,4 +1,4 @@
-const W=1080,H=1920,ENDE=1008;
+const W=1080,H=1920,ENDE=1000;
 const vorab=[['hand','hand.png']];
 // ---- Farblicht: ein Feld 0..1 laeuft durch eine Farbtreppe (eigener Shader) ----
 const LI=(()=>{const o=new OffscreenCanvas(W,H),g=o.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
@@ -51,8 +51,8 @@ function flamme(f,a){if(!SP)return;const n=Math.max(0,Math.floor(f-a)),p=SP[cl(n
 const FL=500;
 const SCHW=2,BN=(d,n,m)=>B('mat/'+d+'/'+String(Math.min(m,Math.floor(Math.round(n)/SCHW)*SCHW)).padStart(4,'0')+'.jpg');
 function dunkel(y0,y1,a){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,`rgba(3,6,28,${a})`);g.addColorStop(.6,`rgba(3,6,28,${a*.75})`);g.addColorStop(1,'rgba(3,6,28,0)');c.fillStyle=g;c.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0))}
-function szene(f){const w=f-776;
- if(w<0){const b=BN('s3',f,774);if(b)c.drawImage(b,0,0,W,H);
+function szene(f){const w=f-764;
+ if(w<12){const b=BN('s3',f,774);if(b)c.drawImage(b,0,0,W,H);
   const k0=1-P(f,112,126);if(k0)dunkel(1920,1180,.75*k0);
   farbwort('Warum ist es',f,-14,540,1418,138,{raus:112});farbwort('drüben voll?',f,-6,540,1566,150,{raus:115});
   const k1=P(f,140,156)*(1-P(f,246,258));if(k1)dunkel(0,760,.5*k1);
@@ -62,5 +62,5 @@ function szene(f){const w=f-776;
   farbwort('Du nicht.',f,394,540,520,226,{raus:456});
   const k=P(f,586,602)*(1-P(f,700,716));if(k>0)dunkel(0,900,.85*k);
   farbwort('Jetzt finden',f,592,540,380,172,{raus:700});farbwort('sie dich.',f,604,540,570,200,{raus:703});
-  c.fillStyle=`rgba(255,255,255,${P(f,763,775)})`;c.fillRect(0,0,W,H)}
+  c.fillStyle=`rgba(255,255,255,${P(f,760,773)})`;c.fillRect(0,0,W,H);if(w>=0){const q=BN('sw',w,220);if(q){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=P(w,0,8);c.drawImage(q,0,0,W,H);c.restore()}}}
  else{c.fillStyle='#fff';c.fillRect(0,0,W,H);const b=BN('sw',w,220);if(b)c.drawImage(b,0,0,W,H);farbwort('Wir bauen deine Website.',w,112,540,1190,78,{col:'#0a0b0d'})}}
