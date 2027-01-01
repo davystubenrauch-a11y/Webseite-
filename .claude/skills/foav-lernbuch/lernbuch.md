@@ -559,3 +559,7 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Erst der Betrieb, dann die Website: Der Zuschauer sieht seinen eigenen Laden entstehen, allein bleiben und voll werden. Eine Welt ohne Schnitt statt flacher Grafik mit 3D-Ende.
 - Ein Einschlag wirkt erst, wenn etwas darauf reagiert. Ein Lichtring sah aus wie ein Bildfehler (weißer Balken); alles Lose im Café hochhüpfen zu lassen kostet nichts und ist viel stärker.
 - Nach dem Kontaktbogen immer Schlüsselbilder groß ansehen: Den Balken zeigte nur die Großansicht.
+
+### 01.01. zu „Ein Laden“: „immer noch zu langweilig und nicht aussagekräftig genug“ → Film „Drüben“
+- Eine Behauptung („Nur findet es keiner“) trifft niemanden. Ein Vergleich tut weh und ist ohne Erklärung klar: gleicher Laden, drüben voll, hier leer. Der Konflikt muss ab Bild 0 zu sehen sein, nicht erst nach acht Sekunden.
+- Schönere Technik ersetzt keine Aussage. Vor dem Bauen den Film in einem Satz sagen, der den Inhaber ärgert oder neugierig macht.
