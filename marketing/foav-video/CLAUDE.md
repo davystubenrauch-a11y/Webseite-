@@ -4,8 +4,8 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Websites im Querformat auf dem MacBook (01.01., Standbilder, warten auf OK)
-Gründer zu Fassung 4: „die Webseiten schauen nicht nach Webseiten aus … richtiges MacBook-Browser-Format, nicht eine Mischung aus iPad und Handy“. **Regel: Websites im Film immer im echten Querformat, mit Browserleiste, auf einem realistischen MacBook. Nie hochkante Fenster.** Alle sieben Seiten neu in `entwuerfe/fassung19/` (`LIESMICH.md`). Nach OK: Film Fassung 5 mit denselben Welten, Kamera fährt in den Bildschirm hinein und wieder heraus.
+## Neuester Stand: Websites im Querformat auf dem MacBook (01.01., Standbilder OK, Film Fassung 5 in Arbeit)
+Gründer zu Fassung 4: „die Webseiten schauen nicht nach Webseiten aus … richtiges MacBook-Browser-Format, nicht eine Mischung aus iPad und Handy“. **Regel: Websites im Film immer im echten Querformat, mit Browserleiste, auf einem realistischen MacBook. Nie hochkante Fenster.** Alle sieben Seiten neu in `entwuerfe/fassung19/` (`LIESMICH.md`). OK der Gründer: „richtig realistisch, mit der guten Hook“. Film Fassung 5 entsteht in `entwuerfe/fassung20/`, noch nicht gezeigt.
 
 ## Davor: Film „Das ist eine Website.“ Fassung 4 (01.01., Website, 22,3 s, Gründer: Richtung ja, Websites im falschen Format)
 Gründer: „ja, aber mach den Film besser“. Hook: „Das ist kein Film.“ über einer 3D-Fahrt am Barberstuhl, dann weicht die Kamera zurück: „Das ist eine Website.“ Danach ohne Schnitt von Welt zu Welt (Stuhl wirbelt und wird Sessel, Kamera steigt zum Berg, Karte dreht sich zur Blüte, Blüte wird Macaron, Schokolade läuft herunter, Würfel zum Haus, Ring aller Seiten, „Und deine?“, Logo). Quellen `entwuerfe/fassung18/`: `film3d.py` + `alles3d.sh` (Blender-Bildfolgen, rund 2,5 Std.), `teile4.js`, `motor.js`, `film.js`, `f.js` (Standbilder), `dreh.py` (Film in Stücken), `rest.sh`, `sprung.py` (sucht Bildsprünge). Ton `ton_motion.py v-welt`.
