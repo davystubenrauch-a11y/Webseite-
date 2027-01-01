@@ -594,3 +594,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Bildfolgen aus Blender nur im bewegten Ausschnitt rechnen (Rest = ein scharfes Standbild) und in ruhigen Phasen nur jedes zweite Bild: spart über die Hälfte der Zeit.
 - Hintergrundläufe enden hier nach 2 Stunden: fertige Bilder überspringen lassen, dann geht nichts verloren.
 - Textzeilen erst einsetzen, wenn die vorige ganz weg ist (mindestens 20 Bilder Abstand), sonst überlappen sie.
+
+### 01.01. zu Fassung 4: „schauen nicht nach Webseiten aus, Mischung aus iPad und Handy“
+- Hochkante Website-Fenster (1200 × 1560) nutzen zwar die Fläche im Reel, aber niemand erkennt darin eine Website. **Immer echtes Querformat mit Browserleiste auf einem realistischen MacBook.** Größe kommt aus der Kamera (hineinfahren), nicht aus dem Seitenformat.
+- Woran man eine Website erkennt: Adressfeld, Logo links, Menü, Knopf rechts oben, große Überschrift, ein Hauptknopf.
+- Hintergrund im Studio in der Farbe der Seite wirkt teurer als Schwarz; Frontlicht schwach halten, sonst wird der Boden grau.
