@@ -570,3 +570,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Machart der Referenz: ab Bild 0 Fenster und wachsende Riesenschrift mit Kamerafahrt, in 2 s viele Seiten, dann ruhiger fester Aufbau (Überschrift, Fenster, eine Zeile je Branche, rund 1,5 s je Seite), am Ende „und deine?“.
 - Eigener Wow-Zusatz: Motiv freistellen und größer als das Fenster zeigen. Übergang zwischen kräftigen Farben immer über Dunkel, sonst läuft er durch Lila.
 - Seiten als HTML mit `at(t)` bauen und Bild für Bild aufnehmen: 8 Seiten mit je 112 Bildern in 37 s.
+
+### 01.01. zu „Wir bauen Websites.“: „da schauen die Webseiten nicht so gut aus“ → Fassung 2
+- Fehler: Die Beispielseiten waren Plakate (ein Riesenwort über einem Foto, fast quadratisch, Text hinter Gegenständen). Echte Spitzen-Websites leben vom **Foto**, die Oberfläche bleibt klein und ruhig.
+- Rezept: Querformat, ein stimmungsvolles Foto in voller Breite, Farben aus dem Foto, Überschrift 90 bis 150 px bei 1200 px Breite, Logo, 3 bis 4 Menüpunkte, ein Knopf, dazu eine Handlung mit Mauszeiger (buchen, antippen, blättern, Regler ziehen). Das macht sie sofort als Website erkennbar.
+- Zuerst die Fotos suchen (Bogen mit 30 Kandidaten ansehen), dann gestalten. Immer 1:1 neben die Referenz legen, bevor der Film gerechnet wird.
+- Objekt ragt aus dem Fenster: dieselbe Formel in Seite und Film, im Film nur außerhalb des Fensters malen (4 px Überlappung, sonst läuft die Fensterkante durchs Bild).
