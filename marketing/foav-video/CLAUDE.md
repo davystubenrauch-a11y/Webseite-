@@ -4,7 +4,10 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Film „Wir bauen Websites.“ Fassung 3 (01.01., Website, 20 s, verschickt, wartet auf Urteil)
+## Neuester Stand: Beispiel-Websites neu entworfen (01.01., wartet auf OK, danach Film Fassung 4)
+Gründer zu Fassung 3: „ja, aber die Webseiten schauen nicht gut genug aus, die müssen beeindrucken“. Sieben neue Entwürfe, 1200 × 1560 (fast doppelt so viel Fläche im Hochformat), jede Seite ist **eine Welt**: ein riesiges Wort steckt im Bild, das Motiv steht davor (KANTE mit Barberstuhl, sitz mit Sessel, Oben. hinter Bergspitzen, Wild mit Blüten, süß mit schwebenden Macarons, Glut mit Karamellfaden, Nordlicht hinter dem Hausdach). Stuhl und Sessel sind echte 3D-Modelle (Poly Haven, CC0) in Blender: `entwuerfe/fassung18/` (`holen.py` lädt Modelle, `welt.py was=barber|stuhl p=100 n=72` rechnet, `seiten3.html` = Seiten, `knips.js`, `blatt.js`). Erst nach OK animieren.
+
+## Davor: Film „Wir bauen Websites.“ Fassung 3 (01.01., Website, 20 s, verschickt, wartet auf Urteil)
 Gründer zu Fassung 2: „mach die Webseiten noch bisschen besser“, „Video etwas interessanter, es ist etwas lustlos“. Neu: keine Seiten-Aufnahmen mehr, jede Website besteht aus **einzelnen scharfen Teilen** (Überschrift, Knopf, Karte), die der Film in echtem 3D zusammenfliegen lässt (WebGL, Bewegungsunschärfe aus 12 bis 26 Teilbildern). Jede Branche hat einen anderen Auftritt: Blüte fliegt durchs Bild, Hotelbild schrumpft zur Website und Karten springen heraus, Fenster dreht sich um, Licht geht an (Barber im Hochformat), Karussell, Flug über die Speisekarte, Lamellen zum Haus, Wand, „Und für dich?“, Name tippt sich. Quellen `entwuerfe/fassung17/` (`teile.html` + `teile-fangen.js` = Teile als PNG, `bau.js` = Film, `dreh.py` = Rendern), Fotos wie `fassung16/web/FOTOS.md`, Ton `ton_motion.py v-web`.
 
 ## Davor: Fassung 2 (01.01., 21,6 s)

@@ -583,3 +583,8 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Rohbilder prüfen, bevor alles fertig rechnet: 5er-Schritte zeigen harte Sprünge (Hotelbild war plötzlich da) und Stillstand (Titel, Blumenladen).
 - Ausschnitte von Schrift mit 36 px Rand aufnehmen, sonst fehlen die Unterlängen (g).
 - Bei sehr schnellen Bewegungen 26 statt 12 Teilbilder, sonst sieht man Streifen.
+
+### 01.01. zu Fassung 3: „Webseiten schauen nicht gut genug aus, die müssen beeindrucken“
+- Ursache: „schönes Foto mit Text darauf“ ist ordentlich, aber nie beeindruckend. Regel: **Eine Beispielseite ist eine Welt.** Ein Wort in Riesengröße gehört räumlich zum Motiv (dahinter, davor, als Körper im Raum), ein Gegenstand beherrscht die Seite, eine Farbe füllt alles.
+- Echte 3D-Modelle mit freier Lizenz (Poly Haven) plus 3D-Schrift in Blender geben sofort Studio-Wirkung: 35 s je Vorschaubild.
+- Im Hochformat-Film Fenster 1200 × 1560 statt 1200 × 900, sonst ist die Seite nur ein Streifen.
