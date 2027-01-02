@@ -33,7 +33,7 @@ const HK=[[296,560,3150,0,-6,20,.9],[330,548,2400,0,-4,30,.9],[366,540,1880,0,0,
 const hm=t=>{const[x,y,z,rz,rx,k]=kurve(HK,cl(t,296,700));return m(x,y,z,{rz,rx,s:k})};
 const SW=1060; // Blick kehrt zum Mond zurueck
 window.szene=t=>{KAM=new DOMMatrix();const e=io3(P(t,126,214)),zu=P(t,974,SW-4),z2=zu**2.4;
- if(t<150||t>=SW){const s=t>=SW?t-SW:0,rein=t>=SW;const k=rein?{x:.0,y:0,z:-.02-.10*(1-aus(P(s,0,120)))+.0}:{...nahA(e),x:.02*Math.sin(t*.015)*(1-P(t,118,130)),z:nahA(e).z+.05*P(t,0,126)*(1-P(t,118,140))};
+ if(t<150||t>=SW){const s=t>=SW?t-SW:0,rein=t>=SW;const k=rein?{x:.0,y:0,z:.13-.11*aus(P(s,0,130))}:{...nahA(e),x:.02*Math.sin(t*.015)*(1-P(t,118,130)),z:nahA(e).z+.05*P(t,0,126)*(1-P(t,118,140))};
   mond(k,rein?0:weich(P(t,14,128)),t);const a=rein?P(s,20,70):1-P(t,118,132);himmel(rein?s:t,a);const sx=rein?330:mix(300,560,weich(P(t,-20,128))),sy=rein?1052:mix(1062,1030,P(t,-20,128));sonne(sx,sy,rein?.55*aus(P(s,4,50)):mix(.75,1.15,P(t,0,110)),rein?.8*P(s,4,40):(1-P(t,112,130)))}
  const bt=t>=128&&t<SW;if(bt){const k0=t<974?nah(e):nah(1-z2);const w=weich(P(t,392,446))*(1-weich(P(t,640,700)));const sch=Math.sin((t-214)*.012);
   const k={...k0,x:k0.x+.03*sch*P(t,214,260)*(1-zu),gier:-1.6*sch*P(t,214,260)*(1-zu),z:k0.z+(.10*P(t,214,372)+.08*w+.06*P(t,700,974))*(1-zu),roll:t>=900?0:0};
