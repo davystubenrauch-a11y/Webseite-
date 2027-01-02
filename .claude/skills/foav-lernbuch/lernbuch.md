@@ -621,3 +621,5 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Kundenlogo-Platten: gleiche Szene, anderer Aufdruck, nur den Ausschnitt neu rechnen.
 - Unsplash: kurze Suchbegriffe, nur Bilder mit Licht wie im Shooting.
 - Nachrichten der Gründer immer mit einer richtigen Schlussantwort beantworten. Zwischentexte kommen bei ihnen nicht an.
+- Fotos vor dem Rechnen auf fremde Marken absuchen (Logo auf einer Tasse erst im fertigen Film gesehen).
+- Hand mit Handy: altes Gerät aus dem Foto entfernen, sauberen Rahmen zeichnen, Fingerspitzen wieder darüberlegen (`fassung22/handy.py`). Wirkt deutlich echter als ein ausgeschnittenes Foto-Handy.
