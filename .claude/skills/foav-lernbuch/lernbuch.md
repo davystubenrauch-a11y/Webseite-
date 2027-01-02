@@ -639,3 +639,6 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 ### 02.01. Bilder verbiegen ist kein Motion Design
 - Kameraflug durch ein Foto mit Tiefe: technisch sauber, trotzdem verworfen. Gut ankommen Filme mit einzelnen Gegenständen, Schrift, Farbwelten und vielen Einstellungen.
 - Echte 3D-Möbel von Poly Haven (CC0) in Blender sehen sofort nach Studio aus. Erst Stilbilder zeigen, dann rechnen.
+
+### 02.01. Möbel vor bunter Studiowand wirken unecht
+Davy: „das ist unrealistisch“. Für Renderings immer ein echtes Zimmer mit Tageslicht und glaubwürdigen Farben zeigen. 3D-Gegenstände wirken im Foto echt, wenn die Kamera des Fotos vermessen ist, die Fotoflächen als Licht dienen und das Parkett die Beine spiegelt. Schrift gehört hinter den Gegenstand, das gibt Tiefe.

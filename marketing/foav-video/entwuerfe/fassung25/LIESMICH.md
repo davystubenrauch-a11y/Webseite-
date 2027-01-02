@@ -8,3 +8,10 @@ Ablauf (rund 22 s): riesiges Sofa kracht ins Bild, „Passt das?“ → Maß sch
 Möbel: Poly Haven (CC0), `python3 holen.py <namen>`; `kat.py` = Katalog, `studio.py` = Farbwelt mit Möbel und Schrift in Blender.
 
 Schnittregeln (aus dem Skill `heygen-com/hyperframes`, nur gelesen): am schnellsten Bild der Bewegung schneiden, Richtung und Tempo auf beiden Seiten gleich; schnelle Bewegung 0,3 bis 0,6 s; gelandete Schrift steht still; jede Überleitung hat einen Auslöser im Bild; höchstens ein Drittel harte Schnitte; nie überblenden.
+
+## Neue Geschichte (02.01., Wunsch von Davy)
+Das bunte Studio (`raum.py`, `studio.py`) hat Davy als „unrealistisch“ abgelehnt. Jetzt spielt alles im **echten Altbau-Zimmer** des Wohnungs-Clips: drei Stühle fallen herein („Passt das?“ × 3), dann landet das Sofa („Das passt.“), der Raum richtet sich ein („So kann man sich Wohnen vorstellen.“), Farben probieren („In Grün?“), wieder leer, Logo.
+- `stuhl.py`: 3D-Stühle mit der vermessenen Kamera des Fotos (`scripts/raumfoto.py`), beleuchtet von den entzerrten Fotoflächen. Schattenfläche nur bis kurz hinter den Stuhl, sonst Geisterschatten. Mit 4 Kernen und `proz=80 spp=20` rund 20 s je Bild.
+- `maske.py`, `maske2.py`, `sauber.py`: Möbel aus dem Clip freistellen (SAM base, `HF_HUB_DISABLE_XET=1`).
+- `bau.py`, `stills.py`: setzt Bild, Schrift hinter dem Möbel, Schatten und Körnung zusammen. Der Sofaschatten kommt als Verhältnis aus zwei Clipbildern.
+- Die großen Fotos `wohnung-vorher/-nachher` zeigen ein anderes Zimmer als der Clip, passen also nicht dazu.

@@ -6,7 +6,7 @@ Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspri
 
 ## Neuester Stand: Filme aus echten Clips (02.01., `entwuerfe/fassung24/`)
 - **„Macht dich das hungrig?“ ist verworfen:** Burger und Steak wirken „komplett fake“, die Aussage („aus Fotos wird ein Film“) kam nicht an. Burger- und Steak-Clips nie wieder verwenden.
-- **„Noch.“ (beide Fassungen) und „Das war ein Foto.“ sind verworfen:** „du verziehst nur die Bilder, das ist kein Motion“, „viel zu einfach“, „richtig professionell geschnitten“. **Regel: nie ein Foto oder Clip bildfüllend bewegen; einzelne echte Gegenstände, Schrift und Farbwelten bewegen, alle 1 bis 3 s neue Einstellung.** Neu in Arbeit: **„Passt das?“** (`entwuerfe/fassung25/LIESMICH.md`). „Ein Scroll“ (Website) rechnet noch.
+- **„Noch.“ (beide Fassungen) und „Das war ein Foto.“ sind verworfen:** „du verziehst nur die Bilder, das ist kein Motion“, „viel zu einfach“, „richtig professionell geschnitten“. **Regel: nie ein Foto oder Clip bildfüllend bewegen; einzelne echte Gegenstände, Schrift und Farbwelten bewegen, alle 1 bis 3 s neue Einstellung.** Neu in Arbeit, im **echten Altbau-Zimmer** (buntes Studio = „unrealistisch“): **„Passt das?“** (`entwuerfe/fassung25/LIESMICH.md`). „Ein Scroll“ (Website) rechnet noch.
 - Regel: Die Verwandlung selbst zeigen (Foto wird vor den Augen Film, leer wird fertig), nicht nur das Ergebnis.
 
 ## Davor: „Ein Scroll“ und „Macht dich das hungrig?“ (02.01., ohne Ton, warten auf Urteil)
