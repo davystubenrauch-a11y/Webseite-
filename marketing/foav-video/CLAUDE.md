@@ -4,7 +4,12 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: sieben Motion-Filme der Nacht (02.01., wartet auf Urteil der Gründer)
+## Neuester Stand: „Ein Scroll“ und „Macht dich das hungrig?“ (02.01., ohne Ton, warten auf Urteil)
+- **Urteil zu den sieben Nacht-Filmen: nur Film 1 („Das ist kein Film. Das ist eine Website.“) ist gut, der Rest ist verworfen.** Grund: ein Foto zwei Sekunden verziehen ist kein Werbefilm, manche Fotos wirken eklig, zu wenig Motion, Aussage schwach. Ab jetzt echte Filmclips statt bewegter Fotos.
+- **„Macht dich das hungrig?“** (Werbevideo, 24 s) fertig, **„Ein Scroll“** (Website, geplant rund 25 s) als Probe der ersten 5 s. Quellen und Ablauf: `entwuerfe/fassung23/LIESMICH.md`.
+- Gründer: Handy, MacBook, Websites und Essen müssen auf dem höchsten Niveau aussehen („damit wir zeigen, dass wir Ahnung haben“).
+
+## Davor: sieben Motion-Filme der Nacht (02.01., nur Film 1 angenommen)
 Auftrag: 6 bis 7 Filme auf dem Niveau der Referenzen, jeder mit eigener Welt und eigenem Satz, echte Fotos in Shooting-Qualität, normale Ladennamen. Quellen und Technik: `entwuerfe/fassung22/LIESMICH.md`.
 1 „Keine wie die andere.“ (Websites) · 2 „Dieses Haus gibt es nicht.“ (Renderings) · 3 „Finde den Unterschied.“ (Websites) · 4 „Das ist ein Foto.“ (Werbevideo) · 5 „Wetten, du kriegst Hunger?“ (Werbevideo) · 6 „Das ist kein Mond.“ (NFC) · 7 „Wie liest du das?“ (FOAV).
 Alle sieben am 02.01. an die Gründer geschickt (21 bis 28 s, 1080 × 1920, 60 Bilder je Sekunde, auf Bildsprünge geprüft). Nicht einplanen ohne OK; Rechte am Pizzabild (Film 1) vorher klären. Noch ohne Ton: Gründer wollen Ton (Korrektur vom 02.01.: „ich habe auch nicht gesagt nur Bild“). **Offene Frage an die Gründer:** höchstens 60 Higgsfield-Credits für Stimme und Geräusche aller Filme? Ohne Ja nichts ausgeben, selbst berechnete Töne wurden abgelehnt.

@@ -623,3 +623,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Nachrichten der Gründer immer mit einer richtigen Schlussantwort beantworten. Zwischentexte kommen bei ihnen nicht an.
 - Fotos vor dem Rechnen auf fremde Marken absuchen (Logo auf einer Tasse erst im fertigen Film gesehen).
 - Hand mit Handy: altes Gerät aus dem Foto entfernen, sauberen Rahmen zeichnen, Fingerspitzen wieder darüberlegen (`fassung22/handy.py`). Wirkt deutlich echter als ein ausgeschnittenes Foto-Handy.
+
+### 02.01. Scroll-Websites im Film
+- Eine Scroll-Seite bildgenau aufnehmen: erst festlegen, welches Filmbild welche Scroll-Stelle zeigt, dann je Filmbild eine Aufnahme. Gleichmäßig aufnehmen und später strecken ruckelt.
+- Hat die Seite selbst weniger Bilder als der Film, Lücken mit optischem Fluss füllen (`fassung23/scroll/fluss.py`).
+- Groß wirkt die Website, wenn der Film im Vollbild auf der Seite beginnt und dann ins MacBook zurückfährt. Auf dunklen Seiten kann Schrift hinter dem Gegenstand stehen (Maske aus der Helligkeit).
+- Gründer: bewegte Fotos sind keine Werbefilme. Echte Clips nehmen.

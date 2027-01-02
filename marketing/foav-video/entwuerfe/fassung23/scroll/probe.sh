@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/395870897372/scratchpad/web9; export WEITER=1; seq $1 15 $(($2-1)) | xargs -P 3 -I{} bash -c 'b=$(( {}+15 )); [ $b -gt '$2' ] && b='$2'; node f5.js aus '${3:-0}' {}:$b:1 2>&1 | grep -v GL'
