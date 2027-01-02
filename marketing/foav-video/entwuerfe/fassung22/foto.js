@@ -18,9 +18,9 @@ window.start=async()=>{await grund();grund2();malt('wand',540,960,(x,w,h)=>{cons
 const TAU=x=>x<300?x:300+(x-300)*1.12;
 window.szene=x=>{const t=TAU(x);S[0].K=mix(1,K0,weich(P(t,W0,W0+46)));
  const ab=aus(P(t,1350,1420)),s0=t<300?mix(.735,1.07,io3(P(t,W0-6,W0+44))):1.07,bild=t<W0+46;
- if(!bild&&t<1350)folge(S,t);else{ziehen(ZP[1],()=>folge(S,t));TX.live={t:ZP[1].t,w:W,h:H};
+ if(t>212&&t<1350)folge(S,t);else{ziehen(ZP[1],()=>folge(S,t));TX.live={t:ZP[1].t,w:W,h:H};
   if(bild){q('wand',m(540,960),1100,1940);const u=io3(P(t,W0-6,W0+44)),M=m(540,960,0,{ry:Math.sin(t*.02-.9)*7*(1-u),rx:2.5*(1-u),rz:mix(-2.2,0,u)}),w=1080*s0,h=1920*s0,b=26;schatten(M,w+b*2,h+b*2,110,.42*(1-u),46);q(0,M,w+b*2,h+b*2,{col:[.99,.99,.985]});q('live',M.translate(0,0,1),w,h,{uv:[0,1,1,0]})}
-  else q('live',m(540,960),1080,1920,{uv:[0,1,1,0],hell:1-.8*P(t,1352,1392),bl:3.2*P(t,1352,1392)})}
+  else{const s2=1+.07*(1-io3(P(t,W0+40,212)));q('live',m(540,960),1080*s2,1920*s2,{uv:[0,1,1,0],hell:1-.8*P(t,1352,1392),bl:3.2*P(t,1352,1392)})}}
  so(Math.max(P(t,W0+30,W0+50)*(1-P(t,220,250)),P(t,432,450)*(1-P(t,540,560)))*.35,1100);
  su(Math.max(P(t,735,755)*(1-P(t,806,830)),P(t,950,970)*(1-P(t,1040,1060)),P(t,1200,1215)*(1-P(t,1340,1360)))*.85,1000);
  const A=s=>m(0,0);if(t<W0+20){block(t,[['Das ist',120],['ein Foto.',176]],-8,W0-16,620,{sd:.22})}
