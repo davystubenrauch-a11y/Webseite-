@@ -10,7 +10,7 @@ const S=[
   mal(t,k){if(t<852)welle('bad0','bad1',t,KR,k,{von:786,bis:846,ri:[0,0,1],n:.14});else welle('bad1','bad2',t,KR,k,{von:866,bis:908,ri:[1,0,0],n:.1})}},
  {a:1010,b:1250,K:.32,spur:[[960,{z:0}],[1010,{z:0}],[1100,{z:.18,x:-.12,gier:3}],[1180,{z:.3,x:.07,gier:-2}],[1250,{z:.4}]],tor:{r:[.53,.375,.655,.53],bild:'caf1',von:1186,blend:30,weich:4},
   mal(t,k){welle('caf0','caf1',t,KR,k,{von:1066,bis:1128,ri:[-1,0,0],n:.12})}},
- {a:1250,b:2000,K:KV,spur:[[1200,{z:.3}],[1250,{z:.3}],[1360,{x:.08,z:.12,gier:-1.5}],[1480,{x:-.02,z:.02}]],mal(t,k){if(t<1385)welle('wiese','villa-a',t,KV,k,{von:1262,bis:1322,ri:[-.35,-1,0],n:.16});else if(t<1432){gitter('villa-a',k,KV);tiefeweg();gitter('hell',k,KV,{tn:'villa-a',welle:mix(-.2,1.35,weich(P(t,1384,1426))),ri:[.35,.8,0],n:.14,breit:.03,glut:[.1,.1,.1]})}}}];
+ {a:1250,b:2000,K:KV,spur:[[1200,{z:.3}],[1250,{z:.3}],[1360,{x:.08,z:.12,gier:-1.5}],[1480,{x:-.02,z:.02}]],mal(t,k){if(t<1385)welle('wiese','villa-a',t,KV,k,{von:1262,bis:1322,ri:[-.35,-1,0],n:.16});else if(t<1432){gitter('villa-a',k,KV);tiefeweg();gitter('hell',k,KV,{tn:'villa-a',welle:mix(-.2,1.8,weich(P(t,1384,1428))),ri:[.35,.8,0],n:.14,breit:.03,glut:[.1,.1,.1]})}}}];
 const ENDE7=1500;
 window.start=async()=>{await grund();grund2();malt('hell',4,4,x=>{x.fillStyle='#f8f8f7';x.fillRect(0,0,4,4)});await raumlad('wiese','villa-t','villa-a','villa-n','whg0','whg1','bad0','bad1','bad2','caf0','caf1')};
 const wort=(w,t,a,r,g=230,y=1610)=>block(t,[[w,g]],a,r,y,{sd:.5});

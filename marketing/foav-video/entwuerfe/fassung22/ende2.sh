@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/395870897372/scratchpad/n7; (node r7.js raum aus/raum 12 1384:1408:1 & node r7.js raum aus/raum 12 1408:1434:1 & wait); python3 sprung7.py raum; bash kodier.sh raum 02-Dieses-Haus-gibt-es-nicht
