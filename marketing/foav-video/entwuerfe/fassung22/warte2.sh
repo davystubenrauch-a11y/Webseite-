@@ -1,0 +1,2 @@
+# Schlange: Zeilen "film bis teilbilder" in schlange2.txt, arbeitet der Reihe nach ab; wartet auf Film 6
+cd /tmp/claude-0/s/395870897372/scratchpad/n7; while pgrep -f "r6.js aus" >/dev/null; do sleep 10; done; i=1; while true; do l=$(sed -n ${i}p schlange2.txt); [ "$l" = ENDE ] && break; if [ -z "$l" ]; then sleep 15; continue; fi; set -- $l; echo "$(date +%T) $l"; bash lauf7.sh $1 $2 $3 > log-$1.txt 2>&1; i=$((i+1)); done; date +%T
