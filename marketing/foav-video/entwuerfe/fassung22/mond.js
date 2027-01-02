@@ -23,10 +23,10 @@ const handy=(t,M)=>{q(0,M.translate(60,110,-6),760,1560,{col:[0,0,0],sch:130,r:6
  q('ui',M,HS.w+8,HS.h+8,{r:84});const an=P(t,TAP+2,TAP+14);const Z=(s,a,y,g,o={})=>zeile(s,t,a,M.translate(0,y,2),g,{fo:'San',...o});
  if(an<1)q(0,M.translate(0,0,1),HS.w+8,HS.h+8,{r:84,col:[.02,.02,.025],a:1-an});
  Z('12:24',-30,-622,34,{col:[1,1,1]});
- Z('Café Lindner',TAP+10,-470,54,{col:[1,.86,.74]});Z('Wie war’s?',TAP+18,-250,132);
- for(let i=0;i<5;i++){const x=(i-2)*112,e=fe(t,TAP+26+i*3,.13,.12),f=fe(t,500+i*11,.2,.2),weg=P(t,FLUG+i*5,FLUG+i*5+1);q('stl',M.translate(x,-50,2).scale(e,e,1),118,118,{a:.5*cl(e*2)});if(f>0&&weg<1)q('stv',M.translate(x,-50,3).scale(f*1.08,f*1.08,1),118,118,{a:cl(f*3)})}
+ Z('Café Lindner',TAP+10,-470,54,{col:[1,.86,.74]});Z('Wie war’s?',TAP+18,-250,116);
+ for(let i=0;i<5;i++){const x=(i-2)*112,e=fe(t,TAP+26+i*3,.13,.12),f=fe(t,500+i*11,.2,.2),weg=P(t,FLUG+i*5,FLUG+i*5+1);q('stl',M.translate(x,-50,2).scale(e,e,1),104,104,{a:.5*cl(e*2)});if(f>0&&weg<1)q('stv',M.translate(x,-50,3).scale(f*1.08,f*1.08,1),104,104,{a:cl(f*3)})}
  const d=fe(t,568,.13,.12);if(d>0){q(0,M.translate(0,210,2).scale(d,d,1),470,150,{r:75,col:[1,.93,.86],a:cl(d*3)});Z('Danke!',572,234,74,{col:[.16,.08,.04]})}
- q('glanz',M.translate(0,0,3),HS.w+8,HS.h+8,{r:84});q('hand',M.translate(-4,-33,4),1536,2752);q(0,M.translate(0,-636,5),184,54,{r:27,col:[0,0,0]})};
+ q('glanz',M.translate(0,0,3),HS.w+8,HS.h+8,{r:84});q('hand',M.translate(-.5,-38,4),1536,2752);q(0,M.translate(0,-636,5),184,54,{r:27,col:[0,0,0]})};
 const FLUG=622;
 const TR=[718,758,798,838,878],LO=['hell','l-burger','l-rosa','l-moritz'];
 const HK=[[296,560,3150,0,-6,20,.9],[330,548,2400,0,-4,30,.9],[366,540,1880,0,0,38,.84],[374,540,1862,0,0,38,.84],[392,540,1900,0,0,34,.84],[446,540,1010,0,0,0,1],[620,540,985,0,1.2,0,1.03],[640,540,960,0,0,-4,1.03],[700,540,3100,0,7,-10,1.0]];
@@ -34,7 +34,7 @@ const hm=t=>{const[x,y,z,rz,rx,k]=kurve(HK,cl(t,296,700));return m(x,y,z,{rz,rx,
 const SW=1060; // Blick kehrt zum Mond zurueck
 window.szene=t=>{KAM=new DOMMatrix();const e=io3(P(t,126,214)),zu=P(t,974,SW-4),z2=zu**2.4;
  if(t<150||t>=SW){const s=t>=SW?t-SW:0,rein=t>=SW;const k=rein?{x:.0,y:0,z:.13-.11*aus(P(s,0,130))}:{...nahA(e),x:.02*Math.sin(t*.015)*(1-P(t,118,130)),z:nahA(e).z+.05*P(t,0,126)*(1-P(t,118,140))};
-  mond(k,rein?0:weich(P(t,14,128)),t);const a=rein?P(s,20,70):1-P(t,118,132);himmel(rein?s:t,a);const sx=rein?330:mix(300,560,weich(P(t,-20,128))),sy=rein?1052:mix(1062,1030,P(t,-20,128));sonne(sx,sy,rein?.55*aus(P(s,4,50)):mix(.75,1.15,P(t,0,110)),rein?.8*P(s,4,40):(1-P(t,112,130)))}
+  mond(k,rein?0:weich(P(t,14,128)),t);if(rein)q(0,m(540,960),1100,1940,{col:[0,0,0],a:1-weich(P(s,0,34))});const a=rein?P(s,20,70):1-P(t,118,132);himmel(rein?s:t,a);const sx=rein?330:mix(300,560,weich(P(t,-20,128))),sy=rein?1052:mix(1062,1030,P(t,-20,128));sonne(sx,sy,rein?.55*aus(P(s,4,50)):mix(.75,1.15,P(t,0,110)),rein?.8*P(s,4,40):(1-P(t,112,130)))}
  const bt=t>=128&&t<SW;if(bt){const k0=t<974?nah(e):nah(1-z2);const w=weich(P(t,392,446))*(1-weich(P(t,640,700)));const sch=Math.sin((t-214)*.012);
   const k={...k0,x:k0.x+.03*sch*P(t,214,260)*(1-zu),gier:-1.6*sch*P(t,214,260)*(1-zu),z:k0.z+(.10*P(t,214,372)+.08*w+.06*P(t,700,974))*(1-zu),roll:t>=900?0:0};
   const mal=()=>{const o={bl:w*3.2,hell:1-.30*w};const ce=[.5,.616,1.78/.77*.77];
@@ -45,7 +45,7 @@ window.szene=t=>{KAM=new DOMMatrix();const e=io3(P(t,126,214)),zu=P(t,974,SW-4),
   ringe(t,TAP,1);for(const T of TR)ringe(t,T,.45);
   if(t>296&&t<702)handy(t,hm(t));
   // Sterne fliegen vom Schirm und fallen auf die Platte
-  for(let i=0;i<5;i++){const a=FLUG+i*5,b=a+52,c=TR[i]-24;if(t<a||t>=TR[i]+1)continue;const N=hm(a).translate((i-2)*112,-50,3),x0=N.m41,y0=N.m42,A=(i-2)*.36,x1=540+(i-2)*188,y1=640+(i-2)**2*16;const u=aus(P(t,a,b)),v=ein(P(t,c,TR[i]))**.7;const fl=Math.sin(t*.05+i)*12*P(t,a+20,b);let x=mix(x0,x1,u),y=mix(y0,y1,u)+fl,zz=Math.sin(u*Math.PI)*620,s=mix(1.08,1.75,u),rz=(1-u)*-200+Math.sin(t*.04+i)*7;x=mix(x,PL[0],v);y=mix(y,PL[1],v)-Math.sin(v*Math.PI)*90;s*=mix(1,.28,v);
+  for(let i=0;i<5;i++){const a=FLUG+i*5,b=a+52,c=TR[i]-24;if(t<a||t>=TR[i]+1)continue;const N=hm(a).translate((i-2)*112,-50,3),x0=N.m41,y0=N.m42,A=(i-2)*.36,x1=540+(i-2)*188,y1=640+(i-2)**2*16;const u=aus(P(t,a,b)),v=ein(P(t,c,TR[i]))**.7;const fl=Math.sin(t*.05+i)*12*P(t,a+20,b);let x=mix(x0,x1,u),y=mix(y0,y1,u)+fl,zz=Math.sin(u*Math.PI)*620,s=mix(.95,1.75,u),rz=(1-u)*-200+Math.sin(t*.04+i)*7;x=mix(x,PL[0],v);y=mix(y,PL[1],v)-Math.sin(v*Math.PI)*90;s*=mix(1,.28,v);
    add(()=>q('glut',m(x,y,zz),380*s,380*s,{a:.28,col:[1,.85,.6]}));q('stv',m(x+6,y+14,zz-2,{rz,s}),118,118,{col:[0,0,0],a:.35,bl:3});q('stv',m(x,y,zz,{rz,ry:(1-u)*360+v*200,s}),118,118,{col:[1,.985,.95]})}}
  so(Math.max(P(t,206,222)*(1-P(t,392,412))*.55,P(t,696,720)*(1-P(t,956,976))*.8),t>650?600:900);
  block(t,[['Das ist',140],['kein Mond.',186]],-8,116,520);
