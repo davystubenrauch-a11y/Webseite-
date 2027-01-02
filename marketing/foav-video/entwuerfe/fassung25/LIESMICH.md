@@ -15,3 +15,5 @@ Das bunte Studio (`raum.py`, `studio.py`) hat Davy als „unrealistisch“ abgel
 - `maske.py`, `maske2.py`, `sauber.py`: Möbel aus dem Clip freistellen (SAM base, `HF_HUB_DISABLE_XET=1`).
 - `bau.py`, `stills.py`: setzt Bild, Schrift hinter dem Möbel, Schatten und Körnung zusammen. Der Sofaschatten kommt als Verhältnis aus zwei Clipbildern.
 - Die großen Fotos `wohnung-vorher/-nachher` zeigen ein anderes Zimmer als der Clip, passen also nicht dazu.
+- **Ganzer Film (02.01. abends): `film.py`**, 20,25 s, 1080×1920, 60 fps. Ablauf: `alle.sh` (Stühle, rund 50 Minuten) → Masken → `teile2.py` → `voll.sh` (rund 10 Minuten). Jeder Aufprall bewegt Kamera und Buchstaben, Schnitte liegen kurz vor dem Aufprall. Schnitte nie mit Bewegungsunschärfe mitteln (Liste `SCHNITT`), schnelle Stellen bekommen dreimal so viele Zwischenbilder (`SCHNELL`).
+- Stand: an Davy geschickt, ohne Ton, Urteil offen.
