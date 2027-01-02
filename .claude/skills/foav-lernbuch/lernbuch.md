@@ -605,3 +605,10 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Gerät und Hintergrund immer als zwei Ebenen mit glatter Kante, sonst fransen die Ränder aus. Kanten in 2-facher Vergrößerung prüfen, am Kontaktbogen sieht man das nicht.
 - Hintergrundfarben nie überblenden (Rot zu Grün wird oliv), sondern als Lichtwelle vom Bildschirm nach außen laufen lassen.
 - Text erst einsetzen, wenn die Kamera das Gerät darunter freigegeben hat (Weiß auf weißer Browserleiste).
+
+### 02.01. Fassung 6: Websites räumlich statt als Liste
+- Kritik: sieben gleiche Auftritte „Für den X“ sind eine Liste, man weiß nach dem zweiten, was kommt. Besser: jede Seite bekommt einen eigenen Auftritt, und der Übergang entsteht aus der Seite selbst (durch das O, Pizza deckt die Linse, Blüte deckt die Linse, am Faden hoch).
+- Stärkster Kniff: Seite in Ebenen zerlegen und Dinge aus dem Browserfenster herausragen lassen. Füllt auch das Hochformat über und unter dem Querformat-Fenster.
+- Ebenen im Browser statt in Blender: 0,2 s je Teilbild statt Stunden.
+- Namen erfundener Läden: normale Nachnamen, keine Kunstwörter.
+- Beim Freistellen mit Schatten genug Rand lassen und Auflösung 2 nehmen: bei Auflösung 4 schneidet der Browser weiche Schatten hart ab (Streifen im Bild).

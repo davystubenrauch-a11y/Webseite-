@@ -4,7 +4,10 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Websites im Querformat auf dem MacBook (01.01., Film Fassung 5 fertig, 22 s, wartet auf OK)
+## Neuester Stand: Film Fassung 6, Websites werden räumlich (02.01., nur Bild, wartet auf Urteil)
+Gründer zu Fassung 5: „schon sehr gut, aber haut mich noch nicht um, ich würde evtl. wegscrollen“, dann: „20 bis 30 Sekunden“, „erstmal nur Video“ (kein Ton), „nicht in einer Liste, sondern so eine geile Präsentation“. Quellen und Ablauf: `entwuerfe/fassung21/LIESMICH.md`. **Regel: erfundene Läden heißen wie echte Läden (Blumen Hofmann, Hotel Kofler, Pizzeria Da Marco), nie Kunstwörter wie „Wildwuchs“ oder „Gipfelruh“, die klingen nach KI.** Stimme liegt bereit (3 Aufnahmen, Higgsfield 02.01., Text passt nicht mehr zum neuen Bild). Echte Geräusche über Higgsfield gehen, aber `pdn.epidemicsound.com` ist im Netzwerk noch gesperrt.
+
+## Davor: Websites im Querformat auf dem MacBook (01.01., Film Fassung 5 fertig, 22 s, wartet auf OK)
 Gründer zu Fassung 4: „die Webseiten schauen nicht nach Webseiten aus … richtiges MacBook-Browser-Format, nicht eine Mischung aus iPad und Handy“. **Regel: Websites im Film immer im echten Querformat, mit Browserleiste, auf einem realistischen MacBook. Nie hochkante Fenster.** Alle sieben Seiten neu in `entwuerfe/fassung19/` (`LIESMICH.md`). OK der Gründer: „richtig realistisch, mit der guten Hook“. Film Fassung 5 liegt in `entwuerfe/fassung20/` (Ton `v-mac`, ohne Stimme), den Gründern geschickt.
 
 ## Davor: Film „Das ist eine Website.“ Fassung 4 (01.01., Website, 22,3 s, Gründer: Richtung ja, Websites im falschen Format)
