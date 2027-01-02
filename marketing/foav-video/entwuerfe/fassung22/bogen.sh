@@ -1,0 +1,2 @@
+# bash bogen.sh <film> <von> <bis> <schritt> <spalten> [breite]
+cd /tmp/claude-0/s/395870897372/scratchpad/n7; d=pv/$1; mkdir -p $d; F=($(seq $2 $4 $(($3-1)))); for w in 0 1 2; do L=(); for i in ${!F[@]}; do [ $((i%3)) -eq $w ] && L+=(${F[$i]}); done; [ ${#L[@]} -gt 0 ] && timeout 200 node r7.js $1 $d 3 ${L[@]} & done; wait; montage $(for f in ${F[@]}; do printf "$d/%04d.jpg " $f; done) -tile $5x -geometry ${6:-230}x+3+3 pv/$1.jpg

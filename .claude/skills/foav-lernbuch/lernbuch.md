@@ -612,3 +612,12 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Ebenen im Browser statt in Blender: 0,2 s je Teilbild statt Stunden.
 - Namen erfundener Läden: normale Nachnamen, keine Kunstwörter.
 - Beim Freistellen mit Schatten genug Rand lassen und Auflösung 2 nehmen: bei Auflösung 4 schneidet der Browser weiche Schatten hart ab (Streifen im Bild).
+
+### 02.01. Sieben Filme in einer Nacht (Tiefen-Fotos)
+- Aus einem Foto wird eine echte Kamerafahrt: Tiefenkarte (Depth-Anything-V2) verschiebt ein feines Gitter. Hält bis rund ein Viertel des Weges hinein, danach reißen Kanten. Mehr Nähe über Zoom statt Fahrt.
+- Foto-Übergang ohne Überblendung: Lichtwelle läuft nach der Tiefe durch den Raum (leer → eingerichtet), oder man fliegt durch Fenster, Spiegel, Bilderrahmen in die nächste Szene. Wellen müssen ganz außerhalb beginnen und enden, sonst springt das Bild (Fehler im ersten Lauf). Nach jedem Lauf Sprünge messen, im Kontaktbogen sieht man sie nicht.
+- Leben im Standbild: Wasser kräuselt sich (Maske), Dampf über dem Essen, Lampen gehen an.
+- Blender nur für Standbild plus genaue Tiefe nutzen, Bewegung macht der Browser: fotorealistisch in Minuten statt Stunden (NFC-Platte als Mond).
+- Kundenlogo-Platten: gleiche Szene, anderer Aufdruck, nur den Ausschnitt neu rechnen.
+- Unsplash: kurze Suchbegriffe, nur Bilder mit Licht wie im Shooting.
+- Nachrichten der Gründer immer mit einer richtigen Schlussantwort beantworten. Zwischentexte kommen bei ihnen nicht an.

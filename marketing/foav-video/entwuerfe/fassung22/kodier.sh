@@ -1,0 +1,2 @@
+# bash kodier.sh <film> <zieldatei>
+cd /tmp/claude-0/s/395870897372/scratchpad/n7; ffmpeg -y -v error -framerate 60 -i aus/$1/%04d.jpg -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 15 -threads 3 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart ../fertig/$2.mp4; ffprobe -v error -show_entries stream=width,height,nb_frames,duration -of csv=p=0 ../fertig/$2.mp4; ls -la ../fertig/$2.mp4

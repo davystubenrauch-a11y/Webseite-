@@ -1,0 +1,4 @@
+raum 1500 12
+hunger 1380 12
+foto 1400 12
+unter 1390 12

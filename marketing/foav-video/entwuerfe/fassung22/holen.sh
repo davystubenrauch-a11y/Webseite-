@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/395870897372/scratchpad; Z=/home/user/Webseite-/marketing/foav-video/entwuerfe/fassung22; mkdir -p $Z/mond; cd $S/n7; cp *.js *.html *.py *.sh schlange.txt $Z/; cp $S/mond/*.py $S/mond/*.js $S/mond/*.sh $S/mond/druck*.html $Z/mond/ 2>/dev/null; ls un | sed 's/.jpg//' > $Z/FOTOS.txt

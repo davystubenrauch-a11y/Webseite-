@@ -4,7 +4,12 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: Film Fassung 6, Websites werden räumlich (02.01., nur Bild, wartet auf Urteil)
+## Neuester Stand: sieben Motion-Filme der Nacht (02.01., wartet auf Urteil der Gründer)
+Auftrag: 6 bis 7 Filme auf dem Niveau der Referenzen, jeder mit eigener Welt und eigenem Satz, echte Fotos in Shooting-Qualität, normale Ladennamen. Quellen und Technik: `entwuerfe/fassung22/LIESMICH.md`.
+1 „Keine wie die andere.“ (Websites) · 2 „Dieses Haus gibt es nicht.“ (Renderings) · 3 „Finde den Unterschied.“ (Websites) · 4 „Das ist ein Foto.“ (Werbevideo) · 5 „Wetten, du kriegst Hunger?“ (Werbevideo) · 6 „Das ist kein Mond.“ (NFC) · 7 „Wie liest du das?“ (FOAV).
+Noch ohne Ton: Gründer wollen Ton (Korrektur vom 02.01.: „ich habe auch nicht gesagt nur Bild“). **Offene Frage an die Gründer:** höchstens 60 Higgsfield-Credits für Stimme und Geräusche aller Filme? Ohne Ja nichts ausgeben, selbst berechnete Töne wurden abgelehnt.
+
+## Davor: Film Fassung 6, Websites werden räumlich (02.01., nur Bild, wartet auf Urteil)
 Gründer zu Fassung 5: „schon sehr gut, aber haut mich noch nicht um, ich würde evtl. wegscrollen“, dann: „20 bis 30 Sekunden“, „erstmal nur Video“ (kein Ton), „nicht in einer Liste, sondern so eine geile Präsentation“. Quellen und Ablauf: `entwuerfe/fassung21/LIESMICH.md`. **Regel: erfundene Läden heißen wie echte Läden (Blumen Hofmann, Hotel Kofler, Pizzeria Da Marco), nie Kunstwörter wie „Wildwuchs“ oder „Gipfelruh“, die klingen nach KI.** Stimme liegt bereit (3 Aufnahmen, Higgsfield 02.01., Text passt nicht mehr zum neuen Bild). Echte Geräusche über Higgsfield gehen, aber `pdn.epidemicsound.com` ist im Netzwerk noch gesperrt.
 
 ## Davor: Websites im Querformat auf dem MacBook (01.01., Film Fassung 5 fertig, 22 s, wartet auf OK)
