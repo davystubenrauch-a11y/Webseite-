@@ -635,3 +635,7 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Die Leistung muss im Bild passieren: mattes Foto mit weißem Rand, dann Lichtwisch und Bewegung, dazu ein einziges Wort, das umklappt („ist“ wird „war“).
 - Bildsprünge immer messen: Ein Schatten hinter dem Text, der mit einem `if` endet, springt sichtbar. Immer ausblenden.
 
+
+### 02.01. Bilder verbiegen ist kein Motion Design
+- Kameraflug durch ein Foto mit Tiefe: technisch sauber, trotzdem verworfen. Gut ankommen Filme mit einzelnen Gegenständen, Schrift, Farbwelten und vielen Einstellungen.
+- Echte 3D-Möbel von Poly Haven (CC0) in Blender sehen sofort nach Studio aus. Erst Stilbilder zeigen, dann rechnen.
