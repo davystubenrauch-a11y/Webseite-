@@ -629,3 +629,9 @@ Gründer: „So sollen die Videos rüberkommen … nicht genau gleich, aber in d
 - Hat die Seite selbst weniger Bilder als der Film, Lücken mit optischem Fluss füllen (`fassung23/scroll/fluss.py`).
 - Groß wirkt die Website, wenn der Film im Vollbild auf der Seite beginnt und dann ins MacBook zurückfährt. Auf dunklen Seiten kann Schrift hinter dem Gegenstand stehen (Maske aus der Helligkeit).
 - Gründer: bewegte Fotos sind keine Werbefilme. Echte Clips nehmen.
+
+## 02.01. Werbevideo-Film: Verwandlung zeigen, kein KI-Fleisch
+- Gründer: Burger und Steak „komplett fake“, der Film „hat überhaupt keine Aussage, man weiß nicht, dass aus Fotos ein Video wird“. KI-Fleisch in Nahaufnahme nie zeigen. Was gut aussieht: Croissant, Kaffee, Brot-Theke bei Tageslicht.
+- Die Leistung muss im Bild passieren: mattes Foto mit weißem Rand, dann Lichtwisch und Bewegung, dazu ein einziges Wort, das umklappt („ist“ wird „war“).
+- Bildsprünge immer messen: Ein Schatten hinter dem Text, der mit einem `if` endet, springt sichtbar. Immer ausblenden.
+

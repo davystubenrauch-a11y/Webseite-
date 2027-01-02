@@ -4,7 +4,12 @@ Reels in Serie für FOAV (foav.de, Digitalagentur in München: Websites, KI-Werb
 
 Bei jeder Remotion-Aufgabe den Skill `remotion-best-practices` nutzen. Widerspricht er einer Angabe aus den Prompts technisch, gilt der Skill, und die Stelle wird den Gründern genannt.
 
-## Neuester Stand: „Ein Scroll“ und „Macht dich das hungrig?“ (02.01., ohne Ton, warten auf Urteil)
+## Neuester Stand: Filme aus echten Clips (02.01., `entwuerfe/fassung24/`)
+- **„Macht dich das hungrig?“ ist verworfen:** Burger und Steak wirken „komplett fake“, die Aussage („aus Fotos wird ein Film“) kam nicht an. Burger- und Steak-Clips nie wieder verwenden.
+- **„Hier wohnt keiner. Noch.“** (Renderings, 22 s) verschickt, wartet auf Urteil. **„Das war ein Foto.“** (Werbevideo, 22 s) und **„Ein Scroll“** (Website) in Arbeit. Alles ohne Ton, 0 neue Credits.
+- Regel: Die Verwandlung selbst zeigen (Foto wird vor den Augen Film, leer wird fertig), nicht nur das Ergebnis.
+
+## Davor: „Ein Scroll“ und „Macht dich das hungrig?“ (02.01., ohne Ton, warten auf Urteil)
 - **Urteil zu den sieben Nacht-Filmen: nur Film 1 („Das ist kein Film. Das ist eine Website.“) ist gut, der Rest ist verworfen.** Grund: ein Foto zwei Sekunden verziehen ist kein Werbefilm, manche Fotos wirken eklig, zu wenig Motion, Aussage schwach. Ab jetzt echte Filmclips statt bewegter Fotos.
 - **„Macht dich das hungrig?“** (Werbevideo, 24 s) fertig, **„Ein Scroll“** (Website, geplant rund 25 s) als Probe der ersten 5 s. Quellen und Ablauf: `entwuerfe/fassung23/LIESMICH.md`.
 - Gründer: Handy, MacBook, Websites und Essen müssen auf dem höchsten Niveau aussehen („damit wir zeigen, dass wir Ahnung haben“).

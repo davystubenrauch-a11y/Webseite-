@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/395870897372/scratchpad/foto9
+for p in "64d2a906 cappu" "83fe652e zimt" "1c4f7ebb vitrine" "3ef2f029 wein"; do set -- $p; mkdir -p v/$2; [ -f v/$2/ok ] || { ffmpeg -v error -y -t 4.2 -i q/$1.mp4 -vf "scale=576:1024:force_original_aspect_ratio=increase:flags=lanczos,crop=576:1024,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" -q:v 2 v/$2/%04d.jpg && touch v/$2/ok; }; done; echo fertig
